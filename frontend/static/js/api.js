@@ -8,5 +8,5 @@ async function api(path, method = 'GET', data) {
 // TODO: 與後端確認 session、CSRF、家庭權限及各模組 API；不可用 email 當授權。
 function scopeKey(){return account ? 'freshchef-demo-user-' + account : 'freshchef-scrapbook-v1';}
 function save(){try{localStorage.setItem(scopeKey(),JSON.stringify(s));}catch(e){msg('本機儲存失敗');}render();}
-function loadState(){try{s=JSON.parse(localStorage.getItem(scopeKey()))||fresh();}catch(e){s=fresh();}render();}
+function loadState(){try{s=migrateState(JSON.parse(localStorage.getItem(scopeKey()))||fresh());}catch(e){s=fresh();}render();}
 

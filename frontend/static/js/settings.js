@@ -1,7 +1,7 @@
 // FreshChef AI — settings.js
 function render_settings(f, soon, expired) {
  let h = "";
-h = heading('家庭設定', '食材、廚具與家庭資料暫存於瀏覽器。') + `<div class="bar"><button onclick="go(previousPage)">← 返回上一頁</button></div><div class="card"><label>用餐人數 <input type="number" min="1" max="12" value="${s.people}" onchange="if(this.value>=1&&this.value<=12&&Number.isInteger(+this.value)){s.people=+this.value;save()}else{msg('請輸入 1–12 的整數');render()}"></label><button onclick="if(confirm('確定重設所有展示資料？')){s=fresh();save()}">重設展示資料</button><p class="muted">AI 辨識、OCR 為模擬流程；會員登入為本機展示，未連接正式會員服務；資料暫存於瀏覽器。</p></div>` + dietPanel();
+h = heading('家庭設定', '食材、廚具與家庭資料暫存於瀏覽器。') + `<div class="bar"><button onclick="go(previousPage)">← 返回上一頁</button></div><div class="card"><label>用餐人數 <input type="number" min="1" max="12" value="${s.people}" onchange="if(this.value>=1&&this.value<=12&&Number.isInteger(+this.value)){s.people=+this.value;save()}else{msg('請輸入 1–12 的整數');render()}"></label><button onclick="if(confirm('確定重設所有展示資料？')){s=fresh();save()}">重設展示資料</button><p class="muted">AI 辨識、OCR 為模擬流程；會員登入使用共用 API，尚未建立正式會員 session；資料暫存於瀏覽器。</p></div>` + dietPanel();
  return h;
 }
 function dietPanel() { return `<h3>家庭人員忌口清單</h3><p class="muted">獨立記錄每位成員的過敏、飲食禁忌與不喜歡的食材，已連動智慧料理推薦；可於推薦頁選擇是否排除忌口。請以頓號分隔各食材。</p><button class="primary" onclick="editMember()">＋ 新增人員</button>` + grid((s.members || []).map(m => `<div class="card"><h3>👤 ${esc(m.name)}</h3><p>過敏：${esc(m.allergy) || '無'}</p><p>飲食禁忌：${esc(m.restrict) || '無'}</p><p>不喜歡：${esc(m.dislike) || '無'}</p><p>備註：${esc(m.note) || '無'}</p><button onclick="editMember('${m.id}')">編輯</button> <button class="danger" onclick="removeMember('${m.id}')">刪除</button></div>`)) }
