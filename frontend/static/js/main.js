@@ -4,3 +4,5 @@ enterDemo();
 
 async function syncCategories(){try{await refreshCategories();$('apiStatus').textContent='類別 API 已連線';render();}catch(e){$('apiStatus').textContent='類別 API 未連線（暫用預設類別）';}}
 syncCategories();window.addEventListener('focus',syncCategories);
+
+syncTools();window.addEventListener('focus',syncTools);

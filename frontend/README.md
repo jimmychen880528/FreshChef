@@ -1,4 +1,4 @@
-# FreshChef V1.3.1 本機開發版
+# FreshChef V1.3.2 本機開發版
 三個終端機從根目錄啟動。Windows PowerShell：
 1. cd shared_api；uv venv；uv pip install -r requirements.txt；執行 `uv run --no-sync python app.py`。
 2. cd frontend；python -m http.server 8000 --bind 127.0.0.1
