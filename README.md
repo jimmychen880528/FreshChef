@@ -1,4 +1,4 @@
-# FreshChef V1.3.2 本機開發版
+# FreshChef V1.3.4 本機開發版
 三個終端機從根目錄啟動。Windows PowerShell：
 1. cd shared_api；uv venv；uv pip install -r requirements.txt；執行 `uv run --no-sync python app.py`。
 2. cd frontend；python -m http.server 8000 --bind 127.0.0.1
@@ -11,3 +11,6 @@
 
 ## V1.3.3 營養資訊
 從 https://data.gov.tw/dataset/8543 下載食藥署 CSV（或含單一 CSV 的 ZIP），放到本機後，在 shared_api 執行 `uv run --no-sync python nutrition.py "下載檔案完整路徑"`，再啟動 API。前台食材卡片點營養資訊，可查詢及選擇官方樣品。每100克含量，缺值不當作零。未匯入時顯示提示，不使用假資料。分析項及單位對照須以實際下載版本驗證。公開唯讀端點 GET /api/v1/nutrition?q=雞蛋；回傳 items、source、basis_g；400 無效查詢、503 未匯入。正式 MySQL 遷移由團隊處理。
+
+## V1.3.4
+食材保存方式 storage：refrigerated 冷藏、frozen 冷凍、room_temperature 常溫。舊資料未設定時顯示未設定，編輯時必選；展示初始食材預設冷藏。保存方式不自動推算效期。廚具主檔由後台管理，GET /api/v1/tool-catalog 公開讀取，PUT 同路徑需管理者 token，body {"tools":["炒鍋"]}，SQLite config 儲存及記錄異動。前台僅勾選及篩選，個人選擇仍在 localStorage；重新整理或切換視窗同步。刪除/更名後舊名稱不計入可用廚具；若重新新增同名可能恢復舊勾選。固定食譜以名稱比對，更名須同步調整食譜。正式版建議使用穩定 ID 與 MySQL。營養功能保留，仍需官方資料匯入。
