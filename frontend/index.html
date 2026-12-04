@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FreshChef AI</title>
+    <link rel="stylesheet" href="static/css/style.css" >
+</head>
+<body>
+    <aside>
+        <h1>🌱 FreshChef <em>AI</em></h1><small>把新鮮留在每一天</small>
+        <nav id="nav"></nav>
+    </aside>
+    <main>
+        <header>
+            <div class="bar">
+                <span id="apiStatus" class="muted">本機展示模式</span>
+                
+                <button onclick="go(6)">👤 家庭設定</button>
+                <span id="memberName" class="muted"></span>
+                <button id="loginBtn" onclick="auth()">登入</button>
+                <button id="registerBtn" onclick="auth(true)">註冊</button>
+                <button id="logoutBtn" onclick="logout()" hidden>登出</button>
+            </div>
+        </header>
+        <div id="app"></div>
+    </main>
+    <dialog id="modal"></dialog>
+    <dialog id="authModal" aria-labelledby="authTitle"></dialog>
+    <div id="toast"></div>
+        <script src="static/js/state.js" defer></script>
+    <script src="static/js/api.js" defer></script>
+    <script src="static/js/ui.js" defer></script>
+    <script src="static/js/dashboard.js" defer></script>
+    <script src="static/js/inventory.js" defer></script>
+    <script src="static/js/reminders.js" defer></script>
+    <script src="static/js/recipes.js" defer></script>
+    <script src="static/js/tools.js" defer></script>
+    <script src="static/js/settings.js" defer></script>
+    <script src="static/js/auth.js" defer></script>
+    <script src="static/js/categories.js" defer></script>
+    <script src="static/js/main.js" defer></script>
+</body>
+</html>

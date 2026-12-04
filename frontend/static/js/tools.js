@@ -1,0 +1,7 @@
+// FreshChef AI — tools.js
+function render_tools(f, soon, expired) {
+ let h = "";
+h = heading('我的廚具', '新增、刪除或勾選家中已有的廚具，即時連動料理推薦。') + `<div class="bar"><button class="primary" onclick="addTool()">＋ 新增廚具</button></div>` + grid(toolCatalog().map((t, i) => `<div class="card"><div class="emoji">🍲</div><h3>${esc(t)}</h3><label><input type="checkbox" ${s.tools.includes(t) ? 'checked' : ''} onchange="toggleTool(toolCatalog()[${i}],this.checked)"> 家中已有</label><button class="danger" onclick="removeTool(${i})">刪除廚具</button></div>`));
+ return h;
+}
+function toolCatalog() { return s.toolCatalog || [...new Set([...tools, ...s.tools])] } function addTool() { modal(`<h3>新增廚具</h3><form id="toolForm"><label>廚具名稱<input id="toolName" required maxlength="40" placeholder="例如：果汁機"></label><button class="primary">新增</button> <button type="button" onclick="closeM()">取消</button></form>`); $('toolForm').onsubmit = e => { e.preventDefault(); let t = $('toolName').value.trim(); if (!t || toolCatalog().includes(t)) { msg('請輸入未重複的廚具名稱'); return } s.toolCatalog = [...toolCatalog(), t]; s.tools = [...new Set([...s.tools, t])]; closeM(); save(); msg('已新增廚具') } } function removeTool(i) { let t = toolCatalog()[i]; if (!t || !confirm('確定刪除 ' + t + '？')) return; s.toolCatalog = toolCatalog().filter(x => x !== t); s.tools = s.tools.filter(x => x !== t); save(); msg('已刪除廚具') } function toggleTool(t, on) { s.tools = on ? [...new Set([...s.tools, t])] : s.tools.filter(x => x !== t); save() } 
