@@ -1,7 +1,10 @@
-# FreshChef V1.3.1 本機開發版
+# FreshChef V1.3.2 本機開發版
 三個終端機從根目錄啟動。Windows PowerShell：
 1. cd shared_api；uv venv；uv pip install -r requirements.txt；執行 `uv run --no-sync python app.py`。
 2. cd frontend；python -m http.server 8000 --bind 127.0.0.1
 3. cd admin；python -m http.server 8001 --bind 127.0.0.1
 前台 http://127.0.0.1:8000；後台 http://127.0.0.1:8001；管理者預設帳號 demo、密碼 demo，不需設定環境變數。若已有 FRESHCHEF_ADMIN 或 FRESHCHEF_ADMIN_PASSWORD 環境變數，會覆蓋預設值。僅限本機展示。
 新會員及操作紀錄、類別存於 SQLite freshchef.sqlite3，密碼雜湊，不回傳密碼。管理者 token 僅存於記憶體，重啟或重新整理後需重新登入。操作紀錄含登入成功/失敗、登出、查看會員、類別異動，最新500筆。舊會員不自動移轉；庫存仍為本機展示，會員登入尚無正式 session，忘記密碼暫停等待安全驗證。僅供本機測試，不可公開部署；正式版需 MySQL、會員 session、管理者權限、token 到期、限流、HTTPS、稽核保存政策。不要提交 SQLite 資料檔或密碼。
+
+## V1.3.2
+庫存改為 stock_status（remaining/depleted），舊本機資料載入時依 q 轉換並移除 q/unit，下次儲存生效。已用完可在我的食材切換狀態查詢或恢復；不列入提醒及推薦。料理難度 all/easy/medium/hard，固定食譜規則展示，非 LLM。料理完成逐批確認狀態，不扣數量；食譜建議用量保留。食材齊全率僅表示種類存在。API/後台與 V1.3.1 相同，正式庫存與推薦 API 仍待開發。

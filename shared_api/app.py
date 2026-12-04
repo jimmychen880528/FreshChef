@@ -72,6 +72,19 @@ def categories():
             if not isinstance(items,list) or not items or not all(isinstance(x,str) and x.strip()==x and 0<len(x)<=40 for x in items) or len(set(items))!=len(items): return err('類別不合法')
             c.execute("UPDATE config SET value=? WHERE key='categories'",(json.dumps(items,ensure_ascii=False),)); log(c,actor(),'修改食材類別','成功',json.dumps({'新增':[x for x in items if x not in old],'移除':[x for x in old if x not in items]},ensure_ascii=False)); old=items
         return jsonify(categories=old)
+with db() as c:
+    c.execute('INSERT OR IGNORE INTO config VALUES (?,?)',('tools',json.dumps(['炒鍋','電鍋','氣炸鍋','烤箱','微波爐','平底鍋','湯鍋'],ensure_ascii=False)))
+@app.route('/api/v1/tool-catalog',methods=['GET','PUT'])
+def tool_catalog():
+    with db() as c:
+        old=json.loads(c.execute("SELECT value FROM config WHERE key='tools'").fetchone()[0])
+        if request.method=='PUT':
+            if not actor(): return err('請登入',401)
+            items=data().get('tools')
+            if not isinstance(items,list) or len(items)>500 or not all(isinstance(x,str) and x.strip()==x and 0<len(x)<=40 for x in items) or len(set(items))!=len(items): return err('廚具清單不合法')
+            c.execute("UPDATE config SET value=? WHERE key='tools'",(json.dumps(items,ensure_ascii=False),))
+            log(c,actor(),'修改廚具','成功',json.dumps({'before':old,'after':items},ensure_ascii=False));old=items
+        return jsonify(tools=old)
 from nutrition import register_nutrition
 register_nutrition(app)
 if __name__=='__main__': app.run(host='127.0.0.1',port=5000)
