@@ -1,3 +1,9 @@
+const configuredOrigin = import.meta.env.VITE_API_ORIGIN || '';
+export const apiOrigin = configuredOrigin ? (() => {
+  const u = new URL(configuredOrigin);
+  if (u.protocol !== 'https:' || u.origin !== configuredOrigin) throw new Error('VITE_API_ORIGIN 必須為 HTTPS origin');
+  return u.origin;
+})() : '';
 export type Role = 'member' | 'admin';
 export interface Token { access_token: string; token_type: 'Bearer'; expires_in: number; }
 export interface User { id: number; email: string; display_name: string; avatar_url: string | null; }
@@ -26,8 +32,8 @@ export async function api<T>(role: Role, path: string, options: Options = {}): P
   if (options.data instanceof FormData) body = options.data;
   else if (options.data !== undefined) { headers.set('Content-Type','application/json'); body = JSON.stringify(options.data); }
   let response: Response;
-  try { response = await fetch('/api/v1'+path, {method: options.method ?? 'GET', headers, body, cache:'no-store'}); }
-  catch { throw new ApiError('無法連線 FastAPI，請確認 Uvicorn 已啟動。',0); }
+  try { response = await fetch(apiOrigin+'/api/v1'+path, {method: options.method ?? 'GET', headers, body, cache:'no-store'}); }
+  catch { throw new ApiError('無法連線 FastAPI，請確認後端服務與 CORS 設定。',0); }
   let result: Envelope<T> | null = null;
   try { result = await response.json() as Envelope<T>; } catch { /* 格式異常，統一處理 */ }
   if ((response.status===401 || response.status===403) && current && current===token(role)) { setToken(role,null); unauthorizedHandlers[role]?.(); }

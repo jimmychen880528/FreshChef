@@ -1,3 +1,4 @@
+import { apiOrigin } from './api';
 /** 原版日系生活風單頁導覽，已遷移頁面只讀寫真正的 API。 */
 import {api,token,setToken,onUnauthorized,type User,type Token} from './api';
 import {el,escape as E,toast,bindForm,initTheme,errorBlock,errorText,value,type Page,type ViewContext} from './common';
@@ -33,7 +34,7 @@ function shell(page:string){
   el('who').textContent='👤 '+(user?.display_name||'訪客');
   for(const id of ['alerts','family-link','search'])el<HTMLButtonElement>(id).disabled=!user;
   const links:[number,string][]=user?navs:[[1,'👤'],[2,'🌱']];
-  el('nav').innerHTML=links.map(([n,icon])=>'<a href="#'+n+'" '+(String(n)===(['5','6'].includes(page)?'4':['9','10','11'].includes(page)?'8':page==='14'?'13':page==='17'?'16':page)?'class="active" aria-current="page"':'')+'>'+icon+' '+titles[n]+(user&&!migrated.includes(n)?'<span class="pending">尚未串接</span>':'')+'</a>').join('')+'<a href="/admin.html">🔧 管理者後台（獨立登入）</a>';
+  el('nav').innerHTML=links.map(([n,icon])=>'<a href="#'+n+'" '+(String(n)===(['5','6'].includes(page)?'4':['9','10','11'].includes(page)?'8':page==='14'?'13':page==='17'?'16':page)?'class="active" aria-current="page"':'')+'>'+icon+' '+titles[n]+(user&&!migrated.includes(n)?'<span class="pending">尚未串接</span>':'')+'</a>').join('')+'<a href="./admin.html">🔧 管理者後台（獨立登入）</a>';
 }
 function clearSession(msg:string){
   setToken(role,null);user=null;inventory.reset();home.reset();household.reset();notifications.reset();recognition.reset();recipes.reset();shopping.reset();market.reset();plans.reset();toolQuery='';toolOwned='';epoch++;
@@ -101,7 +102,7 @@ function authPage(page:string){
   if(page==='2'){fields=emailField()+nameField()+pw('密碼（至少 8 字元）','password');button='註冊';actions=link(1,'返回登入');}
   if(page==='forgot'){fields=emailField();button='寄送重設通知';actions=link('reset','已有重設憑證')+' · '+link(1,'返回登入');}
   if(page==='reset'){fields=input('重設憑證','reset_token','password','','maxlength="512" autocomplete="off"')+pw('新密碼','new_password');button='重設密碼';actions=link(1,'返回登入');}
-  root.innerHTML='<div class="card auth-card"><div class="hero"><div><div class="eyebrow">FRESHCHEF AI</div><h2>把新鮮留在每一天</h2></div><img src="/assets/cat.svg" alt="FreshChef 貓咪"></div>'+heading(page)+'<form id="auth-form" class="form">'+fields+(page==='forgot'?'<p class="notice">需要伺服器配置 SMTP；未配置時會顯示 API 錯誤。</p>':'')+errorBlock+submit(button)+'</form><div class="bar">'+actions+'</div></div>';
+  root.innerHTML='<div class="card auth-card"><div class="hero"><div><div class="eyebrow">FRESHCHEF AI</div><h2>把新鮮留在每一天</h2></div><img src="./assets/cat.svg" alt="FreshChef 貓咪"></div>'+heading(page)+'<form id="auth-form" class="form">'+fields+(page==='forgot'?'<p class="notice">需要伺服器配置 SMTP；未配置時會顯示 API 錯誤。</p>':'')+errorBlock+submit(button)+'</form><div class="bar">'+actions+'</div></div>';
   ctx.bindForm('auth-form',async(f,alive)=>{
     const data=Object.fromEntries(f);
     if(page==='1'){
@@ -121,7 +122,7 @@ function authPage(page:string){
   });
 }
 function avatarMarkup(u:User){
-  try{const url=new URL(u.avatar_url??'',location.origin);if(/^\/media\/avatars\/[a-f0-9]{48}\.jpg$/.test(url.pathname))return '<img class="avatar" src="'+E(url.pathname)+'" alt="會員頭像">';}catch{}
+  try{const url=new URL(u.avatar_url??'',location.origin);if(/^\/media\/avatars\/[a-f0-9]{48}\.jpg$/.test(url.pathname))return '<img class="avatar" src="'+E(apiOrigin+url.pathname)+'" alt="會員頭像">';}catch{}
   return '<div class="avatar" aria-label="預設頭像">👤</div>';
 }
 function profile(u:User){

@@ -5,6 +5,7 @@ const proxy = {
   '/media': 'http://127.0.0.1:8000'
 };
 export default defineConfig({
+  base: "./",
   server: { port: 5173, strictPort: true, proxy },
   preview: { port: 4173, strictPort: true, proxy },
   build: {
