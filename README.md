@@ -15,11 +15,7 @@ docker compose -f compose.yaml -f compose.full.yaml up -d --build
 docker compose -f compose.yaml -f compose.full.yaml ps -a
 ```
 
-前台 http://127.0.0.1:5173/
-管理後台 http://127.0.0.1:5173/admin.html
-Swagger http://127.0.0.1:5173/docs
-
-原帳密保留，不需重建 DB。若只打算演示，請選獨立 demo（15174），不會讀取原資料。
+前台 http://127.0.0.1:5173/、管理後台 http://127.0.0.1:5173/admin.html、Swagger http://127.0.0.1:5173/docs。原帳密保留，不需重建 DB。若只打算演示，請選獨立 demo（15174），不會讀取原資料。
 
 獨立候選驗收（新解壓目錄、鎖定依賴已安裝）：
 
@@ -353,3 +349,6 @@ uv run python scripts/import_nutrition.py "C:\你的資料夾\nutrition.csv" --s
 - 維運者以 `scripts/import_verified_prices.py` 離線匯入人工核對來源的 verified CSV；預設只預檢，寫入需 --apply --confirm-source。與既有 PUT demo 交易隔離，不刪除資料、不自動爬取、不修改舊週計畫。
 - SMTP 支援 STARTTLS 或隱式 TLS（SMTP_SECURITY=starttls 或 ssl），未設定時原密碼重設 API 的錯誤處理保持不變。真正收信尚未驗證。
 - 下一批：GitHub 單一 Repository 整理及可重現依賴版本；正式部署與全系統實機驗收仍待完成。
+
+## Batch 16 雲端部署
+請閱讀 [GitHub Pages 與雲端部署](docs/BATCH16_CLOUD.md)。尚未發布；本機開發方式不變。
