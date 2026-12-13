@@ -1,5 +1,7 @@
 """FastAPI 入口；全部 60 支原契約 API 已有實作，原 YAML 保留。"""
 from pathlib import Path
+from starlette.middleware.cors import CORSMiddleware
+from .cloud import pages_origin
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -97,3 +99,5 @@ def create_app():
     return app
 
 app=create_app()
+if origin := pages_origin():
+    app.add_middleware(CORSMiddleware, allow_origins=[origin], allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Authorization", "Content-Type"], expose_headers=["X-Request-ID"])

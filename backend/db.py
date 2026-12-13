@@ -16,7 +16,8 @@ def database_url() -> URL:
         raise RuntimeError("請設定 PostgreSQL 密碼")
     return URL.create("postgresql+psycopg", username=os.getenv("POSTGRES_USER", "freshchef_app"),
                       password=password, host=os.getenv("POSTGRES_HOST", "127.0.0.1"),
-                      port=int(os.getenv("POSTGRES_PORT", "5433")), database=os.getenv("POSTGRES_DB", "freshchef"))
+                      port=int(os.getenv("POSTGRES_PORT", "5433")), database=os.getenv("POSTGRES_DB", "freshchef"),
+                      query={"sslmode": os.environ["POSTGRES_SSLMODE"]} if os.getenv("POSTGRES_SSLMODE") else {})
 
 @lru_cache(maxsize=1)
 def engine():
