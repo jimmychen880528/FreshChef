@@ -1,0 +1,4967 @@
+openapi: 3.0.3
+info:
+  title: FreshChef AI API
+  version: 1.3.5
+  description: FreshChef AI V1.3.5 正式契約草案，60 項有效操作。P0 核心、P1 重要、P2 暫緩；優先級待確認。日期 YYYY-MM-DD，效期
+    Asia/Taipei，時間 ISO 8601 UTC。成功 success/data，失敗 success/error；PATCH 僅更新傳入欄位，空物件
+    400。會員與管理者權限隔離；庫存僅 remaining/depleted，不扣數量。分類多選、保存方式與廚具主檔沿用。採買與食譜數量獨立；報價為合成資料或有來源的正式報價，不混充即時價。健康專區為七天晚餐預算，非完整每日飲食、非醫療建議。正式
+    MySQL/LLM/價格來源待確認；展示版實作見 x-baseline。
+servers:
+- url: http://127.0.0.1:5000/api/v1
+  description: 暫定 Flask 本機開發環境
+tags:
+- name: Auth
+  description: 帳號驗證
+- name: Users
+  description: 個人資料
+- name: Dashboard
+  description: 儀表板
+- name: Ingredients
+  description: 食材庫存
+- name: Kitchenware
+  description: 廚具
+- name: Family
+  description: 家庭設定
+- name: Recipes
+  description: AI 料理
+- name: Shopping
+  description: 採買比價
+- name: Notifications
+  description: 到期提醒
+- name: Admin
+  description: 管理者專用 API
+- name: Nutrition
+  description: 食藥署營養資料
+- name: MealPlans
+  description: 每週預算食譜
+security:
+- BearerAuth: []
+paths:
+  /auth/register:
+    post:
+      tags:
+      - Auth
+      summary: 註冊
+      description: Email 不可重複；不收集手機號碼。
+      operationId: post_auth_register
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/User'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  email: demo@example.com
+                  display_name: 小廚師
+                  avatar_url: https://example.com/image.jpg
+        '400':
+          $ref: '#/components/responses/E400'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+            example:
+              email: demo@example.com
+              password: Demo1234!
+              display_name: 小廚師
+      x-api-id: API-001
+      x-baseline: 'POST /auth/register: name,email,password(6–128) → 201 {ok:true}；正式
+        display_name、8 字元以上及 success/data。'
+      x-week: W1
+      x-module: Auth
+      x-status-label: 展示版待改造
+  /auth/login:
+    post:
+      tags:
+      - Auth
+      summary: 登入
+      description: 驗證 Email 與密碼，回傳 Bearer JWT。
+      operationId: post_auth_login
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Token'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  access_token: demo.jwt.token
+                  token_type: Bearer
+                  expires_in: 3600
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '429':
+          $ref: '#/components/responses/E429'
+        '500':
+          $ref: '#/components/responses/E500'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+            example:
+              email: demo@example.com
+              password: Demo1234!
+      x-api-id: API-002
+      x-baseline: 'POST /auth/login: email,password → {name,email}；正式需會員 token。'
+      x-week: W1
+      x-module: Auth
+      x-status-label: 展示版待改造
+  /auth/logout:
+    post:
+      tags:
+      - Auth
+      summary: 登出
+      description: 撤銷目前 JWT，後端需實作撤銷機制。
+      operationId: post_auth_logout
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-003
+      x-week: W1
+      x-module: Auth
+      x-status-label: 待開發
+  /auth/forgot-password:
+    post:
+      tags:
+      - Auth
+      summary: 申請重設密碼
+      description: 無論 Email 是否存在均回傳相同成功訊息；正式環境以 Email 傳送短效一次性 token，Demo 可用測試信箱。
+      operationId: post_auth_forgot_password
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '429':
+          $ref: '#/components/responses/E429'
+        '500':
+          $ref: '#/components/responses/E500'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+            example:
+              email: demo@example.com
+      x-api-id: API-004
+      x-week: W1
+      x-module: Auth
+      x-status-label: 待開發
+  /auth/reset-password:
+    post:
+      tags:
+      - Auth
+      summary: 重設密碼
+      description: 驗證一次性 token 並更新密碼、撤銷舊登入憑證。
+      operationId: post_auth_reset_password
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '500':
+          $ref: '#/components/responses/E500'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+            example:
+              reset_token: 範例
+              new_password: Demo1234!
+      x-api-id: API-005
+      x-week: W1
+      x-module: Auth
+      x-status-label: 待開發
+  /users/me:
+    get:
+      tags:
+      - Users
+      summary: 取得個人資料
+      description: 取得個人資料。僅操作目前登入帳號所屬資料。
+      operationId: get_users_me
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/User'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  email: demo@example.com
+                  display_name: 小廚師
+                  avatar_url: https://example.com/image.jpg
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-006
+      x-week: W1
+      x-module: Users
+      x-status-label: 待開發
+    patch:
+      tags:
+      - Users
+      summary: 更新個人資料
+      description: 更新個人資料。僅操作目前登入帳號所屬資料。
+      operationId: patch_users_me
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/User'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  email: demo@example.com
+                  display_name: 小廚師
+                  avatar_url: https://example.com/image.jpg
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+            example:
+              display_name: 小廚師
+      x-api-id: API-007
+      x-week: W1
+      x-module: Users
+      x-status-label: 待開發
+  /users/me/avatar:
+    post:
+      tags:
+      - Users
+      summary: 上傳頭像
+      description: 上傳頭像。僅操作目前登入帳號所屬資料。
+      operationId: post_users_me_avatar
+      x-priority: P2
+      x-implementation-status: deferred
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/User'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  email: demo@example.com
+                  display_name: 小廚師
+                  avatar_url: https://example.com/image.jpg
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: JPEG/PNG，建議上限 5 MB
+              required:
+              - file
+      x-api-id: API-008
+      x-week: 暫緩
+      x-module: Users
+      x-status-label: 暫緩
+  /users/me/password:
+    patch:
+      tags:
+      - Users
+      summary: 修改密碼
+      description: 修改密碼。僅操作目前登入帳號所屬資料。
+      operationId: patch_users_me_password
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+            example:
+              current_password: Demo1234!
+              new_password: Demo1234!
+      x-api-id: API-009
+      x-week: W1
+      x-module: Users
+      x-status-label: 待開發
+  /dashboard:
+    get:
+      tags:
+      - Dashboard
+      summary: 取得儀表板
+      description: 取得儀表板。僅操作目前登入帳號所屬資料。 食材統計及提醒排除已用完；統計為食材筆數。
+      operationId: get_dashboard
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Dashboard'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  ingredient_count: 12
+                  expiring_count: 3
+                  expired_count: 1
+                  unknown_expiry_count: 2
+                  shopping_pending_count: 4
+                  expiring_items:
+                  - name: 雞蛋
+                    catalog_id: 1
+                    category_ids:
+                    - 1
+                    purchase_date: '2026-12-10'
+                    expiry_date: '2026-12-10'
+                    opened_date: '2026-12-10'
+                    expiry_source: unknown
+                    storage: refrigerated
+                    notes: 備註
+                    id: 1
+                    status: fresh
+                    updated_at: '2026-12-03T12:00:00Z'
+                    stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: days
+        in: query
+        required: false
+        description: 即將到期天數
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 3
+          - 5
+          default: 3
+      x-api-id: API-010
+      x-week: W3
+      x-module: Dashboard
+      x-status-label: 待開發
+  /ingredients:
+    get:
+      tags:
+      - Ingredients
+      summary: 取得食材清單
+      description: 預設不顯示用完食材；依台灣日期計算效期，未知效期不視為過期。 storage=unknown 查詢舊資料未設定；可與其他篩選交集。
+      operationId: get_ingredients
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Ingredient'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - name: 雞蛋
+                  catalog_id: 1
+                  category_ids:
+                  - 1
+                  purchase_date: '2026-12-10'
+                  expiry_date: '2026-12-10'
+                  opened_date: '2026-12-10'
+                  expiry_source: unknown
+                  storage: refrigerated
+                  notes: 備註
+                  id: 1
+                  status: fresh
+                  updated_at: '2026-12-03T12:00:00Z'
+                  stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: string
+          enum:
+          - fresh
+          - expiring
+          - expired
+          - unknown
+          - depleted
+          description: 效期顯示狀態；stock_status=depleted 時優先顯示 depleted。
+      - name: category_id
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      - name: keyword
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: string
+      - name: sort_by
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: string
+          enum:
+          - status
+          - category
+          - purchase_date
+          - expiry_date
+          - opened_date
+          - name
+      - name: order
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: string
+          enum:
+          - asc
+          - desc
+          default: asc
+      - name: include_depleted
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: boolean
+          default: false
+      - name: days
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 3
+          - 5
+          default: 3
+      - name: storage
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - refrigerated
+          - frozen
+          - room_temperature
+          - unknown
+      x-api-id: API-011
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 待開發
+    post:
+      tags:
+      - Ingredients
+      summary: 新增食材
+      description: 新增食材。僅操作目前登入帳號所屬資料。 保存方式必填；不自動變更有效日期。
+      operationId: post_ingredients
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Ingredient'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  name: 雞蛋
+                  catalog_id: 1
+                  category_ids:
+                  - 1
+                  purchase_date: '2026-12-10'
+                  expiry_date: '2026-12-10'
+                  opened_date: '2026-12-10'
+                  expiry_source: unknown
+                  storage: refrigerated
+                  notes: 備註
+                  id: 1
+                  status: fresh
+                  updated_at: '2026-12-03T12:00:00Z'
+                  stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientCreate'
+            example:
+              name: 雞蛋
+              catalog_id: 1
+              category_ids:
+              - 1
+              purchase_date: '2026-12-10'
+              expiry_date: '2026-12-10'
+              opened_date: '2026-12-10'
+              expiry_source: unknown
+              storage: refrigerated
+              notes: 備註
+              stock_status: remaining
+      x-api-id: API-012
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 待開發
+  /ingredients/{id}:
+    get:
+      tags:
+      - Ingredients
+      summary: 取得單筆食材
+      description: 取得單筆食材。僅操作目前登入帳號所屬資料。
+      operationId: get_ingredients_id
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Ingredient'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  name: 雞蛋
+                  catalog_id: 1
+                  category_ids:
+                  - 1
+                  purchase_date: '2026-12-10'
+                  expiry_date: '2026-12-10'
+                  opened_date: '2026-12-10'
+                  expiry_source: unknown
+                  storage: refrigerated
+                  notes: 備註
+                  id: 1
+                  status: fresh
+                  updated_at: '2026-12-03T12:00:00Z'
+                  stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      x-api-id: API-013
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 待開發
+    patch:
+      tags:
+      - Ingredients
+      summary: 修改食材
+      description: 修改食材。僅操作目前登入帳號所屬資料。 已用完不可改回有剩餘；重新購買請新增一筆。 修改保存方式不自動變更有效日期。
+      operationId: patch_ingredients_id
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Ingredient'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  name: 雞蛋
+                  catalog_id: 1
+                  category_ids:
+                  - 1
+                  purchase_date: '2026-12-10'
+                  expiry_date: '2026-12-10'
+                  opened_date: '2026-12-10'
+                  expiry_source: unknown
+                  storage: refrigerated
+                  notes: 備註
+                  id: 1
+                  status: fresh
+                  updated_at: '2026-12-03T12:00:00Z'
+                  stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientUpdate'
+            example:
+              name: 雞蛋
+              catalog_id: 1
+              category_ids:
+              - 1
+              purchase_date: '2026-12-10'
+              expiry_date: '2026-12-10'
+              opened_date: '2026-12-10'
+              expiry_source: unknown
+              storage: refrigerated
+              notes: 備註
+              stock_status: remaining
+      x-api-id: API-014
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 待開發
+    delete:
+      tags:
+      - Ingredients
+      summary: 刪除食材
+      description: 刪除食材。僅操作目前登入帳號所屬資料。
+      operationId: delete_ingredients_id
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      x-api-id: API-015
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 待開發
+  /ingredients/{id}/consume:
+    post:
+      tags:
+      - Ingredients
+      summary: 更新食材使用狀態
+      description: 僅接受 remaining 或 depleted；已用完不可透過使用操作恢復，須新增食材；重送相同狀態不重複異動。
+      operationId: post_ingredients_id_consume
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Ingredient'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  name: 雞蛋
+                  catalog_id: 1
+                  category_ids:
+                  - 1
+                  purchase_date: '2026-12-10'
+                  expiry_date: '2026-12-10'
+                  opened_date: '2026-12-10'
+                  expiry_source: unknown
+                  storage: refrigerated
+                  notes: 備註
+                  id: 1
+                  status: fresh
+                  updated_at: '2026-12-03T12:00:00Z'
+                  stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Consume'
+            example:
+              stock_status: remaining
+      x-api-id: API-016
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 待開發
+  /ingredients/expiring:
+    get:
+      tags:
+      - Ingredients
+      summary: 查詢即將到期食材
+      description: 含今天至指定天數內到期且 stock_status=remaining；不含過期或已用完。
+      operationId: get_ingredients_expiring
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Ingredient'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - name: 雞蛋
+                  catalog_id: 1
+                  category_ids:
+                  - 1
+                  purchase_date: '2026-12-10'
+                  expiry_date: '2026-12-10'
+                  opened_date: '2026-12-10'
+                  expiry_source: unknown
+                  storage: refrigerated
+                  notes: 備註
+                  id: 1
+                  status: fresh
+                  updated_at: '2026-12-03T12:00:00Z'
+                  stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: days
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 3
+          - 5
+          default: 3
+      x-api-id: API-017
+      x-week: W3
+      x-module: Ingredients
+      x-status-label: 待開發
+  /ingredients/categories:
+    get:
+      tags:
+      - Ingredients
+      summary: 取得食材分類
+      description: 讀取管理者共用類別主檔；前台只顯示啟用類別。名稱自由輸入，catalog_id 可空；目前 UI 單選，正式多選待確認。
+      operationId: get_ingredients_categories
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  name: 蛋
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-018
+      x-baseline: GET /categories → {categories:[字串]}；公開讀取。
+      x-week: W2
+      x-module: Ingredients
+      x-status-label: 展示版待改造
+  /ingredients/catalog:
+    get:
+      tags:
+      - Ingredients
+      summary: 搜尋食材品種字典
+      description: 搜尋食材品種字典。僅操作目前登入帳號所屬資料。
+      operationId: get_ingredients_catalog
+      x-priority: P2
+      x-implementation-status: deferred
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FoodCatalog'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  name: 雞蛋
+                  category_ids:
+                  - 1
+                  default_unit: 顆
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: keyword
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: string
+          example: 茄子
+      - name: category_id
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      x-api-id: API-019
+      x-week: 暫緩
+      x-module: Ingredients
+      x-status-label: 暫緩
+  /ingredients/estimate-expiry:
+    post:
+      tags:
+      - Ingredients
+      summary: 估算保存期限
+      description: 依食材、保存方式及日期估算；無法估算回 null，不保證食用安全。
+      operationId: post_ingredients_estimate_expiry
+      x-priority: P1
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/ExpiryResult'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  estimated_date: '2026-12-10'
+                  basis: 備註
+                  warning: 僅供參考，不代表食用安全
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpiryEstimate'
+            example:
+              name: 雞蛋
+              storage: refrigerated
+              purchase_date: '2026-12-10'
+              opened_date: '2026-12-10'
+      x-api-id: API-020
+      x-week: W3
+      x-module: Ingredients
+      x-status-label: 待開發
+  /ingredients/recognize:
+    post:
+      tags:
+      - Ingredients
+      summary: 辨識食材或收據
+      description: 只回傳候選，不自動入庫；低信心度提供最多三個候選，由使用者確認。
+      operationId: post_ingredients_recognize
+      x-priority: P1
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Recognition'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  items:
+                  - name: 雞蛋
+                    confidence: 0.85
+                    alternatives:
+                    - 鴨蛋
+                    expiry_date: '2026-12-10'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '500':
+          $ref: '#/components/responses/E500'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - name: mode
+        in: query
+        required: false
+        description: 辨識模式
+        schema:
+          type: string
+          enum:
+          - food
+          - receipt
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: JPEG/PNG，建議上限 5 MB
+              required:
+              - file
+      x-api-id: API-021
+      x-week: W4
+      x-module: Ingredients
+      x-status-label: 待開發
+  /kitchenware:
+    get:
+      tags:
+      - Kitchenware
+      summary: 取得廚具清單
+      description: 取得啟用主檔及目前會員 owned 狀態；搜尋與篩選可合併。
+      operationId: operation_API_022
+      x-api-id: API-022
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Kitchenware'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 40
+      - name: owned
+        in: query
+        required: false
+        schema: &id002
+          type: boolean
+      x-baseline: GET /tool-catalog 回傳 tools 字串陣列；會員勾選目前 localStorage。
+      x-week: W2
+      x-module: Kitchenware
+      x-status-label: 展示版待改造
+  /family/members:
+    get:
+      tags:
+      - Family
+      summary: 取得家庭成員清單
+      description: 取得家庭成員清單。僅操作目前登入帳號所屬資料。
+      operationId: get_family_members
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Member'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  name: 家人A
+                  avoid_foods:
+                  - 花生
+                  allergens:
+                  - 牛奶
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-026
+      x-week: W3
+      x-module: Family
+      x-status-label: 待開發
+    post:
+      tags:
+      - Family
+      summary: 新增家庭成員
+      description: 新增家庭成員。僅操作目前登入帳號所屬資料。
+      operationId: post_family_members
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Member'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  name: 家人A
+                  avoid_foods:
+                  - 花生
+                  allergens:
+                  - 牛奶
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemberInput'
+            example:
+              name: 家人A
+              avoid_foods:
+              - 花生
+              allergens:
+              - 牛奶
+      x-api-id: API-027
+      x-week: W3
+      x-module: Family
+      x-status-label: 待開發
+  /family/members/{id}:
+    patch:
+      tags:
+      - Family
+      summary: 修改家庭成員
+      description: 修改家庭成員。僅操作目前登入帳號所屬資料。
+      operationId: patch_family_members_id
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Member'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  name: 家人A
+                  avoid_foods:
+                  - 花生
+                  allergens:
+                  - 牛奶
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemberUpdate'
+            example:
+              name: 家人A
+              avoid_foods:
+              - 花生
+              allergens:
+              - 牛奶
+      x-api-id: API-028
+      x-week: W3
+      x-module: Family
+      x-status-label: 待開發
+    delete:
+      tags:
+      - Family
+      summary: 刪除家庭成員
+      description: 刪除家庭成員。僅操作目前登入帳號所屬資料。
+      operationId: delete_family_members_id
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      x-api-id: API-029
+      x-week: W3
+      x-module: Family
+      x-status-label: 待開發
+  /shopping/items:
+    get:
+      tags:
+      - Shopping
+      summary: 取得採買項目清單
+      description: 採買項目依會員隔離；回傳已買及待買。
+      operationId: get_shopping_items
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ShoppingItem'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  name: 雞蛋
+                  quantity: 3
+                  unit: 顆
+                  checked: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-030
+      x-week: W5
+      x-module: Shopping
+      x-status-label: 展示版待改造
+      x-baseline: 前台 LocalStorage；正式端點待開發。
+    post:
+      tags:
+      - Shopping
+      summary: 新增採買項目
+      description: 採買名稱自由輸入、數量正數、單位必填；新增獨立項目。
+      operationId: post_shopping_items
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/ShoppingItem'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  name: 雞蛋
+                  quantity: 3
+                  unit: 顆
+                  checked: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShoppingInput'
+            example:
+              name: 雞蛋
+              quantity: 3
+              unit: 顆
+              checked: false
+      x-api-id: API-031
+      x-week: W5
+      x-module: Shopping
+      x-status-label: 展示版待改造
+      x-baseline: 前台 LocalStorage 已有新增。
+  /shopping/items/{id}:
+    patch:
+      tags:
+      - Shopping
+      summary: 修改採買項目
+      description: 部分更新名稱、數量、單位、checked；不可空物件。非本人或不存在 404。
+      operationId: patch_shopping_items_id
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/ShoppingItem'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  name: 雞蛋
+                  quantity: 3
+                  unit: 顆
+                  checked: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShoppingUpdate'
+            example:
+              name: 雞蛋
+              quantity: 3
+              unit: 顆
+              checked: false
+      x-api-id: API-032
+      x-week: W5
+      x-module: Shopping
+      x-status-label: 展示版待改造
+      x-baseline: 前台 LocalStorage 已有編輯及勾選。
+    delete:
+      tags:
+      - Shopping
+      summary: 刪除採買項目
+      description: 只刪除本人項目，不更動庫存。
+      operationId: delete_shopping_items_id
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      x-api-id: API-033
+      x-week: W5
+      x-module: Shopping
+      x-status-label: 展示版待改造
+      x-baseline: 前台 LocalStorage 已有刪除。
+  /family/settings:
+    get:
+      tags:
+      - Family
+      summary: 取得家庭人數設定
+      description: 取得家庭人數設定。僅操作目前登入帳號所屬資料。
+      operationId: get_family_settings
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/FamilySettings'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  servings: 4
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-034
+      x-week: W3
+      x-module: Family
+      x-status-label: 待開發
+    put:
+      tags:
+      - Family
+      summary: 更新家庭人數設定
+      description: 更新家庭人數設定。僅操作目前登入帳號所屬資料。
+      operationId: put_family_settings
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/FamilySettings'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  servings: 4
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FamilySettings'
+            example:
+              servings: 4
+      x-api-id: API-035
+      x-week: W3
+      x-module: Family
+      x-status-label: 待開發
+  /recipes/recommendations:
+    post:
+      tags:
+      - Recipes
+      summary: AI 料理推薦
+      description: 未指定食材或廚具時使用目前有效庫存及自有廚具；排除已過期及用完食材。未指定成員時使用全部家庭成員；exclude_dislikes
+        僅控制忌口，過敏原始終排除並提示人工確認。推薦結果須保存並回傳 ID，不扣庫存。 difficulty 預設 all；指定難度只回傳符合項目，無符合回空陣列。available
+        僅表示有有效食材，不保證用量足夠。 正式由 LLM 生成結構化食譜，後端驗證難度、過敏、有效食材及已擁有且啟用的廚具 ID；模型不可自行生成官方營養數值。模型不可用回503。
+      operationId: post_recipes_recommendations
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Recipe'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  title: 番茄炒蛋
+                  image_url: https://example.com/image.jpg
+                  servings: 1
+                  minutes: 1
+                  ingredients:
+                  - ingredient_id: 1
+                    name: 雞蛋
+                    quantity: 3
+                    unit: 顆
+                    available: true
+                  steps:
+                  - 將雞蛋打散
+                  required_kitchenware:
+                  - 炒鍋
+                  warnings:
+                  - 範例
+                  difficulty: easy
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+        '500':
+          $ref: '#/components/responses/E500'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipeRequest'
+            example:
+              ingredient_ids:
+              - 1
+              kitchenware_ids:
+              - 1
+              member_ids:
+              - 1
+              servings: 2
+              exclude_dislikes: true
+              allow_missing: true
+              prioritize_expiring: true
+              count: 3
+              difficulty: easy
+      x-api-id: API-036
+      x-week: W4
+      x-module: Recipes
+      x-status-label: 待開發
+  /recipes/{id}:
+    get:
+      tags:
+      - Recipes
+      summary: 取得料理詳細步驟
+      description: 取得料理詳細步驟。僅操作目前登入帳號所屬資料。
+      operationId: get_recipes_id
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Recipe'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  title: 番茄炒蛋
+                  image_url: https://example.com/image.jpg
+                  servings: 1
+                  minutes: 1
+                  ingredients:
+                  - ingredient_id: 1
+                    name: 雞蛋
+                    quantity: 3
+                    unit: 顆
+                    available: true
+                  steps:
+                  - 將雞蛋打散
+                  required_kitchenware:
+                  - 炒鍋
+                  warnings:
+                  - 範例
+                  difficulty: easy
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      x-api-id: API-037
+      x-week: W4
+      x-module: Recipes
+      x-status-label: 待開發
+  /recipes/{id}/complete:
+    post:
+      tags:
+      - Recipes
+      summary: 完成料理並更新食材狀態
+      description: 使用者逐筆確認本次使用的食材狀態；未使用食材不異動。拒絕重複 ID、他人食材、已用完或過期食材及過敏衝突；任一失敗整筆回滾。相同
+        request_id 與內容重送回原結果，不同內容回 409。
+      operationId: post_recipes_id_complete
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/CookingResult'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  cooking_id: 1
+                  updated_ingredients:
+                  - name: 雞蛋
+                    catalog_id: 1
+                    category_ids:
+                    - 1
+                    purchase_date: '2026-12-10'
+                    expiry_date: '2026-12-10'
+                    opened_date: '2026-12-10'
+                    expiry_source: unknown
+                    storage: refrigerated
+                    notes: 備註
+                    id: 1
+                    status: fresh
+                    updated_at: '2026-12-03T12:00:00Z'
+                    stock_status: remaining
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteRecipe'
+            example:
+              consumptions:
+              - ingredient_id: 1
+                stock_status: remaining
+              request_id: 123e4567-e89b-42d3-a456-426614174000
+      x-api-id: API-038
+      x-week: W4
+      x-module: Recipes
+      x-status-label: 待開發
+  /recipes/history:
+    get:
+      tags:
+      - Recipes
+      summary: 取得料理紀錄
+      description: 取得料理紀錄。僅操作目前登入帳號所屬資料。
+      operationId: get_recipes_history
+      x-priority: P2
+      x-implementation-status: deferred
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Recipe'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  title: 番茄炒蛋
+                  image_url: https://example.com/image.jpg
+                  servings: 1
+                  minutes: 1
+                  ingredients:
+                  - ingredient_id: 1
+                    name: 雞蛋
+                    quantity: 3
+                    unit: 顆
+                    available: true
+                  steps:
+                  - 將雞蛋打散
+                  required_kitchenware:
+                  - 炒鍋
+                  warnings:
+                  - 範例
+                  difficulty: easy
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-039
+      x-week: 暫緩
+      x-module: Recipes
+      x-status-label: 暫緩
+  /shopping/from-recipe:
+    post:
+      tags:
+      - Shopping
+      summary: 將缺少食材加入採買清單
+      description: 驗證本人食譜與確認後缺料清單；原子新增，對未買同名同單位項目取較大需求量，重送不倍增；數量非庫存差額。
+      operationId: post_shopping_from_recipe
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ShoppingItem'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  name: 雞蛋
+                  quantity: 3
+                  unit: 顆
+                  checked: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '404':
+          $ref: '#/components/responses/E404'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShoppingFromRecipe'
+      x-api-id: API-040
+      x-week: W5
+      x-module: Shopping
+      x-status-label: 展示版待改造
+      x-baseline: 展示版以固定食譜及有剩餘未過期狀態判斷缺料，前台合併。
+  /shopping/prices:
+    get:
+      tags:
+      - Shopping
+      summary: 查詢賣場價格
+      description: keyword、store 可選；只比較同食材同單位；整包費用=ceil(需求/每包量)×包價。demo 標示合成，source_url/observed_at
+        為 null；verified 必須有來源及時間。正式價格來源待確認。
+      operationId: get_shopping_prices
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PriceOffer'
+                required:
+                - success
+                - data
+        '400':
+          $ref: '#/components/responses/E400'
+        '500':
+          $ref: '#/components/responses/E500'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - name: keyword
+        in: query
+        required: false
+        description: 食材名稱
+        schema:
+          type: string
+          minLength: 1
+          example: 雞蛋
+          maxLength: 80
+      - name: store
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: string
+          example: 全聯
+      x-api-id: API-041
+      x-week: W5
+      x-module: Shopping
+      x-status-label: 展示版待改造
+      x-baseline: GET /shopping/prices 已提供 SQLite 合成報價；公開讀取。
+      security: []
+  /notifications:
+    get:
+      tags:
+      - Notifications
+      summary: 取得到期提醒
+      description: 站內提醒；以 Asia/Taipei 日期計算並避免同食材同效期重複通知。 排除已用完食材。
+      operationId: get_notifications
+      x-priority: P0
+      x-implementation-status: planned
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                - id: 1
+                  ingredient_id: 1
+                  type: expiring
+                  message: 備註
+                  read: true
+                  created_at: '2026-12-03T12:00:00Z'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: days
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 3
+          - 5
+          default: 3
+      - name: unread_only
+        in: query
+        required: false
+        description: ''
+        schema:
+          type: boolean
+      x-api-id: API-042
+      x-week: W3
+      x-module: Notifications
+      x-status-label: 待開發
+  /notifications/{id}:
+    patch:
+      tags:
+      - Notifications
+      summary: 更新通知已讀狀態
+      description: 更新通知已讀狀態。僅操作目前登入帳號所屬資料。
+      operationId: patch_notifications_id
+      x-priority: P2
+      x-implementation-status: deferred
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Notification'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  id: 1
+                  ingredient_id: 1
+                  type: expiring
+                  message: 備註
+                  read: true
+                  created_at: '2026-12-03T12:00:00Z'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: 資源識別碼
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationUpdate'
+            example:
+              read: true
+      x-api-id: API-043
+      x-week: 暫緩
+      x-module: Notifications
+      x-status-label: 暫緩
+  /notifications/read-all:
+    post:
+      tags:
+      - Notifications
+      summary: 全部標記已讀
+      description: 全部標記已讀。僅操作目前登入帳號所屬資料。
+      operationId: post_notifications_read_all
+      x-priority: P2
+      x-implementation-status: deferred
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+                required:
+                - success
+                - data
+              example:
+                success: true
+                data:
+                  message: 操作成功
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-044
+      x-week: 暫緩
+      x-module: Notifications
+      x-status-label: 暫緩
+  /admin/login:
+    post:
+      tags:
+      - Admin
+      summary: 管理者登入
+      description: 管理者專用 token；成功與失敗皆記錄。
+      operationId: post_admin_login
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Token'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminLogin'
+      x-api-id: API-045
+      x-baseline: 'POST /admin/login: username,password → {token}；目前記憶體 token。'
+      x-week: W1
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /admin/logout:
+    post:
+      tags:
+      - Admin
+      summary: 管理者登出
+      description: 撤銷 token 並寫入操作紀錄。
+      operationId: post_admin_logout
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-046
+      x-baseline: POST /admin/logout → {ok:true}；Bearer 管理者 token。
+      x-week: W1
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /admin/members:
+    get:
+      tags:
+      - Admin
+      summary: 查詢註冊會員
+      description: 不得回傳密碼或雜湊；記錄查詢操作。
+      operationId: get_admin_members
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AdminMember'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-047
+      x-baseline: GET /admin/members → {members:[id,name,email,created_at,last_login]}。
+      x-week: W1
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /admin/logs:
+    get:
+      tags:
+      - Admin
+      summary: 查詢管理者操作紀錄
+      description: 最新 500 筆，時間由伺服器產生；不可由前端修改。
+      operationId: get_admin_logs
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuditLog'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-048
+      x-baseline: GET /admin/logs → {logs:[id,actor,action,result,detail,created_at]}。
+      x-week: W1
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /admin/categories:
+    get:
+      tags:
+      - Admin
+      summary: 查詢全部類別
+      description: 查詢全部類別
+      operationId: get_admin_categories
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-api-id: API-049
+      x-baseline: GET /categories 共用字串清單，尚無 ID。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+    post:
+      tags:
+      - Admin
+      summary: 新增類別
+      description: 名稱不可重複；寫入操作紀錄。
+      operationId: post_admin_categories
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+      x-api-id: API-050
+      x-baseline: 'PUT /categories: {categories:[字串]} → 同格式；管理者 Bearer。'
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /admin/categories/{id}:
+    patch:
+      tags:
+      - Admin
+      summary: 修改或停用類別
+      description: 保留 ID 與歷史食材關聯；寫入操作紀錄。
+      operationId: patch_admin_categories_id
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPatch'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      x-api-id: API-051
+      x-baseline: PUT /categories 整份替換；目前沒有 ID。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+    delete:
+      tags:
+      - Admin
+      summary: 停用類別
+      description: 軟刪除，不刪除庫存；寫入操作紀錄。
+      operationId: delete_admin_categories_id
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Message'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '500':
+          $ref: '#/components/responses/E500'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      x-api-id: API-052
+      x-baseline: PUT /categories 整份替換；正式改停用。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /kitchenware/{id}/ownership:
+    put:
+      tags:
+      - Kitchenware
+      summary: 前台勾選／取消擁有廚具
+      description: 只修改目前會員與廚具的關聯；不可新增主檔；重送相同值結果相同。停用或不存在回 404。
+      operationId: operation_API_054
+      x-api-id: API-054
+      x-priority: P0
+      x-implementation-status: planned
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/Kitchenware'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '404':
+          $ref: '#/components/responses/E404'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToolOwnership'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: &id001
+          type: integer
+          minimum: 1
+      x-week: W2
+      x-module: Kitchenware
+      x-status-label: 待開發
+  /admin/tools:
+    get:
+      tags:
+      - Admin
+      summary: 查詢廚具主檔
+      description: 含停用項目。
+      operationId: operation_API_055
+      x-api-id: API-055
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ToolCatalogItem'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      x-baseline: 展示版 GET/PUT /tool-catalog；PUT 以管理者 token 更新整份字串陣列並記錄 before/after。正式版改用
+        ID 與逐筆異動。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+    post:
+      tags:
+      - Admin
+      summary: 新增廚具
+      description: 名稱去除首尾空白，不得重複；記錄操作。
+      operationId: operation_API_056
+      x-api-id: API-056
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/ToolCatalogItem'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToolInput'
+      x-baseline: 展示版 GET/PUT /tool-catalog；PUT 以管理者 token 更新整份字串陣列並記錄 before/after。正式版改用
+        ID 與逐筆異動。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /admin/tools/{id}:
+    patch:
+      tags:
+      - Admin
+      summary: 修改廚具
+      description: 更名保持 ID 與會員關聯；停用後不列入推薦；記錄操作。
+      operationId: operation_API_057
+      x-api-id: API-057
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/ToolCatalogItem'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToolUpdate'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      x-baseline: 展示版 GET/PUT /tool-catalog；PUT 以管理者 token 更新整份字串陣列並記錄 before/after。正式版改用
+        ID 與逐筆異動。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+    delete:
+      tags:
+      - Admin
+      summary: 停用廚具
+      description: 軟刪除，不破壞歷史；記錄操作。
+      operationId: operation_API_058
+      x-api-id: API-058
+      x-priority: P0
+      x-implementation-status: baseline-needs-migration
+      security:
+      - AdminBearer: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/ToolCatalogItem'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '404':
+          $ref: '#/components/responses/E404'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      x-baseline: 展示版 GET/PUT /tool-catalog；PUT 以管理者 token 更新整份字串陣列並記錄 before/after。正式版改用
+        ID 與逐筆異動。
+      x-week: W2
+      x-module: Admin
+      x-status-label: 展示版待改造
+  /nutrition:
+    get:
+      tags:
+      - Nutrition
+      summary: 查詢食材營養資訊
+      description: 依樣品名稱或俗名查詢，完全相符優先，最多50筆；無匹配回空陣列，缺值 null 不當成零；未匯入或讀取失敗503。每100公克，來源
+        https://data.gov.tw/dataset/8543。
+      operationId: operation_API_053
+      x-api-id: API-053
+      x-priority: P1
+      x-implementation-status: baseline-needs-migration
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/NutritionResult'
+                required:
+                - success
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 80
+      x-baseline: GET /nutrition?q=... 回 items/source/basis_g，未包 success/data；本機 JSON，未驗證官方
+        CSV。
+      x-week: W3
+      x-module: Nutrition
+      x-status-label: 展示版待改造
+  /meal-plans:
+    post:
+      tags:
+      - MealPlans
+      summary: 產生並保存一週預算晚餐食譜
+      description: 輸入 TWD 預算、人數；套用本人家庭忌口及可用廚具；七天七餐、完整購物明細及整包估價，不扣狀態型庫存。優先多樣化再價格；無可行方案
+        422，禁止減份量湊預算。保存當次報價快照。
+      operationId: post_meal_plans
+      x-api-id: API-059
+      x-priority: P0
+      x-week: W5
+      x-module: MealPlans
+      x-implementation-status: baseline-needs-migration
+      x-status-label: 展示版待改造
+      x-baseline: 前台固定七食譜、規則式計算，未寫入正式 DB。
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/MealPlan'
+                required:
+                - success
+                - data
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '422':
+          $ref: '#/components/responses/E422'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MealPlanInput'
+  /meal-plans/{id}:
+    get:
+      tags:
+      - MealPlans
+      summary: 取得已保存一週食譜
+      description: 僅本人，取回生成時快照；非本人 404。
+      operationId: get_meal_plans_id_
+      x-api-id: API-060
+      x-priority: P0
+      x-week: W5
+      x-module: MealPlans
+      x-implementation-status: not-started
+      x-status-label: 待開發
+      x-baseline: 展示版計畫僅當次頁面記憶體；待開發保存。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    $ref: '#/components/schemas/MealPlan'
+                required:
+                - success
+                - data
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '404':
+          $ref: '#/components/responses/E404'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /meal-plans/{id}/shopping:
+    post:
+      tags:
+      - MealPlans
+      summary: 週食譜加入採買清單
+      description: 驗證本人計畫，使用者確認名稱、數量、單位後原子寫入；未買同名同單位採較大需求量，重送不倍增；不扣庫存。
+      operationId: post_meal_plans_id_shopping
+      x-api-id: API-061
+      x-priority: P0
+      x-week: W5
+      x-module: MealPlans
+      x-implementation-status: baseline-needs-migration
+      x-status-label: 展示版待改造
+      x-baseline: 展示版前台整週食材帶入 LocalStorage。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ShoppingItem'
+                required:
+                - success
+                - data
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+        '404':
+          $ref: '#/components/responses/E404'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MealPlanShoppingInput'
+  /admin/price-offers:
+    get:
+      tags:
+      - Admin
+      summary: 管理者讀取報價
+      description: 管理者專用；含展示和正式來源資料，依來源區分。
+      operationId: get_admin_price_offers
+      x-api-id: API-062
+      x-priority: P0
+      x-week: W5
+      x-module: Admin
+      x-implementation-status: baseline-needs-migration
+      x-status-label: 展示版待改造
+      x-baseline: 展示版 GET 同端點已可讀合成報價。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PriceOffer'
+                required:
+                - success
+                - data
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+    put:
+      tags:
+      - Admin
+      summary: 管理者整批更新展示報價
+      description: 管理者專用；只接受 demo 價，不得修改 verified 報價；最多500筆，依食材、單位、包量及賣場唯一，整批驗證後交易覆蓋
+        demo 資料並寫稽核；正式來源管理待確認。
+      operationId: put_admin_price_offers
+      x-api-id: API-063
+      x-priority: P0
+      x-week: W5
+      x-module: Admin
+      x-implementation-status: baseline-needs-migration
+      x-status-label: 展示版待改造
+      x-baseline: 展示版 PUT 同端點已可整批更新 SQLite config。
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                    - true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PriceOffer'
+                required:
+                - success
+                - data
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '500':
+          $ref: '#/components/responses/E500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceOffersInput'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    AdminBearer:
+      type: http
+      scheme: bearer
+      description: 管理者專用 token，不接受一般會員 token
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          enum:
+          - false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: VALIDATION_ERROR
+            message:
+              type: string
+              example: 輸入資料不正確
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field:
+                    type: string
+                  message:
+                    type: string
+          required:
+          - code
+          - message
+      required:
+      - success
+      - error
+    Message:
+      type: object
+      properties:
+        message:
+          type: string
+          example: 操作成功
+      required:
+      - message
+    Register:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: demo@example.com
+        password:
+          type: string
+          minLength: 8
+          format: password
+          writeOnly: true
+          example: Demo1234!
+        display_name:
+          type: string
+          example: 小廚師
+      required:
+      - email
+      - password
+      - display_name
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: demo@example.com
+        password:
+          type: string
+          minLength: 8
+          format: password
+          writeOnly: true
+          example: Demo1234!
+      required:
+      - email
+      - password
+    Token:
+      type: object
+      properties:
+        access_token:
+          type: string
+          example: demo.jwt.token
+        token_type:
+          type: string
+          enum:
+          - Bearer
+        expires_in:
+          type: integer
+          example: 3600
+      required:
+      - access_token
+      - token_type
+      - expires_in
+    ForgotPassword:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: demo@example.com
+      required:
+      - email
+    ResetPassword:
+      type: object
+      properties:
+        reset_token:
+          type: string
+        new_password:
+          type: string
+          minLength: 8
+          format: password
+          writeOnly: true
+          example: Demo1234!
+      required:
+      - reset_token
+      - new_password
+    ChangePassword:
+      type: object
+      properties:
+        current_password:
+          type: string
+          minLength: 8
+          format: password
+          writeOnly: true
+          example: Demo1234!
+        new_password:
+          type: string
+          minLength: 8
+          format: password
+          writeOnly: true
+          example: Demo1234!
+      required:
+      - current_password
+      - new_password
+    UserUpdate:
+      type: object
+      properties:
+        display_name:
+          type: string
+          example: 小廚師
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        email:
+          type: string
+          format: email
+          example: demo@example.com
+        display_name:
+          type: string
+          example: 小廚師
+        avatar_url:
+          type: string
+          format: uri
+          example: https://example.com/image.jpg
+          nullable: true
+      required:
+      - id
+      - email
+      - display_name
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        name:
+          type: string
+          example: 蛋
+        active:
+          type: boolean
+          default: true
+      required:
+      - id
+      - name
+    FoodCatalog:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        category_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        default_unit:
+          type: string
+          example: 顆
+      required:
+      - id
+      - name
+    IngredientCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        catalog_id:
+          type: integer
+          minimum: 1
+          example: 1
+          nullable: true
+        category_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        purchase_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        opened_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        expiry_source:
+          type: string
+          enum:
+          - label
+          - estimated
+          - unknown
+          default: unknown
+        storage:
+          type: string
+          enum:
+          - refrigerated
+          - frozen
+          - room_temperature
+        notes:
+          type: string
+          example: 備註
+        stock_status:
+          type: string
+          enum:
+          - remaining
+          - depleted
+          description: remaining 有剩餘；depleted 已用完
+          example: remaining
+          default: remaining
+      required:
+      - name
+      - storage
+      additionalProperties: false
+    IngredientUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        catalog_id:
+          type: integer
+          minimum: 1
+          example: 1
+          nullable: true
+        category_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        purchase_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        opened_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        expiry_source:
+          type: string
+          enum:
+          - label
+          - estimated
+          - unknown
+          default: unknown
+        storage:
+          type: string
+          enum:
+          - refrigerated
+          - frozen
+          - room_temperature
+        notes:
+          type: string
+          example: 備註
+        stock_status:
+          type: string
+          enum:
+          - remaining
+          - depleted
+          description: remaining 有剩餘；depleted 已用完
+          example: remaining
+          default: remaining
+      additionalProperties: false
+    Ingredient:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        catalog_id:
+          type: integer
+          minimum: 1
+          example: 1
+          nullable: true
+        category_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        purchase_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        opened_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        expiry_source:
+          type: string
+          enum:
+          - label
+          - estimated
+          - unknown
+          default: unknown
+        storage:
+          type: string
+          enum:
+          - refrigerated
+          - frozen
+          - room_temperature
+          - null
+          nullable: true
+        notes:
+          type: string
+          example: 備註
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        status:
+          type: string
+          enum:
+          - fresh
+          - expiring
+          - expired
+          - unknown
+          - depleted
+          description: 效期顯示狀態；stock_status=depleted 時優先顯示 depleted。
+        updated_at:
+          type: string
+          format: date-time
+          example: '2026-12-03T12:00:00Z'
+        stock_status:
+          type: string
+          enum:
+          - remaining
+          - depleted
+          description: remaining 有剩餘；depleted 已用完
+          example: remaining
+      required:
+      - id
+      - name
+      - status
+      - storage
+      - stock_status
+      additionalProperties: false
+    Consume:
+      type: object
+      properties:
+        stock_status:
+          type: string
+          enum:
+          - remaining
+          - depleted
+          description: remaining 有剩餘；depleted 已用完
+          example: remaining
+      required:
+      - stock_status
+      additionalProperties: false
+    ExpiryEstimate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        storage:
+          type: string
+          enum:
+          - refrigerated
+          - frozen
+          - room_temperature
+        purchase_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+        opened_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+      required:
+      - name
+      - storage
+      - purchase_date
+    ExpiryResult:
+      type: object
+      properties:
+        estimated_date:
+          type: string
+          format: date
+          example: '2026-12-10'
+          nullable: true
+        basis:
+          type: string
+          example: 備註
+        warning:
+          type: string
+          example: 僅供參考，不代表食用安全
+      required:
+      - estimated_date
+      - warning
+    Recognition:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                minLength: 1
+                maxLength: 80
+                example: 雞蛋
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+                example: 0.85
+              alternatives:
+                type: array
+                items:
+                  type: string
+                  example: 鴨蛋
+              expiry_date:
+                type: string
+                format: date
+                example: '2026-12-10'
+                nullable: true
+            required:
+            - name
+            - confidence
+            - alternatives
+      required:
+      - items
+    Kitchenware:
+      type: object
+      properties:
+        id: *id001
+        name: &id003
+          type: string
+          minLength: 1
+          maxLength: 40
+        owned: *id002
+      required:
+      - id
+      - name
+      - owned
+      additionalProperties: false
+    FamilySettings:
+      type: object
+      properties:
+        servings:
+          type: integer
+          minimum: 1
+          maximum: 12
+          example: 4
+      required:
+      - servings
+    MemberInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 家人A
+        avoid_foods:
+          type: array
+          items:
+            type: string
+            example: 花生
+        allergens:
+          type: array
+          items:
+            type: string
+            example: 牛奶
+        dislikes:
+          type: array
+          items:
+            type: string
+        notes:
+          type: string
+      required:
+      - name
+    MemberUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 家人A
+        avoid_foods:
+          type: array
+          items:
+            type: string
+            example: 花生
+        allergens:
+          type: array
+          items:
+            type: string
+            example: 牛奶
+        dislikes:
+          type: array
+          items:
+            type: string
+        notes:
+          type: string
+    Member:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        name:
+          type: string
+          example: 家人A
+        avoid_foods:
+          type: array
+          items:
+            type: string
+            example: 花生
+        allergens:
+          type: array
+          items:
+            type: string
+            example: 牛奶
+        dislikes:
+          type: array
+          items:
+            type: string
+        notes:
+          type: string
+      required:
+      - id
+      - name
+      - avoid_foods
+      - allergens
+    RecipeRequest:
+      type: object
+      properties:
+        ingredient_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        kitchenware_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        member_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            example: 1
+        servings:
+          type: integer
+          minimum: 1
+          maximum: 12
+          example: 2
+        exclude_dislikes:
+          type: boolean
+          default: true
+        allow_missing:
+          type: boolean
+          default: true
+        prioritize_expiring:
+          type: boolean
+          default: true
+        count:
+          type: integer
+          minimum: 1
+          maximum: 5
+          default: 3
+        difficulty:
+          type: string
+          enum:
+          - all
+          - easy
+          - medium
+          - hard
+          description: all 不限；其他值僅回傳指定難度
+          example: easy
+          default: all
+      required:
+      - servings
+    RecipeIngredient:
+      type: object
+      properties:
+        ingredient_id:
+          type: integer
+          minimum: 1
+          example: 1
+          nullable: true
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        quantity:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          example: 3
+        unit:
+          type: string
+          example: 顆
+        available:
+          type: boolean
+      required:
+      - name
+      - quantity
+      - unit
+      - available
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        title:
+          type: string
+          example: 番茄炒蛋
+        image_url:
+          type: string
+          format: uri
+          example: https://example.com/image.jpg
+          nullable: true
+        servings:
+          type: integer
+          minimum: 1
+        minutes:
+          type: integer
+          minimum: 1
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeIngredient'
+        steps:
+          type: array
+          items:
+            type: string
+            example: 將雞蛋打散
+        required_kitchenware:
+          type: array
+          items:
+            type: string
+            example: 炒鍋
+        warnings:
+          type: array
+          items:
+            type: string
+        difficulty:
+          type: string
+          enum:
+          - easy
+          - medium
+          - hard
+          description: 簡單／中等／困難，依技巧與步驟複雜度判定
+          example: easy
+      required:
+      - id
+      - title
+      - servings
+      - ingredients
+      - steps
+      - difficulty
+    CompleteRecipe:
+      type: object
+      properties:
+        consumptions:
+          type: array
+          items:
+            type: object
+            properties:
+              ingredient_id:
+                type: integer
+                minimum: 1
+              stock_status:
+                type: string
+                enum:
+                - remaining
+                - depleted
+                description: remaining 有剩餘；depleted 已用完
+                example: remaining
+            required:
+            - ingredient_id
+            - stock_status
+            additionalProperties: false
+          minItems: 1
+        request_id:
+          type: string
+          format: uuid
+          example: 123e4567-e89b-42d3-a456-426614174000
+      required:
+      - consumptions
+      - request_id
+      additionalProperties: false
+    CookingResult:
+      type: object
+      properties:
+        cooking_id:
+          type: integer
+          minimum: 1
+          example: 1
+        updated_ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+      required:
+      - cooking_id
+      - updated_ingredients
+    ShoppingInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        quantity:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          example: 3
+          maximum: 999999
+          multipleOf: 0.001
+        unit:
+          type: string
+          example: 顆
+          minLength: 1
+          maxLength: 30
+        checked:
+          type: boolean
+          default: false
+      required:
+      - name
+      - quantity
+      - unit
+    ShoppingUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        quantity:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          example: 3
+          maximum: 999999
+          multipleOf: 0.001
+        unit:
+          type: string
+          example: 顆
+          minLength: 1
+          maxLength: 30
+        checked:
+          type: boolean
+          default: false
+    ShoppingItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: 雞蛋
+        quantity:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          example: 3
+          maximum: 999999
+          multipleOf: 0.001
+        unit:
+          type: string
+          example: 顆
+          minLength: 1
+          maxLength: 30
+        checked:
+          type: boolean
+          default: false
+      required:
+      - id
+      - name
+      - quantity
+      - unit
+      - checked
+    ShoppingFromRecipe:
+      type: object
+      properties:
+        recipe_id:
+          type: integer
+          minimum: 1
+          example: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShoppingInput'
+          minItems: 1
+          maxItems: 100
+      required:
+      - recipe_id
+      - items
+    PriceOffer:
+      type: object
+      properties:
+        store:
+          type: string
+          enum:
+          - 全聯
+          - 家樂福
+          - 愛買
+          - 大全聯
+          - 好市多
+        product_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        price:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          maximum: 999999
+          multipleOf: 0.01
+        currency:
+          type: string
+          enum:
+          - TWD
+        package_quantity:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          maximum: 999999
+          multipleOf: 0.001
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 30
+        source_type:
+          type: string
+          enum:
+          - demo
+          - verified
+        source_url:
+          type: string
+          format: uri
+          nullable: true
+        observed_at:
+          type: string
+          format: date-time
+          nullable: true
+        availability:
+          type: string
+          enum:
+          - in_stock
+          - out_of_stock
+          - unknown
+      required:
+      - store
+      - product_name
+      - price
+      - currency
+      - package_quantity
+      - unit
+      - source_type
+      - source_url
+      - observed_at
+      - availability
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        ingredient_id:
+          type: integer
+          minimum: 1
+          example: 1
+        type:
+          type: string
+          enum:
+          - expiring
+          - expired
+        message:
+          type: string
+          example: 備註
+        read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          example: '2026-12-03T12:00:00Z'
+      required:
+      - id
+      - type
+      - message
+      - read
+      - created_at
+    NotificationUpdate:
+      type: object
+      properties:
+        read:
+          type: boolean
+      required:
+      - read
+    Dashboard:
+      type: object
+      properties:
+        ingredient_count:
+          type: integer
+          minimum: 0
+          example: 12
+        expiring_count:
+          type: integer
+          minimum: 0
+          example: 3
+        expired_count:
+          type: integer
+          minimum: 0
+          example: 1
+        unknown_expiry_count:
+          type: integer
+          minimum: 0
+          example: 2
+        shopping_pending_count:
+          type: integer
+          minimum: 0
+          example: 4
+        expiring_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+      required:
+      - ingredient_count
+      - expiring_count
+      - expired_count
+      - unknown_expiry_count
+      - shopping_pending_count
+      - expiring_items
+    AdminLogin:
+      type: object
+      required:
+      - username
+      - password
+      properties:
+        username:
+          type: string
+          example: demo
+        password:
+          type: string
+          writeOnly: true
+          example: demo
+    AdminMember:
+      type: object
+      required:
+      - id
+      - name
+      - email
+      - created_at
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        created_at:
+          type: string
+          format: date-time
+        last_login:
+          type: string
+          format: date-time
+          nullable: true
+    AuditLog:
+      type: object
+      properties:
+        actor:
+          type: string
+        action:
+          type: string
+        result:
+          type: string
+        detail:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        id:
+          type: integer
+    CategoryInput:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+          example: 菇類
+    CategoryPatch:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+          example: 菇類
+        active:
+          type: boolean
+    ToolCatalogItem:
+      type: object
+      properties:
+        id: *id001
+        name: *id003
+        active: *id002
+      required:
+      - id
+      - name
+      - active
+      additionalProperties: false
+    ToolInput:
+      type: object
+      properties:
+        name: *id003
+      required:
+      - name
+      additionalProperties: false
+    ToolUpdate:
+      type: object
+      properties:
+        name: *id003
+        active: *id002
+      required: []
+      additionalProperties: false
+      minProperties: 1
+    ToolOwnership:
+      type: object
+      properties:
+        owned: *id002
+      required:
+      - owned
+      additionalProperties: false
+    NutritionSample:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        aliases:
+          type: string
+        description:
+          type: string
+        nutrients:
+          type: object
+          properties:
+            energy:
+              type: number
+              minimum: 0
+              nullable: true
+              description: kcal
+            protein:
+              type: number
+              minimum: 0
+              nullable: true
+              description: g
+            carbs:
+              type: number
+              minimum: 0
+              nullable: true
+              description: g
+            fat:
+              type: number
+              minimum: 0
+              nullable: true
+              description: g
+            sugar:
+              type: number
+              minimum: 0
+              nullable: true
+              description: g
+            sodium:
+              type: number
+              minimum: 0
+              nullable: true
+              description: mg
+            fiber:
+              type: number
+              minimum: 0
+              nullable: true
+              description: g
+          required:
+          - energy
+          - protein
+          - carbs
+          - fat
+          - sugar
+          - sodium
+          - fiber
+          additionalProperties: false
+      required:
+      - id
+      - name
+      - aliases
+      - description
+      - nutrients
+      additionalProperties: false
+    NutritionResult:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/NutritionSample'
+        source:
+          type: string
+          format: uri
+        basis_g:
+          type: integer
+          enum:
+          - 100
+      required:
+      - items
+      - source
+      - basis_g
+      additionalProperties: false
+    PriceOffersInput:
+      type: object
+      properties:
+        offers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceOffer'
+          maxItems: 500
+      required:
+      - offers
+    MealPlanInput:
+      type: object
+      properties:
+        budget:
+          type: number
+          minimum: 1
+          maximum: 1000000
+          multipleOf: 0.01
+        people:
+          type: integer
+          minimum: 1
+          maximum: 12
+      required:
+      - budget
+      - people
+    MealPlanDay:
+      type: object
+      properties:
+        day:
+          type: integer
+          minimum: 1
+          maximum: 7
+        title:
+          type: string
+        tool:
+          type: string
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShoppingInput'
+        steps:
+          type: array
+          items:
+            type: string
+          minItems: 1
+      required:
+      - day
+      - title
+      - tool
+      - ingredients
+      - steps
+    MealPlanPurchase:
+      type: object
+      properties:
+        name:
+          type: string
+        quantity:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+        unit:
+          type: string
+        offer:
+          $ref: '#/components/schemas/PriceOffer'
+        packs:
+          type: integer
+          minimum: 1
+        total:
+          type: number
+          minimum: 0
+      required:
+      - name
+      - quantity
+      - unit
+      - offer
+      - packs
+      - total
+    MealPlan:
+      type: object
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        budget:
+          type: number
+          minimum: 1
+        people:
+          type: integer
+          minimum: 1
+          maximum: 12
+        scope:
+          type: string
+          enum:
+          - dinner
+        estimated_total:
+          type: number
+          minimum: 0
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/MealPlanDay'
+          minItems: 7
+          maxItems: 7
+        purchases:
+          type: array
+          items:
+            $ref: '#/components/schemas/MealPlanPurchase'
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - budget
+      - people
+      - scope
+      - estimated_total
+      - days
+      - purchases
+      - created_at
+    MealPlanShoppingInput:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShoppingInput'
+          minItems: 1
+          maxItems: 100
+      required:
+      - items
+  responses:
+    E400:
+      description: 輸入資料錯誤
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: VALIDATION_ERROR
+              message: 輸入資料錯誤
+    E401:
+      description: 未登入或憑證無效
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: UNAUTHORIZED
+              message: 未登入或憑證無效
+    E403:
+      description: 無操作權限
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: FORBIDDEN
+              message: 無操作權限
+    E404:
+      description: 資源不存在或不可存取
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: NOT_FOUND
+              message: 資源不存在或不可存取
+    E409:
+      description: 資料衝突或庫存不足
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: CONFLICT
+              message: 資料衝突或庫存不足
+    E413:
+      description: 檔案過大
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: FILE_TOO_LARGE
+              message: 檔案過大
+    E415:
+      description: 不支援的檔案格式
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: UNSUPPORTED_MEDIA_TYPE
+              message: 不支援的檔案格式
+    E422:
+      description: 無可行的七餐計畫（預算、廚具、忌口或報價不足）；不寫入部分計畫
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E429:
+      description: 請求過於頻繁
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: RATE_LIMITED
+              message: 請求過於頻繁
+    E500:
+      description: 伺服器錯誤
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: INTERNAL_ERROR
+              message: 伺服器錯誤
+    E503:
+      description: 外部服務暫時不可用
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            success: false
+            error:
+              code: SERVICE_UNAVAILABLE
+              message: 外部服務暫時不可用

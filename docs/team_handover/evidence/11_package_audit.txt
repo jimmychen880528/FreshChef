@@ -1,0 +1,17 @@
+FreshChef AI V1.3.5 Modern Team Handover | 檔案交付稽核 | 2026-12-12
+Batch09 source SHA256: d37a90e917210a9f98395bccc2d239625b38d797ca004bd1ab1f9b9a34931a99
+PASS baseline 122/122 paths present; 121/122 byte identical; README only new index + complete original content. All executable code, SQL, migration, YAML, Postman, configuration and existing tests unchanged.
+PASS 原契約: 0581096cd8ea843d510e7d530bdadab0418170589b7680e3804b2b34e63a8cb8
+PASS 原 MySQL schema: 18a59e2ec618811a4a65f63286646ddab53b7b5964682b8c88fc391b2200b1b9
+PASS 原 MySQL seed: 3376a4a37dc03b3520c7c5448855f26ab86792794154707eff948fb53459d727
+PASS 現行 PG schema: 49fa8ddb981d4f91ce31d86ee1cdd9d8caeca0bf7bfe58e88bf0ccca48ae0508
+PASS 現行 PG seed: fcd28765ef5b8683d7c01bf923be49d1b19fc8d348e6389ea1ea2b2e918dfacb
+PASS 9 historical source documents byte identical; no change to original type or progress.
+PASS 12 precisely numbered Markdown handover documents.
+PASS Markdown local link targets exist.
+PASS .env.example sensitive fields empty; PostgreSQL placeholder only; AI disabled.
+PASS 8 Postman account/password/token variables empty.
+PASS git check-ignore 14 ignored + 4 allowed examples; no repo created or remotely modified.
+BLOCKED lockfiles absent (actual install attempts failed; no forged lockfiles).
+LIMITATION file/fixture scan is not full secret scanner or security audit; no production DB/data, no external calls.
+PASS explicit allow-list excludes real env, private data directories, caches, binaries and dumps. Pattern checks: key PEM, sk-, GitHub token and JWT patterns absent in sources/office XML. PDF historic source unmodified; not an exhaustive secret scan.

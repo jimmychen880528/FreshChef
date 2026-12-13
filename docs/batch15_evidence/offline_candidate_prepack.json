@@ -1,0 +1,77 @@
+{
+  "version": "1.3.5",
+  "candidate": "Batch15-RC1",
+  "profile": "offline",
+  "generated_at": "2026-12-13T02:19:12.229917+00:00",
+  "checks": {
+    "manifest": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.43
+    },
+    "repository": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 0.53
+    },
+    "contract": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 2.21
+    },
+    "pytest_offline": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 31.76,
+      "testcases": 270,
+      "failures_or_errors": 0,
+      "skipped": 10,
+      "pg_passed": 0,
+      "pg_skipped": 10
+    },
+    "uvicorn_http": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 6.99
+    },
+    "frontend_logic": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 1.55
+    },
+    "frontend_build": {
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_seconds": 12.17
+    },
+    "postgres_integration": {
+      "status": "NOT_RUN"
+    },
+    "docker_http_readonly": {
+      "status": "NOT_RUN"
+    },
+    "docker_demo_stack": {
+      "status": "NOT_RUN"
+    },
+    "browser_fixture": {
+      "status": "NOT_RUN"
+    },
+    "browser_postgres": {
+      "status": "NOT_RUN"
+    },
+    "backup_restore": {
+      "status": "NOT_RUN"
+    },
+    "external_services": {
+      "status": "NOT_RUN"
+    },
+    "team_signoff": {
+      "status": "NOT_RUN"
+    }
+  },
+  "release_ready": false,
+  "note": "本次執行結果不等同正式發布授權；未執行項目不可視為通過。",
+  "profile_passed": true,
+  "manifest_sha256": "cd31fe0864e5861ccc78ecb6277e10055278a838350695c29152aa51358f9b92",
+  "manifest_scope": "封裝前第一次候選來源清單（結果檔尚未納入）；最終 ZIP 重新生成清單並核對。"
+}

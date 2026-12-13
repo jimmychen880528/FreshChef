@@ -1,0 +1,4 @@
+exit_code: 0
+PASS test_private_responses
+PASS test_response_headers
+2 passed
