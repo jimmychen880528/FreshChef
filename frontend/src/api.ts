@@ -1,4 +1,4 @@
-const configuredOrigin = import.meta.env.VITE_API_ORIGIN || '';
+const configuredOrigin = import.meta.env?.VITE_API_ORIGIN || '';
 export const apiOrigin = configuredOrigin ? (() => {
   const u = new URL(configuredOrigin);
   if (u.protocol !== 'https:' || u.origin !== configuredOrigin) throw new Error('VITE_API_ORIGIN 必須為 HTTPS origin');

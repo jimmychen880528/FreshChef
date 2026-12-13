@@ -4,20 +4,40 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from backend.nutrition_rules import SOURCE,NUTRIENTS,read_data,parse
 
-def import_rows(rows,version):
+
+def import_rows(rows, version):
     from sqlalchemy import func
     from sqlalchemy.dialects.postgresql import insert
     from backend.db import transaction
     from backend.models import FoodNutrition
-    # 同來源同 ID 更新；不同來源 ID 衝突時整批回滾，絕不改寫其他來源。
+
+    # 同來源同 ID 更新；不同來源 ID 衝突時整批回滾
     with transaction() as s:
         for row in rows:
-            stmt=insert(FoodNutrition).values(**row,source_url=SOURCE,source_version=version)
-            stmt=stmt.on_conflict_do_update(index_elements=[FoodNutrition.id],
-                set_={**{k:getattr(stmt.excluded,k) for k in ("name","aliases","description",*NUTRIENTS,"source_version")},
-                      "imported_at":func.now()},where=FoodNutrition.source_url==SOURCE)
-            if s.execute(stmt).rowcount!=1:
+            stmt = insert(FoodNutrition).values(
+                **row,
+                source_url=SOURCE,
+                source_version=version
+            )
+            stmt = stmt.on_conflict_do_update(
+                index_elements=[FoodNutrition.id],
+                set_={
+                    **{
+                        k: getattr(stmt.excluded, k)
+                        for k in (
+                            "name", "aliases", "description",
+                            *NUTRIENTS, "source_version"
+                        )
+                    },
+                    "imported_at": func.now()
+                },
+                where=FoodNutrition.source_url == SOURCE
+            )
+
+            result = s.execute(stmt.returning(FoodNutrition.id))
+            if result.scalar_one_or_none() is None:
                 raise ValueError("樣品 ID 與其他來源衝突，匯入已回滾")
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
