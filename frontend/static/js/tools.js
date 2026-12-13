@@ -1,6 +1,0 @@
-let masterTools=[], toolsReady=false, toolFilter='all', toolSearch='';
-function toolCatalog(){return masterTools;}
-function ownedTools(){return masterTools.filter(t=>s.tools.includes(t));}
-async function syncTools(){try{const d=await api('tool-catalog');masterTools=d.tools;toolsReady=true;}catch(e){toolsReady=false;masterTools=[];}render();}
-function render_tools(){return heading('我的廚具','廚具由後台統一管理，請勾選家中已有的廚具。')+`<div class="bar"><button onclick="syncTools()">重新整理廚具</button><select onchange="toolFilter=this.value;render()">${[['all','全部廚具'],['owned','家中已有'],['unowned','尚未擁有']].map(([v,t])=>`<option value="${v}" ${toolFilter===v?'selected':''}>${t}</option>`).join('')}</select><input aria-label="搜尋廚具" placeholder="搜尋廚具" value="${esc(toolSearch)}" onchange="toolSearch=this.value;render()"></div>`+(toolsReady?grid(masterTools.map((t,i)=>({t,i})).filter(({t})=>t.includes(toolSearch)&&(toolFilter==='all'||(toolFilter==='owned')===s.tools.includes(t))).map(({t,i})=>`<div class="card"><div class="emoji">🍲</div><h3>${esc(t)}</h3><label><input type="checkbox" ${s.tools.includes(t)?'checked':''} onchange="toggleTool(${i},this.checked)"> 家中已有</label></div>`)):'<p>廚具 API 未連線，請啟動後端並重新整理。</p>');}
-function toggleTool(i,on){const t=masterTools[i];if(!toolsReady||!t)return;s.tools=on?[...new Set([...s.tools,t])]:s.tools.filter(x=>x!==t);save();}
