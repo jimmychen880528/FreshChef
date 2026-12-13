@@ -15,7 +15,11 @@ docker compose -f compose.yaml -f compose.full.yaml up -d --build
 docker compose -f compose.yaml -f compose.full.yaml ps -a
 ```
 
-前台 http://127.0.0.1:5173/、管理後台 http://127.0.0.1:5173/admin.html、Swagger http://127.0.0.1:5173/docs。原帳密保留，不需重建 DB。若只打算演示，請選獨立 demo（15174），不會讀取原資料。
+前台 http://127.0.0.1:5173/
+管理後台 http://127.0.0.1:5173/admin.html
+Swagger http://127.0.0.1:5173/docs
+
+原帳密保留，不需重建 DB。若只打算演示，請選獨立 demo（15174），不會讀取原資料。
 
 獨立候選驗收（新解壓目錄、鎖定依賴已安裝）：
 
