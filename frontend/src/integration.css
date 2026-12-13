@@ -1,0 +1,86 @@
+/* 串接新增樣式；原始 style.css 不變。 */
+.auth-card{max-width:520px;margin:30px auto}.auth-card .hero{margin:-3px -3px 20px;padding:16px}.auth-card .hero img{width:90px}
+.form label input{display:block;margin-top:5px}.form .bar{margin-top:15px}.form .notice:empty{display:none}.error{color:var(--danger);overflow-wrap:anywhere}
+.avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:40px}
+.pending{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+a.text-link{text-decoration:underline;text-underline-offset:3px}.hero .primary{margin-top:8px}.stat .num{overflow-wrap:anywhere}
+#app:focus{outline:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green)}
+@media(max-width:700px){.auth-card{margin:5px auto}.hero{gap:8px}.hero img{max-width:30%}.head-actions{justify-content:flex-end}header>span{font-size:12px}}
+/* Batch 02：冰箱、表單、站內通知；延續原色系 */
+.filter-grid,.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0;align-items:end}
+.filter-grid label,.inventory-form label{display:block}.filter-grid input:not([type=checkbox]),.filter-grid select,.inventory-form input:not([type=checkbox]),.inventory-form select,.inventory-form textarea{display:block;width:100%;min-width:0;margin-top:5px}
+.action{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:#fffdf7}.primary-link{background:var(--green);color:white;border-color:var(--green)}.action:hover{outline:1px solid var(--green)}
+.inventory-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.inventory-grid h3{margin-top:10px;overflow-wrap:anywhere}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px}.check-row{display:flex!important;gap:8px;align-items:center;margin:8px 0}.check-row input{width:auto!important;margin:0}
+.inventory-form fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:12px}.inventory-form textarea{resize:vertical}.detail-grid dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.detail-grid dt{color:var(--muted);font-size:13px}.notice-row{flex-wrap:wrap;gap:12px}.notice-row p{overflow-wrap:anywhere}.notice-row .grow{min-width:0}
+#catalog-results{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#estimate-result:empty{display:none}.bar{flex-wrap:wrap}
+/* 12/11 日系生活風：接線頁面共用新版色彩 token，不再硬編碼舊綠色。 */
+:root{--green:var(--action);--soft:var(--secondary);--ink:var(--text);--cream:var(--bg)}
+a.brand{text-decoration:none}nav a{display:block;text-decoration:none;background:transparent;border:0;text-align:left;white-space:nowrap;padding:10px 12px;font-size:13px;border-radius:5px}
+nav a:hover,nav a.active{background:var(--secondary)}nav a.active{font-weight:650}nav .pending{display:block;margin-left:0;font-size:10px}
+.action{background:var(--surface);border-radius:6px;text-decoration:none}.primary-link{background:var(--action);color:var(--on-action);border-color:var(--action)}
+.heading{margin:6px 0 18px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--muted)}.heading h1{font-size:clamp(23px,3vw,30px);font-weight:650}
+.form input:not([type=checkbox]),.form textarea,.form select{width:100%;min-width:0}.notice{padding:10px;border:1px solid var(--line);background:var(--tint);border-radius:6px}
+.listrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border-bottom:0}.grow{flex:1;min-width:0}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;padding:12px}
+.auth-card .hero img{max-width:35%;height:auto}.auth-card .bar{justify-content:flex-start}
+.week-day[aria-disabled=true]{cursor:default;opacity:1}.week-day[aria-disabled=true]:hover{background:var(--tint)}
+.stock-row .expiry{white-space:normal;overflow-wrap:anywhere}
+.metric{display:block;color:var(--text);text-decoration:none}.metric .muted{font-size:11px}
+.mini-content .listrow{padding:3px 0}.mini-link{text-decoration:underline}.dash-error{font-size:13px;color:var(--danger)}
+@media(max-width:850px){nav a{padding:7px 10px;flex-shrink:0}nav .pending{font-size:9px}}
+@media(max-width:560px){.stock-row{grid-template-columns:20px minmax(0,1fr) 70px 75px}.top-actions{width:100%}.theme-box{flex-wrap:wrap}}
+/* Batch 03：家庭及採買頁 */
+.household-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.member-row{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.member-row:last-child{border-bottom:0}.member-row .bar{margin:6px 0}
+.shopping-row{flex-wrap:wrap}.shopping-row .bar{margin:4px 0}.shopping-row h3{overflow-wrap:anywhere}.purchased{text-decoration:line-through;color:var(--muted)}
+.shop-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-summary .metric:hover{background:var(--secondary)}
+@media(max-width:720px){.household-grid{grid-template-columns:1fr}.shop-summary{gap:6px}.shop-summary .metric{padding:8px}}
+.stock-row{text-decoration:none}.dashboard-intro h1{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.1em}.dashboard .summary-grid .metric strong{font-size:clamp(18px,2.1vw,25px)}
+/* Batch 04：料理設定、食譜、料理日記與確認表單。 */
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 0}
+.recipe-card{overflow-wrap:anywhere}.recipe-symbol{display:grid;place-items:center;background:var(--tint);border-radius:8px;font-size:42px;min-height:90px;margin-bottom:12px}
+.recipe-form fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}.recipe-form legend{font-weight:650}
+.recipe-choices{max-height:300px;overflow:auto;overflow-wrap:anywhere}.recipe-choices .check-row{align-items:flex-start}.recipe-choices input{flex-shrink:0}
+.recipe-options{display:flex;flex-wrap:wrap;gap:0 18px}.recipe-steps{padding-inline-start:23px;overflow-wrap:anywhere}.recipe-steps li{padding:8px 0}
+.recipe-missing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);align-items:center;gap:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0}
+@media(max-width:480px){.recipe-missing{grid-template-columns:1fr;gap:0}}
+/* Batch 05：報價、營養及週晚餐。 */
+.market-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.market-grid .card{overflow-wrap:anywhere}
+.market-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.market-offer:last-child{border-bottom:0}.market-offer strong{font-size:1.1rem}
+#quote-results>.card,#nutrition-results>.card{margin-top:12px}.plan-metrics{margin:14px 0}.plan-metrics .metric strong{font-size:clamp(15px,2vw,22px);overflow-wrap:anywhere}.nutrition-card .detail-grid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.week-meal{overflow-wrap:anywhere}.week-day{min-width:0}
+@media(max-width:550px){.market-offer{grid-template-columns:1fr;gap:4px}.plan-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Batch 06：管理者後台與影像候選。 */
+.admin-table-wrap{max-width:100%;overflow:auto}.admin-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.admin-table th{background:var(--tint);white-space:nowrap}.admin-table pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-width:300px}.admin-table td details{min-width:100px}
+.admin-master-row{flex-wrap:wrap}.admin-offer{margin:8px 0}.admin-offer .bar{justify-content:space-between}#price-form{margin-bottom:18px}#recognition-results{margin-top:14px}
+/* Batch 04 認證後的食譜卡與選擇表單；沿用原主題色。 */
+.recipe-art{display:grid;place-items:center;min-height:110px;font-size:3rem;background:var(--bg);border-radius:12px;margin-bottom:12px}
+.recipe-ingredients .listrow{flex-wrap:wrap;gap:10px;justify-content:space-between}
+#recipe-form fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px}
+#recipe-form legend{font-weight:600}
+
+/* Batch 05：單欄報價內容避免商品名稱與長來源網址被擠壓。 */
+.market-offer.listrow{grid-template-columns:minmax(0,1fr)}
+#quote-results .card{margin-top:12px}.shopping-row .grow{min-width:0}
+/* Batch 06：週曆可點選真正計畫，營養缺值不以 0 填補。 */
+.week-grid a.week-day{text-decoration:none;color:inherit}
+#nutrition-results .nutrition-card{overflow-wrap:anywhere}
+#weekly-shopping .market-offer label{min-width:0}
+#weekly-shopping .market-offer input[type=number]{max-width:100%}
+/* Batch 07：整批展示報價表可橫向捲動，保留完整草稿視圖。 */
+.price-edit-table{min-width:960px}
+.price-edit-table input,.price-edit-table select{width:100%;min-width:78px;box-sizing:border-box}
+.price-edit-table td:nth-child(3){min-width:150px}
+.price-edit-table td:nth-child(7){min-width:135px}
+
+/* Batch 14 管理者運行監控：沿用既有主題色，避免在窄螢幕擠壓數字。 */
+.ops-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin:14px 0}
+.ops-metric{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ops-metric p{margin:0}
+.ops-metric strong{font-size:1.25rem;overflow-wrap:anywhere}
+.ops-metric small{line-height:1.5}
+.ops-status-counts{flex-wrap:wrap;gap:14px}
+.ops-route,.ops-id{overflow-wrap:anywhere;word-break:break-word}
+.ops-id{font-size:.78rem}

@@ -1,0 +1,98 @@
+# 搭配既有 compose.yaml 使用，保留 freshchef-modern 的 PostgreSQL volume。
+x-db-environment: &db-environment
+  POSTGRES_USER: ${POSTGRES_USER:?Set .env}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set .env}
+  POSTGRES_DB: ${POSTGRES_DB:-freshchef}
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  TZ: UTC
+x-api-container: &api-container
+  image: freshchef-modern-api:1.3.5-batch14
+  build:
+    context: .
+    dockerfile: deploy/api.Dockerfile
+  init: true
+  logging: &bounded-logging
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,mode=1777
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+services:
+  migrate:
+    <<: *api-container
+    command: ["python", "deploy/docker_runtime.py", "migrate"]
+    environment: *db-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+  api:
+    <<: *api-container
+    command: ["python", "deploy/docker_runtime.py", "serve"]
+    environment:
+      <<: *db-environment
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      AI_ENABLED: ${AI_ENABLED:-0}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_TEXT_MODEL: ${AI_TEXT_MODEL:-}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-30}
+      AI_MAX_OUTPUT_TOKENS: ${AI_MAX_OUTPUT_TOKENS:-4096}
+      AI_TOKEN_LIMIT_FIELD: ${AI_TOKEN_LIMIT_FIELD:-max_tokens}
+      AI_JSON_MODE: ${AI_JSON_MODE:-0}
+      AVATAR_DIRECTORY: /app/instance/avatars
+      AVATAR_PUBLIC_BASE_URL: ${AVATAR_PUBLIC_BASE_URL:-http://127.0.0.1:8000}
+    volumes:
+      - type: bind
+        source: ${DOCKER_AVATAR_HOST_DIRECTORY:-./instance/avatars}
+        target: /app/instance/avatars
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:${DOCKER_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "deploy/docker_runtime.py", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 15s
+    restart: unless-stopped
+  web:
+    image: freshchef-modern-web:1.3.5-batch14
+    logging: *bounded-logging
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${DOCKER_WEB_PORT:-5173}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ && wget -q -O /dev/null http://127.0.0.1:8080/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped

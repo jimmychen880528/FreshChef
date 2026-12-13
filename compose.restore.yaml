@@ -1,0 +1,20 @@
+# 獨立、無網路、無主機 port、無 host bind；絕不可與 compose.yaml 合併。
+name: freshchef-modern-restore
+services:
+  restore_db:
+    image: postgres:16
+    network_mode: none
+    environment:
+      POSTGRES_USER: freshchef_restore
+      POSTGRES_DB: freshchef_restore
+      POSTGRES_PASSWORD: ${FRESHCHEF_RESTORE_PASSWORD:?Set isolated restore password in shell}
+      TZ: UTC
+    volumes:
+      - restore_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h /var/run/postgresql -U freshchef_restore -d freshchef_restore"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  restore_data:

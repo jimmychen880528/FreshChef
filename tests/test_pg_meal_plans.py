@@ -1,0 +1,70 @@
+"""隔離 PG 完整週晚餐流程；合成 seed，不用外部 AI，不接觸正式資料。"""
+import os,secrets
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import text
+from backend.db import database_url,transaction
+from backend.main import create_app
+
+pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
+
+def test_weekly_plan_workflow(monkeypatch):
+    url=database_url()
+    assert (url.host,url.port,url.database,url.username)==("127.0.0.1",5434,"freshchef_test","freshchef_test")
+    monkeypatch.setenv("JWT_SECRET_KEY",secrets.token_hex(32))
+    tag=secrets.token_hex(8);pw=secrets.token_urlsafe(18)
+    emails=[f"plan-{i}-{tag}@example.invalid" for i in range(2)]
+    client=TestClient(create_app())
+    def call(method,path,status=200,data=None,token=None):
+        r=client.request(method,"/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
+        assert r.status_code==status,(method,path,r.status_code,r.text)
+        assert r.json()["success"]==(status<400)
+        return r.json().get("data")
+    try:
+        tokens=[]
+        for email in emails:
+            call("POST","/auth/register",201,{"email":email,"password":pw,"display_name":"驗收"})
+            tokens.append(call("POST","/auth/login",data={"email":email,"password":pw})["access_token"])
+        u,v=tokens
+        path="/meal-plans";request={"budget":1500,"people":2}
+        call("POST",path,422,request,u)
+        tools=call("GET","/kitchenware",token=u)
+        for x in tools:
+            if x["name"] in ("炒鍋","電鍋"):
+                call("PUT",f"/kitchenware/{x['id']}/ownership",data={"owned":True},token=u)
+        call("POST",path,400,{"budget":1.001,"people":2},u)
+        call("POST",path,422,{"budget":1,"people":2},u)
+        # 只用有據的既有合成 seed；至少有全套報價才可計畫。
+        call("POST","/ingredients",201,{"name":"雞蛋","storage":"refrigerated"},u)
+        before=call("GET","/ingredients",token=u)
+        p=call("POST",path,201,request,u)
+        ident=p["id"];route=f"{path}/{ident}"
+        assert p["scope"]=="dinner" and p["people"]==2 and len(p["days"])==7 and p["purchases"]
+        assert p["estimated_total"]<=1500
+        assert call("GET",route,token=u)==p
+        call("GET",route,404,token=v)
+        x=p["purchases"][0]
+        item={k:x[k] for k in ("name","quantity","unit")}
+        body={"items":[item]}
+        call("POST",route+"/shopping",404,body,v)
+        call("POST",route+"/shopping",400,{"items":[item,{"name":"無關測試項目","quantity":1,"unit":"顆"}]},u)
+        assert call("GET","/shopping/items",token=u)==[]
+        merged=call("POST",route+"/shopping",data=body,token=u)
+        assert len(merged)==1
+        assert call("POST",route+"/shopping",data=body,token=u)==merged
+        assert call("GET","/ingredients",token=u)==before
+        assert call("GET","/shopping/items",token=v)==[]
+        # 改變家庭限制及廚具不影響已儲存快照；新計畫則應拒絕無可行條件。
+        call("POST","/family/members",201,{"name":"測試","allergens":["鹽"]},u)
+        call("POST",path,422,request,u)
+        assert call("GET",route,token=u)==p
+    finally:
+        with transaction() as s:
+            for email in emails:
+                uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":email})
+                if uid is None:continue
+                s.execute(text("DELETE FROM member_food_restrictions WHERE member_id IN (SELECT id FROM family_members WHERE user_id=:uid)"),{"uid":uid})
+                s.execute(text("DELETE FROM ingredient_categories WHERE ingredient_id IN (SELECT id FROM ingredients WHERE user_id=:uid)"),{"uid":uid})
+                for table in ("family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
+                    s.execute(text(f"DELETE FROM {table} WHERE user_id=:uid"),{"uid":uid})
+                s.execute(text("DELETE FROM users WHERE id=:uid"),{"uid":uid})

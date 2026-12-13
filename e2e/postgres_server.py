@@ -1,0 +1,105 @@
+"""只允許專用 E2E DB；真 FastAPI/ORM/PG + 測試 AI、營養來源替身。
+
+不對外提供此 server，不將替身編入正式 Docker 映像。隔離資料可保留供排錯。
+"""
+from __future__ import annotations
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import os
+import secrets
+import socket
+import subprocess
+import sys
+import time
+from threading import Thread
+
+from e2e.browser_fixture import NUTRITION_SOURCE, SAMPLE_NAME, SAMPLE_NUTRIENTS, recipe_candidate
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET = ("127.0.0.1", 15434, "freshchef_e2e", "freshchef_e2e")
+
+
+def safe_env(password, avatar_directory):
+    if not password or password == "replace_me":
+        raise RuntimeError("必須在本次 shell 設定 FRESHCHEF_E2E_DB_PASSWORD")
+    # 不採用正式 .env 的任何 DB／外部服務參數。
+    return dict(POSTGRES_HOST=TARGET[0], POSTGRES_PORT=str(TARGET[1]), POSTGRES_DB=TARGET[2],
+                POSTGRES_USER=TARGET[3], POSTGRES_PASSWORD=password,
+                JWT_SECRET_KEY=secrets.token_hex(32), AI_ENABLED="0", AI_BASE_URL="", AI_API_KEY="",
+                AI_TEXT_MODEL="", AI_VISION_MODEL="", AI_TIMEOUT_SECONDS="30", AI_MAX_OUTPUT_TOKENS="4096",
+                AI_TOKEN_LIMIT_FIELD="max_tokens", AI_JSON_MODE="0",
+                SMTP_HOST="", SMTP_FROM="", SMTP_PORT="587", SMTP_SECURITY="starttls", SMTP_USER="", SMTP_PASSWORD="",
+                AVATAR_DIRECTORY=str(avatar_directory), AVATAR_PUBLIC_BASE_URL="http://127.0.0.1:8000",
+                FRESHCHEF_PG_TEST="0", PYTHON_DOTENV_DISABLED="1")
+
+
+def assert_target(url, actual=None):
+    if (url.host,url.port,url.database,url.username) != TARGET:
+        raise RuntimeError("拒絕非獨立 E2E 專用 DB")
+    if actual is not None and tuple(actual) != (TARGET[2],TARGET[3]):
+        raise RuntimeError("資料庫實際名稱或連線使用者不符；禁止寫入")
+
+
+@contextmanager
+def serve_postgres(dist, username, password, tag):
+    with TemporaryDirectory(prefix="freshchef-e2e-avatar-") as folder:
+        settings = safe_env(os.environ.get("FRESHCHEF_E2E_DB_PASSWORD"), folder)
+        # 清除 libpq 隱含連線設定（如 PGHOSTADDR / PGSERVICE），且禁止載入 .env。
+        for key in list(os.environ):
+            if key.startswith("PG"):
+                os.environ.pop(key)
+        os.environ.update(settings)
+        # 先覆蓋所有敏感 env 再匯入 backend，避免讀取原本 .env 的連線資料。
+        from backend.db import database_url,engine,transaction
+        from sqlalchemy import text
+        from backend.models import Admin,FoodNutrition
+        from werkzeug.security import generate_password_hash
+        from backend import ai_provider,nutrition
+        from backend.main import create_app
+        from fastapi.staticfiles import StaticFiles
+        import uvicorn
+
+        assert_target(database_url())
+        engine.cache_clear()
+        with engine().connect() as conn:
+            assert_target(engine().url,conn.execute(text("SELECT current_database(), current_user")).one())
+        # DB 邊界檢查後，才允許執行 migration 和 synthetic seed。
+        for cmd in (["-m","alembic","upgrade","head"],["scripts/check_db.py"],["scripts/seed.py"]):
+            subprocess.run([sys.executable,*cmd],cwd=ROOT,check=True)
+
+        with transaction() as s:
+            s.add(Admin(username=username,password_hash=generate_password_hash(password)))
+            s.add(FoodNutrition(id="e2e-"+tag,name=SAMPLE_NAME+"-"+tag,aliases=SAMPLE_NAME,
+                                description="合成數值，非真實營養資料",source_url=NUTRITION_SOURCE,
+                                source_version="E2E_TEST_ONLY",**SAMPLE_NUTRIENTS))
+        # 僅測試進程內替換外部 AI；保留辨識、推薦驗證和所有真實 DB 操作。
+        nutrition.SOURCE=NUTRITION_SOURCE
+        def model_stub(system,context,image=None):
+            if image is not None:
+                return {"items":[{"name":"雞蛋","confidence":0.5,"alternatives":["鴨蛋"],"expiry_date":None}]},"e2e-test-double"
+            assert context["kitchenware"]
+            assert "member_ids" not in context and "ingredient_ids" not in context
+            return {"recipes":[recipe_candidate(context["kitchenware"][0]["id"])]},"e2e-test-double"
+        ai_provider.generate=model_stub
+        app=create_app()
+        app.mount("/",StaticFiles(directory=str(dist),html=True),name="test-built-web")
+        sock=socket.socket()
+        sock.bind(("127.0.0.1",0))
+        sock.listen(128)
+        port=sock.getsockname()[1]
+        server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=port,log_level="warning",access_log=False))
+        thread=Thread(target=lambda:server.run(sockets=[sock]),daemon=True)
+        thread.start()
+        try:
+            end=time.monotonic()+15
+            while not server.started:
+                if not thread.is_alive() or time.monotonic()>end:
+                    raise RuntimeError("測試 API 啟動失敗")
+                time.sleep(0.1)
+            yield f"http://127.0.0.1:{port}"
+        finally:
+            server.should_exit=True
+            thread.join(10)
+            sock.close()
+            engine().dispose()

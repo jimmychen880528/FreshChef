@@ -1,0 +1,2739 @@
+{
+  "info": {
+    "name": "FreshChef AI V1.3.5 Modern Batch 07 (60 API)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "先填入本機測試帳密與日期，登入後單支 Send；不要整批執行，包含登出、改密碼、軟刪除與停用；SMTP 路由需要設定。使用正式資料庫前不要執行此集合。成功狀態與原 YAML 一致；未實機跑 Postman。 家庭刪除為永久刪除該成員及飲食限制；請使用測試成員。通知需先登記有到期日的食材，查詢後選擇通知 ID。 AI 預設停用；確認模型供應商及資料處理前勿上傳照片或傳送家庭限制。完成料理需實際食材 ID 及 UUID，重送保持相同 UUID 和資料。 採買使用測試項目；採買刪除永久刪除該項，不影響庫存。缺料轉採買需本人已保存食譜及實際缺料名稱/單位。公開比價無需憑證；展示報價非真實價格。 營養查詢需自行匯入官方資料，不造假數字；尚未匯入會 503。七晚餐需擁有合適廚具、足夠預算與完整報價，否則 422。保存計畫編號以取回快照；採買數量需自行確認。 管理者展示報價 PUT 會替換全部 demo；僅對獨立測試 DB 手動驗收，不可整批執行。demo_offers_json 預設 null（非法），先完整備份測試資料再填全部期望保留的 demo 陣列；[] 會清除全部 demo。verified 唯讀。"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "member_email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "member_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "new_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_username",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "member_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reset_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ingredient_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tool_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "category_name",
+      "value": "Postman 驗收分類",
+      "type": "string"
+    },
+    {
+      "key": "tool_name",
+      "value": "Postman 驗收廚具",
+      "type": "string"
+    },
+    {
+      "key": "purchase_date",
+      "value": "2026-12-12",
+      "type": "string"
+    },
+    {
+      "key": "family_member_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notification_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "recipe_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "completion_request_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shopping_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shopping_missing_name",
+      "value": "雞蛋",
+      "type": "string"
+    },
+    {
+      "key": "shopping_missing_unit",
+      "value": "顆",
+      "type": "string"
+    },
+    {
+      "key": "shopping_missing_quantity",
+      "value": "3",
+      "type": "string"
+    },
+    {
+      "key": "meal_plan_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "plan_budget",
+      "value": "1500",
+      "type": "string"
+    },
+    {
+      "key": "plan_people",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "plan_purchase_name",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "plan_purchase_quantity",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "plan_purchase_unit",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "demo_offers_json",
+      "value": "null",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "會員驗證",
+      "item": [
+        {
+          "name": "API-001 POST /auth/register",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "description": "Email 不可重複；不收集手機號碼。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{member_email}}\",\n  \"password\": \"{{member_password}}\",\n  \"display_name\": \"Postman 驗收\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-002 POST /auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "description": "驗證 Email 與密碼，回傳 Bearer JWT。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{member_email}}\",\n  \"password\": \"{{member_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 200) pm.collectionVariables.set('member_token', String(pm.response.json().data.access_token));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-003 POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/logout",
+            "description": "撤銷目前 JWT，後端需實作撤銷機制。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if(pm.response.code===200) pm.collectionVariables.unset('member_token');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-004 POST /auth/forgot-password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/forgot-password",
+            "description": "無論 Email 是否存在均回傳相同成功訊息；正式環境以 Email 傳送短效一次性 token，Demo 可用測試信箱。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{member_email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-005 POST /auth/reset-password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/reset-password",
+            "description": "驗證一次性 token 並更新密碼、撤銷舊登入憑證。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reset_token\": \"{{reset_token}}\",\n  \"new_password\": \"{{new_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-006 GET /users/me",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/me",
+            "description": "取得個人資料。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-007 PATCH /users/me",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/users/me",
+            "description": "更新個人資料。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"display_name\": \"Postman 新名稱\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-008 POST /users/me/avatar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/users/me/avatar",
+            "description": "上傳頭像。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-009 PATCH /users/me/password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/users/me/password",
+            "description": "修改密碼。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{member_password}}\",\n  \"new_password\": \"{{new_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "庫存及首頁",
+      "item": [
+        {
+          "name": "API-010 GET /dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/dashboard",
+            "description": "取得儀表板。僅操作目前登入帳號所屬資料。 食材統計及提醒排除已用完；統計為食材筆數。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-011 GET /ingredients",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ingredients",
+            "description": "預設不顯示用完食材；依台灣日期計算效期，未知效期不視為過期。 storage=unknown 查詢舊資料未設定；可與其他篩選交集。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-012 POST /ingredients",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ingredients",
+            "description": "新增食材。僅操作目前登入帳號所屬資料。 保存方式必填；不自動變更有效日期。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman 驗收食材\",\n  \"storage\": \"refrigerated\",\n  \"expiry_source\": \"unknown\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('ingredient_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-013 GET /ingredients/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ingredients/{{ingredient_id}}",
+            "description": "取得單筆食材。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-014 PATCH /ingredients/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/ingredients/{{ingredient_id}}",
+            "description": "修改食材。僅操作目前登入帳號所屬資料。 已用完不可改回有剩餘；重新購買請新增一筆。 修改保存方式不自動變更有效日期。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storage\": \"frozen\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-015 DELETE /ingredients/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/ingredients/{{ingredient_id}}",
+            "description": "刪除食材。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-016 POST /ingredients/{id}/consume",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ingredients/{{ingredient_id}}/consume",
+            "description": "僅接受 remaining 或 depleted；已用完不可透過使用操作恢復，須新增食材；重送相同狀態不重複異動。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock_status\": \"depleted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-017 GET /ingredients/expiring",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ingredients/expiring",
+            "description": "含今天至指定天數內到期且 stock_status=remaining；不含過期或已用完。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-018 GET /ingredients/categories",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ingredients/categories",
+            "description": "讀取管理者共用類別主檔；前台只顯示啟用類別。名稱自由輸入，catalog_id 可空；目前 UI 單選，正式多選待確認。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-019 GET /ingredients/catalog",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ingredients/catalog",
+            "description": "搜尋食材品種字典。僅操作目前登入帳號所屬資料。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-020 POST /ingredients/estimate-expiry",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ingredients/estimate-expiry",
+            "description": "依食材、保存方式及日期估算；無法估算回 null，不保證食用安全。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"雞蛋\",\n  \"storage\": \"refrigerated\",\n  \"purchase_date\": \"{{purchase_date}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "我的廚具",
+      "item": [
+        {
+          "name": "API-022 GET /kitchenware",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/kitchenware",
+            "description": "取得啟用主檔及目前會員 owned 狀態；搜尋與篩選可合併。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-054 PUT /kitchenware/{id}/ownership",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/kitchenware/{{tool_id}}/ownership",
+            "description": "只修改目前會員與廚具的關聯；不可新增主檔；重送相同值結果相同。停用或不存在回 404。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owned\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "管理者驗證與查詢",
+      "item": [
+        {
+          "name": "API-045 POST /admin/login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/admin/login",
+            "description": "管理者專用 token；成功與失敗皆記錄。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 200) pm.collectionVariables.set('admin_token', String(pm.response.json().data.access_token));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-046 POST /admin/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/admin/logout",
+            "description": "撤銷 token 並寫入操作紀錄。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if(pm.response.code===200) pm.collectionVariables.unset('admin_token');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-047 GET /admin/members",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/members",
+            "description": "不得回傳密碼或雜湊；記錄查詢操作。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-048 GET /admin/logs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/logs",
+            "description": "最新 500 筆，時間由伺服器產生；不可由前端修改。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "管理主檔",
+      "item": [
+        {
+          "name": "API-049 GET /admin/categories",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/categories",
+            "description": "查詢全部類別\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-050 POST /admin/categories",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/admin/categories",
+            "description": "名稱不可重複；寫入操作紀錄。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{category_name}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('category_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-051 PATCH /admin/categories/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/admin/categories/{{category_id}}",
+            "description": "保留 ID 與歷史食材關聯；寫入操作紀錄。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{category_name}}-改名\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-052 DELETE /admin/categories/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/admin/categories/{{category_id}}",
+            "description": "軟刪除，不刪除庫存；寫入操作紀錄。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-055 GET /admin/tools",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/tools",
+            "description": "含停用項目。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-056 POST /admin/tools",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/admin/tools",
+            "description": "名稱去除首尾空白，不得重複；記錄操作。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{tool_name}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('tool_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-057 PATCH /admin/tools/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/admin/tools/{{tool_id}}",
+            "description": "更名保持 ID 與會員關聯；停用後不列入推薦；記錄操作。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{tool_name}}-改名\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-058 DELETE /admin/tools/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/admin/tools/{{tool_id}}",
+            "description": "軟刪除，不破壞歷史；記錄操作。\n僅以開發/隔離測試帳號逐項執行；寫入操作將變更資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "家庭成員與設定",
+      "item": [
+        {
+          "name": "API-026 GET /family/members",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/family/members",
+            "description": "取得家庭成員清單。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-027 POST /family/members",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/family/members",
+            "description": "新增家庭成員。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman 驗收成員\",\n  \"allergens\": [\n    \"牛奶\"\n  ],\n  \"avoid_foods\": [\n    \"蝦\"\n  ],\n  \"dislikes\": [\n    \"苦瓜\"\n  ],\n  \"notes\": \"測試\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('family_member_id', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-028 PATCH /family/members/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/family/members/{{family_member_id}}",
+            "description": "修改家庭成員。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allergens\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-029 DELETE /family/members/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/family/members/{{family_member_id}}",
+            "description": "刪除家庭成員。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-034 GET /family/settings",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/family/settings",
+            "description": "取得家庭人數設定。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-035 PUT /family/settings",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/family/settings",
+            "description": "更新家庭人數設定。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servings\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "效期通知中心",
+      "item": [
+        {
+          "name": "API-042 GET /notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notifications?days=3&unread_only=false",
+            "description": "站內提醒；以 Asia/Taipei 日期計算並避免同食材同效期重複通知。 排除已用完食材。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-043 PATCH /notifications/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/notifications/{{notification_id}}",
+            "description": "更新通知已讀狀態。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。 請在 GET 通知列表後手動填寫 notification_id。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"read\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-044 POST /notifications/read-all",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/notifications/read-all",
+            "description": "全部標記已讀。僅操作目前登入帳號所屬資料。\n僅使用隔離測試帳號逐項執行；寫入將改變資料。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AI 辨識與料理推薦／料理日記",
+      "item": [
+        {
+          "name": "API-021 POST /ingredients/recognize",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ingredients/recognize?mode=food",
+            "description": "只回傳候選，不自動入庫；低信心度提供最多三個候選，由使用者確認。\n僅用隔離測試帳號逐項執行；AI 須事先配置。 手動選擇無個資的測試影像，注意供應商可能計費。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-036 POST /recipes/recommendations",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/recipes/recommendations",
+            "description": "未指定食材或廚具時使用目前有效庫存及自有廚具；排除已過期及用完食材。未指定成員時使用全部家庭成員；exclude_dislikes 僅控制忌口，過敏原始終排除並提示人工確認。推薦結果須保存並回傳 ID，不扣庫存。 difficulty 預設 all；指定難度只回傳符合項目，無符合回空陣列。available 僅表示有有效食材，不保證用量足夠。 正式由 LLM 生成結構化食譜，後端驗證難度、過敏、有效食材及已擁有且啟用的廚具 ID；模型不可自行生成官方營養數值。模型不可用回503。\n僅用隔離測試帳號逐項執行；AI 須事先配置。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servings\": 2,\n  \"exclude_dislikes\": true,\n  \"allow_missing\": true,\n  \"prioritize_expiring\": true,\n  \"count\": 3,\n  \"difficulty\": \"all\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 200) { const rows = pm.response.json().data; pm.collectionVariables.set('recipe_id', rows.length ? String(rows[0].id) : ''); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-037 GET /recipes/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/recipes/{{recipe_id}}",
+            "description": "取得料理詳細步驟。僅操作目前登入帳號所屬資料。\n僅用隔離測試帳號逐項執行；AI 須事先配置。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-038 POST /recipes/{id}/complete",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/recipes/{{recipe_id}}/complete",
+            "description": "使用者逐筆確認本次使用的食材狀態；未使用食材不異動。拒絕重複 ID、他人食材、已用完或過期食材及過敏衝突；任一失敗整筆回滾。相同 request_id 與內容重送回原結果，不同內容回 409。\n僅用隔離測試帳號逐項執行；AI 須事先配置。 設定真實測試食材 ingredient_id（且在食譜中）、唯一標準 UUID completion_request_id。重送保持 UUID 與內容。完成操作會更新庫存與料理日記。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consumptions\": [{\"ingredient_id\": {{ingredient_id}}, \"stock_status\": \"remaining\"}],\n  \"request_id\": \"{{completion_request_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-039 GET /recipes/history",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/recipes/history",
+            "description": "取得料理紀錄。僅操作目前登入帳號所屬資料。\n僅用隔離測試帳號逐項執行；AI 須事先配置。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "採買清單、食譜缺料與公開比價",
+      "item": [
+        {
+          "name": "API-030 GET /shopping/items",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/shopping/items",
+            "description": "回傳本人全部（已買與待買）。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-031 POST /shopping/items",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/shopping/items",
+            "description": "新增獨立項目；回應 ID 保存 shopping_id。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"雞蛋\",\n  \"quantity\": 3,\n  \"unit\": \"顆\",\n  \"checked\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 201 && pm.response.json().success) pm.collectionVariables.set('shopping_id', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-032 PATCH /shopping/items/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/shopping/items/{{shopping_id}}",
+            "description": "只修改勾選；不影響庫存。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"checked\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-033 DELETE /shopping/items/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/shopping/items/{{shopping_id}}",
+            "description": "只刪除本次的測試採買項目；不可復原。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-040 POST /shopping/from-recipe",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/shopping/from-recipe",
+            "description": "先備好本人已保存的 recipe_id、實際缺料名稱和單位，修改三個 shopping_missing_* 變數；重送待買同名同單位取最大，不倍增。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipe_id\": {{recipe_id}},\n  \"items\": [{\"name\":\"{{shopping_missing_name}}\",\"quantity\":{{shopping_missing_quantity}},\"unit\":\"{{shopping_missing_unit}}\",\"checked\":false}]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-041 GET /shopping/prices",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/shopping/prices?keyword=%E9%9B%9E%E8%9B%8B&store=%E5%85%A8%E8%81%AF",
+            "description": "公開查詢；展示報價不是真實價格。可選 keyword、store。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "營養與七天晚餐規劃",
+      "item": [
+        {
+          "name": "API-053 GET /nutrition",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/nutrition?q=%E9%9B%9E%E8%9B%8B",
+            "description": "先由官方資料集手動匯入；未匯入回 503，無相符回空 items。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-059 POST /meal-plans",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/meal-plans",
+            "description": "先由 API-054 擁有炒鍋／電鍋並確認家庭限制；整包預算、七天晚餐。有可行方案才回 201，儲存 ID 及第一項採買。無可行案 422。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"budget\":{{plan_budget}},\"people\":{{plan_people}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "if (pm.response.code === 201 && pm.response.json().success) {",
+                  "  const d = pm.response.json().data;",
+                  "  pm.collectionVariables.set('meal_plan_id', d.id);",
+                  "  if (d.purchases.length) {",
+                  "    const x = d.purchases[0];",
+                  "    pm.collectionVariables.set('plan_purchase_name', x.name);",
+                  "    pm.collectionVariables.set('plan_purchase_quantity', x.quantity);",
+                  "    pm.collectionVariables.set('plan_purchase_unit', x.unit);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-060 GET /meal-plans/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/meal-plans/{{meal_plan_id}}",
+            "description": "本人依計畫 ID 取回快照。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-061 POST /meal-plans/{id}/shopping",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/meal-plans/{{meal_plan_id}}/shopping",
+            "description": "先人工核對第 059 回應、修改採買欄位。使用正確計畫內品名單位；重送不倍增，不動庫存。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{member_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"name\":\"{{plan_purchase_name}}\",\"quantity\":{{plan_purchase_quantity}},\"unit\":\"{{plan_purchase_unit}}\",\"checked\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "管理者展示報價（整批替換慎用）",
+      "item": [
+        {
+          "name": "API-062 GET /admin/price-offers",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/price-offers",
+            "description": "管理者讀取 demo 與 verified 完整清單（寫入讀取稽核）；只有 demo 可編輯。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-063 PUT /admin/price-offers",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/admin/price-offers",
+            "description": "危險整批替換：僅在隔離測試資料庫使用；GET 備份後填入 demo_offers_json 為全部欲保留的 demo 十欄列陣列；不可包含 verified。null 預設無效。[] 清除全部展示價。",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"offers\":{{demo_offers_json}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('success envelope', () => pm.expect(pm.response.json().success).to.eql(true));",
+                  "pm.test('demo only', () => pm.expect(pm.response.json().data.every(x => x.source_type === 'demo')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

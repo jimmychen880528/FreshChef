@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FreshChef AI｜生活管理</title>
+
+
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#3"><strong>FreshChef AI</strong><small>讓每一餐，回歸簡單生活。</small></a>
+  <div class="top-actions">
+    <button id="search" disabled>⌕ 搜尋</button><button id="alerts" disabled>🔔 通知</button>
+    <button id="family-link" disabled>家庭設定</button><button id="who">👤 訪客</button>
+  </div>
+</header>
+<div class="layout">
+  <aside id="sidebar" aria-label="主要導覽">
+    <nav id="nav" aria-label="主選單"></nav>
+    <div class="sidebar-bottom">
+      <div class="mascot"><span aria-hidden="true">🐈</span><small>好好吃飯，好好生活。</small></div>
+      <section class="theme-box" aria-label="色彩切換"><span class="theme-label">介面配色</span><div id="themeChoices" class="theme-choices"></div><small id="themeName" aria-live="polite"></small></section>
+      <span id="apiStatus" class="connection muted">V1.3.5 · Modern RC1</span>
+    </div>
+  </aside>
+  <main><div id="app" aria-live="polite"></div><footer>FreshChef AI · 讓每一份食材都有美好的去處。</footer></main>
+</div>
+<dialog id="search-dialog" aria-labelledby="search-title"><h3 id="search-title">搜尋我的食材</h3><form id="search-form"><label>食材關鍵字<input type="search" name="keyword" required maxlength="80" placeholder="例如：雞蛋、番茄"></label><div class="bar"><button class="primary" type="submit">搜尋</button><button type="button" id="search-close">關閉</button></div></form></dialog>
+<noscript>請啟用 JavaScript 使用 FreshChef。</noscript>
+<div id="toast" role="status"></div><script type="module" src="/src/member.ts"></script>
+</body></html>
