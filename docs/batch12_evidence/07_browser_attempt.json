@@ -1,0 +1,8 @@
+{
+  "profile": "fixture",
+  "started_at": "2026-12-12T07:57:17.947019+00:00",
+  "cases": [],
+  "note": "真實 Chromium；fixture 是合成 HTTP 服務，不代表 FastAPI/PostgreSQL。postgres 仍使用 AI/營養替身。",
+  "result": "FAIL",
+  "error_type": "TargetClosedError"
+}

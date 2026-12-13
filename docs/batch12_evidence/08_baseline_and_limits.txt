@@ -1,0 +1,8 @@
+Batch11 SHA256：16500282ae0cc741c88ceda69768c8da2e795ec16873cd5280fc5a92ad41dfcb
+原檔數：200，既有檔案僅變更：.github/workflows/ci.yml, README.md, scripts/check_repository.py（無刪除）
+原契約 60 API、29 表 schema、migration、seed、後端、前端、原 Compose、uv.lock 和 npm lock、十二份交接文件：逐檔 bytes 一致。
+CI 五個 job 靜態 YAML 解析通過；compose.e2e.yaml 獨立角色／DB／本機 15434／volume 靜態檢查通過。
+Chromium 啟動 wrapper /usr/bin/chromium 指向缺失的 /usr/lib/chromium/chromium，Playwright TargetClosedError；0/15 瀏覽器實際執行。
+PG 專用端口 15434 connect_ex=111；無 PostgreSQL server／Docker daemon，無法真實 PG 容器驗收。Docker CLI: False
+實際沿用 Batch10 的鎖定環境／node_modules；未重新下載依賴；Playwright v1.62.0 Python 套件已存在，無可用瀏覽器 binary。
+本次 182/10 skip/179 subtests 的實際 pytest 結果見 01；fixture HTTP PASS 是測試替身自我驗證，不是正式 DB/API E2E。

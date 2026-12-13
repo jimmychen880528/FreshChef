@@ -1,0 +1,2 @@
+JUnit total=172 failures=0 errors=0 skipped=10 pg_passed=0
+exit_code: 1

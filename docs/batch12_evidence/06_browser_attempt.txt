@@ -1,0 +1,3 @@
+FAIL TargetClosedError 環境初始化
+報告：test-results/browser-fixture.json；0/15 PASS（fixture）
+Browser exit code: 1

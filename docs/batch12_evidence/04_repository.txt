@@ -1,0 +1,5 @@
+PASS 單一 repo 必要路徑
+PASS uv.lock 基本結構與來源檢查
+PASS frontend/package-lock.json 基本結構與來源檢查
+未初始化此專案的 Git repository（ZIP 正常）
+Repository policy PASS（非 DB/API 實機或完整資安掃描）

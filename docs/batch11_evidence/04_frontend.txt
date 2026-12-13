@@ -1,0 +1,30 @@
+PASS 動態 HTML 特殊字元跳脫
+PASS 週一至週日日期
+PASS 庫存查詢條件
+PASS PATCH 僅送差異、不改有效日期
+PASS 家庭預設人數限制
+PASS 飲食限制分行、去重與空陣列
+PASS 家庭 PATCH 欄位差異
+PASS 通知查詢篩選
+PASS 辨識圖片告知與單一 multipart 檔案
+PASS 推薦選擇、人數、難度及布林值
+PASS 排除未知效期、過期及用完食材
+PASS 未使用食材不異動與 UUID 保留
+PASS 採買輸入、精度與上限
+PASS 採買 PATCH 只送差異
+PASS 食譜缺料確認，不允許非缺料
+PASS 公開比價查詢與 URL 編碼
+PASS 整包進位及大數精確金額
+PASS 來源分組、單位與缺貨限制及安全連結
+PASS 營養查詢、缺值不等於零
+PASS 七晚餐預算及人數（含上限）
+PASS 顯示週和計畫 ID
+PASS 週採買確認、預算差額及展示來源
+PASS 展示草稿、完整十欄及禁止轉換正式報價
+PASS 管理者報價精度、枚舉與唯一鍵
+PASS 清單 0～500 筆邊界
+PASS 報價草稿伺服器變更預檢
+PASS PUT/DELETE 與會員/管理者憑證隔離
+PASS 401 僅清除對應身分
+(node:13) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

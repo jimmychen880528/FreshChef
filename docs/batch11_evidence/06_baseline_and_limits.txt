@@ -1,0 +1,11 @@
+Batch 10 SHA256: c038eeb8734a9587f680b2f109f46e1fa8ab9686fdbaea90145e36bd6571a9e0
+Batch 10 原始檔數: 184
+與 Batch 10 不同的既有檔案（僅下列，沒有刪除）：
+.env.example
+.gitattributes
+.github/workflows/ci.yml
+README.md
+scripts/check_repository.py
+原 60 API YAML、backend/、frontend/ 原始碼及 package lock、database/、alembic/、uv.lock、compose.yaml、compose.test.yaml、十二份交接文件均比對相同。
+四個 CI job YAML 靜態解析 PASS；Docker/Podman/PostgreSQL/Nginx 執行檔不在環境，未實際執行 Docker build/compose/PG。
+uv sync --locked --offline 與 npm ci --offline 嘗試：快取不足；本次使用上一批已鎖定安裝的依賴執行測試/編譯。

@@ -1,0 +1,5 @@
+Using CPython 3.12.16 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+error: Failed to fetch: https://pypi.org/simple/alembic/
+  cause: error sending request for url (https://pypi.org/simple/alembic/)
+  cause: operation timed out
+exit_code: 2

@@ -1,0 +1,4 @@
+PASS workflow parsed and structural assertions: triggers, read-only permission, isolation, locked install, PG gate.
+PASS 10 synthetic pass cases accepted by gate (not real PG): JUnit total=10 failures=0 errors=0 skipped=0 pg_passed=10
+Expected failure with actual skipped results verified in 13_skip_gate.txt.
+LIMITATION GitHub workflow runner not executed; static checks do not verify service startup.

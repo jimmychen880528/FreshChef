@@ -1,0 +1,6 @@
+PASS 原始 YAML/schema/seed SHA256
+PASS 29 表名稱、欄位、外鍵、複合唯一鍵與索引/觸發器數量（靜態）
+PASS 60/60 FastAPI 路由與原 operationId 對應（靜態）
+PASS 前端 TypeScript 原始碼與 HTML 模組入口（靜態；非編譯）
+PASS 60 項 Postman 請求編號、方法及路徑對應（靜態）
+5/5 PASS；PostgreSQL、ORM、Vite 實際執行另行驗證。

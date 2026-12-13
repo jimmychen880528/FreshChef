@@ -1,0 +1,9 @@
+Batch 10 package audit | 2026-12-12
+Source Team Handover SHA256: 7948d8433b21ad3359aa0e85efaf5f945f763953ce0663e42cac1f3e09cdfcb5
+PASS 155 baseline files retained; 149 byte-identical; six controlled changes (README, Git rules, CI, pytest config, Windows acceptance script).
+PASS application backend/frontend/database/alembic/original contract/Postman, original 12 team docs, 9 historic files and prior acceptance evidence unchanged.
+PASS manifest dependency ranges unchanged; actual lockfiles generated and used.
+PASS dependency versions resolved and locked build actually completed; tests 162 passed, 10 skipped; 179 subtests passed.
+PASS temporary Git init/add/commit/clone and protected hashes, policy rejects forced synthetic .env.
+LIMITATION no PG engine, GitHub Actions, Browser E2E or actual external service acceptance. No external Git push.
+PASS allow-list and common secret signatures (not exhaustive security scan); no generated dependencies, .env or DB data.

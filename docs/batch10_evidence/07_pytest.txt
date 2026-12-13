@@ -1,0 +1,265 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_ai_loopback.py __________________
+ImportError while importing test module '[project]/tests/test_ai_loopback.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ai_loopback.py:5: in <module>
+    from backend import ai_provider
+E   ModuleNotFoundError: No module named 'backend'
+______________________ ERROR collecting tests/test_api.py ______________________
+ImportError while importing test module '[project]/tests/test_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_api.py:4: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+_______________ ERROR collecting tests/test_household_schemas.py _______________
+ImportError while importing test module '[project]/tests/test_household_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_household_schemas.py:5: in <module>
+    from backend.household_schemas import FamilySettingsInput,MemberCreate,MemberPatch,NotificationUpdate
+E   ModuleNotFoundError: No module named 'backend'
+__________________ ERROR collecting tests/test_http_safety.py __________________
+ImportError while importing test module '[project]/tests/test_http_safety.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_http_safety.py:2: in <module>
+    from backend.http_safety import ResponseSafetyMiddleware, security_headers
+E   ModuleNotFoundError: No module named 'backend'
+_______________ ERROR collecting tests/test_inventory_schemas.py _______________
+ImportError while importing test module '[project]/tests/test_inventory_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_inventory_schemas.py:5: in <module>
+    from backend.inventory_schemas import IngredientCreate,IngredientPatch,Estimate,Consume,MasterCreate,MasterPatch,Ownership
+E   ModuleNotFoundError: No module named 'backend'
+_______________ ERROR collecting tests/test_meal_plan_schemas.py _______________
+ImportError while importing test module '[project]/tests/test_meal_plan_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_meal_plan_schemas.py:7: in <module>
+    from backend.meal_plan_schemas import MealPlanInput
+E   ModuleNotFoundError: No module named 'backend'
+_______________ ERROR collecting tests/test_nutrition_schemas.py _______________
+ImportError while importing test module '[project]/tests/test_nutrition_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_nutrition_schemas.py:4: in <module>
+    from backend.nutrition_rules import parse,read_data,query_text,result_rows,NUTRIENTS
+E   ModuleNotFoundError: No module named 'backend'
+____________ ERROR collecting tests/test_nutrition_source_report.py ____________
+ImportError while importing test module '[project]/tests/test_nutrition_source_report.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_nutrition_source_report.py:2: in <module>
+    from backend.nutrition_rules import parse
+E   ModuleNotFoundError: No module named 'backend'
+_________________ ERROR collecting tests/test_pg_household.py __________________
+ImportError while importing test module '[project]/tests/test_pg_household.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_household.py:7: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+_________________ ERROR collecting tests/test_pg_inventory.py __________________
+ImportError while importing test module '[project]/tests/test_pg_inventory.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_inventory.py:8: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+_________________ ERROR collecting tests/test_pg_meal_plans.py _________________
+ImportError while importing test module '[project]/tests/test_pg_meal_plans.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_meal_plans.py:6: in <module>
+    from backend.db import database_url,transaction
+E   ModuleNotFoundError: No module named 'backend'
+_________________ ERROR collecting tests/test_pg_nutrition.py __________________
+ImportError while importing test module '[project]/tests/test_pg_nutrition.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_nutrition.py:6: in <module>
+    from backend.db import database_url,transaction
+E   ModuleNotFoundError: No module named 'backend'
+___________________ ERROR collecting tests/test_pg_prices.py ___________________
+ImportError while importing test module '[project]/tests/test_pg_prices.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_prices.py:10: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+__________________ ERROR collecting tests/test_pg_recipes.py ___________________
+ImportError while importing test module '[project]/tests/test_pg_recipes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_recipes.py:8: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+______________ ERROR collecting tests/test_pg_service_sources.py _______________
+ImportError while importing test module '[project]/tests/test_pg_service_sources.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_service_sources.py:8: in <module>
+    from backend.db import database_url,engine,transaction
+E   ModuleNotFoundError: No module named 'backend'
+__________________ ERROR collecting tests/test_pg_shopping.py __________________
+ImportError while importing test module '[project]/tests/test_pg_shopping.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_shopping.py:7: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+__________________ ERROR collecting tests/test_pg_workflow.py __________________
+ImportError while importing test module '[project]/tests/test_pg_workflow.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pg_workflow.py:7: in <module>
+    from backend.main import create_app
+E   ModuleNotFoundError: No module named 'backend'
+______________ ERROR collecting tests/test_price_admin_schemas.py ______________
+ImportError while importing test module '[project]/tests/test_price_admin_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_price_admin_schemas.py:5: in <module>
+    from backend.price_schemas import DemoOffer,PriceOffersInput
+E   ModuleNotFoundError: No module named 'backend'
+________________ ERROR collecting tests/test_recipe_schemas.py _________________
+ImportError while importing test module '[project]/tests/test_recipe_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_recipe_schemas.py:6: in <module>
+    from backend.recipe_schemas import RecipeRequest,CompleteRecipe
+E   ModuleNotFoundError: No module named 'backend'
+____________________ ERROR collecting tests/test_schemas.py ____________________
+ImportError while importing test module '[project]/tests/test_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_schemas.py:3: in <module>
+    from backend.schemas import Register, UserUpdate, Login, AdminLogin
+E   ModuleNotFoundError: No module named 'backend'
+_____________ ERROR collecting tests/test_service_integrations.py ______________
+ImportError while importing test module '[project]/tests/test_service_integrations.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_service_integrations.py:5: in <module>
+    from backend import ai_provider as ai,mail_provider as mail
+E   ModuleNotFoundError: No module named 'backend'
+_______________ ERROR collecting tests/test_shopping_schemas.py ________________
+ImportError while importing test module '[project]/tests/test_shopping_schemas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_shopping_schemas.py:5: in <module>
+    from backend.shopping_schemas import ShoppingInput,ShoppingPatch,ShoppingFromRecipe
+E   ModuleNotFoundError: No module named 'backend'
+_____________ ERROR collecting tests/test_verified_price_rules.py ______________
+ImportError while importing test module '[project]/tests/test_verified_price_rules.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_verified_price_rules.py:5: in <module>
+    from backend.verified_price_rules import COLUMNS,parse_verified_csv,decision,source_url
+E   ModuleNotFoundError: No module named 'backend'
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  [project]/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_ai_loopback.py
+ERROR tests/test_api.py
+ERROR tests/test_household_schemas.py
+ERROR tests/test_http_safety.py
+ERROR tests/test_inventory_schemas.py
+ERROR tests/test_meal_plan_schemas.py
+ERROR tests/test_nutrition_schemas.py
+ERROR tests/test_nutrition_source_report.py
+ERROR tests/test_pg_household.py
+ERROR tests/test_pg_inventory.py
+ERROR tests/test_pg_meal_plans.py
+ERROR tests/test_pg_nutrition.py
+ERROR tests/test_pg_prices.py
+ERROR tests/test_pg_recipes.py
+ERROR tests/test_pg_service_sources.py
+ERROR tests/test_pg_shopping.py
+ERROR tests/test_pg_workflow.py
+ERROR tests/test_price_admin_schemas.py
+ERROR tests/test_recipe_schemas.py
+ERROR tests/test_schemas.py
+ERROR tests/test_service_integrations.py
+ERROR tests/test_shopping_schemas.py
+ERROR tests/test_verified_price_rules.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 23 errors during collection !!!!!!!!!!!!!!!!!!!
+1 warning, 23 errors in 2.05s
+exit_code: 2

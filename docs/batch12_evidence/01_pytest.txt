@@ -1,0 +1,22 @@
+........................................................................ [ 37%]
+........................... [ 51%]
+.................ssssssssss............................................................... [ 98%]
+...                                                              [100%]
+=============================== warnings summary ===============================
+../../batch10/FreshChef_AI_V1.3.5_Modern/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/cd5fe5e6fa4d/batch10/FreshChef_AI_V1.3.5_Modern/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_pg_household.py:13: 須明確啟用 PostgreSQL 獨立驗收
+SKIPPED [1] tests/test_pg_inventory.py:15: 須明確啟用 PostgreSQL 獨立驗收
+SKIPPED [1] tests/test_pg_meal_plans.py:11: 須明確啟用獨立 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_nutrition.py:13: 須明確啟用獨立 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_prices.py:18: 須明確啟用獨立 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_recipes.py:14: 須明確啟用獨立 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_service_sources.py:20: 僅隔離 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_service_sources.py:48: 僅隔離 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_shopping.py:13: 須明確啟用獨立 PostgreSQL 驗收
+SKIPPED [1] tests/test_pg_workflow.py:13: 須明確啟用 PostgreSQL 獨立驗收
+182 passed, 10 skipped, 1 warning, 179 subtests passed in 5.25s

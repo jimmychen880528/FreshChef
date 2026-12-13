@@ -1,0 +1,196 @@
+"""API-010～020：會員隔離、日期狀態、庫存與類別關聯（SQLAlchemy ORM）。"""
+from typing import Annotated, Literal
+from fastapi import APIRouter, Depends, Query, Path
+from sqlalchemy import select, delete, text, func
+from .auth import ok, message, utc
+from .security import Claims, authorized, require, invalid, fail, now
+from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
+from .inventory_rules import expiry_status,today_tw
+from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
+
+router=APIRouter(prefix="/api/v1")
+Member=Annotated[Claims,Depends(require("user"))]
+Ident=Annotated[int,Path(ge=1,lt=2**63)]
+QueryID=Annotated[int|None,Query(ge=1,lt=2**63)]
+STATUSES=("expired","expiring","fresh","unknown","depleted")
+COLUMNS=("id","name","catalog_id","purchase_date","expiry_date","opened_date","expiry_source","storage","notes","stock_status","updated_at")
+
+def days_value(days:int=Query(3)):
+    if days not in (1,3,5): invalid("days 僅接受 1、3、5")
+    return days
+
+def bool_query(value):
+    if value not in ("true","false"): invalid("布林查詢參數僅接受 true、false")
+    return value=="true"
+
+def owned(session,uid,ident,lock=False):
+    stmt=select(Ingredient).where(Ingredient.id==ident,Ingredient.user_id==uid,Ingredient.deleted_at.is_(None))
+    row=session.scalar(stmt.with_for_update() if lock else stmt)
+    if row is None: fail(404,"NOT_FOUND","資源不存在或不可存取")
+    return row
+
+def cat_map(session,uid,ids):
+    result={i:[] for i in ids}
+    for start in range(0,len(ids),500):
+        query=select(IngredientCategory.ingredient_id,FoodCategory.id,FoodCategory.name).join(FoodCategory,FoodCategory.id==IngredientCategory.category_id).join(Ingredient,Ingredient.id==IngredientCategory.ingredient_id).where(Ingredient.user_id==uid,Ingredient.deleted_at.is_(None),Ingredient.id.in_(ids[start:start+500])).order_by(FoodCategory.id)
+        for ident,cid,name in session.execute(query):
+            result[ident].append((cid,name))
+    return result
+
+def serialize(row,cats,today,days=3):
+    result={k:getattr(row,k) for k in COLUMNS}
+    result["category_ids"]=[i for i,_ in cats]
+    result["status"]=expiry_status(row.stock_status,row.expiry_date,today,days)
+    result["updated_at"]=utc(row.updated_at)
+    for k in ("purchase_date","expiry_date","opened_date"):
+        result[k]=result[k].isoformat() if result[k] else None
+    result["notes"]=row.notes or ""
+    return result
+
+def single(session,uid,row):
+    return serialize(row,cat_map(session,uid,[row.id])[row.id],today_tw())
+
+def checked_refs(session,data,existing=()):
+    if data.get("catalog_id") is not None:
+        if session.scalar(select(FoodCatalog.id).where(FoodCatalog.id==data["catalog_id"]).with_for_update(read=True)) is None:
+            invalid("catalog_id 不存在")
+    for cid in data.get("category_ids",[]):
+        row=session.scalar(select(FoodCategory).where(FoodCategory.id==cid).with_for_update(read=True))
+        if row is None or (not row.active and cid not in existing):
+            invalid("分類不存在或已停用")
+
+def replace_cats(session,row,ids):
+    # row 已在同一交易內依會員 ID 鎖定，關聯僅對該食材修改。
+    session.execute(delete(IngredientCategory).where(IngredientCategory.ingredient_id==row.id))
+    session.add_all([IngredientCategory(ingredient_id=row.id,category_id=i) for i in ids])
+
+def list_rows(session,uid,category=None,keyword=None,storage=None,include=False):
+    q=select(Ingredient).where(Ingredient.user_id==uid,Ingredient.deleted_at.is_(None))
+    if not include: q=q.where(Ingredient.stock_status=="remaining")
+    if category is not None:
+        q=q.where(select(IngredientCategory.ingredient_id).where(IngredientCategory.ingredient_id==Ingredient.id,IngredientCategory.category_id==category).exists())
+    if keyword:
+        if "\x00" in keyword: invalid("keyword 不合法")
+        q=q.where(func.strpos(func.lower(Ingredient.name),keyword.lower())>0)
+    if storage=="unknown": q=q.where(Ingredient.storage.is_(None))
+    elif storage is not None: q=q.where(Ingredient.storage==storage)
+    return list(session.scalars(q.order_by(Ingredient.id)))
+
+def sort_rows(rows,cats,sort_by,order):
+    def value(row):
+        if sort_by=="category": return min((n for _,n in cats[row["id"]]),default=None)
+        if sort_by=="status": return STATUSES.index(row["status"])
+        return row[sort_by]
+    return sorted([r for r in rows if value(r) is not None],key=value,reverse=order=="desc")+[r for r in rows if value(r) is None]
+
+@router.get("/dashboard",operation_id="get_dashboard")
+def dashboard(claims:Member,days:int=Depends(days_value)):
+    with authorized(claims) as (s,u,_):
+        today=today_tw()
+        rows=list_rows(s,u.id)
+        states=[expiry_status(r.stock_status,r.expiry_date,today,days) for r in rows]
+        expiring=sorted([r for r,st in zip(rows,states) if st=="expiring"],key=lambda r:(r.expiry_date,r.id))
+        cats=cat_map(s,u.id,[r.id for r in expiring])
+        pending=s.scalar(text("SELECT count(*) FROM shopping_items WHERE user_id=:uid AND checked=FALSE"),{"uid":u.id})
+        return ok({"ingredient_count":len(rows),"expired_count":states.count("expired"),"unknown_expiry_count":states.count("unknown"),"expiring_count":len(expiring),"shopping_pending_count":pending,"expiring_items":[serialize(r,cats[r.id],today,days) for r in expiring]})
+
+@router.get("/ingredients",operation_id="get_ingredients")
+def ingredients(claims:Member,days:int=Depends(days_value),status:Status|None=None,category_id:QueryID=None,keyword:str|None=None,storage:Literal["refrigerated","frozen","room_temperature","unknown"]|None=None,sort_by:Literal["status","category","purchase_date","expiry_date","opened_date","name"]="status",order:Literal["asc","desc"]="asc",include_depleted:Literal["true","false"]="false"):
+    with authorized(claims) as (s,u,_):
+        rows=list_rows(s,u.id,category_id,keyword,storage,bool_query(include_depleted))
+        cats=cat_map(s,u.id,[r.id for r in rows])
+        today=today_tw()
+        result=[serialize(r,cats[r.id],today,days) for r in rows]
+        if status: result=[r for r in result if r["status"]==status]
+        return ok(sort_rows(result,cats,sort_by,order))
+
+@router.post("/ingredients",status_code=201,operation_id="post_ingredients")
+def create(data:IngredientCreate,claims:Member):
+    values=data.model_dump(exclude_unset=True)
+    with authorized(claims) as (s,u,_):
+        checked_refs(s,values)
+        cats=values.pop("category_ids",[])
+        row=Ingredient(user_id=u.id,**values)
+        s.add(row);s.flush()
+        replace_cats(s,row,cats)
+        s.flush();s.refresh(row)
+        return ok(single(s,u.id,row))
+
+# 固定字串路由必須在 /ingredients/{id} 之前註冊。
+@router.get("/ingredients/expiring",operation_id="get_ingredients_expiring")
+def expiring(claims:Member,days:int=Depends(days_value)):
+    with authorized(claims) as (s,u,_):
+        today=today_tw()
+        rows=sorted([r for r in list_rows(s,u.id) if expiry_status(r.stock_status,r.expiry_date,today,days)=="expiring"],key=lambda r:(r.expiry_date,r.id))
+        cats=cat_map(s,u.id,[r.id for r in rows])
+        return ok([serialize(r,cats[r.id],today,days) for r in rows])
+
+@router.get("/ingredients/categories",operation_id="get_ingredients_categories")
+def categories(claims:Member):
+    with authorized(claims) as (s,_,__):
+        return ok([{"id":r.id,"name":r.name,"active":r.active} for r in s.scalars(select(FoodCategory).where(FoodCategory.active.is_(True)).order_by(FoodCategory.id))])
+
+@router.get("/ingredients/catalog",operation_id="get_ingredients_catalog")
+def catalog(claims:Member,keyword:str="",category_id:QueryID=None):
+    with authorized(claims) as (s,_,__):
+        q=select(FoodCatalog)
+        if keyword:
+            if "\x00" in keyword: invalid("keyword 不合法")
+            q=q.where(func.strpos(func.lower(FoodCatalog.name),keyword.strip().lower())>0)
+        if category_id is not None:
+            q=q.where(select(FoodCatalogCategory.catalog_id).join(FoodCategory,FoodCategory.id==FoodCatalogCategory.category_id).where(FoodCatalogCategory.catalog_id==FoodCatalog.id,FoodCategory.id==category_id,FoodCategory.active.is_(True)).exists())
+        items=[]
+        for row in s.scalars(q.order_by(FoodCatalog.id)):
+            ids=list(s.scalars(select(FoodCategory.id).join(FoodCatalogCategory,FoodCategory.id==FoodCatalogCategory.category_id).where(FoodCatalogCategory.catalog_id==row.id,FoodCategory.active.is_(True)).order_by(FoodCategory.id)))
+            item={"id":row.id,"name":row.name,"category_ids":ids}
+            if row.default_unit is not None: item["default_unit"]=row.default_unit
+            items.append(item)
+        return ok(items)
+
+@router.post("/ingredients/estimate-expiry",operation_id="post_ingredients_estimate_expiry")
+def estimate(data:Estimate,claims:Member):
+    with authorized(claims):
+        # 沒有核准保存期限規則，不造出可能誤導使用者的日期。
+        return ok({"estimated_date":None,"basis":"尚無可核驗的保存期限規則，請依產品標示或人工確認","warning":"僅供參考，不代表食用安全"})
+
+@router.get("/ingredients/{id}",operation_id="get_ingredients_id")
+def detail(id:Ident,claims:Member):
+    with authorized(claims) as (s,u,_): return ok(single(s,u.id,owned(s,u.id,id)))
+
+def transition(s,row,new,code):
+    old=row.stock_status
+    if old=="depleted" and new=="remaining":
+        fail(code,"CONFLICT" if code==409 else "VALIDATION_ERROR","已用完不可恢復有剩餘，請新增食材")
+    if old!=new:
+        s.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,before_status,after_status) VALUES (:uid,:id,:old,:new)"),{"uid":row.user_id,"id":row.id,"old":old,"new":new})
+        row.stock_status=new
+
+@router.patch("/ingredients/{id}",operation_id="patch_ingredients_id")
+def patch(id:Ident,data:IngredientPatch,claims:Member):
+    values=data.model_dump(exclude_unset=True)
+    with authorized(claims) as (s,u,_):
+        row=owned(s,u.id,id,True)
+        existing=[i for i,_ in cat_map(s,u.id,[id])[id]]
+        checked_refs(s,values,existing)
+        cats=values.pop("category_ids",None)
+        if "stock_status" in values: transition(s,row,values.pop("stock_status"),400)
+        for k,v in values.items():
+            if getattr(row,k)!=v: setattr(row,k,v)
+        if cats is not None and cats!=existing:
+            replace_cats(s,row,cats)
+            row.updated_at=now()
+        s.flush();s.refresh(row)
+        return ok(single(s,u.id,row))
+
+@router.delete("/ingredients/{id}",operation_id="delete_ingredients_id")
+def remove(id:Ident,claims:Member):
+    with authorized(claims) as (s,u,_): owned(s,u.id,id,True).deleted_at=now()
+    return message()
+
+@router.post("/ingredients/{id}/consume",operation_id="post_ingredients_id_consume")
+def consume(id:Ident,data:Consume,claims:Member):
+    with authorized(claims) as (s,u,_):
+        row=owned(s,u.id,id,True)
+        transition(s,row,data.stock_status,409)
+        s.flush();s.refresh(row)
+        return ok(single(s,u.id,row))

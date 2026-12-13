@@ -1,0 +1,3 @@
+Using CPython 3.12.16 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+Resolved 37 packages in 10.21s
+exit_code: 0
