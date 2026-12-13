@@ -1,0 +1,35 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+instance/
+backups/
+test-results/
+*.dump
+*.zip
+# Batch 08 local reports and credentials
+coverage.xml
+.coverage
+htmlcov/
+*.pem
+*.key
+# Batch 10: developer-only settings and external data staging.
+.vscode/
+.idea/
+.envrc
+.local-data/
+*.pgdump
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
+Thumbs.db
+
+# Batch 13：中斷後可能留下的私有暫存目錄
+.freshchef-backup-*/
+.freshchef-restore-*/

@@ -1,0 +1,304 @@
+name: FreshChef locked acceptance
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Fork PR 不取得部署憑證；未使用 pull_request_target。
+permissions:
+  contents: read
+concurrency:
+  group: freshchef-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check required and tracked files
+        run: python scripts/check_repository.py --require-locks --require-git
+      - name: Repository policy tests
+        run: python -m unittest discover -s tests -p test_repository_policy.py -v
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: freshchef_test
+          POSTGRES_PASSWORD: local_ci_test_password_only
+          POSTGRES_DB: freshchef_test
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U freshchef_test -d freshchef_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5434"
+      POSTGRES_DB: freshchef_test
+      POSTGRES_USER: freshchef_test
+      POSTGRES_PASSWORD: local_ci_test_password_only
+      AI_ENABLED: "0"
+      SMTP_HOST: ""
+      SMTP_FROM: ""
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      FRESHCHEF_PG_TEST: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned uv
+        run: python -m pip install "uv==0.13.13"
+      - name: Install locked environment
+        run: |
+          uv lock --check
+          uv sync --locked --python 3.12
+      - run: uv run --locked python scripts/check_structure.py
+      - name: Local Uvicorn runtime logging with synthetic requests (no DB)
+        run: uv run --locked python scripts/check_observability_runtime.py
+      - name: Migrate and check isolated database
+        run: |
+          uv run --locked alembic upgrade head
+          uv run --locked python scripts/seed.py
+          uv run --locked python scripts/seed.py
+          uv run --locked python scripts/check_db.py
+      - name: All pytest tests (including PG)
+        run: uv run --locked pytest -q -rs --junitxml=test-results/pytest.xml
+      - name: Reject unexpected skips
+        run: python scripts/check_junit.py test-results/pytest.xml --require-pg 10
+      - name: Check lockfile unchanged
+        run: git diff --exit-code -- uv.lock
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python scripts/check_frontend.py
+      - name: Clean locked installation
+        run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - name: TypeScript and production build
+        run: npm run build
+        working-directory: frontend
+      - name: Check lockfile unchanged
+        run: git diff --exit-code -- frontend/package-lock.json
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # 僅 hosted runner 的隔離合成資料庫，無正式環境/外部服務憑證。
+    env:
+      COMPOSE_PROJECT_NAME: freshchef-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      POSTGRES_USER: freshchef_test
+      POSTGRES_PASSWORD: local_ci_test_password_only
+      POSTGRES_DB: freshchef_test
+      POSTGRES_PORT: "15433"
+      JWT_SECRET_KEY: isolated_ci_synthetic_key_not_for_real_use_123
+      AVATAR_PUBLIC_BASE_URL: http://127.0.0.1:18000
+      DOCKER_API_PORT: "18000"
+      DOCKER_WEB_PORT: "15173"
+      AI_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and start full stack
+        run: |
+          mkdir -p instance/avatars
+          sudo chown 10001:10001 instance/avatars
+          docker compose -f compose.yaml -f compose.full.yaml config --quiet
+          docker compose -f compose.yaml -f compose.full.yaml up -d --build
+      - name: Real isolated HTTP smoke
+        run: python scripts/check_docker.py --base http://127.0.0.1:15173 --wait 120 --ci-smoke
+      - name: Restart services and check persisted database schema
+        run: |
+          docker compose -f compose.yaml -f compose.full.yaml restart postgres api web
+          python scripts/check_docker.py --base http://127.0.0.1:15173 --wait 120
+          docker compose -f compose.yaml -f compose.full.yaml exec -T api python scripts/check_db.py
+      - name: Container status
+        if: always()
+        run: docker compose -f compose.yaml -f compose.full.yaml ps -a
+      - name: Clean up only isolated CI project
+        if: always()
+        run: |
+          case "$COMPOSE_PROJECT_NAME" in
+            freshchef-ci-*) docker compose -f compose.yaml -f compose.full.yaml down -v --remove-orphans ;;
+            *) exit 1 ;;
+          esac
+
+  browser-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Dedicated localhost PG; the runner hard-codes this role/DB/port and rejects others.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: freshchef_e2e
+          POSTGRES_PASSWORD: isolated_browser_ci_only
+          POSTGRES_DB: freshchef_e2e
+        ports:
+          - 15434:5432
+        options: >-
+          --health-cmd "pg_isready -U freshchef_e2e -d freshchef_e2e"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      FRESHCHEF_E2E_DB_PASSWORD: isolated_browser_ci_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked app and pinned browser test dependencies
+        run: |
+          python -m pip install "uv==0.13.13"
+          uv sync --locked --python 3.12
+          uv pip install --python .venv/bin/python --no-deps -r requirements-e2e.txt
+          uv pip check --python .venv/bin/python
+          uv run --no-sync python -m playwright install --with-deps chromium
+      - name: Build real frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Browser contract fixture profile
+        run: uv run --no-sync python scripts/run_browser_e2e.py --profile fixture
+      - name: Browser real FastAPI and isolated PostgreSQL profile
+        run: uv run --no-sync python scripts/run_browser_e2e.py --profile postgres
+      - name: Check lockfiles unchanged
+        run: git diff --exit-code -- uv.lock frontend/package-lock.json
+      - name: Upload sanitized report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-e2e-report
+          path: test-results/browser-*.json
+          if-no-files-found: warn
+
+  backup-restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # 不接觸開發/正式資料：每次獨立 project、runner 內合成資料、無部署金鑰。
+    env:
+      SOURCE_PROJECT: freshchef-backup-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      RESTORE_PROJECT: freshchef-modern-restore-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "15435"
+      POSTGRES_DB: freshchef
+      POSTGRES_USER: freshchef_app
+      POSTGRES_PASSWORD: isolated_backup_ci_only
+      FRESHCHEF_RESTORE_PASSWORD: isolated_restore_ci_only
+      JWT_SECRET_KEY: isolated_backup_ci_synthetic_key_123456789
+      AVATAR_DIRECTORY: ${{ github.workspace }}/instance/backup-ci-avatars
+      AVATAR_PUBLIC_BASE_URL: http://127.0.0.1:8000
+      AI_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "uv==0.13.13"
+      - run: uv sync --locked --python 3.12
+      - name: Prepare synthetic PostgreSQL plus member/avatar/session
+        run: |
+          docker compose -p "$SOURCE_PROJECT" -f compose.yaml up -d --wait postgres
+          uv run --locked alembic upgrade head
+          uv run --locked python scripts/seed.py
+          uv run --locked python scripts/backup_ci_fixture.py
+      - name: Cold backup and checksum
+        run: |
+          mkdir -p backups
+          uv run --locked python scripts/backup_restore.py backup --source-project "$SOURCE_PROJECT" --avatars "$AVATAR_DIRECTORY" --output backups/ci --confirm-quiesced
+          uv run --locked python scripts/backup_restore.py verify --backup backups/ci
+      - name: Restore to different FreshChef database, revoke all sessions, verify avatar
+        run: |
+          docker compose -p "$RESTORE_PROJECT" -f compose.restore.yaml up -d --wait
+          uv run --locked python scripts/backup_restore.py restore --restore-project "$RESTORE_PROJECT" --backup backups/ci --avatars-output backups/ci-restored-avatars --confirm-trusted-backup
+          diff -qr "$AVATAR_DIRECTORY" backups/ci-restored-avatars
+          if uv run --locked python scripts/backup_restore.py restore --restore-project "$RESTORE_PROJECT" --backup backups/ci --avatars-output backups/ci-should-not-exist --confirm-trusted-backup; then
+            echo "FAIL: second restore was not refused"; exit 1
+          fi
+          test ! -e backups/ci-should-not-exist
+      - name: Remove only disposable CI projects (no uploaded data)
+        if: always()
+        run: |
+          case "$SOURCE_PROJECT" in
+            freshchef-backup-ci-*) docker compose -p "$SOURCE_PROJECT" -f compose.yaml down -v --remove-orphans ;;
+            *) exit 1 ;;
+          esac
+          case "$RESTORE_PROJECT" in
+            freshchef-modern-restore-ci-*) docker compose -p "$RESTORE_PROJECT" -f compose.restore.yaml down -v --remove-orphans ;;
+            *) exit 1 ;;
+          esac
+
+  demo-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # 展示 stack 使用獨立 role、DB、volume；沒有主機 DB port 或正式秘密。
+    env:
+      DEMO_PROJECT: freshchef-demo-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      FRESHCHEF_DEMO_DB_PASSWORD: isolated_demo_ci_synthetic_only
+      FRESHCHEF_DEMO_JWT_SECRET: isolated_demo_ci_synthetic_key_not_real_12345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start separate demo stack
+        run: |
+          docker compose -p "$DEMO_PROJECT" -f compose.demo.yaml config --quiet
+          docker compose -p "$DEMO_PROJECT" -f compose.demo.yaml up -d --build
+      - name: Demo HTTP and DB identity
+        run: |
+          python scripts/check_docker.py --base http://127.0.0.1:15174 --wait 120
+          docker compose -p "$DEMO_PROJECT" -f compose.demo.yaml exec -T api python scripts/check_db.py
+          test "$(docker compose -p "$DEMO_PROJECT" -f compose.demo.yaml exec -T postgres psql -X -qAt -U freshchef_demo -d freshchef_demo -c 'SELECT current_database()')" = freshchef_demo
+      - name: Status
+        if: always()
+        run: docker compose -p "$DEMO_PROJECT" -f compose.demo.yaml ps -a
+      - name: Clean up only ephemeral CI demo
+        if: always()
+        run: |
+          case "$DEMO_PROJECT" in
+            freshchef-demo-ci-*) docker compose -p "$DEMO_PROJECT" -f compose.demo.yaml down -v --remove-orphans ;;
+            *) exit 1 ;;
+          esac
