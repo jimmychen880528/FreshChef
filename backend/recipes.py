@@ -96,7 +96,7 @@ def recommend_from_catalog(claims,data):
     with authorized(claims) as (s,u,_):
         today=today_tw()
         foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
-        rows=[{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"ingredients":r.ingredients,
+        rows=[{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"servings":r.servings,"ingredients":r.ingredients,
                "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
               for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
         final=finish(catalog_recipes(rows,data,foods,tools,restrictions),data,foods,owned_tool_ids,today)
