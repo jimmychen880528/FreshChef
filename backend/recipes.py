@@ -12,6 +12,7 @@ from .recipe_schemas import RecipeRequest,CompleteRecipe
 from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
     catalog_recipes,CATALOG_MODEL,CATALOG_VERSION)
 from . import ai_provider
+from .synonyms import canonical
 
 router=APIRouter(prefix="/api/v1")
 
@@ -166,14 +167,14 @@ def complete(id:Ident,body:CompleteRecipe,claims:Member):
             return ok(old.result_json)
         recipe=details(s,owned_recipe(s,u.id,id,True))
         restrictions=restrictions_for(s,u.id)
-        names={norm(r["name"]) for r in recipe["ingredients"]}
+        names={canonical(r["name"]) for r in recipe["ingredients"]}
         if conflict([r["name"] for r in recipe["ingredients"]]+[recipe["title"],*recipe["steps"]],restrictions,{"allergen"}):
             invalid("食譜可能含家庭過敏食材，不能完成料理")
         today=today_tw();rows=[]
         # 全部檢查通過後才寫入，並依 ID 鎖定，任一失敗交易回滾。
         for ident in sorted(changes):
             food=owned(s,u.id,ident,True)
-            if norm(food.name) not in names or food.stock_status!="remaining" or food.expiry_date is None or food.expiry_date<today:
+            if canonical(food.name) not in names or food.stock_status!="remaining" or food.expiry_date is None or food.expiry_date<today:
                 invalid("食材不在食譜、已用完、已過期或效期未確認")
             if conflict([food.name],restrictions,{"allergen"}): invalid("含家庭過敏食材")
             rows.append(food)

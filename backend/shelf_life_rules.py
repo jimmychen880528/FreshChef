@@ -5,6 +5,7 @@
 import csv,io,hashlib
 from datetime import date,timedelta
 from .recipe_rules import norm
+from .synonyms import canonical
 from .verified_price_rules import source_url
 
 COLUMNS=('food_name','category','storage','opened','days_min','days_max','tip',
@@ -76,9 +77,13 @@ def find_rule(rules,name,storage,opened,catalog_category_ids=(),category_ids=())
     只比對相同 storage 與 opened 的規則；同一層多條規則取 days_min 最小者（較保守）。查不到回 None。
     """
     usable=[r for r in rules if r['storage']==storage and r['opened']==opened]
-    target=norm(name)
+    named=[r for r in usable if r['food_name'] is not None]
+    # 先試原名；找不到才試同義詞的標準名（例：鮮奶→牛奶）。規則名稱本身不做同義詞展開，
+    # 所以「盒裝豆腐」的規則不會被套到「板豆腐」或「豆腐」。
+    by_name=[r for r in named if norm(r['food_name'])==norm(name)] or \
+            [r for r in named if norm(r['food_name'])==canonical(name)]
     catalog,own=set(catalog_category_ids),set(category_ids)
-    layers=([r for r in usable if r['food_name'] is not None and norm(r['food_name'])==target],
+    layers=(by_name,
             [r for r in usable if r['category_id'] is not None and r['category_id'] in catalog],
             [r for r in usable if r['category_id'] is not None and r['category_id'] in own])
     for layer in layers:

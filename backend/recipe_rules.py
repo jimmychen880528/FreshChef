@@ -4,6 +4,7 @@ from fractions import Fraction
 from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
+from .synonyms import same_food,group
 DIFFICULTIES=('easy','medium','hard')
 PROMPT_VERSION='recipe-v2'
 WARNING='食材存在不代表份量足夠或可安全食用；過敏原比對有限，請人工核對成分、調味料與交叉接觸。'
@@ -11,13 +12,14 @@ WARNING='食材存在不代表份量足夠或可安全食用；過敏原比對�
 STAPLES={"水","冷開水","清水","鹽","食鹽","醬油","生抽","老抽","食用油","油","沙拉油","橄欖油","香油","麻油",
          "白醋","醋","米酒","料酒","砂糖","白糖","糖","胡椒粉","黑胡椒","白胡椒","黑胡椒粉","白胡椒粉"}
 # 沿用 V1.3.5 原型別名，並保守擴充常見名稱。不是完整過敏原資料庫。
+# 不放單字別名「雞」「油」「米」：包含比對下會讓蛋過敏排除雞肉、奶／花生／芝麻過敏排除所有食用油、蝦過敏排除白米。
 ALIASES={
  '長茄':('茄子','長茄子'),'白茄':('茄子','白茄子'),'圓茄':('茄子','圓茄子'),
  '牛番茄':('番茄','西紅柿'),'雞蛋':('蛋','蛋類','蛋白','蛋黃'),
  '板豆腐':('豆腐','黃豆','大豆','豆類','豆漿'),'豆腐':('黃豆','大豆','豆類','豆漿'),
  '豆漿':('黃豆','大豆','豆類'),'牛奶':('乳品','乳製品','奶粉','鮮奶','奶油','起司','乳酪'),
- '花生':('落花生','花生油','花生醬'),'白米':('米','米飯'),'雞胸肉':('雞肉','雞'),
- '青花菜':('花椰菜','西蘭花'),'食用油':('油',),'蝦':('蝦米','蝦仁','蝦醬'),
+ '花生':('落花生','花生油','花生醬'),'白米':('米飯',),'雞胸肉':('雞肉',),
+ '青花菜':('花椰菜','西蘭花'),'蝦':('蝦米','蝦仁','蝦醬'),
  '小麥':('麵粉','麵包','麵條','麩質'),'芝麻':('芝麻油','香油')
 }
 def norm(s):
@@ -28,11 +30,11 @@ def is_staple(name):
     return norm(name) in STAPLE_KEYS
 
 def terms(s):
-    n=norm(s)
-    result={n}
+    """過敏／忌口比對用：先展開同義詞整組（synonyms），再展開衍生品別名（ALIASES）。"""
+    result=set(group(s))
     for name,aliases in ALIASES.items():
-        if n in {norm(name),*(norm(x) for x in aliases)}:
-            result.update((norm(name),*(norm(x) for x in aliases)))
+        keys={norm(name),*(norm(x) for x in aliases)}
+        if result&keys: result|=keys
     return result
 
 def conflict(texts,restrictions,kind=None):
@@ -60,7 +62,8 @@ def validate_candidate(raw,data,foods,tools,restrictions):
     for i in c.ingredients:
         if norm(i.name) in names: raise ValueError("模型重複食材")
         names.add(norm(i.name))
-        match=next((f for f in foods if norm(f["name"])==norm(i.name)),None)
+        # 同義詞雙向：庫存「絞肉」可滿足食譜「豬肉」，反之亦然。foods 依效期排序，取最早到期的一筆。
+        match=next((f for f in foods if same_food(f["name"],i.name)),None)
         staple=is_staple(i.name)
         rows.append(dict(ingredient_id=match["id"] if match else None,name=match["name"] if match else i.name,
                          quantity=float(i.quantity),unit=i.unit,available=match is not None or staple))
