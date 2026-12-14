@@ -1,4 +1,4 @@
-"""隔離 PostgreSQL：AI 停用時由 recipe_catalog 推薦 → 過敏排除 → 完成料理。只允許 5434/freshchef_test。
+"""隔離 PostgreSQL：AI 停用時由 recipe_catalog 推薦 → 四組排序與缺廚具提醒 → 過敏排除 → 完成料理。只允許 5434/freshchef_test。
 
 測試自己插入兩筆 catalog（食材名稱帶亂數標籤，既有 catalog 不會比對到），結束時刪除。
 """
@@ -27,14 +27,15 @@ def test_catalog_recommendation_workflow(monkeypatch):
         r=client.request(method,"/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
         assert r.status_code==status,(method,path,r.status_code,r.text)
         return r.json().get("data")
-    def entry(n,title,names,tags):
+    def entry(n,title,names,tags,tool="炒鍋"):
         return dict(source=source,external_id=str(n),source_url="https://example.org/"+tag,source_license="test",
-                    title=title,cuisine_tag="測試",tags=tags,steps=["加熱煮熟"],required_kitchenware=["炒鍋"],
+                    title=title,cuisine_tag="測試",tags=tags,steps=["加熱煮熟"],required_kitchenware=[tool],
                     ingredients=[{"name":x,"quantity":2,"unit":"顆"} for x in names]+[{"name":"鹽","quantity":1,"unit":"適量"}],
                     servings=2,minutes=None,difficulty="easy")
     with transaction() as s:
         s.execute(insert(RecipeCatalog),[entry(1,f"炒蛋-{tag}",[egg],[]),
-                                         entry(2,f"花生蛋-{tag}",[egg,"花生"],["過敏原:花生"])])
+                                         entry(2,f"花生蛋-{tag}",[egg,"花生"],["過敏原:花生"]),
+                                         entry(3,f"蒸蛋-{tag}",[egg],[],tool="電鍋")])
     try:
         call("POST","/auth/register",201,{"email":email,"password":pw,"display_name":"驗收"})
         u=call("POST","/auth/login",data={"email":email,"password":pw})["access_token"]
@@ -42,10 +43,17 @@ def test_catalog_recommendation_workflow(monkeypatch):
                   "expiry_date":(today+timedelta(days=2)).isoformat(),"expiry_source":"label"},u)["id"]
         data={"servings":2,"count":5}
         titles=lambda recipes:sorted(r["title"] for r in recipes if r["title"].endswith(tag))
+        ordered=lambda recipes:[r["title"].rsplit("-",1)[0] for r in recipes if r["title"].endswith(tag)]
+        tools={t["name"]:t["id"] for t in call("GET","/kitchenware",token=u)}
 
+        # 沒有任何廚具：三道都列出（缺廚具不排除）；食材齊全的兩道在前，缺花生的在後。
         recipes=call("POST","/recipes/recommendations",data=data,token=u)
-        assert titles(recipes)==sorted([f"炒蛋-{tag}",f"花生蛋-{tag}"])
-        mine=next(r for r in recipes if r["title"]==f"炒蛋-{tag}")
+        assert titles(recipes)==sorted([f"炒蛋-{tag}",f"花生蛋-{tag}",f"蒸蛋-{tag}"])
+        assert ordered(recipes)[2]=="花生蛋"
+        by_title={r["title"].rsplit("-",1)[0]:r for r in recipes if r["title"].endswith(tag)}
+        assert by_title["花生蛋"]["missing_ingredients"]==["花生"] and by_title["炒蛋"]["missing_ingredients"]==[]
+        mine=by_title["炒蛋"]
+        assert mine["missing_kitchenware"]==["炒鍋"] and mine["warnings"][-1]=="需要：炒鍋（你目前沒有）"
         assert "minutes" not in mine and CATALOG_NOTE in mine["warnings"]
         assert mine["ingredients"][0]=={"ingredient_id":food,"name":egg,"quantity":2.0,"unit":"顆","available":True}
         assert mine["ingredients"][1]["ingredient_id"] is None and mine["ingredients"][1]["available"] is True
@@ -54,16 +62,27 @@ def test_catalog_recommendation_workflow(monkeypatch):
             models=set(s.scalars(text("SELECT model FROM recipe_recommendations WHERE user_id=(SELECT id FROM users WHERE email=:e)"),{"e":email}))
         assert models=={CATALOG_MODEL}
 
+        # 擁有炒鍋與電鍋，但只勾選電鍋：1) 蒸蛋（食材、廚具都齊全）2) 炒蛋（炒鍋未勾選）3) 花生蛋（缺食材也缺廚具）。
+        # primary_ingredient_id 仍被接受但完全忽略（指向不存在的 ID 也不會報錯）。
+        for name in ("炒鍋","電鍋"): call("PUT",f"/kitchenware/{tools[name]}/ownership",data={"owned":True},token=u)
+        picked=call("POST","/recipes/recommendations",data={**data,"kitchenware_ids":[tools["電鍋"]],"primary_ingredient_id":2**62},token=u)
+        assert ordered(picked)==["蒸蛋","炒蛋","花生蛋"]
+        fry=next(r for r in picked if r["title"]==f"炒蛋-{tag}")
+        assert fry["missing_kitchenware"]==["炒鍋"] and fry["warnings"][-1]=="需要：炒鍋（未勾選）"
+        assert next(r for r in picked if r["title"]==f"蒸蛋-{tag}")["missing_kitchenware"]==[]
+        assert call("GET",f"/recipes/{fry['id']}",token=u)==fry
+
         # 過敏排除：成員對花生過敏 →「花生蛋」不再出現（食材與 catalog 過敏原標籤都會比對）。
         member=call("POST","/family/members",201,{"name":"過敏測試","allergens":["花生"]},u)
-        assert titles(call("POST","/recipes/recommendations",data=data,token=u))==[f"炒蛋-{tag}"]
-        assert titles(call("POST","/recipes/recommendations",data={**data,"allow_missing":False},token=u))==[f"炒蛋-{tag}"]
+        assert titles(call("POST","/recipes/recommendations",data=data,token=u))==sorted([f"炒蛋-{tag}",f"蒸蛋-{tag}"])
+        assert titles(call("POST","/recipes/recommendations",data={**data,"allow_missing":False},token=u))==sorted([f"炒蛋-{tag}",f"蒸蛋-{tag}"])
 
         # 接著完成料理：用掉雞蛋，日記出現這道菜。
         payload={"request_id":str(uuid.uuid4()),"consumptions":[{"ingredient_id":food,"stock_status":"depleted"}]}
         result=call("POST",f"/recipes/{mine['id']}/complete",data=payload,token=u)
         assert [(r["id"],r["stock_status"]) for r in result["updated_ingredients"]]==[(food,"depleted")]
-        assert call("GET","/recipes/history",token=u)==[mine]
+        # 已擁有炒鍋，詳細／日記依推薦當時（未勾選）重算 missing_kitchenware，仍與推薦回應一致。
+        assert call("GET","/recipes/history",token=u)==[{**mine,"missing_kitchenware":[]}]
         call("DELETE",f"/family/members/{member['id']}",token=u)
     finally:
         with transaction() as s:

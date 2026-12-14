@@ -92,5 +92,49 @@
 
 - AI 停用（`AI_ENABLED` 不是 `1`）或缺少設定時，不再回 503，而是從 `recipe_catalog` 產生推薦。回應格式與 AI 推薦完全相同（與 GET /recipes/{id} 一致），仍可接著完成料理、寫入日記。
 - AI 已設定時行為不變；AI 呼叫失敗時仍回 503（不退回資料庫）。
-- 規則沿用 AI 路徑：過敏／忌口、`allow_missing`、廚具、`primary_ingredient_id`、`difficulty`、`prioritize_expiring`、`count`。另外，catalog 標記的「過敏原:X」也會比對過敏，且至少一項食材要和庫存（NFKC＋casefold）相符才會列入。`low_oil_low_salt` 在資料庫推薦中不影響結果。
+- 規則沿用 AI 路徑：過敏／忌口、`allow_missing`、`difficulty`、`prioritize_expiring`、`count`，以及下一節的排序與廚具規則。另外，catalog 標記的「過敏原:X」也會比對過敏，且至少一項食材要和庫存（NFKC＋casefold）相符才會列入。`low_oil_low_salt` 在資料庫推薦中不影響結果。
 - 資料庫推薦的 `warnings` 會多一句「此食譜來自食譜資料庫（非 AI 生成），份量與時間請依實際情況調整。」；catalog 沒有烹調時間時，回應不含 `minutes`（與原本 minutes 為 null 時相同）。
+
+## 推薦排序、缺料與缺廚具（POST /recipes/recommendations、GET /recipes/{id}、GET /recipes/history）
+
+### 常備調味料
+
+後端只有一份清單（`backend/recipe_rules.py` 的 `STAPLES`）：水、冷開水、清水、鹽、食鹽、醬油、生抽、老抽、食用油、油、沙拉油、橄欖油、香油、麻油、白醋、醋、米酒、料酒、砂糖、白糖、糖、胡椒粉、黑胡椒、白胡椒、黑胡椒粉、白胡椒粉（NFKC＋casefold 比對）。常備調味料視為家中都有：`available` 一律為 true，不算缺料，也不計入已有食材比例。
+
+### 不再有「主要食材」
+
+`primary_ingredient_id` 仍可傳（舊用戶端不會出錯），但後端完全忽略：不過濾、不排序、不傳給 AI，也不記錄。
+
+### 缺廚具不排除
+
+- 可用廚具＝使用者擁有，且在這次請求的 `kitchenware_ids` 中勾選；沒勾選任何廚具（不帶或 `[]`）時＝擁有的全部廚具。
+- 需要的廚具不在可用廚具內時，食譜照常列出，但排在後面，並在 `warnings` 末尾加一句：`需要：烤箱（未勾選）`（擁有但沒勾選）或 `需要：烤箱（你目前沒有）`；多個廚具以「、」連接。這句話是推薦當下的狀態，之後不會更新。
+- `kitchenware_ids` 含不存在的廚具 ID 仍回 400。
+
+### 排序（AI 與資料庫推薦相同）
+
+1. 食材齊全且廚具齊全
+2. 食材齊全但缺廚具
+3. 部分食材且廚具齊全
+4. 部分食材且缺廚具
+
+「食材齊全」＝除常備調味料外的食材都有庫存。組內依序比較：非調味料的已有食材比例（高→低）→ 勾選 `prioritize_expiring` 時的即期食材數（3 天內到期）→ 非調味料的已有食材數 → 難度（easy→hard）；同分時維持原順序。最後取前 `count` 筆。
+
+### 回應欄位（每道菜）
+
+| 欄位 | 型別 | 說明 |
+|------|------|------|
+| `missing_ingredients` | string[] | **新增**。缺少的食材名稱（不含常備調味料），依食譜食材順序。空陣列＝食材齊全 |
+| `missing_kitchenware` | string[] | 既有欄位，判定改為：需要但不在可用廚具中的廚具名稱。推薦、詳細與日記都依「推薦當時的勾選」加上「目前擁有的廚具」計算，空陣列＝廚具齊全 |
+| `ingredients[].available` | boolean | 既有欄位；常備調味料一律為 true |
+
+範例：
+
+```json
+{"id": 31, "title": "炒蛋", "servings": 2, "difficulty": "easy",
+ "missing_ingredients": [], "missing_kitchenware": ["炒鍋"],
+ "ingredients": [{"ingredient_id": 12, "name": "雞蛋", "quantity": 2.0, "unit": "顆", "available": true},
+                 {"ingredient_id": null, "name": "鹽", "quantity": 1.0, "unit": "適量", "available": true}],
+ "steps": ["..."], "required_kitchenware": ["炒鍋"],
+ "warnings": ["食材存在不代表份量足夠...", "需要：炒鍋（未勾選）"]}
+```
