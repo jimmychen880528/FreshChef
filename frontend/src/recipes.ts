@@ -12,7 +12,7 @@ interface Complete {request_id:string;consumptions:Consumption[]}
 interface Completed {cooking_id:number;updated_ingredients:Ingredient[]}
 const difficulty={easy:'簡單',medium:'中等',hard:'困難',all:'不限'};
 const link=(page:string|number,label:string)=>'<a class="action" href="#'+E(page)+'">'+label+'</a>';
-const check=(name:string,id:number,label:string,selected=true)=>'<label class="check-row"><input type="checkbox" name="'+name+'" value="'+id+'" '+(selected?'checked':'')+'>'+E(label)+'</label>';
+const check=(name:string,id:number,label:string,selected=true,disabled=false)=>'<label class="check-row"><input type="checkbox" name="'+name+'" value="'+id+'" '+(selected?'checked':'')+' '+(disabled?'disabled':'')+'>'+E(label)+'</label>';
 const warn=(r:Recipe)=>'<div class="notice">'+(r.warnings??[]).map(w=>'<p>'+E(w)+'</p>').join('')+'<p>請人工核對食材、調味料及交叉接觸；AI 不保證食用安全或份量。</p></div>';
 export const normalized=(s:string)=>s.normalize('NFKC').trim().toLowerCase();
 export function usable(x:Ingredient):boolean{return x.stock_status==='remaining'&&(x.status==='fresh'||x.status==='expiring')&&!!x.expiry_date;}
@@ -81,7 +81,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<label>推薦筆數<input name="count" type="number" min="1" max="5" required value="3"></label>'+
         '<label>料理難度<select name="difficulty">'+Object.entries(difficulty).map(([k,l])=>'<option value="'+k+'" '+(k==='all'?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div>'+
         '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）')).join('')||'無符合食材')+'</div><label>主要食材<select name="primary_ingredient_id" required>'+(foods.map(x=>'<option value="'+x.id+'">'+E(x.name)+'</option>').join('')||'<option value="">請先新增食材</option>')+'</select></label>'+link(4,'管理食材')+'</fieldset>'+
-        '<fieldset><legend>可使用的廚具（未勾選時仍會推薦，但會提醒缺少廚具）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
+        '<fieldset><legend>可使用的廚具（未勾選時仍會推薦，但會提醒缺少廚具）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned,!x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
         '<fieldset><legend>用餐成員（未選時套用全部）</legend><div class="recipe-choices">'+(members.map(x=>check('member_ids',x.id,x.name)).join('')||'尚無家庭成員')+'</div>'+link(19,'家庭限制設定')+'</fieldset></div>'+
         '<label class="check-row"><input type="checkbox" name="exclude_dislikes" checked>排除忌口與不喜歡食材（選定成員的過敏原始終排除）</label>'+
         '<label class="check-row"><input type="checkbox" name="allow_missing" checked>允許推薦缺少的食材</label>'+
