@@ -5,16 +5,20 @@ import json
 import pytest
 import yaml
 from scripts import backup_restore as b
+from scripts import schema_state
 
 NAME = "a"*48 + ".jpg"
 OTHER = "b"*48 + ".jpg"
+HEAD = schema_state.alembic_head()
+# 0001 基線 + Alembic 版本表 + 0002 之後新增的表（例如 recipe_catalog）。
+TABLES = sorted(schema_state.BASELINE_TABLES | {"alembic_version", "recipe_catalog"})
 
 
 class FakeDB:
     def __init__(self, restore=False):
         self.restore = restore
         self.project = b.RESTORE_PREFIX+"-test" if restore else b.SOURCE_DEFAULT
-        self.state = {"counts": {t: 0 for t in b.TABLES}, "avatars": [NAME]}
+        self.state = {"revision": HEAD, "counts": {t: 0 for t in TABLES}, "avatars": [NAME]}
         self.state["counts"]["users"] = 1
         self.empty = True
         self.dumped = False
@@ -25,7 +29,8 @@ class FakeDB:
     def quiescent(self):
         b.require(not self.connected, "active connection")
 
-    def snapshot(self):
+    def snapshot(self, revision=None):
+        b.check_revision(self.state["revision"], revision or HEAD)
         return deepcopy(self.state)
 
     def dump(self, path):
@@ -228,3 +233,126 @@ def test_empty_db_rejected_before_restore_command():
     db.quiescent=lambda: None
     db.sql=lambda q: "1"
     with pytest.raises(b.BackupError): db.ensure_empty()
+
+
+def test_alembic_head_matches_migration_chain():
+    import re
+    revs,downs={},set()
+    for f in (b.ROOT/"alembic/versions").glob("*.py"):
+        text=f.read_text(encoding="utf-8")
+        rev=re.search(r'^revision\s*=\s*"([^"]+)"',text,re.M).group(1)
+        down=re.search(r'^down_revision\s*=\s*(?:"([^"]+)"|None)',text,re.M).group(1)
+        revs[rev]=f; downs.add(down)
+    assert [r for r in revs if r not in downs]==[HEAD]
+    assert schema_state.known_revision("0001") and schema_state.known_revision(HEAD)
+    assert not schema_state.known_revision("9999") and not schema_state.known_revision("0001;--")
+
+
+def test_manifest_records_head_revision_and_new_tables(setup):
+    db,src,out=setup
+    m=b.make_backup(db,src,out)
+    assert m["revision"]==HEAD and "recipe_catalog" in m["counts"]
+    assert b.verify_bundle(out)["counts"]==m["counts"]
+
+
+@pytest.mark.parametrize("kind",["unknown_revision","missing_baseline","bad_table_name"])
+def test_verify_rejects_bad_manifest_schema(setup,kind):
+    db,src,out=setup
+    m=b.make_backup(db,src,out)
+    if kind=="unknown_revision": m["revision"]="9999"
+    if kind=="missing_baseline": del m["counts"]["users"]
+    if kind=="bad_table_name": m["counts"]["x;drop"]=0
+    (out/"manifest.json").write_text(json.dumps(m))
+    with pytest.raises(b.BackupError): b.verify_bundle(out)
+
+
+def test_legacy_0001_manifest_still_verifies(setup):
+    """舊版（30 張表、revision 0001）備份仍可驗證；還原時以 manifest 版本比對。"""
+    db,src,out=setup
+    db.state["revision"]="0001"
+    db.state["counts"]={t:0 for t in schema_state.BASELINE_TABLES|{"alembic_version"}}
+    db.state["counts"]["users"]=1
+    with pytest.raises(b.BackupError): b.make_backup(db,src,out)  # 來源必須在 head
+    db.snapshot=lambda revision=None: deepcopy(db.state)
+    m=b.make_backup(db,src,out)
+    assert m["revision"]=="0001" and b.verify_bundle(out)==m
+    target=FakeDB(True); target.state=deepcopy(db.state)
+    b.restore_bundle(target,out,src.parent/"restored")
+    assert target.restored and target.revoked
+
+
+def test_restore_rejects_revision_mismatch(setup,tmp_path):
+    db,src,out=setup
+    b.make_backup(db,src,out)
+    target=FakeDB(True); target.state["revision"]="0001"
+    with pytest.raises(b.BackupError): b.restore_bundle(target,out,tmp_path/"restored")
+    assert not target.revoked and not (tmp_path/"restored").exists()
+
+
+def _sql_db(tables,versions):
+    db=_docker_target()
+    queries=[]
+    def sql(q):
+        queries.append(q)
+        if q==b.TABLE_SQL: return json.dumps(tables)
+        if q==b.REVISION_SQL: return json.dumps(versions)
+        if q==b.AVATAR_SQL: return "[]"
+        if q.startswith("SELECT json_build_object("): return json.dumps({t:0 for t in tables})
+        raise AssertionError(q)
+    db.sql=sql
+    return db,queries
+
+
+def test_docker_snapshot_covers_all_migrated_tables():
+    tables=sorted(schema_state.BASELINE_TABLES|{"alembic_version","recipe_catalog","shelf_life_rules"})
+    db,queries=_sql_db(tables,[HEAD])
+    snap=db.snapshot()
+    assert snap["revision"]==HEAD and set(snap["counts"])==set(tables)
+    count=[q for q in queries if q.startswith("SELECT json_build_object(")][0]
+    assert 'public."recipe_catalog"' in count and 'public."shelf_life_rules"' in count
+
+
+@pytest.mark.parametrize("tables,versions",[
+    (sorted(schema_state.BASELINE_TABLES|{"alembic_version"}),["0001"] if HEAD!="0001" else ["9999"]),
+    (sorted((schema_state.BASELINE_TABLES-{"users"})|{"alembic_version"}),[HEAD]),
+    (sorted(schema_state.BASELINE_TABLES|{"alembic_version",'x"; DROP TABLE users; --'}),[HEAD]),
+    (sorted(schema_state.BASELINE_TABLES|{"alembic_version"}),[HEAD,"0001"]),
+])
+def test_docker_snapshot_rejects_bad_schema_state(tables,versions):
+    db,queries=_sql_db(tables,versions)
+    with pytest.raises(b.BackupError): db.snapshot()
+    assert not [q for q in queries if q.startswith("SELECT json_build_object(")]
+
+
+class _Conn:
+    def __init__(self,versions): self.versions=versions
+    def __enter__(self): return self
+    def __exit__(self,*a): return False
+    def scalars(self,q): return iter(self.versions)
+    def scalar(self,q): return "PostgreSQL 16"
+
+
+@pytest.mark.parametrize("extra,versions,ok",[
+    ({"recipe_catalog"},[HEAD],True),
+    ({"recipe_catalog","shelf_life_rules"},[HEAD],True),
+    (set(),["0001"] if HEAD!="0001" else ["9999"],False),
+])
+def test_check_db_accepts_migrated_tables_and_requires_head(monkeypatch,capsys,extra,versions,ok):
+    from scripts import check_db
+    tables=sorted(schema_state.BASELINE_TABLES|{"alembic_version"}|extra)
+    monkeypatch.setattr(check_db,"engine",lambda: type("E",(),{"connect":lambda self:_Conn(versions)})())
+    monkeypatch.setattr(check_db,"inspect",lambda conn: type("I",(),{"get_table_names":lambda self,schema:tables})())
+    if ok:
+        check_db.main()
+        out=capsys.readouterr().out
+        assert HEAD in out and all(t in out for t in extra)
+    else:
+        with pytest.raises(AssertionError): check_db.main()
+
+
+def test_check_db_rejects_missing_baseline(monkeypatch):
+    from scripts import check_db
+    tables=sorted((schema_state.BASELINE_TABLES-{"users"})|{"alembic_version"})
+    monkeypatch.setattr(check_db,"engine",lambda: type("E",(),{"connect":lambda self:_Conn([HEAD])})())
+    monkeypatch.setattr(check_db,"inspect",lambda conn: type("I",(),{"get_table_names":lambda self,schema:tables})())
+    with pytest.raises(AssertionError,match="users"): check_db.main()
