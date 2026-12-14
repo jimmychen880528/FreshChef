@@ -21,8 +21,11 @@ ALIASES={
  '豆漿':('黃豆','大豆','豆類'),'牛奶':('乳品','乳製品','奶粉','鮮奶','奶油','起司','乳酪'),
  '花生':('落花生','花生油','花生醬'),'白米':('米飯',),'雞胸肉':('雞肉',),
  '青花菜':('花椰菜','西蘭花'),'蝦':('蝦米','蝦仁','蝦醬'),
- '小麥':('麵粉','麵包','麵條','麩質'),'芝麻':('芝麻油','香油')
+ '小麥':('麵粉','麵包','麵條','麩質'),'芝麻':('芝麻油','香油','麻油','黑麻油')
 }
+# 一般食用油可能是花生油或芝麻油，但標示不出來：不排除食譜，只在家庭成員對花生或芝麻過敏時提醒。
+GENERIC_OILS={"食用油","油","沙拉油","植物油","調和油","蔬菜油"}
+
 def norm(s):
     return unicodedata.normalize('NFKC',s).strip().casefold()
 
@@ -71,6 +74,8 @@ def validate_candidate(raw,data,foods,tools,restrictions):
     texts=[r["name"] for r in rows]+[c.title,*c.steps]
     if conflict(texts,restrictions,{"allergen"}): return None
     warnings=[WARNING,*c.warnings]
+    note=oil_allergy_note([r["name"] for r in rows],restrictions)
+    if note: warnings.append(note)
     if conflict(texts,restrictions,{"avoid","dislike"}):
         if data["exclude_dislikes"]: return None
         warnings.append("含登記忌口或不喜歡食材，請確認。")
@@ -135,6 +140,12 @@ def kitchenware_note(recipe,owned,selected):
     parts=[f"{names[i]}（{'未勾選' if i in owned else '你目前沒有'}）" for i in recipe["tool_ids"] if i not in usable]
     if parts: recipe["warnings"]=[*recipe["warnings"],"需要："+"、".join(parts)]
     return recipe
+
+def oil_allergy_note(names,restrictions):
+    """食譜含一般食用油、且有成員對花生或芝麻過敏時的提醒；沒有就回 None。"""
+    if not any(norm(n) in {norm(o) for o in GENERIC_OILS} for n in names): return None
+    kinds=[f"{x}油" for x in ("花生","芝麻") if conflict([x],restrictions,{"allergen"})]
+    return f"家庭成員有{'、'.join(x[:-1] for x in kinds)}過敏：請確認食用油不是{'／'.join(kinds)}。" if kinds else None
 
 def rank_recipes(recipes,data,foods,today,usable=None):
     """四組，食材優先於廚具：1) 食材齊全且廚具齊全 2) 食材齊全但缺廚具 3) 部分食材且廚具齊全 4) 部分食材且缺廚具。

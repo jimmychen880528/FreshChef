@@ -2,7 +2,7 @@
 import unittest
 from datetime import date,timedelta
 from backend.synonyms import SYNONYMS,canonical,same_food,group
-from backend.recipe_rules import validate_candidate,conflict,catalog_recipes,missing_ingredients
+from backend.recipe_rules import validate_candidate,conflict,catalog_recipes,missing_ingredients,oil_allergy_note
 from backend.shelf_life_rules import estimate_expiry,lookup_tip
 
 TODAY=date(2026,12,15)
@@ -76,6 +76,26 @@ class Allergy(unittest.TestCase):
         for a in ("牛奶","花生","芝麻"):
             self.assertFalse(conflict(["食用油"],allergen(a)),a)
         self.assertFalse(conflict(["白米"],allergen("蝦")))
+
+    def test_sesame_oils_excluded_for_sesame_allergy(self):
+        for oil in ("香油","麻油","黑麻油","芝麻油"):
+            self.assertTrue(conflict([oil],allergen("芝麻")),oil)
+            self.assertIsNone(validate_candidate(candidate("雞蛋",oil),DATA,foods("雞蛋"),[],allergen("芝麻")),oil)
+        self.assertTrue(conflict(["麻油雞"],allergen("芝麻")))
+
+    def test_generic_oil_warns_but_keeps_recipe(self):
+        for who,expected in ((allergen("花生"),"家庭成員有花生過敏：請確認食用油不是花生油。"),
+                             (allergen("芝麻"),"家庭成員有芝麻過敏：請確認食用油不是芝麻油。"),
+                             (allergen("花生")+allergen("芝麻"),"家庭成員有花生、芝麻過敏：請確認食用油不是花生油／芝麻油。")):
+            r=validate_candidate(candidate("雞蛋","食用油"),DATA,foods("雞蛋"),[],who)
+            self.assertIsNotNone(r);self.assertEqual(r["warnings"][-1],expected)
+        self.assertIsNone(oil_allergy_note(["沙拉油"],allergen("牛奶")))
+        self.assertIsNone(oil_allergy_note(["雞蛋","鹽"],allergen("花生")))
+        self.assertIsNone(oil_allergy_note(["食用油"],[{"kind":"dislike","name":"花生"}]))
+        row={"title":"炒蛋","difficulty":"easy","minutes":None,"steps":["炒"],"tags":[],"required_kitchenware":[],
+             "ingredients":[{"name":"雞蛋","quantity":2,"unit":"顆"},{"name":"食用油","quantity":1,"unit":"適量"}]}
+        out=catalog_recipes([row],DATA,foods("雞蛋"),[],allergen("花生"))
+        self.assertIn("家庭成員有花生過敏：請確認食用油不是花生油。",out[0]["warnings"])
 
     def test_catalog_allergen_tags(self):
         row={"title":"布丁","difficulty":"easy","minutes":None,"steps":["蒸"],"tags":["過敏原:蛋"],"required_kitchenware":[],

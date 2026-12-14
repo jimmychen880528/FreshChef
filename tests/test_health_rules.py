@@ -22,10 +22,12 @@ class Assess(unittest.TestCase):
         self.assertEqual(assess(row(("醬油",2,"大匙")))["salt_g"],2.2)     # 30 毫升 × 15% ÷ 2 人
         self.assertEqual(assess(row(("鹽",1,"茶匙")))["salt_g"],2.5)
         self.assertEqual(assess(row(("鹽",1,"匙")))["salt_g"],7.5)       # 沒寫大小當大匙（估多）
-        self.assertEqual(assess(row(("鹽",1,"適量")))["salt_g"],2.5)     # 適量：整道約 1 茶匙
+        self.assertEqual(assess(row(("鹽",1,"適量")))["salt_g"],1.5)     # 適量：整道約半茶匙（3 克）
+        self.assertTrue(assess(row(("鹽",1,"適量"),("食用油",1,"適量")))["low"])  # 只寫「適量」的家常菜可通過
+        self.assertFalse(assess(row(("鹽",1,"適量"),("醬油",1,"適量")))["low"])  # 3 + 15×15% = 5.25 克 ÷ 2 > 2
         self.assertEqual(assess(row(("食用油",1,"適量")))["oil_ml"],7.5) # 適量：整道約 1 大匙
         self.assertEqual(assess(row(("醬油",5,"滴")))["salt_g"],0.0)
-        self.assertEqual(assess(row(("鹽","1","克")))["salt_g"],2.5)     # 數量格式不對也用估計值，不會失敗
+        self.assertEqual(assess(row(("鹽","1","克")))["salt_g"],1.5)     # 數量格式不對也用估計值，不會失敗
 
     def test_fat_and_sauce_factors(self):
         self.assertEqual(assess(row(("奶油",20,"克")))["oil_ml"],8.0)
