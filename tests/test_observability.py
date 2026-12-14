@@ -163,8 +163,20 @@ def test_probe_cache_and_in_progress(monkeypatch):
     assert len(calls)==2
 
 
-@pytest.mark.parametrize("versions,exists,expected",[(["0001"],True,"ready"),(["other"],True,"schema_mismatch"),([],False,"schema_mismatch")])
+def test_expected_revisions_follow_alembic_head():
+    # 不寫死版本號：head 必須唯一，且沒有其他 migration 以它為 down_revision。
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+    heads=ops.expected_revisions()
+    assert len(heads)==1
+    scripts=list(ScriptDirectory.from_config(Config(str(ops.ALEMBIC_INI))).walk_revisions())
+    assert heads[0] in {s.revision for s in scripts}
+    assert all(s.down_revision!=heads[0] for s in scripts)
+
+
+@pytest.mark.parametrize("versions,exists,expected",[("HEAD",True,"ready"),(["0001"],True,"schema_mismatch"),(["other"],True,"schema_mismatch"),([],False,"schema_mismatch")])
 def test_probe_read_only_and_disconnect(monkeypatch,versions,exists,expected):
+    if versions=="HEAD": versions=list(ops.expected_revisions())
     eng=MagicMock()
     conn=eng.connect.return_value.__enter__.return_value
     conn.scalar.side_effect=[1,"alembic_version" if exists else None]
