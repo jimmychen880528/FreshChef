@@ -89,7 +89,10 @@ class Estimate(StrictBody):
     storage: Storage
     purchase_date: date
     opened_date: date|None=None
+    # 選填擴充（原契約沒有）：前端可帶入食材已選分類，供品名與目錄都查不到時比對分類規則。
+    category_ids: Annotated[list[ID],Field(max_length=50)]|None=None
     _dates=field_validator("purchase_date","opened_date",mode="before")(IngredientFields.parse_date.__func__)
+    _categories=field_validator("category_ids")(IngredientFields.unique_categories.__func__)
 
 class MasterCreate(StrictBody):
     name: MasterName

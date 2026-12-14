@@ -290,3 +290,21 @@ class WeeklyMealPlan(Base):
     days: Mapped[list]=mapped_column(JSONB)
     purchases: Mapped[list]=mapped_column(JSONB)
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
+
+# T2-2：人工查證來源的保存期限規則（migration 0004）；資料只由 scripts/import_shelf_life_rules.py 匯入。
+class ShelfLifeRule(Base):
+    __tablename__="shelf_life_rules"
+    id: Mapped[int]=mapped_column(BigInteger,Identity(),primary_key=True)
+    food_name: Mapped[str|None]=mapped_column(String(80))
+    category_id: Mapped[int|None]=mapped_column(ForeignKey("food_categories.id",ondelete="RESTRICT"))
+    storage: Mapped[str]=mapped_column(String(32))
+    opened: Mapped[bool]=mapped_column(Boolean)
+    days_min: Mapped[int]=mapped_column(SmallInteger)
+    days_max: Mapped[int]=mapped_column(SmallInteger)
+    tip: Mapped[str]=mapped_column(String(500))
+    source_name: Mapped[str]=mapped_column(String(300))
+    source_url: Mapped[str]=mapped_column(String(1000))
+    license: Mapped[str]=mapped_column(String(300))
+    source_quote: Mapped[str]=mapped_column(Text)
+    checked_on: Mapped[date]=mapped_column(Date)
+    imported_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
