@@ -25,7 +25,7 @@ const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')))
 const {recipePayload,completionPayload,usable,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates,expiryCell}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
-const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
+const {escape,errorText,tipLine}=await import(pathToFileURL(join(out,'common.mjs')));
 assert.equal(escape('<img onerror="x">&'), '&lt;img onerror=&quot;x&quot;&gt;&amp;');
 console.log('PASS 動態 HTML 特殊字元跳脫');
 assert.equal(weekDates(0,'2026-12-12').join(','),'2026-12-07,2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-12,2026-12-13');
@@ -50,6 +50,17 @@ assert.deepEqual(estimateRequest(ready),{name:'牛奶',storage:'refrigerated',pu
 assert.deepEqual(estimateRequest({...ready,opened_date:'2026-12-15'}),{name:'牛奶',storage:'refrigerated',purchase_date:'2026-12-14',opened_date:'2026-12-15'});
 assert.throws(()=>estimateRequest({...ready,expiry_date:'2026-12-20'}));
 console.log('PASS 效期估算按鈕條件與契約請求（開封日選填）');
+assert.deepEqual(estimateRequest({...ready,category_ids:[3,1,3,0,-2,1.5]}),{name:'牛奶',storage:'refrigerated',purchase_date:'2026-12-14',category_ids:[1,3]});
+assert.ok(!('category_ids' in estimateRequest({...ready,category_ids:[]})));
+assert.equal(estimateRequest({...ready,category_ids:Array.from({length:60},(_,i)=>i+1)}).category_ids.length,50);
+console.log('PASS 估算請求帶選填分類（去重、排序、上限 50）');
+const tipEst=estimateResultHtml({estimated_date:'2026-12-20',basis:'來源：x',warning:'僅供參考',tip:'冷藏<蔬果>'});
+assert.ok(tipEst.includes('保存建議：冷藏&lt;蔬果&gt;'));
+assert.ok(!estimateResultHtml({estimated_date:null,basis:'b',warning:'w'}).includes('保存建議'));
+assert.ok(!estimateResultHtml({estimated_date:null,basis:'b',warning:'w',tip:null}).includes('保存建議'));
+assert.equal(tipLine(null),'');assert.equal(tipLine(undefined),'');assert.equal(tipLine('  '),'');
+assert.equal(tipLine('盡快<食用>'),'<p class="tip-line">💡 建議：盡快&lt;食用&gt;</p>');
+console.log('PASS 保存建議 tip：有值才顯示且跳脫');
 const nullEst=estimateResultHtml({estimated_date:null,basis:'尚無規則<script>',warning:'僅供參考'});
 assert.ok(nullEst.includes('無法估算，請依包裝標示'));assert.ok(!nullEst.includes('estimate-adopt'));assert.ok(nullEst.includes('尚無規則&lt;script&gt;'));
 const dateEst=estimateResultHtml({estimated_date:'2026-12-20',basis:'冷藏規則',warning:'僅供參考'});
