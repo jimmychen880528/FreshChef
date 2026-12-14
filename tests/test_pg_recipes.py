@@ -80,7 +80,12 @@ def test_recipe_workflow(monkeypatch):
         call("POST",f"/recipes/{rid}/complete",404,{**payload,"consumptions":[*payload["consumptions"],{"ingredient_id":other,"stock_status":"depleted"}]},u)
         call("POST",f"/recipes/{rid}/complete",400,{**payload,"consumptions":[*payload["consumptions"],{"ingredient_id":expired,"stock_status":"depleted"}]},u)
         assert call("GET","/ingredients",token=u)==before
+        with transaction() as s:
+            s.execute(text("UPDATE ingredients SET updated_at=now()-interval '30 days' WHERE id IN (:a,:b)"),{"a":egg,"b":tomato})
+            aged=dict(s.execute(text("SELECT id,updated_at FROM ingredients WHERE id IN (:a,:b)"),{"a":egg,"b":tomato}).all())
         result=call("POST",f"/recipes/{rid}/complete",data=payload,token=u)
+        with transaction() as s:  # 完成料理（用完／還有剩）都算使用者剛確認，updated_at 重新計時
+            assert all(s.scalar(text("SELECT updated_at FROM ingredients WHERE id=:i"),{"i":i})>aged[i] for i in (egg,tomato))
         assert {r["id"]:r["stock_status"] for r in result["updated_ingredients"]}=={egg:"depleted",tomato:"remaining"}
         assert call("POST",f"/recipes/{rid}/complete",data={**payload,"consumptions":list(reversed(payload["consumptions"]))},token=u)==result
         call("POST",f"/recipes/{rid}/complete",409,{**payload,"consumptions":[{"ingredient_id":egg,"stock_status":"remaining"}]},u)

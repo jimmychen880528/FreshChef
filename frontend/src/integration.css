@@ -86,3 +86,5 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;paddi
 .ops-id{font-size:.78rem}
 .expiry-tag{margin-left:6px;font-size:11px;vertical-align:middle}.tag.expiry-estimated{background:transparent;color:var(--warning);border:1px dashed currentColor}.tag.expiry-label{background:var(--secondary);color:var(--text);border:1px solid transparent}
 .estimate-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.estimate-box .notice{flex-basis:100%}.estimate-box .notice:empty{display:none}.estimate-box .notice p{margin:4px 0}
+.stock-check-row{flex-wrap:wrap;gap:10px;align-items:center}.stock-check-row .grow{min-width:0}.stock-check-row p{margin:2px 0}
+.shop-prompt{margin-top:12px}.shop-prompt p{margin:4px 0}

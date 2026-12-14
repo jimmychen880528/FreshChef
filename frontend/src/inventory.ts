@@ -1,6 +1,7 @@
 /** 原 V1.3.5 庫存畫面及操作邏輯；資料全部由 FastAPI 取得。 */
 import {api as request} from './api';
 import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
+import {showShoppingPrompts} from './stock_prompts';
 export type Storage='refrigerated'|'frozen'|'room_temperature';
 export type Status='expired'|'expiring'|'fresh'|'unknown'|'depleted';
 export interface Category {id:number;name:string;active:boolean}
@@ -68,7 +69,7 @@ export function expiryText(x:{expiry_date?:string|null;expiry_source?:string}):s
   return E(x.expiry_date)+tag;
 }
 export function createInventory({root,heading,go,toast,active,bindForm}:ViewContext){
-  let filters=defaults(),draftName="";
+  let filters=defaults(),draftName="",askShoppingFor:string|null=null;
   const reset=()=>{filters=defaults();draftName="";};
   const fail=(current:number,e:unknown)=>{if(active(current)){root.innerHTML='<div class="card">'+errorBlock+'<p>'+link(4,'返回我的冰箱')+'</p></div>';root.querySelector<HTMLElement>('[data-error]')!.textContent=errorText(e);}};
   const categoriesFor=()=>api<Category[]>('/ingredients/categories');
@@ -179,11 +180,12 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
       const [cats,x]=await Promise.all([categoriesFor(),api<Ingredient>('/ingredients/'+id)]);
       if(!active(current))return;
       const rows:[string,string,boolean?][]=[['分類',catNames(x.category_ids,cats)],['保存方式',stores[x.storage??'unknown']],['購買日期',x.purchase_date||'未知'],['有效日期',expiryText(x),true],['開封日期',x.opened_date||'未知'],['效期來源',sources[x.expiry_source??'unknown']],['庫存狀態',x.stock_status==='depleted'?'已用完':'有剩餘'],['備註',x.notes||'無']];
-      root.innerHTML=heading(6,x.name)+'<div class="card">'+statusTag(x)+'<dl class="detail-grid">'+rows.map(([k,v,html])=>'<div><dt>'+E(k)+'</dt><dd>'+(html?v:E(v))+'</dd></div>').join('')+'</dl>'+errorBlock+'<div class="bar">'+link('5/'+id,'修改食材','action')+(x.stock_status==='remaining'?button('標記有剩餘','remain')+button('標記已用完','consume','danger'):'')+button('刪除食材','delete','danger')+link('15/'+encodeURIComponent(x.name),'查詢營養')+link(4,'返回冰箱')+'</div><p class="muted">已用完不可恢復有剩餘；需要補貨請新增食材。效期資訊不代表食用安全。</p></div>';
+      root.innerHTML=heading(6,x.name)+'<div class="card">'+statusTag(x)+'<dl class="detail-grid">'+rows.map(([k,v,html])=>'<div><dt>'+E(k)+'</dt><dd>'+(html?v:E(v))+'</dd></div>').join('')+'</dl>'+errorBlock+'<div class="bar">'+link('5/'+id,'修改食材','action')+(x.stock_status==='remaining'?button('確認還有剩','remain')+button('標記已用完','consume','danger'):'')+button('刪除食材','delete','danger')+link('15/'+encodeURIComponent(x.name),'查詢營養')+link(4,'返回冰箱')+'</div><p class="muted">已用完不可恢復有剩餘；需要補貨請新增食材。效期資訊不代表食用安全。</p><div id="shop-prompt-slot"></div></div>';
+      if(askShoppingFor===id&&x.stock_status==='depleted'){askShoppingFor=null;showShoppingPrompts(el('shop-prompt-slot'),[x],()=>active(current),toast);}
       for(const [key,v] of [['remain','remaining'],['consume','depleted']])if(document.getElementById(key))actions(current,key,async alive=>{
         if(v==='depleted'&&!confirm('確定標記已用完？此狀態不可恢復。'))return;
         await api('/ingredients/'+id+'/consume',{method:'POST',data:{stock_status:v}});
-        if(alive()){toast('使用狀態已更新');go('6/'+id);}
+        if(alive()){toast(v==='depleted'?'已標記用完':'已確認還有剩');if(v==='depleted')askShoppingFor=id;go('6/'+id);}
       });
       actions(current,'delete',async alive=>{
         if(!confirm('確定刪除這筆食材？它將不再出現在庫存。'))return;

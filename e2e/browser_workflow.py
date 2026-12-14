@@ -179,6 +179,9 @@ def run(browser, base, tag, password, admin_name, report):
             result = action(a,"POST",f"/recipes/{recipe_id}/complete",200,lambda:submit(a,"#complete-form"))
             assert result["updated_ingredients"][0]["stock_status"]=="depleted"
             expect(a.get_by_role("heading",name=re.compile("已保存料理紀錄"))).to_be_visible()
+            expect(a.get_by_text(re.compile("已用完，要加入採買清單嗎"))).to_be_visible()
+            a.get_by_role("button",name="否",exact=True).click()
+            expect(a.get_by_text(re.compile("未加入採買清單"))).to_be_visible()
             a.get_by_role("link",name="查看料理日記",exact=True).click()
             expect(a.get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
             assert direct(a,"GET","/ingredients",200)==[]

@@ -5,7 +5,7 @@ from sqlalchemy import select, delete, text, func
 from .auth import ok, message, utc
 from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
-from .inventory_rules import expiry_status,today_tw
+from .inventory_rules import expiry_status,today_tw,stock_transition
 from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
 from .models import ShelfLifeRule
 from .recipe_rules import norm
@@ -172,13 +172,16 @@ def estimate(data:Estimate,claims:Member):
 def detail(id:Ident,claims:Member):
     with authorized(claims) as (s,u,_): return ok(single(s,u.id,owned(s,u.id,id)))
 
-def transition(s,row,new,code):
+def transition(s,row,new,code,confirm=False):
+    """回傳是否更新了 row（狀態改變或 remaining 確認）；呼叫端據此更新 updated_at。"""
     old=row.stock_status
-    if old=="depleted" and new=="remaining":
+    plan=stock_transition(old,new,confirm)
+    if plan=="reject":
         fail(code,"CONFLICT" if code==409 else "VALIDATION_ERROR","已用完不可恢復有剩餘，請新增食材")
-    if old!=new:
+    if plan=="change":
         s.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,before_status,after_status) VALUES (:uid,:id,:old,:new)"),{"uid":row.user_id,"id":row.id,"old":old,"new":new})
         row.stock_status=new
+    return plan in ("change","confirm")
 
 @router.patch("/ingredients/{id}",operation_id="patch_ingredients_id")
 def patch(id:Ident,data:IngredientPatch,claims:Member):
@@ -188,12 +191,14 @@ def patch(id:Ident,data:IngredientPatch,claims:Member):
         existing=[i for i,_ in cat_map(s,u.id,[id])[id]]
         checked_refs(s,values,existing)
         cats=values.pop("category_ids",None)
-        if "stock_status" in values: transition(s,row,values.pop("stock_status"),400)
+        # 任何欄位有實際變動才更新 updated_at；PATCH 送相同 stock_status 不算確認。
+        changed=transition(s,row,values.pop("stock_status"),400) if "stock_status" in values else False
         for k,v in values.items():
-            if getattr(row,k)!=v: setattr(row,k,v)
+            if getattr(row,k)!=v: setattr(row,k,v);changed=True
         if cats is not None and cats!=existing:
             replace_cats(s,row,cats)
-            row.updated_at=now()
+            changed=True
+        if changed: row.updated_at=now()
         s.flush();s.refresh(row)
         return ok(single(s,u.id,row))
 
@@ -206,6 +211,7 @@ def remove(id:Ident,claims:Member):
 def consume(id:Ident,data:Consume,claims:Member):
     with authorized(claims) as (s,u,_):
         row=owned(s,u.id,id,True)
-        transition(s,row,data.stock_status,409)
+        # remaining 再送 remaining＝使用者確認「還有剩」：只更新 updated_at，不寫 log。
+        if transition(s,row,data.stock_status,409,confirm=True): row.updated_at=now()
         s.flush();s.refresh(row)
         return ok(single(s,u.id,row))
