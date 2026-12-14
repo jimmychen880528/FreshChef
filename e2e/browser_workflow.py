@@ -108,7 +108,9 @@ def run(browser, base, tag, password, admin_name, report):
         def inventory():
             expiry = (datetime.now(timezone(timedelta(hours=8))).date()+timedelta(days=1)).isoformat()
             a.locator("#ingredient-form [name=expiry_date]").fill(expiry)
-            a.locator("#ingredient-form [name=expiry_source]").select_option("label")
+            expect(a.locator("#ingredient-form [name=expiry_source]")).to_have_value("label")
+            expect(a.locator("#expiry-source-text")).to_have_text("產品標示")
+            expect(a.locator("#estimate")).to_be_disabled()
             a.locator("#ingredient-form [name=storage]").select_option("refrigerated")
             row = action(a,"POST","/ingredients",201,lambda:submit(a,"#ingredient-form"))
             ident = row["id"]

@@ -1,7 +1,7 @@
 /** UI-008～011、021：料理推薦、詳細、完成確認與日記。 */
 import {api,ApiError} from './api';
 import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
-import {quantity} from './market_rules';
+import {quantity,safeSource} from './market_rules';
 import type {Ingredient} from './inventory';
 import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
@@ -15,6 +15,8 @@ const difficulty={easy:'簡單',medium:'中等',hard:'困難',all:'不限'};
 const link=(page:string|number,label:string)=>'<a class="action" href="#'+E(page)+'">'+label+'</a>';
 const check=(name:string,id:number,label:string,selected=true,disabled=false)=>'<label class="check-row"><input type="checkbox" name="'+name+'" value="'+id+'" '+(selected?'checked':'')+' '+(disabled?'disabled':'')+'>'+E(label)+'</label>';
 const warn=(r:Recipe)=>'<div class="notice">'+(r.warnings??[]).map(w=>'<p>'+E(w)+'</p>').join('')+'<p>請人工核對食材、調味料及交叉接觸；AI 不保證食用安全或份量。</p></div>';
+/** 來源連結僅允許 http(s)；不安全網址只顯示文字。 */
+export function sourceLink(url:unknown,label:unknown):string{const href=safeSource(url);return href?'<a href="'+E(href)+'" target="_blank" rel="noreferrer">'+E(label)+'</a>':E(label);}
 export const normalized=(s:string)=>s.normalize('NFKC').trim().toLowerCase();
 export function usable(x:Ingredient):boolean{return x.stock_status==='remaining'&&(x.status==='fresh'||x.status==='expiring')&&!!x.expiry_date;}
 function positiveIDs(f:FormData,name:string):number[]{return [...new Set(f.getAll(name).map(Number))].filter(x=>Number.isSafeInteger(x)&&x>0);}
@@ -103,7 +105,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     try{
       const rows=await api<CatalogRecipe[]>('member','/recipe-catalog?limit=120');if(!active(n))return;
       root.innerHTML=heading(8,'查看來源、分類、食材與製作方法')+'<div class="bar">'+link(8,'回推薦設定')+'</div>'+
-        (rows.length?'<div class="grid">'+rows.map(r=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(r.source_text?'<details><summary>查看來源原文</summary><pre class="recipe-source">'+E(r.source_text)+'</pre></details>':'')+'<p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：<a href="'+E(r.source_url)+'" target="_blank" rel="noreferrer">'+E(r.source)+'</a> · '+E(r.source_license)+'</p></article>').join('')+'</div>':'<div class="card">目前沒有食譜資料。</div>');
+        (rows.length?'<div class="grid">'+rows.map(r=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(r.source_text?'<details><summary>查看來源原文</summary><pre class="recipe-source">'+E(r.source_text)+'</pre></details>':'')+'<p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：'+sourceLink(r.source_url,r.source)+' · '+E(r.source_license)+'</p></article>').join('')+'</div>':'<div class="card">目前沒有食譜資料。</div>');
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
