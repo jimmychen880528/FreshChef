@@ -44,7 +44,8 @@ def save_recipe(s,uid,rec_id,recipe):
     s.add_all([RecipeStep(recipe_id=row.id,step_no=n,instruction=t) for n,t in enumerate(recipe["steps"],1)])
     s.add_all([RecipeKitchenware(recipe_id=row.id,kitchenware_id=i) for i in recipe["tool_ids"]])
     s.flush()
-    return {"id":row.id,**{k:v for k,v in recipe.items() if k!="tool_ids"}}
+    # 與 GET /recipes/{id} 共用 details()，確保推薦與詳細回應欄位一致（含 missing_kitchenware）。
+    return details(s,row)
 
 @router.post("/recipes/recommendations",operation_id="post_recipes_recommendations")
 def recommend(body:RecipeRequest,claims:Member):
