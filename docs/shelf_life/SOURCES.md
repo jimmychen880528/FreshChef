@@ -4,14 +4,16 @@
 `tip` 是我們自己改寫的文字，會顯示在 UI；API 的 `basis` 只顯示來源名稱。查不到具體天數就不寫，不自行推估。
 查核日期：2026-12-14。本檔案**不會**被任何 seed 或 migration 自動匯入，需經核可後手動執行 `scripts/import_shelf_life_rules.py`。
 
-## 筆數與來源分布（共 22 筆）
+## 筆數與來源分布（共 68 筆）
 
 | 來源 | 筆數 | 涵蓋 |
 |------|------|------|
 | S1 農業部 冷凍肉品 | 2 | 肉（冷藏、真空冷凍） |
 | S2 農業部 雞蛋 | 1 | 水煮蛋（剝殼）冷藏 |
 | S3 食藥署 PDF 第 133 頁表 | 19 | 牛排、豬排、絞肉、香腸、燻肉（品名）；牛肉、羊肉、豬肉、雞肉、魚、蛋、蔬菜、水果（分類） |
-| USDA FoodKeeper | 0 | 等待人工下載 |
+| S4 USDA FSIS FoodKeeper | 46 | 豆製品、乳品、剩菜、熟飯/麵、主食乾貨、調味料、罐頭；其中開封規則 13 筆 |
+
+台灣來源（S1–S3）已涵蓋的品項與分類（肉、禽、魚、蛋、蔬菜、水果）**沒有**用 S4 補充或覆蓋。
 
 ## 已採用的來源
 
@@ -37,12 +39,31 @@ S3 出自給**餐飲業**的食材衛生管理教材，不是寫給一般家庭�
 - 「蛋類」冷凍 9 個月是表列數值。餐飲業的冷凍蛋可能是指蛋液，不一定適用帶殼的蛋，**建議主管決定是否保留**
 - 同頁上方「即食食品、對環境與溫度敏感的食品必須貯存於 7˚C 以下，貯存時間最多 7 天」：food_categories 沒有「熟食/剩菜」分類，所以沒有轉成規則
 
+| S4 | USDA FSIS FoodKeeper 資料，檔案 FMA-Data-v128.xlsx 匯出的 JSON（Version 表：Data_Version_Number 128、Modified_Date 09-06-2018、Current_Version=Yes）；由主管於 2026-12-14 以瀏覽器下載，存放在 `docs/shelf_life/foodkeeper.json`（**未 commit**，是否放進 repo 由主管決定） | https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json （data.gov 目錄：https://catalog.data.gov/dataset/fsis-foodkeeper-data ） | 見下方「S4 對應方式」 | 授權 C |
+
+### S4 對應方式（請審查）
+- 每列的數字都由腳本依產品 ID 直接從 JSON 讀取，不是手打；`source_quote` 保留英文原始欄位名稱與數值，例如 `FoodKeeper #168 "Tofu": DOP_Refrigerate_Min=1, DOP_Refrigerate_Max=1, DOP_Refrigerate_Metric=Weeks`。
+- 欄位選擇：未開封優先使用 `DOP_`（Version 115 的說明：「if … from date of purchase」，即從購買日起算，和本系統用 purchase_date 起算一致），沒有 `DOP_` 時才用一般欄位。開封規則使用 `Pantry_After_Opening` / `Refrigerate_After_Opening`（opened=true，從開封日起算）。`Refrigerate_After_Thawing`（解凍後）沒有採用，理由與 S1 相同。
+- 儲存方式：Pantry → room_temperature、Refrigerate → refrigerated、Freeze → frozen。
+- 單位換算與 S3 一致：1 星期 = 7 天、1 個月 = 30 天，另加 **1 年 = 365 天**（S3 沒有年）。只有下限或只有上限時，以有值的那一端當作 min=max。
+- 不轉成規則的值：Metric 為 `Indefinitely`（例如鹽、未開封的糖）、`Not Recommended`、`Package use-by date`（例如鮮奶冷藏）、`When Ripe`。
+- 翻譯與對應（品名規則，完整比對）：Tofu→豆腐、板豆腐（同一列數值，兩個品名）；Milk (plain)→牛奶（只有冷凍）；Milk (shelf-stable)→保久乳；Yogurt→優格；Butter→奶油（tip 註明是 butter，不是鮮奶油）；Cheese hard→硬質起司；Cheese processed slices→起司片；Leftovers with/without meat, fish, poultry, or egg→剩菜（含肉魚蛋）／剩菜（不含肉魚蛋）；Cooked rice→白飯；Cooked pasta→義大利麵（煮熟）；Rice white→白米；Pasta dry→義大利麵（乾）；Flour white→麵粉；Oils olive or vegetable→食用油；Sugar granulated→砂糖（只有開封）；Soy sauce→醬油；Beans dried→乾豆；Canned goods low/high acid→罐頭（低酸性）／罐頭（高酸性）；Tuna canned→鮪魚罐頭；Commercial bread products→麵包；Peanut butter commercial→花生醬。
+- 分類規則只有一組：「罐頭」分類合併低酸 #372 與高酸 #373，days_min 取兩者較短者（未開封 360 天、開封冷藏 3 天），days_max 取較長者；source_quote 同時保留兩列原文。
+- ⚠ 需要主管判斷：
+  - 豆腐 7 天是美國盒裝豆腐的數值，台灣傳統市場的散裝豆腐通常更不耐放（tip 已提醒，但沒有台灣的天數可以替代）。
+  - 「奶油」在台灣可能指 butter 或鮮奶油，目前對應到 butter。
+  - 「剩菜」的兩個品名使用者不太可能直接輸入，實際上要靠前端提供選項才會用到。
+  - 美國的保存條件（冰箱溫度、包裝方式）可能與台灣不同。
+
 ### 授權 A：食農教育資訊整合平臺（https://fae.moa.gov.tw/ws.php?id=64）
 採**著作權保護**，不是開放授權。平臺允許在合理範圍內引用、重製，但須「註明出處」。
 天數本身屬於事實；tip 已改寫成我們自己的文字，原文只存在 source_quote，不顯示。
 
 ### 授權 B：食藥署網站資料開放宣告（https://www.fda.gov.tw/TC/opendata.aspx）
 採「政府資料開放授權條款-第1版」，使用時須註明出處。但宣告中寫明，部分委託撰寫的文章等可能需要另外同意；S3 是作者署名的教材章節，**是否屬於例外，需要確認**。
+
+### 授權 C：USDA FSIS FoodKeeper
+FoodKeeper 是美國農業部食品安全檢驗局（FSIS）發布的資料。美國聯邦政府員工職務上的著作依 **17 U.S.C. §105** 不受美國著作權保護；data.gov 目錄頁標示 `accessLevel: public`、`accessRights: public`。本次擷取的 data.gov 頁面**沒有看到明確的授權條款文字**（先前搜尋摘要曾提到 CC0，但未經原頁查證，所以不引用）。使用時仍註明出處「USDA FSIS FoodKeeper」。
 
 ## 有查到、但未轉成規則的來源
 
@@ -60,10 +81,11 @@ S3 出自給**餐飲業**的食材衛生管理教材，不是寫給一般家庭�
 | 來源 | 狀況 |
 |------|------|
 | 食藥好文網〈生鮮食品買回家了，該如何保存？〉article-consumer.fda.gov.tw id=1295 | 擷取工具解析不到網域（DNS 失敗）。需要人工開啟並提供原文 |
-| USDA FSIS FoodKeeper（public/CC0，2025-01-22 更新） | 官方網址對自動擷取回 403。等主管手動下載到 `docs/shelf_life/foodkeeper.json` |
 | 農業知識入口網〈一般肉加工製品保存形式及保存期限〉kmweb id=30222 | 頁面只回傳網站外框，沒有內文 |
 
 ## 仍未涵蓋
 
-豆製品（豆腐）、乳製品、海鮮以外的水產、熟食剩菜、主食、罐頭、乾貨，以及所有「開封後」規則。
-價格 seed 的 14 個品項中：雞胸肉（雞肉分類）、雞蛋（蛋分類）、牛番茄/白茄/長茄/圓茄/青花菜/紅蘿蔔/高麗菜/地瓜（蔬菜分類）只要食材有勾選分類，就能估算；白米、板豆腐、食用油、鹽沒有規則。food_catalog 目前沒有任何 seed 資料，所以「目錄分類」這一層要等目錄有資料才會生效。
+- 分類規則：豆、主食、乾貨三個分類內容太雜，沒有建立分類規則（只有品名規則）。
+- 台灣常見但 FoodKeeper 沒有、台灣來源也沒有天數的品項：散裝豆腐、現做豆漿、鮮乳冷藏（FoodKeeper 只寫「依包裝日期」）。
+- 鹽：FoodKeeper 寫 Indefinitely，沒有天數。
+- 價格 seed 的 14 個品項中：白米、板豆腐、食用油有品名規則；雞胸肉、雞蛋、蔬菜類只要食材有勾選分類，就能估算；鹽沒有規則。food_catalog 目前沒有任何 seed 資料，所以「目錄分類」這一層要等目錄有資料才會生效。
