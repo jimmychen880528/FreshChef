@@ -1,5 +1,4 @@
-food_name,category,storage,opened,days_min,days_max,tip,source_name,source_url,license,source_quote
-,肉,refrigerated,false,2,7,冷藏溫度須在7℃以下；儲存溫度越高，保存期限越短。,農業部 食農教育資訊整合平臺〈解密！冷凍肉品如何保存？〉(110-07-05),https://fae.moa.gov.tw/theme_data.php?theme=topics&sub_theme=knowledge&id=4458,著作權保護；得於合理範圍引用並註明出處（見 SOURCES.md）,冷藏於7℃以下的生鮮肉保存期限為 2 - 7天。
-,肉,frozen,false,365,365,僅適用完整真空包裝且 -18℃ 以下；解凍後避免再次冷凍。,農業部 食農教育資訊整合平臺〈解密！冷凍肉品如何保存？〉(110-07-05),https://fae.moa.gov.tw/theme_data.php?theme=topics&sub_theme=knowledge&id=4458,著作權保護；得於合理範圍引用並註明出處（見 SOURCES.md）,經完整真空包裝的冷凍肉於 -18℃以下保存期限為1年
-,肉,refrigerated,true,2,2,本列指「冷凍肉解凍後」放冷藏（opened 暫代『已解凍』）；以冷藏室隔夜解凍為佳，常溫解凍者當天吃完。,農業部 食農教育資訊整合平臺〈解密！冷凍肉品如何保存？〉(110-07-05),https://fae.moa.gov.tw/theme_data.php?theme=topics&sub_theme=knowledge&id=4458,著作權保護；得於合理範圍引用並註明出處（見 SOURCES.md）,如果解凍後的肉在冷藏室保存最好在2天之內用完。
-水煮蛋（剝殼）,蛋,refrigerated,false,4,4,剝殼後失去天然保護殼，保存期限縮短；帶殼水煮蛋可保存較久。,農業部 食農教育資訊整合平臺〈雞蛋〉挑選保存,https://fae.moa.gov.tw/map/food_item.php?type=AS06&id=276,著作權保護；得於合理範圍引用並註明出處（見 SOURCES.md）,冰箱保存約為四天。
+food_name,category,storage,opened,days_min,days_max,tip,source_name,source_url,license,source_quote,checked_on
+,肉,refrigerated,false,2,7,請放在 7℃ 以下的冷藏室；溫度越高越不耐放，建議儘早料理。,農業部 食農教育資訊整合平臺〈解密！冷凍肉品如何保存？〉,https://fae.moa.gov.tw/theme_data.php?theme=topics&sub_theme=knowledge&id=4458,著作權保護；合理範圍引用並註明出處,冷藏於7℃以下的生鮮肉保存期限為 2 - 7天。,2026-12-14
+,肉,frozen,false,365,365,此天數以完整真空包裝、-18℃ 以下冷凍為前提。解凍建議放冷藏室隔夜，解凍後約 2 天內用完，也不要再次冷凍。,農業部 食農教育資訊整合平臺〈解密！冷凍肉品如何保存？〉,https://fae.moa.gov.tw/theme_data.php?theme=topics&sub_theme=knowledge&id=4458,著作權保護；合理範圍引用並註明出處,經完整真空包裝的冷凍肉於 -18℃以下保存期限為1年,2026-12-14
+水煮蛋（剝殼）,,refrigerated,false,4,4,剝殼後少了蛋殼保護，比帶殼的水煮蛋更不耐放；請密封冷藏並儘早吃完。,農業部 食農教育資訊整合平臺〈雞蛋〉挑選保存,https://fae.moa.gov.tw/map/food_item.php?type=AS06&id=276,著作權保護；合理範圍引用並註明出處,冰箱保存約為四天。,2026-12-14
