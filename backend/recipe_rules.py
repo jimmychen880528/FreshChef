@@ -5,6 +5,7 @@ from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
 from .synonyms import same_food,group
+from .health_rules import is_low_oil_low_salt
 DIFFICULTIES=('easy','medium','hard')
 PROMPT_VERSION='recipe-v2'
 WARNING='食材存在不代表份量足夠或可安全食用；過敏原比對有限，請人工核對成分、調味料與交叉接觸。'
@@ -104,10 +105,12 @@ def catalog_candidate(row,tools):
 def catalog_recipes(rows,data,foods,tools,restrictions):
     """AI 未設定時由食譜資料庫產生候選，沿用 validate_candidate 的全部規則。
 
-    另外：至少一項食材要和庫存相符；catalog 標記的「過敏原:X」也視為過敏衝突。
+    另外：至少一項食材要和庫存相符；catalog 標記的「過敏原:X」也視為過敏衝突；
+    勾選 low_oil_low_salt 時只保留 health_rules 判定為少油少鹽的食譜（AI 路徑不受影響）。
     """
     out=[]
     for row in rows:
+        if data.get("low_oil_low_salt") and not is_low_oil_low_salt(row): continue
         try: recipe=validate_candidate(catalog_candidate(row,tools),data,foods,tools,restrictions)
         except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
         if recipe is None or not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
