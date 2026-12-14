@@ -84,3 +84,5 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;paddi
 .ops-status-counts{flex-wrap:wrap;gap:14px}
 .ops-route,.ops-id{overflow-wrap:anywhere;word-break:break-word}
 .ops-id{font-size:.78rem}
+.stock-check-row{flex-wrap:wrap;gap:10px;align-items:center}.stock-check-row .grow{min-width:0}.stock-check-row p{margin:2px 0}
+.shop-prompt{margin-top:12px}.shop-prompt p{margin:4px 0}

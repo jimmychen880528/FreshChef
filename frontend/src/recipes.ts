@@ -3,6 +3,7 @@ import {api,ApiError} from './api';
 import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
 import {quantity} from './market_rules';
 import type {Ingredient} from './inventory';
+import {showShoppingPrompts} from './stock_prompts';
 import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
 export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[]}
@@ -135,7 +136,8 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       const r=await api<Recipe>('member','/recipes/'+id);
       if(!active(n))return;
       if(completed&&completedRecipe===id){
-        root.innerHTML=heading(11,'料理完成')+'<div class="card"><h2>已保存料理紀錄 #'+E(completed.cooking_id)+'</h2>'+completed.updated_ingredients.map(x=>'<p>'+E(x.name)+'：'+(x.stock_status==='depleted'?'已用完':'有剩餘')+'</p>').join('')+link(21,'查看料理日記')+'<button id="another" type="button">開始另一次料理</button></div>';
+        root.innerHTML=heading(11,'料理完成')+'<div class="card"><h2>已保存料理紀錄 #'+E(completed.cooking_id)+'</h2>'+completed.updated_ingredients.map(x=>'<p>'+E(x.name)+'：'+(x.stock_status==='depleted'?'已用完':'有剩餘')+'</p>').join('')+'<div id="shop-prompt-slot"></div>'+link(21,'查看料理日記')+'<button id="another" type="button">開始另一次料理</button></div>';
+        showShoppingPrompts(el('shop-prompt-slot'),completed.updated_ingredients.filter(x=>x.stock_status==='depleted'),()=>active(n),toast);
         el('another').onclick=()=>{completed=null;completedRecipe='';go('11/'+id);};return;
       }
       const pending=readPending(id);
@@ -159,8 +161,8 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       const all=await api<Ingredient[]>('member','/ingredients');if(!active(n))return;
       const names=new Set(r.ingredients.map(x=>normalized(x.name)));
       const eligible=all.filter(x=>usable(x)&&names.has(normalized(x.name)));
-      root.innerHTML=heading(11,r.title)+'<div class="card"><p>請只選實際使用的食材。未使用不異動；有剩餘或已用完由你確認，已用完不可恢復。</p>'+warn(r)+
-        (eligible.length?'<form id="complete-form" class="form">'+eligible.map(x=>'<label>'+E(x.name)+'（效期 '+E(x.expiry_date)+'，批次 #'+E(x.id)+'）<select name="status-'+x.id+'"><option value="unused">未使用</option><option value="remaining">有剩餘</option><option value="depleted">已用完</option></select></label>').join('')+errorBlock+'<button class="primary" type="submit">確認完成料理</button></form>':'<p>沒有可確認的有效庫存食材，請先登記食材。原契約至少需一筆使用確認。</p>')+
+      root.innerHTML=heading(11,r.title)+'<div class="card"><h2>這道菜用掉了哪些？</h2><p>請逐項選擇：沒用到的維持「未使用」，庫存不變；用了一些選「用了一些，還有剩」；全部用光選「全部用完」（不可恢復，完成後會詢問是否加入採買清單）。</p>'+warn(r)+
+        (eligible.length?'<form id="complete-form" class="form">'+eligible.map(x=>'<label>'+E(x.name)+'（效期 '+E(x.expiry_date)+'，批次 #'+E(x.id)+'）<select name="status-'+x.id+'"><option value="unused">未使用（庫存不變）</option><option value="remaining">用了一些，還有剩</option><option value="depleted">全部用完</option></select></label>').join('')+errorBlock+'<button class="primary" type="submit">確認完成料理</button></form>':'<p>沒有可確認的有效庫存食材，請先登記食材。原契約至少需一筆使用確認。</p>')+
         '<div class="bar">'+link('10/'+id,'回料理詳細')+link(4,'回冰箱')+'</div></div>';
       if(eligible.length)bindForm('complete-form',async(f,alive)=>{
         const body=completionPayload(f,eligible,crypto.randomUUID());

@@ -12,7 +12,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const src=process.argv[1],out=process.argv[2];
-for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','market_rules','shopping','market','nutrition','meal_plans','admin_prices']){
+for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','market_rules','shopping','market','nutrition','meal_plans','admin_prices','stock_prompts']){
   const plain=stripTypeScriptTypes(readFileSync(join(src,n+'.ts'),'utf8'),{mode:'transform'})
     .replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm,'')
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
@@ -135,6 +135,33 @@ assert.equal(demoSignature([baseDemo,second]),demoSignature([second,baseDemo]));
 assert.equal(demoSignature([baseDemo]),demoSignature([baseDemo,{...second,source_type:'verified'}]));
 assert.notEqual(demoSignature([baseDemo]),demoSignature([{...baseDemo,price:1}]));
 console.log('PASS 報價草稿伺服器變更預檢');
+const {STALE_DAYS,needsStockCheck,stockCheckReason,lastTouched,shoppingPlan,depletedDraft,planMessage,stockCheckItems}=await import(pathToFileURL(join(out,'stock_prompts.mjs')));
+assert.equal(STALE_DAYS,14);
+const food=(o)=>({id:1,name:'牛奶',storage:'refrigerated',stock_status:'remaining',status:'fresh',expiry_date:null,purchase_date:'2026-12-01',updated_at:'2026-12-01T02:00:00Z',...o});
+const day='2026-12-15';
+assert.equal(needsStockCheck(food({}),day),false);
+assert.equal(needsStockCheck(food({purchase_date:'2026-11-30',updated_at:'2026-11-30T02:00:00Z'}),day),true);
+assert.equal(needsStockCheck(food({purchase_date:'2026-11-20',updated_at:'2026-12-10T02:00:00Z'}),day),false);
+assert.equal(needsStockCheck(food({status:'expired',expiry_date:'2026-12-14'}),day),true);
+assert.equal(needsStockCheck(food({status:'expired',stock_status:'depleted'}),day),false);
+assert.equal(needsStockCheck(food({purchase_date:null,updated_at:'2026-11-01T02:00:00Z'}),day),true);
+assert.equal(needsStockCheck(food({purchase_date:null,updated_at:undefined}),day),false);
+assert.equal(lastTouched({purchase_date:'2026-11-20',updated_at:'2026-11-30T17:00:00Z'}),'2026-12-01');
+assert.equal(stockCheckReason(food({purchase_date:'2026-11-30',updated_at:'2026-11-30T02:00:00Z'}),day),'已 15 天沒有更新');
+assert.equal(stockCheckReason(food({status:'expired',expiry_date:'2026-12-14'}),day),'已過期（2026-12-14）');
+assert.deepEqual(stockCheckItems([food({id:1}),food({id:2,status:'expired'}),food({id:3,stock_status:'depleted',status:'expired'})],day).map(x=>x.id),[2]);
+console.log('PASS 還有剩嗎：已過期或超過 14 天未更新的剩餘食材');
+const sd={name:'牛奶',quantity:2,unit:'瓶',checked:false};
+assert.deepEqual(shoppingPlan([],sd),{action:'create'});
+assert.deepEqual(shoppingPlan([{id:5,name:'牛奶',quantity:1,unit:'瓶',checked:false}],sd),{action:'raise',id:5,quantity:2});
+assert.deepEqual(shoppingPlan([{id:5,name:'牛奶',quantity:3,unit:'瓶',checked:false},{id:4,name:'牛奶',quantity:1,unit:'瓶',checked:false}],sd),{action:'exists',id:5,quantity:3});
+assert.deepEqual(shoppingPlan([{id:5,name:'牛奶',quantity:3,unit:'瓶',checked:true}],sd),{action:'create'});
+assert.deepEqual(shoppingPlan([{id:5,name:'牛奶',quantity:3,unit:'盒',checked:false}],sd),{action:'create'});
+const dd=new FormData();dd.set('quantity','1.5');dd.set('unit',' 瓶 ');
+assert.deepEqual(depletedDraft(' 牛奶 ',dd),{name:'牛奶',quantity:1.5,unit:'瓶',checked:false});
+dd.set('unit','');assert.throws(()=>depletedDraft('牛奶',dd));dd.set('unit','瓶');dd.set('quantity','0');assert.throws(()=>depletedDraft('牛奶',dd));
+assert.equal(planMessage('牛奶',{action:'exists',id:5,quantity:3},'瓶'),'採買清單已有待買的「牛奶」（3 瓶），未重複新增');
+console.log('PASS 已用完加入採買：沿用同名同單位待買合併規則');
 const storage=new Map();
 
 globalThis.sessionStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
