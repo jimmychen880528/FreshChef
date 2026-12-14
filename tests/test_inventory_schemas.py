@@ -3,7 +3,7 @@ import unittest
 from datetime import date,timedelta
 from pydantic import ValidationError
 from backend.inventory_schemas import IngredientCreate,IngredientPatch,Estimate,Consume,MasterCreate,MasterPatch,Ownership
-from backend.inventory_rules import expiry_status
+from backend.inventory_rules import expiry_status,stock_transition
 
 class InventorySchemas(unittest.TestCase):
     def test_create(self):
@@ -60,3 +60,35 @@ class InventorySchemas(unittest.TestCase):
         self.assertEqual(expiry_status("depleted",today,today),"depleted")
 
 if __name__=="__main__": unittest.main()
+
+
+class StockTransition(unittest.TestCase):
+    def test_plan(self):
+        cases=[("depleted","remaining",False,"reject"),("depleted","remaining",True,"reject"),
+               ("remaining","depleted",False,"change"),("remaining","depleted",True,"change"),
+               ("remaining","remaining",True,"confirm"),("remaining","remaining",False,"noop"),
+               ("depleted","depleted",True,"noop"),("depleted","depleted",False,"noop")]
+        for old,new,confirm,expected in cases:
+            with self.subTest(old=old,new=new,confirm=confirm): self.assertEqual(stock_transition(old,new,confirm),expected)
+
+    def test_transition_logs_only_real_changes(self):
+        from types import SimpleNamespace
+        from backend.errors import APIError
+        from backend.ingredients import transition
+        class Session:
+            def __init__(self): self.logs=[]
+            def execute(self,stmt,params): self.logs.append(params)
+        s=Session();row=SimpleNamespace(user_id=1,id=2,stock_status="remaining")
+        self.assertTrue(transition(s,row,"remaining",409,confirm=True))   # 確認還有剩：更新時間但不寫 log
+        self.assertEqual((s.logs,row.stock_status),([],"remaining"))
+        self.assertFalse(transition(s,row,"remaining",400))               # PATCH 相同狀態：完全不變
+        self.assertEqual(s.logs,[])
+        self.assertTrue(transition(s,row,"depleted",409,confirm=True))
+        self.assertEqual((row.stock_status,s.logs),("depleted",[{"uid":1,"id":2,"old":"remaining","new":"depleted"}]))
+        self.assertFalse(transition(s,row,"depleted",409,confirm=True))   # 重送已用完：冪等
+        self.assertEqual(len(s.logs),1)
+        for code in (409,400):
+            with self.subTest(code=code):
+                with self.assertRaises(APIError) as e: transition(s,row,"remaining",code,confirm=True)
+                self.assertEqual(e.exception.status,code)
+        self.assertEqual((row.stock_status,len(s.logs)),("depleted",1))
