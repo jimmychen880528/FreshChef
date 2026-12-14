@@ -1,5 +1,5 @@
 import {api,type User} from './api';
-import {stores,type Ingredient} from './inventory';
+import {stores,expiryText,type Ingredient} from './inventory';
 import {el,escape as E,errorText,type ViewContext} from './common';
 import type {PlanCalendar} from './meal_plans';
 import type {FamilySettings} from './household';
@@ -12,10 +12,12 @@ export function weekDates(offset=0,today=taipeiDate()):string[]{
   const start=new Date(today+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-((start.getUTCDay()+6)%7)+offset*7);
   return Array.from({length:7},(_,i)=>{const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
 }
+/** 首頁到期清單與庫存頁一致：日期後標示「估算」或「標示」。 */
+export function expiryCell(x:Pick<Ingredient,'expiry_date'|'expiry_source'>):string{return x.expiry_date?expiryText(x):'效期未知';}
 export function createDashboard({root,active,go}:ViewContext,plans:PlanCalendar){
   let days='3',storage='';
   const reset=()=>{days='3';storage='';};
-  const row=(x:Ingredient)=>'<a class="stock-row" href="#6/'+E(x.id)+'"><span class="food-icon" aria-hidden="true">🥬</span><span class="stock-name">'+E(x.name)+'</span><span class="stock-state">'+E(stores[x.storage??'unknown'])+'</span><span class="expiry '+(x.status==='expired'?'expired':x.status==='expiring'?'urgent':'')+'">'+E(x.expiry_date||'效期未知')+'</span></a>';
+  const row=(x:Ingredient)=>'<a class="stock-row" href="#6/'+E(x.id)+'"><span class="food-icon" aria-hidden="true">🥬</span><span class="stock-name">'+E(x.name)+'</span><span class="stock-state">'+E(stores[x.storage??'unknown'])+'</span><span class="expiry '+(x.status==='expired'?'expired':x.status==='expiring'?'urgent':'')+'">'+expiryCell(x)+'</span></a>';
   async function show(current:number,user:User){
     const today=taipeiDate(),week=weekDates(0,plans.getWeek()),plan=plans.getPlan(week[0]),short=(d:string)=>d.slice(5).replace('-','/');
     root.innerHTML='<section class="dashboard"><div class="dashboard-intro"><h1>首頁總覽</h1><h2>今天，也一起好好吃飯。</h2><div class="muted">'+E(today)+'　｜　你好，'+E(user.display_name)+'</div></div>'+

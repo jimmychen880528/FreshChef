@@ -23,13 +23,17 @@ const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(j
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
 const {recipePayload,completionPayload,usable,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
-const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
+const {weekDates,expiryCell}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
 assert.equal(escape('<img onerror="x">&'), '&lt;img onerror=&quot;x&quot;&gt;&amp;');
 console.log('PASS 動態 HTML 特殊字元跳脫');
 assert.equal(weekDates(0,'2026-12-12').join(','),'2026-12-07,2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-12,2026-12-13');
 console.log('PASS 週一至週日日期');
+assert.match(expiryCell({expiry_date:'2026-12-20',expiry_source:'estimated'}),/^2026-12-20<span[^>]*expiry-estimated[^>]*>估算<\/span>$/);
+assert.match(expiryCell({expiry_date:'2026-12-20',expiry_source:'label'}),/>標示<\/span>$/);
+assert.equal(expiryCell({expiry_date:null,expiry_source:'unknown'}),'效期未知');
+console.log('PASS 首頁到期清單標示估算／標示');
 const q=new URL('https://example.invalid'+listQuery({days:'1',sort_by:'status',order:'asc',include_depleted:false,keyword:'蛋 & 菜',category_id:'1',storage:'frozen',status:'depleted'})).searchParams;
 assert.equal(q.get('include_depleted'),'true');assert.equal(q.get('keyword'),'蛋 & 菜');
 console.log('PASS 庫存查詢條件');
