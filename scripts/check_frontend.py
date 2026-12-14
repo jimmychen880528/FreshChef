@@ -62,6 +62,11 @@ const ef=new FormData();ef.set('name','牛奶');ef.set('storage','refrigerated')
 assert.equal(formPayload(ef,null,null).expiry_source,'estimated');
 assert.deepEqual(formPayload(ef,{name:'牛奶',storage:'refrigerated',category_ids:[],catalog_id:null,expiry_date:'2026-12-20',expiry_source:'label',notes:''},null),{expiry_source:'estimated'});
 console.log('PASS 採用估算記為 estimated、自行輸入記為 label');
+const legacy={name:'牛奶',storage:'refrigerated',category_ids:[],catalog_id:null,expiry_date:'2026-12-20',expiry_source:'unknown',notes:''};
+const lf=new FormData();lf.set('name','牛奶');lf.set('storage','refrigerated');lf.set('expiry_date','2026-12-20');lf.set('expiry_source','unknown');lf.set('notes','改備註');
+assert.deepEqual(formPayload(lf,legacy,null),{notes:'改備註'});
+const {expiry_source:_omit,...noSource}=legacy;assert.deepEqual(formPayload(lf,noSource,null),{notes:'改備註'});
+console.log('PASS 舊資料未動日期時不改寫 expiry_source');
 assert.ok(expiryText({expiry_date:'2026-12-20',expiry_source:'estimated'}).includes('expiry-estimated'));assert.match(expiryText({expiry_date:'2026-12-20',expiry_source:'estimated'}),/^2026-12-20<span[^>]*>估算<\/span>$/);
 assert.ok(expiryText({expiry_date:'2026-12-20',expiry_source:'label'}).includes('expiry-label'));assert.match(expiryText({expiry_date:'2026-12-20',expiry_source:'label'}),/>標示<\/span>$/);
 assert.ok(!expiryText({expiry_date:'2026-12-20',expiry_source:'label'}).includes('估算'));
