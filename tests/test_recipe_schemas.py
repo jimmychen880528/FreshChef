@@ -1,10 +1,10 @@
 """獨立驗證輸入、AI 候選、保守限制、圖片清理與重送指紋。"""
-import copy,io,unittest
+import copy,io,itertools,unittest
 from datetime import date,timedelta
 from PIL import Image,PngImagePlugin
 from pydantic import ValidationError
 from backend.recipe_schemas import RecipeRequest,CompleteRecipe
-from backend.recipe_rules import validate_candidate,rank_recipes,completion_hash,conflict
+from backend.recipe_rules import validate_candidate,rank_recipes,completion_hash,conflict,missing_ingredients,usable_tools,kitchenware_note
 from backend.recognition_rules import clean_image,validate_result,ImageInputError,MAX_FILE
 
 TODAY=date(2026,12,12)
@@ -56,19 +56,48 @@ class RecipeRules(unittest.TestCase):
         x=copy.deepcopy(BASE);x["ingredients"].append(x["ingredients"][0])
         with self.assertRaises(ValueError): validate(x)
     def test_prioritize_expiring(self):
-        # 雞蛋今天到期（即期），番茄 4 天後到期；鹽為常備調味料，視為可用。
-        egg=validate({**BASE,"title":"水煮蛋","ingredients":[{"name":"雞蛋","quantity":2,"unit":"顆"}]})
-        tomato=validate({**BASE,"title":"番茄湯","ingredients":[{"name":"番茄","quantity":1,"unit":"顆"},{"name":"鹽","quantity":1,"unit":"克"}]})
-        self.assertTrue(all(i["available"] for r in (egg,tomato) for i in r["ingredients"]))
-        # 勾選：即期食材數優先於可用食材數。
-        self.assertEqual(rank_recipes([tomato,egg],req(count=2),FOODS,TODAY),[egg,tomato])
-        # 未勾選：只看可用食材數，與輸入順序無關。
-        self.assertEqual(rank_recipes([egg,tomato],req(count=2,prioritize_expiring=False),FOODS,TODAY),[tomato,egg])
-        self.assertEqual(rank_recipes([tomato,egg],req(count=2,prioritize_expiring=False),FOODS,TODAY),[tomato,egg])
-        # 齊全的食譜仍排在缺料食譜之前，不論是否勾選。
-        missing=validate({**BASE,"title":"雞蛋炒肉","ingredients":[{"name":"雞蛋","quantity":2,"unit":"顆"},{"name":"豬肉","quantity":100,"unit":"克"}]})
+        # 雞蛋今天到期（即期），番茄 4 天後、洋蔥 5 天後；鹽為常備調味料，不計入比例與已有數。
+        foods=FOODS+[{"id":3,"name":"洋蔥","expiry_date":TODAY+timedelta(days=5)}]
+        egg=validate({**BASE,"title":"水煮蛋","ingredients":[{"name":"雞蛋","quantity":2,"unit":"顆"},{"name":"鹽","quantity":1,"unit":"克"}]},foods=foods)
+        soup=validate({**BASE,"title":"番茄洋蔥湯","ingredients":[{"name":"番茄","quantity":1,"unit":"顆"},{"name":"洋蔥","quantity":1,"unit":"顆"}]},foods=foods)
+        # 勾選：比例相同（都齊全）時，即期數優先於已有數。
+        for order in ([soup,egg],[egg,soup]):
+            self.assertEqual(rank_recipes(list(order),req(count=2),foods,TODAY),[egg,soup])
+            # 未勾選：只看非調味料的已有數（2>1），鹽不加分。
+            self.assertEqual(rank_recipes(list(order),req(count=2,prioritize_expiring=False),foods,TODAY),[soup,egg])
+    def test_complete_always_first_and_ratio(self):
+        foods=FOODS+[{"id":3,"name":"洋蔥","expiry_date":TODAY+timedelta(days=5)}]
+        def r(title,names):
+            return validate({**BASE,"title":title,"ingredients":[{"name":n,"quantity":1,"unit":"份"} for n in names]},foods=foods)
+        complete=[r("番茄湯",["番茄","鹽","醬油"]),r("洋蔥炒蛋",["洋蔥","雞蛋"])]
+        partial=[r("雞蛋炒肉",["雞蛋","豬肉"]),r("番茄洋蔥牛肉",["番茄","洋蔥","牛肉"]),r("牛排",["牛肉","黑胡椒"])]
+        self.assertEqual([missing_ingredients(x["ingredients"]) for x in complete+partial],[[],[],["豬肉"],["牛肉"],["牛肉"]])
         for flag in (True,False):
-            self.assertEqual(rank_recipes([missing,egg],req(count=1,prioritize_expiring=flag),FOODS,TODAY),[egg])
+            for perm in itertools.permutations(complete+partial):
+                top=rank_recipes(list(perm),req(count=5,prioritize_expiring=flag),foods,TODAY)
+                self.assertEqual({x["title"] for x in top[:2]},{"番茄湯","洋蔥炒蛋"})
+                # 部分符合組內依比例：2/3 > 1/2（即期的雞蛋也不能越過比例）> 0。
+                self.assertEqual([x["title"] for x in top[2:]],["番茄洋蔥牛肉","雞蛋炒肉","牛排"])
+    def test_kitchenware_never_excludes_and_four_groups(self):
+        tools=[{"id":7,"name":"炒鍋"},{"id":8,"name":"烤箱"}]
+        def r(title,names,tool):
+            return validate({**BASE,"title":title,"kitchenware_ids":[tool],"ingredients":[{"name":n,"quantity":1,"unit":"份"} for n in names]},
+                            data=req(kitchenware_ids=[7]),tools=tools)
+        g1=r("番茄炒蛋",["番茄","雞蛋"],7);g2=r("烤番茄蛋",["番茄","雞蛋"],8)
+        g3=r("雞蛋炒肉",["雞蛋","豬肉"],7);g4=r("烤雞蛋肉",["雞蛋","豬肉"],8)
+        self.assertTrue(all((g1,g2,g3,g4)))  # 未勾選的烤箱不再讓候選被丟棄
+        usable=usable_tools({7,8},[7])
+        self.assertEqual(usable,{7});self.assertEqual(usable_tools({7,8},[]),{7,8});self.assertEqual(usable_tools({7},[7,8]),{7})
+        for flag in (True,False):
+            for perm in itertools.permutations([g1,g2,g3,g4]):
+                self.assertEqual(rank_recipes(list(perm),req(count=4,prioritize_expiring=flag),FOODS,TODAY,usable),[g1,g2,g3,g4])
+        note=kitchenware_note(copy.deepcopy(g2),{7,8},[7])["warnings"][-1]
+        self.assertEqual(note,"需要：烤箱（未勾選）")
+        self.assertEqual(kitchenware_note(copy.deepcopy(g2),{7},[])["warnings"][-1],"需要：烤箱（你目前沒有）")
+        self.assertEqual(kitchenware_note(copy.deepcopy(g1),{7},[])["warnings"],g1["warnings"])
+    def test_primary_ingredient_ignored(self):
+        # schema 仍接受，validate_candidate 不再用它過濾。
+        self.assertIsNotNone(validate(data=req(primary_ingredient_id=999)))
     def test_completion_hash(self):
         a={"ingredient_id":1,"stock_status":"remaining"};b={"ingredient_id":2,"stock_status":"depleted"}
         one=CompleteRecipe(request_id=UUID,consumptions=[a,b]);two=CompleteRecipe(request_id=UUID.upper(),consumptions=[b,a])

@@ -54,11 +54,12 @@ class CatalogRecipes(unittest.TestCase):
         kept=self.run_rows([soy],{**DATA,"exclude_dislikes":False},disliked)
         self.assertIn("含登記忌口或不喜歡食材，請確認。",kept[0]["warnings"])
 
-    def test_kitchenware_difficulty_and_primary(self):
+    def test_kitchenware_not_excluded_difficulty_and_no_primary(self):
         rows=[row("炒蛋",["雞蛋"]),row("蒸高麗菜",["高麗菜"],tools=("電鍋",),difficulty="medium")]
-        self.assertEqual([r["title"] for r in self.run_rows(rows,{**DATA,"kitchenware_ids":[2]})],["蒸高麗菜"])
+        # 只勾選電鍋：需要炒鍋的「炒蛋」不被排除（排序與提醒由 rank_recipes／kitchenware_note 處理）。
+        self.assertEqual([r["title"] for r in self.run_rows(rows,{**DATA,"kitchenware_ids":[2]})],["炒蛋","蒸高麗菜"])
         self.assertEqual([r["title"] for r in self.run_rows(rows,{**DATA,"difficulty":"easy"})],["炒蛋"])
-        self.assertEqual([r["title"] for r in self.run_rows(rows,{**DATA,"primary_ingredient_id":11})],["蒸高麗菜"])
+        self.assertEqual([r["title"] for r in self.run_rows(rows,{**DATA,"primary_ingredient_id":11})],["炒蛋","蒸高麗菜"])
 
     def test_malformed_rows_are_skipped(self):
         bad_qty=row("炒蛋",["雞蛋"]);bad_qty["ingredients"][0]["quantity"]="1"

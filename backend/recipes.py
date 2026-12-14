@@ -9,7 +9,7 @@ from .inventory_rules import today_tw
 from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,CompleteRecipe
-from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash,
+from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
     catalog_recipes,CATALOG_MODEL,CATALOG_VERSION)
 from . import ai_provider
 
@@ -33,8 +33,6 @@ def snapshot(s,uid,data,today):
     for key,rows in (("ingredient_ids",foods),("kitchenware_ids",tools)):
         if key in data and not set(data[key])<={r["id"] for r in rows}: invalid(key+" 包含不可使用項目")
     selected_foods=[r for r in foods if "ingredient_ids" not in data or r["id"] in data["ingredient_ids"]]
-    if data.get("primary_ingredient_id") is not None and data["primary_ingredient_id"] not in {r["id"] for r in selected_foods}:
-        invalid("主要食材必須包含在選定食材中")
     return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
 
 def save_recipe(s,uid,rec_id,recipe):
@@ -52,6 +50,8 @@ def save_recipe(s,uid,rec_id,recipe):
 def recommend(body:RecipeRequest,claims:Member):
     from datetime import timedelta
     data=body.model_dump(exclude_none=True)
+    # 不再有「主要食材」：為相容仍接受此欄位，但完全忽略（不過濾、不排序、不傳給 AI、不記錄）。
+    data.pop("primary_ingredient_id",None)
     if data.get("member_ids")==[]: data.pop("member_ids")
     today=today_tw()
     if not ai_provider.configured():
@@ -60,9 +60,7 @@ def recommend(body:RecipeRequest,claims:Member):
         foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
     # 不持有資料庫交易等待外部模型。只傳必要的食材/廚具/限制，不傳人名或帳密。
     context={k:v for k,v in data.items() if not k.endswith("_ids")}
-    primary=next((r for r in foods if r["id"]==data.get("primary_ingredient_id")),None)
     context.update(ingredients=[{"name":r["name"],"expiring":r["expiry_date"]<=today+timedelta(days=3)} for r in foods],
-                   primary_ingredient=primary["name"] if primary else None,
                    selected_kitchenware_ids=data.get("kitchenware_ids") or [],
                    kitchenware=[{**r,"owned":r["id"] in owned_tool_ids} for r in tools],restrictions=restrictions)
     response,model=ai_provider.generate(SYSTEM,context)
@@ -78,7 +76,13 @@ def recommend(body:RecipeRequest,claims:Member):
             except (ValidationError,ValueError,OverflowError): malformed+=1;continue
             if recipe is not None: valid.append(recipe)
         if response["recipes"] and malformed==len(response["recipes"]): ai_provider.unavailable()
-        return store(s,u.id,data,model,PROMPT_VERSION,rank_recipes(valid,data,foods,today))
+        return store(s,u.id,data,model,PROMPT_VERSION,finish(valid,data,foods,owned_tool_ids,today))
+
+def finish(valid,data,foods,owned_tool_ids,today):
+    """AI 與 catalog 共用：補缺廚具提醒，再依「食材 → 廚具」四組排序。"""
+    selected=data.get("kitchenware_ids")
+    valid=[kitchenware_note(r,owned_tool_ids,selected) for r in valid]
+    return rank_recipes(valid,data,foods,today,usable_tools(owned_tool_ids,selected))
 
 def store(s,uid,data,model,version,final):
     rec=Recommendation(user_id=uid,request_json=data,model=model,prompt_version=version,
@@ -90,11 +94,11 @@ def recommend_from_catalog(claims,data):
     """AI 停用或缺少設定時，改由 recipe_catalog 推薦；驗證、排序與存檔都和 AI 路徑相同。"""
     with authorized(claims) as (s,u,_):
         today=today_tw()
-        foods,tools,_,restrictions=snapshot(s,u.id,data,today)
+        foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
         rows=[{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"ingredients":r.ingredients,
                "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
               for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
-        final=rank_recipes(catalog_recipes(rows,data,foods,tools,restrictions),data,foods,today)
+        final=finish(catalog_recipes(rows,data,foods,tools,restrictions),data,foods,owned_tool_ids,today)
         return store(s,u.id,data,CATALOG_MODEL,CATALOG_VERSION,final)
 
 def owned_recipe(s,uid,ident,lock=False):
@@ -125,11 +129,14 @@ def details(s,row):
     tool_rows=list(s.execute(select(Kitchenware.id,Kitchenware.name).join(RecipeKitchenware,RecipeKitchenware.kitchenware_id==Kitchenware.id)
                         .where(RecipeKitchenware.recipe_id==row.id).order_by(Kitchenware.id)))
     owned=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==row.user_id)))
+    # 可用廚具＝擁有且在推薦時勾選（沒勾選＝擁有的全部）；推薦與詳細都用推薦當時的勾選，結果一致。
+    request=s.scalar(select(Recommendation.request_json).where(Recommendation.id==row.recommendation_id)) if row.recommendation_id else None
+    usable=usable_tools(owned,(request or {}).get("kitchenware_ids"))
     tools=[name for _,name in tool_rows]
-    missing_tools=[name for ident,name in tool_rows if ident not in owned]
+    missing_tools=[name for ident,name in tool_rows if ident not in usable]
     out={k:getattr(row,k) for k in ("id","title","image_url","servings","difficulty")}
     if row.minutes is not None: out["minutes"]=row.minutes
-    return {**out,"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,
+    return {**out,"missing_ingredients":missing_ingredients(ingredients),"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,
             "missing_kitchenware":missing_tools,"warnings":row.warnings or []}
 
 # 固定路由必須先於 /recipes/{id}。
