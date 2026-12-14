@@ -181,6 +181,7 @@ class RecipeCatalog(Base):
     external_id: Mapped[str]=mapped_column(String(200))
     source_url: Mapped[str]=mapped_column(String(1000))
     source_license: Mapped[str]=mapped_column(String(200))
+    source_text: Mapped[str|None]=mapped_column(Text)
     title: Mapped[str]=mapped_column(String(200))
     cuisine_tag: Mapped[str]=mapped_column(String(50))
     tags: Mapped[list]=mapped_column(JSONB)

@@ -94,7 +94,8 @@ def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=
         if cuisine: q=q.where(RecipeCatalog.cuisine_tag==cuisine)
         rows=s.scalars(q.limit(limit))
         return ok([{"id":r.id,"title":r.title,"cuisine_tag":r.cuisine_tag,"tags":r.tags,
-                    "ingredients":r.ingredients,"steps":r.steps,"required_kitchenware":r.required_kitchenware,
+                    "ingredients":r.ingredients,"steps":r.steps,"source_text":r.source_text,
+                    "required_kitchenware":r.required_kitchenware,
                     "servings":r.servings,"minutes":r.minutes,"difficulty":r.difficulty,
                     "source":r.source,"source_url":r.source_url,"source_license":r.source_license} for r in rows])
 

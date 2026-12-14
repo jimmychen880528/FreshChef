@@ -30,9 +30,10 @@ def main():
         for index,row in enumerate(rows,1):
             text=fetch(row.external_id)
             if text:
+                row.source_text=text
                 parsed=parse(row.external_id,row.title,text)
                 # 步驟常包含完整食材描述；只要抓到多個步驟就恢復原文。
-                if len(parsed["steps"])>1:
+                if parsed["steps"] != ["依來源頁面整理步驟後烹調。"]:
                     if len(parsed["ingredients"])>1:
                         row.ingredients=parsed["ingredients"]
                     row.steps=parsed["steps"]

@@ -6,7 +6,7 @@ import type {Ingredient} from './inventory';
 import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
 export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[]}
-interface CatalogRecipe {id:number;title:string;cuisine_tag:string;tags:string[];ingredients:{name:string;quantity:number;unit:string}[];steps:string[];required_kitchenware:string[];servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';source:string;source_url:string;source_license:string}
+interface CatalogRecipe {id:number;title:string;cuisine_tag:string;tags:string[];ingredients:{name:string;quantity:number;unit:string}[];steps:string[];source_text?:string;required_kitchenware:string[];servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';source:string;source_url:string;source_license:string}
 interface Tool {id:number;name:string;owned:boolean}
 interface Consumption {ingredient_id:number;stock_status:'remaining'|'depleted'}
 interface Complete {request_id:string;consumptions:Consumption[]}
@@ -103,7 +103,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     try{
       const rows=await api<CatalogRecipe[]>('member','/recipe-catalog?limit=120');if(!active(n))return;
       root.innerHTML=heading(8,'查看來源、分類、食材與製作方法')+'<div class="bar">'+link(8,'回推薦設定')+'</div>'+
-        (rows.length?'<div class="grid">'+rows.map(r=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol><p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：<a href="'+E(r.source_url)+'" target="_blank" rel="noreferrer">'+E(r.source)+'</a> · '+E(r.source_license)+'</p></article>').join('')+'</div>':'<div class="card">目前沒有食譜資料。</div>');
+        (rows.length?'<div class="grid">'+rows.map(r=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(r.source_text?'<details><summary>查看來源原文</summary><pre class="recipe-source">'+E(r.source_text)+'</pre></details>':'')+'<p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：<a href="'+E(r.source_url)+'" target="_blank" rel="noreferrer">'+E(r.source)+'</a> · '+E(r.source_license)+'</p></article>').join('')+'</div>':'<div class="card">目前沒有食譜資料。</div>');
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
