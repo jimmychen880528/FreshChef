@@ -14,9 +14,10 @@ from .notification_rules import notification_type,notification_message
 
 router=APIRouter(prefix="/api/v1")
 
-def serialize(n):
+def serialize(n,tip):
+    """GET 列表與 PATCH 共用，確保兩者回應形狀一致（含保鮮建議 tip，可為 null）。"""
     return {"id":n.id,"ingredient_id":n.ingredient_id,"type":n.type,
-            "message":n.message,"read":n.read,"created_at":utc(n.created_at)}
+            "message":n.message,"read":n.read,"created_at":utc(n.created_at),"tip":tip}
 
 @router.get("/notifications",operation_id="get_notifications")
 def list_notifications(claims:Member,days:int=Depends(days_value),unread_only:Literal["true","false"]="false"):
@@ -48,7 +49,7 @@ def list_notifications(claims:Member,days:int=Depends(days_value),unread_only:Li
         if unread: q=q.where(Notification.read.is_(False))
         # 保鮮建議：規則表只讀一次；顯示的通知必定屬於上面的 eligible 食材。
         tips=tips_for(s,rows,cat_map(s,u.id,[r.id for r in rows]))
-        return ok([{**serialize(n),"tip":tips.get(n.ingredient_id)} for n in s.scalars(q.order_by(Ingredient.expiry_date,Notification.id))])
+        return ok([serialize(n,tips.get(n.ingredient_id)) for n in s.scalars(q.order_by(Ingredient.expiry_date,Notification.id))])
 
 @router.patch("/notifications/{id}",operation_id="patch_notifications_id")
 def mark_read(id:Ident,data:NotificationUpdate,claims:Member):
@@ -56,7 +57,9 @@ def mark_read(id:Ident,data:NotificationUpdate,claims:Member):
         n=s.scalar(select(Notification).where(Notification.user_id==u.id,Notification.id==id).with_for_update())
         if n is None: fail(404,"NOT_FOUND","通知不存在或不可存取")
         if n.read!=data.read: n.read=data.read
-        return ok(serialize(n))
+        food=s.scalar(select(Ingredient).where(Ingredient.id==n.ingredient_id,Ingredient.user_id==u.id))
+        tip=tips_for(s,[food],cat_map(s,u.id,[food.id]))[food.id] if food else None
+        return ok(serialize(n,tip))
 
 @router.post("/notifications/read-all",operation_id="post_notifications_read_all")
 def read_all(claims:Member):
