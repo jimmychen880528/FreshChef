@@ -6,7 +6,7 @@ from sqlalchemy import case,and_,select,update
 from sqlalchemy.dialects.postgresql import insert
 from .auth import ok,message,utc
 from .security import authorized,fail
-from .ingredients import Member,Ident,days_value,bool_query
+from .ingredients import Member,Ident,days_value,bool_query,cat_map,tips_for
 from .inventory_rules import today_tw
 from .models import Ingredient,Notification
 from .household_schemas import NotificationUpdate
@@ -28,7 +28,7 @@ def list_notifications(claims:Member,days:int=Depends(days_value),unread_only:Li
         eligible=(Ingredient.user_id==u.id,Ingredient.deleted_at.is_(None),
                   Ingredient.stock_status=="remaining",Ingredient.expiry_date.is_not(None),
                   Ingredient.expiry_date<=cutoff)
-        rows=s.scalars(select(Ingredient).where(*eligible).order_by(Ingredient.id))
+        rows=list(s.scalars(select(Ingredient).where(*eligible).order_by(Ingredient.id)))
         pending=[]
         for row in rows:
             kind=notification_type(row.stock_status,row.deleted_at,row.expiry_date,today,days)
@@ -46,7 +46,9 @@ def list_notifications(claims:Member,days:int=Depends(days_value),unread_only:Li
               Notification.expiry_date==Ingredient.expiry_date,
               Notification.type==case((Ingredient.expiry_date<today,"expired"),else_="expiring"))
         if unread: q=q.where(Notification.read.is_(False))
-        return ok([serialize(n) for n in s.scalars(q.order_by(Ingredient.expiry_date,Notification.id))])
+        # 保鮮建議：規則表只讀一次；顯示的通知必定屬於上面的 eligible 食材。
+        tips=tips_for(s,rows,cat_map(s,u.id,[r.id for r in rows]))
+        return ok([{**serialize(n),"tip":tips.get(n.ingredient_id)} for n in s.scalars(q.order_by(Ingredient.expiry_date,Notification.id))])
 
 @router.patch("/notifications/{id}",operation_id="patch_notifications_id")
 def mark_read(id:Ident,data:NotificationUpdate,claims:Member):

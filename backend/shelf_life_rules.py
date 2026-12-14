@@ -69,28 +69,39 @@ def read_rules_file(path):
     if len(raw)>MAX_BYTES: raise ValueError('CSV 超過 1 MiB')
     return parse_rules_csv(raw.decode('utf-8-sig')),hashlib.sha256(raw).hexdigest()
 
-def estimate_expiry(rules,name,storage,purchase_date,opened_date=None,catalog_category_ids=(),category_ids=()):
-    """依序查找：品名精確比對 → 食材目錄品項的分類 → 請求帶入的分類。
+def find_rule(rules,name,storage,opened,catalog_category_ids=(),category_ids=()):
+    """依序查找：品名精確比對 → 食材目錄品項的分類 → 食材／請求帶入的分類。
 
-    rules：dict 列表，含 food_name/category_id/storage/opened/days_min/tip/source_name。
-    有開封日只用開封規則並從開封日起算；同一層多條規則取 days_min 最小者（較保守）。
-    查不到回 None，不拿未開封規則代替開封，也不推估。
+    rules：dict 列表，含 id/food_name/category_id/storage/opened/days_min/tip/source_name。
+    只比對相同 storage 與 opened 的規則；同一層多條規則取 days_min 最小者（較保守）。查不到回 None。
     """
-    opened=opened_date is not None
-    start=opened_date if opened else purchase_date
     usable=[r for r in rules if r['storage']==storage and r['opened']==opened]
     target=norm(name)
+    catalog,own=set(catalog_category_ids),set(category_ids)
     layers=([r for r in usable if r['food_name'] is not None and norm(r['food_name'])==target],
-            [r for r in usable if r['category_id'] is not None and r['category_id'] in set(catalog_category_ids)],
-            [r for r in usable if r['category_id'] is not None and r['category_id'] in set(category_ids)])
+            [r for r in usable if r['category_id'] is not None and r['category_id'] in catalog],
+            [r for r in usable if r['category_id'] is not None and r['category_id'] in own])
     for layer in layers:
-        if not layer: continue
-        rule=min(layer,key=lambda r:(r['days_min'],r.get('id') or 0))
-        try: estimated=start+timedelta(days=rule['days_min'])
-        except OverflowError: return None
-        return {'estimated_date':estimated.isoformat(),'basis':'來源：'+rule['source_name'],
-                'tip':rule['tip'],'warning':WARNING}
+        if layer: return min(layer,key=lambda r:(r['days_min'],r.get('id') or 0))
     return None
+
+def estimate_expiry(rules,name,storage,purchase_date,opened_date=None,catalog_category_ids=(),category_ids=()):
+    """有開封日只用開封規則並從開封日起算；不拿未開封規則代替開封，也不推估。查不到回 None。"""
+    opened=opened_date is not None
+    rule=find_rule(rules,name,storage,opened,catalog_category_ids,category_ids)
+    if rule is None: return None
+    try: estimated=(opened_date if opened else purchase_date)+timedelta(days=rule['days_min'])
+    except OverflowError: return None
+    return {'estimated_date':estimated.isoformat(),'basis':'來源：'+rule['source_name'],
+            'tip':rule['tip'],'warning':WARNING}
+
+def lookup_tip(rules,name,storage,opened,catalog_category_ids=(),category_ids=()):
+    """到期提醒用的保鮮建議。tip 只是建議、不是日期，所以已開封但沒有開封規則時，可退回未開封規則的 tip。"""
+    if storage is None: return None
+    rule=find_rule(rules,name,storage,opened,catalog_category_ids,category_ids)
+    if rule is None and opened:
+        rule=find_rule(rules,name,storage,False,catalog_category_ids,category_ids)
+    return rule['tip'] if rule else None
 
 def no_rule():
     return {'estimated_date':None,'basis':NO_RULE_BASIS,'warning':WARNING}

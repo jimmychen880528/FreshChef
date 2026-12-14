@@ -51,3 +51,38 @@
 ```
 
 用戶端應把 `tip` 視為可能不存在的欄位。規則資料與來源說明見 `docs/shelf_life/SOURCES.md`。
+
+## 到期提醒附保鮮建議：新增選填回應欄位 `tip`
+
+適用端點（只有回應多一個欄位，請求與其他欄位不變；通知的 `message` 文字不變）：
+
+| 端點 | 加在哪裡 |
+|------|---------|
+| GET /api/v1/notifications | 每一筆通知 |
+| GET /api/v1/ingredients/expiring | 每一筆食材 |
+| GET /api/v1/dashboard | `expiring_items` 的每一筆食材 |
+
+| 欄位 | 型別 | 說明 |
+|------|------|------|
+| `tip` | string \| null | 該食材的保鮮建議（自行改寫的文字）；查不到規則時為 `null`。上述端點的每一筆**一定有**這個欄位 |
+
+查找方式與 estimate-expiry 相同，差別如下：
+- 品名 → 食材的目錄品項（`catalog_id`）所屬分類 → 食材本身的 `category_ids`。
+- 依食材的 `storage` 比對；`storage` 為 null 時 `tip` 為 null。
+- `opened_date` 有值即視為已開封，優先用開封規則；沒有開封規則時，退回未開封規則的 tip（tip 只是建議，不是日期）。
+
+範例（GET /ingredients/expiring 的一筆）：
+
+```json
+{"id": 12, "name": "盒裝豆腐", "storage": "refrigerated", "status": "expiring", "...": "其他欄位不變", "tip": "只適用盒裝豆腐，請以包裝標示為優先；散裝豆腐不適用。"}
+```
+
+範例（GET /notifications 的一筆）：
+
+```json
+{"id": 5, "ingredient_id": 12, "type": "expiring", "message": "盒裝豆腐 即將到期（效期 2026-12-15）", "read": false, "created_at": "2026-12-14T02:00:00Z", "tip": "只適用盒裝豆腐，請以包裝標示為優先；散裝豆腐不適用。"}
+```
+
+查不到規則時為 `"tip": null`。
+
+注意：PATCH /notifications/{id} 與 GET /ingredients、GET /ingredients/{id} 等其他端點**沒有** `tip`。
