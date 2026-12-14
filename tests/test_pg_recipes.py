@@ -40,7 +40,8 @@ def test_recipe_workflow(monkeypatch):
         tools=call("GET","/kitchenware",token=u);assert tools
         tool=tools[0]["id"];call("PUT",f"/kitchenware/{tool}/ownership",data={"owned":True},token=u)
         data={"servings":2,"ingredient_ids":[egg,tomato],"kitchenware_ids":[tool],"member_ids":[member["id"]],"difficulty":"easy"}
-        call("POST","/recipes/recommendations",503,data,u)
+        # AI 停用時改由食譜資料庫推薦（內容依 DB 而定，詳見 test_pg_catalog_recommend）；不再回 503。
+        assert isinstance(call("POST","/recipes/recommendations",data=data,token=u),list)
         call("POST","/recipes/recommendations",400,{**data,"ingredient_ids":[other]},u)
         call("POST","/recipes/recommendations",400,{**data,"ingredient_ids":[expired]},u)
         call("POST","/recipes/recommendations",400,{**data,"ingredient_ids":[unknown]},u)
@@ -61,6 +62,7 @@ def test_recipe_workflow(monkeypatch):
             assert "member_ids" not in context and "ingredient_ids" not in context
             return {"recipes":[bad,wrong_tool,wrong_difficulty,base]},"test-double"
         monkeypatch.setattr("backend.ai_provider.generate",mock_generate)
+        monkeypatch.setattr("backend.ai_provider.configured",lambda vision=False:True)  # 以測試替身模擬「AI 已設定」
         before=call("GET","/ingredients",token=u)
         assert call("POST","/ingredients/recognize?mode=receipt",token=u,files={"file":("test.png",raw,"image/png")})["items"][0]["alternatives"]==["鴨蛋"]
         recipes=call("POST","/recipes/recommendations",data=data,token=u)

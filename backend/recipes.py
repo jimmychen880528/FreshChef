@@ -9,7 +9,8 @@ from .inventory_rules import today_tw
 from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,CompleteRecipe
-from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash)
+from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash,
+    catalog_recipes,CATALOG_MODEL,CATALOG_VERSION)
 from . import ai_provider
 
 router=APIRouter(prefix="/api/v1")
@@ -53,6 +54,8 @@ def recommend(body:RecipeRequest,claims:Member):
     data=body.model_dump(exclude_none=True)
     if data.get("member_ids")==[]: data.pop("member_ids")
     today=today_tw()
+    if not ai_provider.configured():
+        return recommend_from_catalog(claims,data)
     with authorized(claims) as (s,u,_):
         foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
     # 不持有資料庫交易等待外部模型。只傳必要的食材/廚具/限制，不傳人名或帳密。
@@ -75,11 +78,24 @@ def recommend(body:RecipeRequest,claims:Member):
             except (ValidationError,ValueError,OverflowError): malformed+=1;continue
             if recipe is not None: valid.append(recipe)
         if response["recipes"] and malformed==len(response["recipes"]): ai_provider.unavailable()
-        final=rank_recipes(valid,data,foods,today)
-        rec=Recommendation(user_id=u.id,request_json=data,model=model,prompt_version=PROMPT_VERSION,
-                           status="success" if final else "empty")
-        s.add(rec);s.flush()
-        return ok([save_recipe(s,u.id,rec.id,r) for r in final])
+        return store(s,u.id,data,model,PROMPT_VERSION,rank_recipes(valid,data,foods,today))
+
+def store(s,uid,data,model,version,final):
+    rec=Recommendation(user_id=uid,request_json=data,model=model,prompt_version=version,
+                       status="success" if final else "empty")
+    s.add(rec);s.flush()
+    return ok([save_recipe(s,uid,rec.id,r) for r in final])
+
+def recommend_from_catalog(claims,data):
+    """AI 停用或缺少設定時，改由 recipe_catalog 推薦；驗證、排序與存檔都和 AI 路徑相同。"""
+    with authorized(claims) as (s,u,_):
+        today=today_tw()
+        foods,tools,_,restrictions=snapshot(s,u.id,data,today)
+        rows=[{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"ingredients":r.ingredients,
+               "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
+              for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
+        final=rank_recipes(catalog_recipes(rows,data,foods,tools,restrictions),data,foods,today)
+        return store(s,u.id,data,CATALOG_MODEL,CATALOG_VERSION,final)
 
 def owned_recipe(s,uid,ident,lock=False):
     q=select(Recipe).where(Recipe.id==ident,Recipe.user_id==uid)

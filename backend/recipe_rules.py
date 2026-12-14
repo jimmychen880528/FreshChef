@@ -1,6 +1,7 @@
 """可獨立測試的推薦規則；保守過敏字串比對，不是完整過敏原資料庫。"""
 import hashlib,json,unicodedata
 from datetime import timedelta
+from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
 DIFFICULTIES=('easy','medium','hard')
 PROMPT_VERSION='recipe-v1'
@@ -70,6 +71,45 @@ def validate_candidate(raw,data,foods,tools,restrictions):
     if not data["allow_missing"] and any(not r["available"] for r in rows): return None
     return dict(title=c.title,image_url=None,servings=data["servings"],minutes=c.minutes,difficulty=c.difficulty,
         ingredients=rows,steps=c.steps,required_kitchenware=[tool_map[i] for i in ids],warnings=warnings,tool_ids=ids)
+
+CATALOG_MODEL='recipe-catalog'
+CATALOG_VERSION='catalog-v1'
+CATALOG_NOTE='此食譜來自食譜資料庫（非 AI 生成），份量與時間請依實際情況調整。'
+
+def catalog_candidate(row,tools):
+    """把 recipe_catalog 的一筆轉成與模型輸出相同的 raw 格式；只做最小轉換。
+
+    - 食材名稱正規化後重複者只留第一筆（模型輸出不允許重複）。
+    - 廚具名稱對應到 kitchenware_catalog 的 ID；對不到的名稱略過。
+    - minutes 為 null 時先給 1 通過驗證，catalog_recipes 會還原為 null（不編造時間）。
+    """
+    tool_ids={norm(t['name']):t['id'] for t in tools}
+    seen=set();ingredients=[];kitchenware=[]
+    for i in row['ingredients']:
+        if norm(i['name']) in seen: continue
+        seen.add(norm(i['name']))
+        ingredients.append({'name':i['name'],'quantity':i['quantity'],'unit':i['unit']})
+    for name in row['required_kitchenware']:
+        ident=tool_ids.get(norm(name))
+        if ident is not None and ident not in kitchenware: kitchenware.append(ident)
+    return {'title':row['title'],'difficulty':row['difficulty'],'minutes':row['minutes'] or 1,
+            'ingredients':ingredients,'steps':row['steps'],'kitchenware_ids':kitchenware,'warnings':[CATALOG_NOTE]}
+
+def catalog_recipes(rows,data,foods,tools,restrictions):
+    """AI 未設定時由食譜資料庫產生候選，沿用 validate_candidate 的全部規則。
+
+    另外：至少一項食材要和庫存相符；catalog 標記的「過敏原:X」也視為過敏衝突。
+    """
+    out=[]
+    for row in rows:
+        try: recipe=validate_candidate(catalog_candidate(row,tools),data,foods,tools,restrictions)
+        except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
+        if recipe is None or not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
+        allergens=[t.split(':',1)[1] for t in row.get('tags') or [] if isinstance(t,str) and t.startswith('過敏原:')]
+        if conflict(allergens,restrictions,{'allergen'}): continue
+        recipe['minutes']=row['minutes']
+        out.append(recipe)
+    return out
 
 def rank_recipes(recipes,data,foods,today):
     """食材齊全者優先，再依可用食材數、難度排序；

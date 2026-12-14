@@ -87,3 +87,10 @@
 查不到規則時為 `"tip": null`。
 
 注意：GET /ingredients、GET /ingredients/{id} 等其他端點**沒有** `tip`。
+
+## POST /api/v1/recipes/recommendations：AI 未設定時改由食譜資料庫推薦
+
+- AI 停用（`AI_ENABLED` 不是 `1`）或缺少設定時，不再回 503，而是從 `recipe_catalog` 產生推薦。回應格式與 AI 推薦完全相同（與 GET /recipes/{id} 一致），仍可接著完成料理、寫入日記。
+- AI 已設定時行為不變；AI 呼叫失敗時仍回 503（不退回資料庫）。
+- 規則沿用 AI 路徑：過敏／忌口、`allow_missing`、廚具、`primary_ingredient_id`、`difficulty`、`prioritize_expiring`、`count`。另外，catalog 標記的「過敏原:X」也會比對過敏，且至少一項食材要和庫存（NFKC＋casefold）相符才會列入。`low_oil_low_salt` 在資料庫推薦中不影響結果。
+- 資料庫推薦的 `warnings` 會多一句「此食譜來自食譜資料庫（非 AI 生成），份量與時間請依實際情況調整。」；catalog 沒有烹調時間時，回應不含 `minutes`（與原本 minutes 為 null 時相同）。
