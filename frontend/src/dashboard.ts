@@ -1,6 +1,6 @@
 import {api,type User} from './api';
 import {stores,expiryText,type Ingredient} from './inventory';
-import {el,escape as E,errorText,type ViewContext} from './common';
+import {el,escape as E,errorText,tipLine,type ViewContext} from './common';
 import {showStockCheck} from './stock_prompts';
 import type {PlanCalendar} from './meal_plans';
 import type {FamilySettings} from './household';
@@ -44,7 +44,7 @@ export function createDashboard({root,active,go,toast}:ViewContext,plans:PlanCal
       update('week-family',family,f=>{el('week-family').textContent='家庭 '+f.servings+' 人';}),
       update('family-preview',family,f=>{el('family-preview').textContent='預設用餐 '+f.servings+' 人；可設定成員過敏、忌口與不喜歡的食材。';}),
       update('overview',stats,d=>{el('overview').innerHTML=[['庫存食材',d.ingredient_count,'4'],['即將到期',d.expiring_count,'4/expiring'],['待採買',d.shopping_pending_count,'12'],['顯示週預估差額',plan?'NT$ '+(Math.round((plan.budget-plan.estimated_total)*100)/100).toLocaleString('zh-TW'):'未選定','16']].map(([label,v,path],i)=>'<a class="metric '+(i===1?'alert':'')+'" href="#'+path+'"><span>'+label+'</span><strong>'+E(v)+'</strong></a>').join('');el('shopping-preview').textContent='待採買 '+d.shopping_pending_count+' 筆（統計由 API 取得）';}),
-      update('expiring-preview',stats,d=>{el('expiring-preview').innerHTML='<p class="muted">已過期 '+E(d.expired_count)+' 筆　｜　效期未知 '+E(d.unknown_expiry_count)+' 筆</p>'+(d.expiring_items.length?d.expiring_items.map(row).join(''):'<p class="empty">目前沒有符合範圍的即將到期食材。</p>');}),
+      update('expiring-preview',stats,d=>{el('expiring-preview').innerHTML='<p class="muted">已過期 '+E(d.expired_count)+' 筆　｜　效期未知 '+E(d.unknown_expiry_count)+' 筆</p>'+(d.expiring_items.length?d.expiring_items.map(x=>row(x)+tipLine(x.tip)).join(''):'<p class="empty">目前沒有符合範圍的即將到期食材。</p>');}),
       update('stock-check',api<Ingredient[]>('member','/ingredients?'+new URLSearchParams({days:'3',sort_by:'purchase_date',order:'asc',include_depleted:'false'})),items=>{showStockCheck(el('stock-check'),items,today,()=>active(current),toast);}),
       update('food-preview',api<Ingredient[]>('member','/ingredients?'+new URLSearchParams({days,sort_by:'expiry_date',order:'asc',include_depleted:'false',...(storage?{storage}:{})})),items=>{el('food-preview').innerHTML=items.length?items.slice(0,4).map(row).join(''):'<p class="empty">目前沒有剩餘食材。</p>';})
     ]);

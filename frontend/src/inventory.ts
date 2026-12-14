@@ -1,6 +1,6 @@
 /** 原 V1.3.5 庫存畫面及操作邏輯；資料全部由 FastAPI 取得。 */
 import {api as request} from './api';
-import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
+import {el,escape as E,errorBlock,errorText,value,tipLine,type ViewContext} from './common';
 import {showShoppingPrompts} from './stock_prompts';
 export type Storage='refrigerated'|'frozen'|'room_temperature';
 export type Status='expired'|'expiring'|'fresh'|'unknown'|'depleted';
@@ -10,9 +10,11 @@ export interface Ingredient {
   id:number;name:string;storage:Storage|null;category_ids?:number[];catalog_id?:number|null;
   purchase_date?:string|null;expiry_date?:string|null;opened_date?:string|null;
   expiry_source?:string;notes?:string;stock_status:'remaining'|'depleted';status:Status;updated_at?:string;
+  /** 選填：到期清單的保存建議（後端擴充）。 */
+  tip?:string|null;
 }
-export interface Estimate {estimated_date:string|null;basis:string;warning:string}
-export interface EstimateFields {name:string;storage:string;purchase_date:string;opened_date:string;expiry_date:string}
+export interface Estimate {estimated_date:string|null;basis:string;warning:string;tip?:string|null}
+export interface EstimateFields {name:string;storage:string;purchase_date:string;opened_date:string;expiry_date:string;category_ids?:number[]}
 export const stores:Record<string,string>={refrigerated:'冷藏',frozen:'冷凍',room_temperature:'常溫',unknown:'保存方式未知'};
 export const statuses:Record<Status,string>={expired:'已過期',expiring:'即將到期',fresh:'新鮮',unknown:'效期未知',depleted:'已用完'};
 const sources:Record<string,string>={label:'產品標示',estimated:'估算',unknown:'未知'};
@@ -50,15 +52,16 @@ export function estimateBlocker(f:EstimateFields):string{
   return missing.length?'估算需先填寫：'+missing.join('、'):'';
 }
 /** 契約：{name, storage, purchase_date, opened_date?}；未填開封日則不送。 */
-export function estimateRequest(f:EstimateFields):{name:string;storage:string;purchase_date:string;opened_date?:string}{
+export function estimateRequest(f:EstimateFields):{name:string;storage:string;purchase_date:string;opened_date?:string;category_ids?:number[]}{
   const blocker=estimateBlocker(f);if(blocker)throw Error(blocker);
-  return {name:f.name.trim(),storage:f.storage,purchase_date:f.purchase_date,...(f.opened_date?{opened_date:f.opened_date}:{})};
+  const cats=[...new Set((f.category_ids??[]).filter(n=>Number.isSafeInteger(n)&&n>0))].sort((a,b)=>a-b).slice(0,50);
+  return {name:f.name.trim(),storage:f.storage,purchase_date:f.purchase_date,...(f.opened_date?{opened_date:f.opened_date}:{}),...(cats.length?{category_ids:cats}:{})};
 }
 export function estimatedDate(r:Estimate):string|null{return typeof r.estimated_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.estimated_date)?r.estimated_date:null;}
 export function estimateResultHtml(r:Estimate):string{
   const date=estimatedDate(r);
   return (date?'<p><strong>建議到期日：'+E(date)+'</strong></p>':'<p><strong>無法估算，請依包裝標示</strong></p>')+
-    (r.basis?'<p>依據：'+E(r.basis)+'</p>':'')+(r.warning?'<p class="warn">'+E(r.warning)+'</p>':'')+
+    (r.basis?'<p>依據：'+E(r.basis)+'</p>':'')+(typeof r.tip==='string'&&r.tip.trim()?'<p>保存建議：'+E(r.tip.trim())+'</p>':'')+(r.warning?'<p class="warn">'+E(r.warning)+'</p>':'')+
     (date?'<div class="bar"><button type="button" id="estimate-adopt" class="primary">採用此日期</button><button type="button" id="estimate-dismiss">不採用</button></div>':'');
 }
 /** 使用者自行輸入有效日期視為產品標示；清空則回到未知。 */
@@ -91,7 +94,7 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
       const categories=Object.fromEntries(cats.map(c=>[c.id,c.name]));
       const daysSelect=select('效期範圍','days',{'1':'1 天內','3':'3 天內','5':'5 天內'},filters.days);
       const filterForm='<form id="inventory-filter" class="card"><div class="filter-grid">'+daysSelect+(expiring?'':input('搜尋食材','keyword','search',filters.keyword,'maxlength="80"')+select('分類','category_id',{'':'全部',...categories},filters.category_id)+select('保存方式','storage',{'':'全部',...stores},filters.storage)+select('效期狀態','status',{'':'全部',...statuses},filters.status)+select('排序','sort_by',sorts,filters.sort_by)+select('順序','order',{asc:'升冪',desc:'降冪'},filters.order))+'</div>'+(expiring?'':'<label class="check-row"><input name="include_depleted" type="checkbox" '+(filters.include_depleted?'checked':'')+'>包含已用完食材</label>')+'<div class="bar"><button type="submit">套用篩選</button>'+button('清除篩選','reset-filter')+'</div></form>';
-      root.innerHTML=heading(4,expiring?'即將到期食材（由 API 查詢）':'管理你自己的食材庫存')+'<div class="bar">'+link(5,'＋ 新增食材','action primary-link')+link(4,'全部庫存','action')+link('4/expiring','即將到期','action')+link('5/recognize','AI 圖片辨識','action')+link(18,'效期通知','action')+'</div>'+filterForm+'<div class="section-title"><h2>食材清單</h2><span class="muted">共 '+items.length+' 筆</span></div><div class="grid inventory-grid">'+(items.length?items.map(x=>'<article class="card"><div class="bar">'+statusTag(x)+'<span class="muted">'+E(stores[x.storage??'unknown'])+'</span></div><h3>'+E(x.name)+'</h3><p>'+E(catNames(x.category_ids,cats))+'</p><p>有效日期：'+expiryText(x)+'</p>'+link('6/'+x.id,'詳細資料','action')+'</article>').join(''):'<div class="card">沒有符合條件的食材。 '+link(5,'新增食材')+'</div>')+'</div>';
+      root.innerHTML=heading(4,expiring?'即將到期食材（由 API 查詢）':'管理你自己的食材庫存')+'<div class="bar">'+link(5,'＋ 新增食材','action primary-link')+link(4,'全部庫存','action')+link('4/expiring','即將到期','action')+link('5/recognize','AI 圖片辨識','action')+link(18,'效期通知','action')+'</div>'+filterForm+'<div class="section-title"><h2>食材清單</h2><span class="muted">共 '+items.length+' 筆</span></div><div class="grid inventory-grid">'+(items.length?items.map(x=>'<article class="card"><div class="bar">'+statusTag(x)+'<span class="muted">'+E(stores[x.storage??'unknown'])+'</span></div><h3>'+E(x.name)+'</h3><p>'+E(catNames(x.category_ids,cats))+'</p><p>有效日期：'+expiryText(x)+'</p>'+tipLine(x.tip)+link('6/'+x.id,'詳細資料','action')+'</article>').join(''):'<div class="card">沒有符合條件的食材。 '+link(5,'新增食材')+'</div>')+'</div>';
       const form=el<HTMLFormElement>('inventory-filter');
       form.onsubmit=e=>{
         e.preventDefault();const f=new FormData(form);
@@ -139,13 +142,14 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
           };region.append(b);
         });
       });
-      const fields=():EstimateFields=>({name:ctrl('name').value,storage:ctrl('storage').value,purchase_date:ctrl('purchase_date').value,opened_date:ctrl('opened_date').value,expiry_date:ctrl('expiry_date').value});
+      const fields=():EstimateFields=>({name:ctrl('name').value,storage:ctrl('storage').value,purchase_date:ctrl('purchase_date').value,opened_date:ctrl('opened_date').value,expiry_date:ctrl('expiry_date').value,category_ids:[...form.querySelectorAll<HTMLInputElement>('[name=category_ids]:checked')].map(c=>Number(c.value))});
       const estimateButton=el<HTMLButtonElement>('estimate'),estimateOut=el('estimate-result');
       let estimating=false,estimateSeq=0;
       const showSource=()=>{el('expiry-source-text').textContent=sources[ctrl('expiry_source').value]||'未知';};
       const refreshEstimate=()=>{const blocker=estimateBlocker(fields());estimateButton.disabled=estimating||!!blocker;el('estimate-hint').textContent=blocker;};
       const clearEstimate=()=>{estimateSeq++;estimateOut.replaceChildren();};
       for(const name of ['name','storage','purchase_date','opened_date'])for(const type of ['input','change'])ctrl(name).addEventListener(type,()=>{clearEstimate();refreshEstimate();});
+      for(const c of form.querySelectorAll<HTMLInputElement>('[name=category_ids]'))c.addEventListener('change',()=>{clearEstimate();refreshEstimate();});
       for(const type of ['input','change'])ctrl('expiry_date').addEventListener(type,()=>{ctrl('expiry_source').value=sourceAfterExpiryInput(ctrl('expiry_date').value);showSource();clearEstimate();refreshEstimate();});
       estimateButton.onclick=async()=>{
         if(estimateButton.disabled)return;
