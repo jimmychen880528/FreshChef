@@ -18,7 +18,7 @@ for(const n of ['api','common','inventory','dashboard','household','notification
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
   writeFileSync(join(out,n+'.mjs'),plain);
 }
-const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs')));
+const {listQuery,formPayload,estimateBlocker,estimateRequest,estimatedDate,estimateResultHtml,sourceAfterExpiryInput,expiryText}=await import(pathToFileURL(join(out,'inventory.mjs')));
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
@@ -37,6 +37,33 @@ const f=new FormData();f.set('name','蛋');f.set('storage','frozen');f.set('expi
 const original={name:'蛋',storage:'refrigerated',category_ids:[1,2],catalog_id:null,expiry_date:'2026-12-13',expiry_source:'label',notes:''};
 assert.deepEqual(formPayload(f,original,null),{storage:'frozen'});
 console.log('PASS PATCH 僅送差異、不改有效日期');
+const ready={name:' 牛奶 ',storage:'refrigerated',purchase_date:'2026-12-14',opened_date:'',expiry_date:''};
+assert.equal(estimateBlocker(ready),'');
+assert.equal(estimateBlocker({...ready,name:' ',purchase_date:''}),'估算需先填寫：名稱、購買日');
+assert.equal(estimateBlocker({...ready,storage:'unknown'}),'估算需先填寫：保存方式');
+assert.match(estimateBlocker({...ready,expiry_date:'2026-12-20'}),/已填有效日期/);
+assert.deepEqual(estimateRequest(ready),{name:'牛奶',storage:'refrigerated',purchase_date:'2026-12-14'});
+assert.deepEqual(estimateRequest({...ready,opened_date:'2026-12-15'}),{name:'牛奶',storage:'refrigerated',purchase_date:'2026-12-14',opened_date:'2026-12-15'});
+assert.throws(()=>estimateRequest({...ready,expiry_date:'2026-12-20'}));
+console.log('PASS 效期估算按鈕條件與契約請求（開封日選填）');
+const nullEst=estimateResultHtml({estimated_date:null,basis:'尚無規則<script>',warning:'僅供參考'});
+assert.ok(nullEst.includes('無法估算，請依包裝標示'));assert.ok(!nullEst.includes('estimate-adopt'));assert.ok(nullEst.includes('尚無規則&lt;script&gt;'));
+const dateEst=estimateResultHtml({estimated_date:'2026-12-20',basis:'冷藏規則',warning:'僅供參考'});
+assert.ok(dateEst.includes('建議到期日：2026-12-20'));assert.ok(dateEst.includes('estimate-adopt'));
+assert.equal(estimatedDate({estimated_date:'2026/12/20',basis:'',warning:''}),null);
+assert.ok(estimateResultHtml({estimated_date:'bad"date',basis:'',warning:''}).includes('無法估算'));
+console.log('PASS 估算結果：null 顯示無法估算、有日期才可採用');
+assert.equal(sourceAfterExpiryInput('2026-12-20'),'label');assert.equal(sourceAfterExpiryInput(''),'unknown');
+const ef=new FormData();ef.set('name','牛奶');ef.set('storage','refrigerated');ef.set('expiry_date','2026-12-20');ef.set('expiry_source','estimated');
+assert.equal(formPayload(ef,null,null).expiry_source,'estimated');
+assert.deepEqual(formPayload(ef,{name:'牛奶',storage:'refrigerated',category_ids:[],catalog_id:null,expiry_date:'2026-12-20',expiry_source:'label',notes:''},null),{expiry_source:'estimated'});
+console.log('PASS 採用估算記為 estimated、自行輸入記為 label');
+assert.ok(expiryText({expiry_date:'2026-12-20',expiry_source:'estimated'}).includes('expiry-estimated'));assert.match(expiryText({expiry_date:'2026-12-20',expiry_source:'estimated'}),/^2026-12-20<span[^>]*>估算<\/span>$/);
+assert.ok(expiryText({expiry_date:'2026-12-20',expiry_source:'label'}).includes('expiry-label'));assert.match(expiryText({expiry_date:'2026-12-20',expiry_source:'label'}),/>標示<\/span>$/);
+assert.ok(!expiryText({expiry_date:'2026-12-20',expiry_source:'label'}).includes('估算'));
+assert.equal(expiryText({expiry_date:null,expiry_source:'estimated'}),'未知');
+assert.equal(expiryText({expiry_date:'<x>',expiry_source:'unknown'}),'&lt;x&gt;');
+console.log('PASS 庫存日期標示估算／標示可區分');
 const sf=new FormData();sf.set('servings','12');assert.deepEqual(servingsPayload(sf),{servings:12});
 for(const v of ['','0','13','2.5','1e1']){sf.set('servings',v);assert.throws(()=>servingsPayload(sf));}
 console.log('PASS 家庭預設人數限制');
