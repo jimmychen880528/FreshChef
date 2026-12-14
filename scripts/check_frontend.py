@@ -22,7 +22,7 @@ const {listQuery,formPayload,estimateBlocker,estimateRequest,estimatedDate,estim
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates,expiryCell}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText,tipLine}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -108,6 +108,9 @@ assert.equal(completenessBadge({}),'');assert.equal(completenessBadge({missing_i
 assert.ok(completenessBadge({missing_ingredients:[]}).includes('✅ 食材齊全'));
 assert.ok(completenessBadge({missing_ingredients:['番茄',' 蛋 ','番茄','<b>']}).includes('缺 3 項：番茄、蛋、&lt;b&gt;'));
 console.log('PASS 推薦食材齊全／缺 N 項標示（欄位不存在不顯示）');
+assert.equal(kitchenwareLine({}),'');assert.equal(kitchenwareLine({missing_kitchenware:[]}),'');assert.equal(kitchenwareLine({missing_kitchenware:null}),'');assert.equal(kitchenwareLine({missing_kitchenware:[3]}),'');
+assert.ok(kitchenwareLine({missing_kitchenware:['烤箱','<鍋>','烤箱']}).includes('🍳 需要：烤箱、&lt;鍋&gt;（你目前沒有）'));
+console.log('PASS 缺少廚具提示（空陣列或欄位不存在不顯示）');
 assert.equal(usable({stock_status:'remaining',status:'unknown',expiry_date:null}),false);
 assert.equal(usable({stock_status:'remaining',status:'expired',expiry_date:'2026-12-11'}),false);
 assert.equal(usable({stock_status:'remaining',status:'expiring',expiry_date:'2026-12-13'}),true);

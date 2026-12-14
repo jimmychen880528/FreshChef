@@ -9,6 +9,13 @@ export interface RecipeIngredient {ingredient_id:number|null;name:string;quantit
 export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[];
   /** 暫定欄位（待後端確定）：缺少的食材名稱，不含常備調味料；不存在時不顯示齊全標示。 */
   missing_ingredients?:string[]|null}
+/** 缺少廚具時顯示「🍳 需要：A、B（你目前沒有）」；空陣列、欄位不存在或格式不符時回傳空字串。 */
+export function kitchenwareLine(r:{missing_kitchenware?:unknown}):string{
+  const m=r.missing_kitchenware;
+  if(!Array.isArray(m)||!m.every(x=>typeof x==='string'))return '';
+  const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
+  return names.length?'<p class="completeness tools"><span class="tag warn">🍳 需要：'+E(names.join('、'))+'（你目前沒有）</span></p>':'';
+}
 /** 「✅ 食材齊全」或「缺 N 項：A、B」；欄位不存在或格式不符時回傳空字串。 */
 export function completenessBadge(r:{missing_ingredients?:unknown}):string{
   const m=r.missing_ingredients;
@@ -93,7 +100,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<label>推薦筆數<input name="count" type="number" min="1" max="5" required value="3"></label>'+
         '<label>料理難度<select name="difficulty">'+Object.entries(difficulty).map(([k,l])=>'<option value="'+k+'" '+(k==='all'?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div>'+
         '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）')).join('')||'無符合食材')+'</div>'+link(4,'管理食材')+'</fieldset>'+
-        '<fieldset><legend>可使用的廚具（未勾選時仍會推薦，但會提醒缺少廚具）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned,!x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
+        '<fieldset><legend>可使用的廚具（沒有的廚具也會推薦，但會排在後面並提醒你）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned,!x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
         '<fieldset><legend>用餐成員（未選時套用全部）</legend><div class="recipe-choices">'+(members.map(x=>check('member_ids',x.id,x.name)).join('')||'尚無家庭成員')+'</div>'+link(19,'家庭限制設定')+'</fieldset></div>'+
         '<label class="check-row"><input type="checkbox" name="exclude_dislikes" checked>排除忌口與不喜歡食材（選定成員的過敏原始終排除）</label>'+
         '<label class="check-row"><input type="checkbox" name="allow_missing" checked>允許推薦缺少的食材</label>'+
@@ -118,7 +125,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
-    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
+    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
   }
   function result(){
     root.innerHTML=heading(9,'推薦結果已由後端保存，不會扣庫存')+'<div class="bar">'+link(8,'重新設定推薦')+link(21,'料理日記')+'</div>'+
@@ -128,7 +135,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     root.innerHTML=heading(10,'讀取料理食譜')+'<p>讀取中…</p>';
     try{
       const r=await api<Recipe>('member','/recipes/'+id);if(!active(n))return;
-      root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+
+      root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+kitchenwareLine(r)+
         '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(i.quantity)+' '+E(i.unit)+'</span><span class="tag '+(i.available?'':'warn')+'">'+(i.available?'有庫存':'缺少')+'</span></div>').join('')+'</div>'+
         '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p>'+(r.missing_kitchenware?.length?'<div class="notice"><strong>提醒：目前缺少必要廚具</strong><p class="tag warn">'+E(r.missing_kitchenware.join('、'))+'</p></div>':'')+'<h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+
         '<div class="bar">'+link('11/'+id,'料理完成確認')+link(9,'回推薦結果')+link(21,'料理日記')+'</div><p class="muted">圖片目前使用原介面圖示，未生成料理照片。</p></div>'+
