@@ -1,5 +1,5 @@
 """API-036～039：真實 LLM 推薦、會員食譜、交易式完成與料理日記。"""
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from sqlalchemy import select,text
 from pydantic import ValidationError
 from .auth import ok
@@ -7,7 +7,7 @@ from .security import authorized,invalid,fail
 from .ingredients import Member,Ident,owned,cat_map,serialize
 from .inventory_rules import today_tw
 from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
-    Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory)
+    Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,CompleteRecipe
 from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash)
 from . import ai_provider
@@ -85,6 +85,18 @@ def owned_recipe(s,uid,ident,lock=False):
     r=s.scalar(q.with_for_update() if lock else q)
     if r is None: fail(404,"NOT_FOUND","食譜不存在或不可存取")
     return r
+
+@router.get("/recipe-catalog",operation_id="get_recipe_catalog")
+def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=1, le=200)):
+    """讀取不綁定會員的匯入食譜，供推薦器與練習頁使用。"""
+    with authorized(claims) as (s,_,_):
+        q=select(RecipeCatalog).order_by(RecipeCatalog.id)
+        if cuisine: q=q.where(RecipeCatalog.cuisine_tag==cuisine)
+        rows=s.scalars(q.limit(limit))
+        return ok([{"id":r.id,"title":r.title,"cuisine_tag":r.cuisine_tag,"tags":r.tags,
+                    "ingredients":r.ingredients,"steps":r.steps,"required_kitchenware":r.required_kitchenware,
+                    "servings":r.servings,"minutes":r.minutes,"difficulty":r.difficulty,
+                    "source":r.source,"source_url":r.source_url,"source_license":r.source_license} for r in rows])
 
 def details(s,row):
     ingredients=[{"ingredient_id":r.ingredient_id,"name":r.name,"quantity":float(r.quantity),
