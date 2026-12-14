@@ -153,9 +153,10 @@ assert.equal(safeSource('javascript:alert(1)'),null);assert.equal(safeSource('ht
 assert.equal(safeSource('https://example.invalid/p'),'https://example.invalid/p');
 console.log('PASS 來源分組、單位與缺貨限制及安全連結');
 
-const {nutritionQuery,nutrientText}=await import(pathToFileURL(join(out,'nutrition.mjs')));
+const {nutritionQuery,nutrientText,attributionHtml}=await import(pathToFileURL(join(out,'nutrition.mjs')));
 const {planPayload,displayWeek,planID,planShoppingPayload,difference,hasDemo}=await import(pathToFileURL(join(out,'meal_plans.mjs')));
 assert.equal(new URL('https://example.invalid'+nutritionQuery('番茄 & 蛋')).searchParams.get('q'),'番茄 & 蛋');
+{const a=attributionHtml();for(const t of ['衛生福利部食品藥物管理署 2025 食品營養成分資料庫（2025版UPDATE1）','此開放資料依政府資料開放授權條款（Open Government Data License）進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。','政府資料開放授權條款：<a href="https://data.gov.tw/license"'])assert.ok(a.includes(t),t);}
 assert.throws(()=>nutritionQuery(' '));assert.equal(nutrientText(null,'g'),'未提供');assert.equal(nutrientText(0,'g'),'0 g');
 console.log('PASS 營養查詢、缺值不等於零');
 const pf=new FormData();pf.set('budget','1000000.00');pf.set('people','12');assert.deepEqual(planPayload(pf),{budget:1000000,people:12});
