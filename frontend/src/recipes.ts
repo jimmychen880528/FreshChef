@@ -6,6 +6,7 @@ import type {Ingredient} from './inventory';
 import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
 export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[]}
+interface CatalogRecipe {id:number;title:string;cuisine_tag:string;tags:string[];ingredients:{name:string;quantity:number;unit:string}[];steps:string[];required_kitchenware:string[];servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';source:string;source_url:string;source_license:string}
 interface Tool {id:number;name:string;owned:boolean}
 interface Consumption {ingredient_id:number;stock_status:'remaining'|'depleted'}
 interface Complete {request_id:string;consumptions:Consumption[]}
@@ -89,12 +90,20 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<label class="check-row"><input type="checkbox" name="low_oil_low_salt">健康選項：少油少鹽</label>'+
         '<p class="notice">會將必要食材名稱、廚具及飲食限制傳給伺服器設定的 AI（可能是外部供應商），不傳家人姓名或帳密。請確認同意再送出。過敏字串比對有限，仍須人工核對。</p>'+
         '<label class="check-row"><input type="checkbox" name="consent" required>我確認可傳送上述資料給設定的 AI</label>'+errorBlock+
-        '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>';
+        '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link('8/catalog','查看食譜資料庫')+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>';
       bindForm('recipe-form',async(f,alive)=>{
         const data=recipePayload(f);el('recipe-progress').textContent='模型生成中，請稍候…';
         try{const list=await api<Recipe[]>('member','/recipes/recommendations',{method:'POST',data});if(alive()){results=list;go(9);}}
         finally{if(alive())el('recipe-progress').textContent='';}
       });
+    }catch(e){failure(8,n,e);}
+  }
+  async function catalog(n:number){
+    root.innerHTML=heading(8,'食譜資料庫')+'<p>讀取食譜與製作方法中…</p>';
+    try{
+      const rows=await api<CatalogRecipe[]>('member','/recipe-catalog?limit=120');if(!active(n))return;
+      root.innerHTML=heading(8,'查看來源、分類、食材與製作方法')+'<div class="bar">'+link(8,'回推薦設定')+'</div>'+
+        (rows.length?'<div class="grid">'+rows.map(r=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol><p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：<a href="'+E(r.source_url)+'" target="_blank" rel="noreferrer">'+E(r.source)+'</a> · '+E(r.source_license)+'</p></article>').join('')+'</div>':'<div class="card">目前沒有食譜資料。</div>');
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
@@ -165,5 +174,5 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     try{const rows=await api<Recipe[]>('member','/recipes/history');if(active(n))root.innerHTML=heading(21,'依完成順序顯示，每次料理一筆；原契約不回傳完成時間。')+link(8,'新增料理推薦')+(rows.length?cards(rows):'<div class="card">尚無料理紀錄。</div>');}
     catch(e){failure(21,n,e);}
   }
-  return {setup,result,detail,finish,history,reset};
+  return {setup,result,detail,finish,history,catalog,reset};
 }
