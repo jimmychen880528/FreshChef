@@ -2,6 +2,18 @@
 
 原始契約 `docs/FreshChef_API_V1.3.5.yaml` 保持不變（SHA256 由 `scripts/check_structure.py` 鎖定）。以下為新增的選填欄位；不帶這些欄位的舊用戶端行為不變。
 
+## 擴充端點（不列入原 60 項）
+
+與 Batch 14 的營運端點一樣，以下端點不在原 YAML 的 60 項中，由 `scripts/check_structure.py` 的 `EXTENSION_ROUTES` 登記；新增擴充端點時，請同時更新該清單與本文件。
+
+### GET /api/v1/recipe-catalog
+
+- 會員登入後讀取共用的匯入食譜（`recipe_catalog`，不綁定會員），供食譜資料庫頁與 AI 未設定時的推薦使用。
+- 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～200，預設 100），依 `id` 排序。
+- 回應：`data` 為陣列，每筆含 `id`、`title`、`cuisine_tag`、`tags`、`ingredients`、`steps`、`source_text`、`required_kitchenware`、`servings`、`minutes`、`difficulty`、`source`、`source_url`、`source_license`。
+
+以下各節為原 60 項端點的**選填欄位**擴充（路由與 operationId 不變），登記於 `FIELD_EXTENSIONS`。
+
 ## POST /api/v1/ingredients/estimate-expiry（API-020）
 
 ### 請求：新增選填 `category_ids`
