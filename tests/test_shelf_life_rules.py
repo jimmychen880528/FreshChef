@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 from pydantic import ValidationError
 from backend.inventory_schemas import Estimate
-from backend.shelf_life_rules import COLUMNS,parse_rules_csv,read_rules_file,estimate_expiry,no_rule,WARNING
+from backend.shelf_life_rules import COLUMNS,parse_rules_csv,read_rules_file,estimate_expiry,lookup_tip,no_rule,WARNING
 from scripts.import_shelf_life_rules import resolve_categories
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -98,6 +98,24 @@ class Estimate_(unittest.TestCase):
     def test_zero_days_and_overflow(self):
         self.assertEqual(estimate_expiry([rule(1,0,food="x")],"x","refrigerated",self.P)["estimated_date"],"2026-12-01")
         self.assertIsNone(estimate_expiry([rule(1,10,food="x")],"x","refrigerated",date(9999,12,30)))
+
+    def test_lookup_tip_layers_and_storage(self):
+        rules=[rule(1,4,food="水煮蛋"),rule(2,7,category=3),rule(3,2,category=5),rule(4,90,category=3,storage="frozen")]
+        self.assertEqual(lookup_tip(rules,"水煮蛋","refrigerated",False,[3],[5]),"tip-1")
+        self.assertEqual(lookup_tip(rules,"x","refrigerated",False,[3],[5]),"tip-2")
+        self.assertEqual(lookup_tip(rules,"x","refrigerated",False,[],[5]),"tip-3")
+        self.assertEqual(lookup_tip(rules,"x","frozen",False,[],[3]),"tip-4")
+        self.assertIsNone(lookup_tip(rules,"x","room_temperature",False,[3],[3,5]))
+        self.assertIsNone(lookup_tip(rules,"水煮蛋",None,False))
+        self.assertIsNone(lookup_tip([],"水煮蛋","refrigerated",False))
+
+    def test_lookup_tip_opened_prefers_opened_then_falls_back(self):
+        rules=[rule(1,30,food="牛奶"),rule(2,3,food="牛奶",opened=True)]
+        self.assertEqual(lookup_tip(rules,"牛奶","refrigerated",True),"tip-2")
+        self.assertEqual(lookup_tip(rules,"牛奶","refrigerated",False),"tip-1")
+        # tip 不是日期：沒有開封規則時退回未開封規則的 tip（estimate_expiry 則不會）。
+        self.assertEqual(lookup_tip(rules[:1],"牛奶","refrigerated",True),"tip-1")
+        self.assertIsNone(estimate_expiry(rules[:1],"牛奶","refrigerated",self.P,date(2026,12,2)))
 
     def test_no_rule_keeps_contract(self):
         self.assertEqual(no_rule(),{"estimated_date":None,"basis":"尚無可核驗的保存期限規則，請依產品標示或人工確認","warning":WARNING})

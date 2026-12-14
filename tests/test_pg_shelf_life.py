@@ -1,12 +1,14 @@
-"""隔離 PostgreSQL：保存期限規則匯入、DB 約束與 estimate-expiry API。只允許 5434/freshchef_test，結束時還原規則表。"""
+"""隔離 PostgreSQL：保存期限規則匯入、DB 約束、estimate-expiry API 與到期提醒的 tip。只允許 5434/freshchef_test，結束時還原規則表。"""
 import os,secrets
+from datetime import timedelta
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select,delete,insert
 from sqlalchemy.exc import IntegrityError
 from backend.main import create_app
 from backend.db import transaction,database_url
-from backend.models import FoodCategory,FoodCatalog,FoodCatalogCategory,ShelfLifeRule,User,UserSession,FamilySettings
+from backend.models import FoodCategory,FoodCatalog,FoodCatalogCategory,ShelfLifeRule,User,UserSession,FamilySettings,Ingredient,Notification
+from backend.inventory_rules import today_tw
 from backend.shelf_life_rules import COLUMNS,parse_rules_csv,NO_RULE_BASIS
 from scripts.import_shelf_life_rules import apply_rows
 
@@ -25,6 +27,10 @@ def test_shelf_life_workflow(monkeypatch):
         r=client.post("/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
         assert r.status_code==status,(path,r.status_code,r.text)
         return r.json().get("data")
+    def get(path,token):
+        r=client.get("/api/v1"+path,headers={"Authorization":"Bearer "+token})
+        assert r.status_code==200,(path,r.status_code,r.text)
+        return r.json()["data"]
     src="來源,https://example.org/src,授權,原文,2026-12-01"
     csv_text="\n".join((",".join(COLUMNS),
         f"{food},,refrigerated,false,4,4,剝殼後儘早吃完,{src}",
@@ -66,6 +72,16 @@ def test_shelf_life_workflow(monkeypatch):
         assert none["estimated_date"] is None and none["basis"]==NO_RULE_BASIS and "tip" not in none
         assert call("/ingredients/estimate-expiry",req(name="未知-"+tag),token=u)["estimated_date"] is None
 
+        # 到期提醒的 tip：品名有規則 → tip；查不到 → null。三個端點一致。
+        tomorrow=(today_tw()+timedelta(days=1)).isoformat()
+        with_tip=call("/ingredients",{"name":food,"storage":"refrigerated","expiry_date":tomorrow},201,u)["id"]
+        no_tip=call("/ingredients",{"name":"未知-"+tag,"storage":"refrigerated","expiry_date":tomorrow},201,u)["id"]
+        expect={with_tip:"剝殼後儘早吃完",no_tip:None}
+        assert {x["id"]:x["tip"] for x in get("/ingredients/expiring?days=1",u)}==expect
+        assert {x["id"]:x["tip"] for x in get("/dashboard?days=1",u)["expiring_items"]}==expect
+        notes=get("/notifications?days=1",u)
+        assert {x["ingredient_id"]:x["tip"] for x in notes}==expect
+
         # DB 約束：目標恰好一個、天數範圍、品名大小寫唯一。
         base=dict(storage="room_temperature",opened=False,days_min=1,days_max=1,tip="t",source_name="s",
                   source_url="https://example.org",license="l",source_quote="q",checked_on="2026-12-01")
@@ -82,5 +98,5 @@ def test_shelf_life_workflow(monkeypatch):
             if cids: s.execute(delete(FoodCategory).where(FoodCategory.id.in_(cids)))
             uid=s.scalar(select(User.id).where(User.email==email))
             if uid:
-                for m in (UserSession,FamilySettings): s.execute(delete(m).where(m.user_id==uid))
+                for m in (Notification,Ingredient,UserSession,FamilySettings): s.execute(delete(m).where(m.user_id==uid))
                 s.execute(delete(User).where(User.id==uid))
