@@ -19,19 +19,18 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.schema_state import MIGRATION_TABLE, alembic_head, known_revision, table_problem  # noqa: E402
 VERSION = "freshchef-modern-backup-v1"
-REVISION = "0001"
 SOURCE_DEFAULT = "freshchef-modern"
 RESTORE_PREFIX = "freshchef-modern-restore"
 NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,62}\Z")
 AVATAR = re.compile(r"[0-9a-f]{48}\.jpg\Z")
 SHA = re.compile(r"[0-9a-f]{64}\Z")
 MAX_AVATAR = 5 * 1024 * 1024
-# 固定 baseline 的 29 業務表（另含 1 張 migration 表）；拒絕未知結構。
-TABLES = tuple(sorted(re.findall(r"^CREATE TABLE ([a-z_]+) \(", (ROOT/"database/001_schema.sql").read_text(encoding="utf-8"), re.M) + ["alembic_version"]))
-assert len(TABLES) == 30
+# 表清單取自實際 DB（含 0002 以後 migration 新增的表）；revision 須為 alembic head，且 0001 基線表不可缺。
 TABLE_SQL = "SELECT COALESCE(json_agg(tablename ORDER BY tablename),'[]'::json) FROM pg_tables WHERE schemaname='public'"
-COUNT_SQL = "SELECT json_build_object(" + ",".join(f"'{t}', (SELECT count(*) FROM public.{t})" for t in TABLES) + ")"
+REVISION_SQL = f"SELECT COALESCE(json_agg(version_num ORDER BY version_num),'[]'::json) FROM public.{MIGRATION_TABLE}"
 AVATAR_SQL = "SELECT COALESCE(json_agg(DISTINCT avatar_url ORDER BY avatar_url),'[]'::json) FROM public.users WHERE avatar_url IS NOT NULL"
 ID_SQL = "SELECT json_build_object('db',current_database(),'role',current_user,'major',current_setting('server_version_num')::int / 10000)"
 CONNECTION_SQL = "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() AND backend_type='client backend'"
@@ -113,9 +112,28 @@ def avatar_names(urls):
     return sorted(names)
 
 
-def table_counts(counts):
-    require(isinstance(counts,dict) and set(counts)==set(TABLES) and all(type(n) is int and n>=0 for n in counts.values()),"資料表筆數格式或表名不符 baseline")
+def check_tables(names):
+    problem=table_problem(names)
+    require(not problem,problem or "資料表清單錯誤")
+    return sorted(names)
+
+
+def count_sql(tables):
+    # 名稱已經 check_tables 限制為小寫識別字；仍加雙引號。
+    return "SELECT json_build_object(" + ",".join(f"'{t}', (SELECT count(*) FROM public.\"{t}\")" for t in check_tables(tables)) + ")"
+
+
+def table_counts(counts, tables=None):
+    require(isinstance(counts,dict) and all(type(n) is int and n>=0 for n in counts.values()),"資料表筆數格式錯誤")
+    check_tables(list(counts))
+    if tables is not None: require(set(counts)==set(tables),"資料表筆數與實際表清單不符")
     return counts
+
+
+def check_revision(revision, expected=None):
+    require(isinstance(revision,str) and known_revision(revision),"Alembic revision 不在本 repo 的 migration 鏈上")
+    if expected is not None: require(revision==expected,f"Alembic revision 不符：DB 為 {revision}，預期 {expected}")
+    return revision
 
 
 def manifest_for(folder, project, snapshot):
@@ -123,7 +141,7 @@ def manifest_for(folder, project, snapshot):
     for name in snapshot["avatars"]:
         files["avatars/"+name]=file_info(folder/"avatars"/name)
     return {"format":VERSION,"created_at":datetime.now(timezone.utc).isoformat(),
-            "project":project,"database":"freshchef","server_major":16,"revision":REVISION,
+            "project":project,"database":"freshchef","server_major":16,"revision":snapshot["revision"],
             "counts":snapshot["counts"],"avatars":snapshot["avatars"],"files":files}
 
 
@@ -141,7 +159,8 @@ def verify_bundle(folder):
         m=json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=no_duplicates)
     except (ValueError,UnicodeError) as exc:
         raise BackupError("manifest JSON 格式錯誤") from exc
-    require(isinstance(m,dict) and m.get("format")==VERSION and m.get("database")=="freshchef" and m.get("server_major")==16 and m.get("revision")==REVISION,"不支援的備份版本")
+    require(isinstance(m,dict) and m.get("format")==VERSION and m.get("database")=="freshchef" and m.get("server_major")==16,"不支援的備份版本")
+    check_revision(m.get("revision"))
     check_project(m.get("project"))
     table_counts(m.get("counts"))
     names=m.get("avatars")
@@ -224,11 +243,13 @@ class DockerDB:
     def quiescent(self):
         require(self.sql(CONNECTION_SQL)=="0","仍有其他 DB 連線；請先停止全部 API、工作排程與其他寫入者")
 
-    def snapshot(self):
-        actual=json.loads(self.sql(TABLE_SQL))
-        require(isinstance(actual,list) and len(actual)==len(TABLES) and set(actual)==set(TABLES),"30 張表（含 Alembic）與 baseline 不符")
-        require(self.sql("SELECT version_num FROM public.alembic_version")==REVISION,"Alembic revision 不符")
-        return {"counts":table_counts(json.loads(self.sql(COUNT_SQL))),"avatars":avatar_names(json.loads(self.sql(AVATAR_SQL)))}
+    def snapshot(self, revision=None):
+        """revision 預設為目前程式的 alembic head（備份來源）；還原時改用 manifest 記錄的版本。"""
+        tables=check_tables(json.loads(self.sql(TABLE_SQL)))
+        versions=json.loads(self.sql(REVISION_SQL))
+        require(isinstance(versions,list) and len(versions)==1,"alembic_version 必須恰好一筆")
+        rev=check_revision(versions[0],revision or alembic_head())
+        return {"revision":rev,"counts":table_counts(json.loads(self.sql(count_sql(tables))),tables),"avatars":avatar_names(json.loads(self.sql(AVATAR_SQL)))}
 
     def dump(self, path):
         with path.open("xb") as f:
@@ -309,10 +330,10 @@ def restore_bundle(db, backup, output):
             with regular(backup/rel).open("rb") as f, (copy/rel).open("xb") as out: shutil.copyfileobj(f,out)
         require(verify_bundle(copy)==m,"備份在驗證後被修改")
         db.restore_dump(copy/"database.dump")
-        expected={"counts":m["counts"],"avatars":m["avatars"]}
-        require(db.snapshot()==expected,"還原後資料表筆數或頭像關聯不符；保留隔離 DB 供檢查")
+        expected={"revision":m["revision"],"counts":m["counts"],"avatars":m["avatars"]}
+        require(db.snapshot(m["revision"])==expected,"還原後資料表、筆數或頭像關聯不符；保留隔離 DB 供檢查")
         db.revoke()  # 還原的 token / reset 不應重新有效
-        require(db.snapshot()==expected,"撤銷 session 後資料筆數異常")
+        require(db.snapshot(m["revision"])==expected,"撤銷 session 後資料筆數異常")
         require(not output.exists() and not output.is_symlink(),"還原頭像目的地已存在")
         (copy/"avatars").rename(output)
         return m
@@ -336,7 +357,7 @@ def main():
         else:
             require(args.confirm_trusted_backup,"只還原自己信任的備份，需 --confirm-trusted-backup")
             m=restore_bundle(DockerDB(args.restore_project,restore=True),args.backup,args.avatars_output)
-        print(f"PASS {args.command}：30 張表（含 Alembic），{len(m['avatars'])} 個關聯頭像")
+        print(f"PASS {args.command}：Alembic {m['revision']}，{len(m['counts'])} 張表（含 Alembic），{len(m['avatars'])} 個關聯頭像")
         if args.command=="verify": print("文件與 checksum 已核對；尚不代表 pg_restore 實際通過。")
         return 0
     except (BackupError,OSError,ValueError,KeyError,TypeError) as exc:

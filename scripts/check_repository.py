@@ -22,7 +22,7 @@ REQUIRED = (
     "compose.e2e.yaml", "requirements-e2e.txt", "scripts/run_browser_e2e.py",
     "e2e/browser_fixture.py", "e2e/browser_workflow.py", "e2e/postgres_server.py",
     "tests/test_e2e_support.py", "docs/BATCH12_E2E.md", "docs/BATCH12_ENDPOINT_CHECKLIST.md",
-    "compose.restore.yaml", "scripts/backup_restore.py", "scripts/backup_ci_fixture.py",
+    "compose.restore.yaml", "scripts/backup_restore.py", "scripts/schema_state.py", "scripts/backup_ci_fixture.py",
     "tests/test_backup_restore.py", "docs/BATCH13_SECURITY_BACKUP.md",
     "backend/observability.py", "backend/ops.py", "deploy/logging.json",
     "frontend/src/admin_status.ts", "tests/test_observability.py", "docs/BATCH14_OBSERVABILITY.md",
