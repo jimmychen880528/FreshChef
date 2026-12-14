@@ -27,14 +27,14 @@ def snapshot(s,uid,data,today):
                Ingredient.deleted_at.is_(None),Ingredient.stock_status=="remaining",
                Ingredient.expiry_date>=today).order_by(Ingredient.expiry_date,Ingredient.id))]
     tools=[{"id":r.id,"name":r.name} for r in s.scalars(select(Kitchenware)
-           .join(UserKitchenware,UserKitchenware.kitchenware_id==Kitchenware.id)
-           .where(UserKitchenware.user_id==uid,Kitchenware.active.is_(True))
-           .order_by(Kitchenware.id).with_for_update(read=True,of=Kitchenware))]
+           .where(Kitchenware.active.is_(True)).order_by(Kitchenware.id).with_for_update(read=True,of=Kitchenware))]
+    owned_tool_ids=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==uid)))
     for key,rows in (("ingredient_ids",foods),("kitchenware_ids",tools)):
         if key in data and not set(data[key])<={r["id"] for r in rows}: invalid(key+" 包含不可使用項目")
-    return ([r for r in foods if "ingredient_ids" not in data or r["id"] in data["ingredient_ids"]],
-        [r for r in tools if "kitchenware_ids" not in data or r["id"] in data["kitchenware_ids"]],
-        restrictions_for(s,uid,data.get("member_ids")))
+    selected_foods=[r for r in foods if "ingredient_ids" not in data or r["id"] in data["ingredient_ids"]]
+    if data.get("primary_ingredient_id") is not None and data["primary_ingredient_id"] not in {r["id"] for r in selected_foods}:
+        invalid("主要食材必須包含在選定食材中")
+    return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
 
 def save_recipe(s,uid,rec_id,recipe):
     row=Recipe(user_id=uid,recommendation_id=rec_id,**{k:recipe[k] for k in
@@ -53,18 +53,21 @@ def recommend(body:RecipeRequest,claims:Member):
     if data.get("member_ids")==[]: data.pop("member_ids")
     today=today_tw()
     with authorized(claims) as (s,u,_):
-        foods,tools,restrictions=snapshot(s,u.id,data,today)
+        foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
     # 不持有資料庫交易等待外部模型。只傳必要的食材/廚具/限制，不傳人名或帳密。
     context={k:v for k,v in data.items() if not k.endswith("_ids")}
+    primary=next((r for r in foods if r["id"]==data.get("primary_ingredient_id")),None)
     context.update(ingredients=[{"name":r["name"],"expiring":r["expiry_date"]<=today+timedelta(days=3)} for r in foods],
-                   kitchenware=tools,restrictions=restrictions)
+                   primary_ingredient=primary["name"] if primary else None,
+                   selected_kitchenware_ids=data.get("kitchenware_ids") or [],
+                   kitchenware=[{**r,"owned":r["id"] in owned_tool_ids} for r in tools],restrictions=restrictions)
     response,model=ai_provider.generate(SYSTEM,context)
     if set(response)!={"recipes"} or not isinstance(response["recipes"],list) or len(response["recipes"])>20:
         ai_provider.unavailable()
     # 重新取得憑證、庫存、限制及廚具狀態，避免模型等待期間資料已變更。
     with authorized(claims) as (s,u,_):
         today=today_tw()
-        foods,tools,restrictions=snapshot(s,u.id,data,today)
+        foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
         valid=[];malformed=0
         for raw in response["recipes"]:
             try: recipe=validate_candidate(raw,data,foods,tools,restrictions)
@@ -89,11 +92,15 @@ def details(s,row):
                  for r in s.scalars(select(RecipeIngredient).where(RecipeIngredient.user_id==row.user_id,
                     RecipeIngredient.recipe_id==row.id).order_by(RecipeIngredient.id))]
     steps=list(s.scalars(select(RecipeStep.instruction).where(RecipeStep.recipe_id==row.id).order_by(RecipeStep.step_no)))
-    tools=list(s.scalars(select(Kitchenware.name).join(RecipeKitchenware,RecipeKitchenware.kitchenware_id==Kitchenware.id)
+    tool_rows=list(s.execute(select(Kitchenware.id,Kitchenware.name).join(RecipeKitchenware,RecipeKitchenware.kitchenware_id==Kitchenware.id)
                         .where(RecipeKitchenware.recipe_id==row.id).order_by(Kitchenware.id)))
+    owned=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==row.user_id)))
+    tools=[name for _,name in tool_rows]
+    missing_tools=[name for ident,name in tool_rows if ident not in owned]
     out={k:getattr(row,k) for k in ("id","title","image_url","servings","difficulty")}
     if row.minutes is not None: out["minutes"]=row.minutes
-    return {**out,"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,"warnings":row.warnings or []}
+    return {**out,"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,
+            "missing_kitchenware":missing_tools,"warnings":row.warnings or []}
 
 # 固定路由必須先於 /recipes/{id}。
 @router.get("/recipes/history",operation_id="get_recipes_history")

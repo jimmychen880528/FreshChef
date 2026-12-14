@@ -9,12 +9,14 @@ Difficulty=Literal["easy","medium","hard"]
 IDs=Annotated[list[ID],Field(max_length=1000)]
 class RecipeRequest(StrictBody):
     ingredient_ids: IDs|None=None
+    primary_ingredient_id: ID|None=None
     kitchenware_ids: IDs|None=None
     member_ids: IDs|None=None
     servings: Annotated[int,Field(ge=1,le=12)]
     exclude_dislikes: bool=True
     allow_missing: bool=True
     prioritize_expiring: bool=True
+    low_oil_low_salt: bool=False
     count: Annotated[int,Field(ge=1,le=5)]=3
     difficulty: Literal["all","easy","medium","hard"]="all"
 

@@ -5,7 +5,7 @@ import {quantity} from './market_rules';
 import type {Ingredient} from './inventory';
 import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
-export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];warnings?:string[]}
+export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[]}
 interface Tool {id:number;name:string;owned:boolean}
 interface Consumption {ingredient_id:number;stock_status:'remaining'|'depleted'}
 interface Complete {request_id:string;consumptions:Consumption[]}
@@ -18,11 +18,13 @@ export const normalized=(s:string)=>s.normalize('NFKC').trim().toLowerCase();
 export function usable(x:Ingredient):boolean{return x.stock_status==='remaining'&&(x.status==='fresh'||x.status==='expiring')&&!!x.expiry_date;}
 function positiveIDs(f:FormData,name:string):number[]{return [...new Set(f.getAll(name).map(Number))].filter(x=>Number.isSafeInteger(x)&&x>0);}
 export function recipePayload(f:FormData){
-  const servings=Number(value(f,'servings')),count=Number(value(f,'count')),diff=value(f,'difficulty');
+  const servings=Number(value(f,'servings')),count=Number(value(f,'count')),diff=value(f,'difficulty'),primary=Number(value(f,'primary_ingredient_id'));
+  const ingredient_ids=positiveIDs(f,'ingredient_ids');
   if(!Number.isInteger(servings)||servings<1||servings>12||!Number.isInteger(count)||count<1||count>5||!Object.hasOwn(difficulty,diff))throw Error('人數、筆數或難度不合法');
+  if(!Number.isSafeInteger(primary)||primary<1||!ingredient_ids.includes(primary))throw Error('請選擇一項已勾選的主要食材');
   if(!f.has('consent'))throw Error('請確認 AI 資料處理告知');
-  return {servings,count,difficulty:diff,ingredient_ids:positiveIDs(f,'ingredient_ids'),kitchenware_ids:positiveIDs(f,'kitchenware_ids'),
-    member_ids:positiveIDs(f,'member_ids'),exclude_dislikes:f.has('exclude_dislikes'),allow_missing:f.has('allow_missing'),prioritize_expiring:f.has('prioritize_expiring')};
+  return {servings,count,difficulty:diff,ingredient_ids,primary_ingredient_id:primary,kitchenware_ids:positiveIDs(f,'kitchenware_ids'),
+    member_ids:positiveIDs(f,'member_ids'),exclude_dislikes:f.has('exclude_dislikes'),allow_missing:f.has('allow_missing'),prioritize_expiring:f.has('prioritize_expiring'),low_oil_low_salt:f.has('low_oil_low_salt')};
 }
 export function completionPayload(f:FormData,eligible:Ingredient[],request_id:string):Complete{
   const consumptions:Consumption[]=[];
@@ -70,7 +72,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
   async function setup(n:number){
     root.innerHTML=heading(8,'選擇食材、廚具與家庭成員')+'<p>讀取中…</p>';
     try{
-      const [all,tools,members,settings]=await Promise.all([api<Ingredient[]>('member','/ingredients'),api<Tool[]>('member','/kitchenware?owned=true'),
+      const [all,tools,members,settings]=await Promise.all([api<Ingredient[]>('member','/ingredients'),api<Tool[]>('member','/kitchenware'),
         api<FamilyMember[]>('member','/family/members'),api<FamilySettings>('member','/family/settings')]);
       if(!active(n))return;
       const foods=all.filter(usable);
@@ -78,12 +80,13 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<form id="recipe-form" class="card form"><div class="filter-grid"><label>用餐人數<input name="servings" type="number" min="1" max="12" required value="'+E(settings.servings)+'"></label>'+
         '<label>推薦筆數<input name="count" type="number" min="1" max="5" required value="3"></label>'+
         '<label>料理難度<select name="difficulty">'+Object.entries(difficulty).map(([k,l])=>'<option value="'+k+'" '+(k==='all'?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div>'+
-        '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）')).join('')||'無符合食材')+'</div>'+link(4,'管理食材')+'</fieldset>'+
-        '<fieldset><legend>已擁有的廚具</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name)).join('')||'無已擁有廚具')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
+        '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）')).join('')||'無符合食材')+'</div><label>主要食材<select name="primary_ingredient_id" required>'+(foods.map(x=>'<option value="'+x.id+'">'+E(x.name)+'</option>').join('')||'<option value="">請先新增食材</option>')+'</select></label>'+link(4,'管理食材')+'</fieldset>'+
+        '<fieldset><legend>可使用的廚具（未勾選時仍會推薦，但會提醒缺少廚具）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
         '<fieldset><legend>用餐成員（未選時套用全部）</legend><div class="recipe-choices">'+(members.map(x=>check('member_ids',x.id,x.name)).join('')||'尚無家庭成員')+'</div>'+link(19,'家庭限制設定')+'</fieldset></div>'+
         '<label class="check-row"><input type="checkbox" name="exclude_dislikes" checked>排除忌口與不喜歡食材（選定成員的過敏原始終排除）</label>'+
         '<label class="check-row"><input type="checkbox" name="allow_missing" checked>允許推薦缺少的食材</label>'+
         '<label class="check-row"><input type="checkbox" name="prioritize_expiring" checked>優先使用即將到期食材</label>'+
+        '<label class="check-row"><input type="checkbox" name="low_oil_low_salt">健康選項：少油少鹽</label>'+
         '<p class="notice">會將必要食材名稱、廚具及飲食限制傳給伺服器設定的 AI（可能是外部供應商），不傳家人姓名或帳密。請確認同意再送出。過敏字串比對有限，仍須人工核對。</p>'+
         '<label class="check-row"><input type="checkbox" name="consent" required>我確認可傳送上述資料給設定的 AI</label>'+errorBlock+
         '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>';
@@ -107,7 +110,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       const r=await api<Recipe>('member','/recipes/'+id);if(!active(n))return;
       root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+
         '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(i.quantity)+' '+E(i.unit)+'</span><span class="tag '+(i.available?'':'warn')+'">'+(i.available?'有庫存':'缺少')+'</span></div>').join('')+'</div>'+
-        '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p><h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+
+        '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p>'+(r.missing_kitchenware?.length?'<div class="notice"><strong>提醒：目前缺少必要廚具</strong><p class="tag warn">'+E(r.missing_kitchenware.join('、'))+'</p></div>':'')+'<h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+
         '<div class="bar">'+link('11/'+id,'料理完成確認')+link(9,'回推薦結果')+link(21,'料理日記')+'</div><p class="muted">圖片目前使用原介面圖示，未生成料理照片。</p></div>'+
         (r.ingredients.some(i=>!i.available)?'<form id="recipe-shopping" class="card form"><h2>確認缺料轉採買</h2><p class="muted">依推薦時的缺料紀錄，請核對現有庫存與實際需求。待買同名同單位取較大數量，不累加、不入庫。</p>'+r.ingredients.map((i,k)=>i.available?'':'<div class="filter-grid"><label class="check-row"><input type="checkbox" name="missing" value="'+k+'" checked>'+E(i.name)+'（'+E(i.unit)+'）</label><label>確認需求<input type="number" name="missing-qty-'+k+'" min="0.001" max="999999" step="0.001" required value="'+E(i.quantity)+'"></label></div>').join('')+errorBlock+'<button type="submit" class="primary">加入採買清單</button></form>':'<p class="card">此食譜推薦時沒有缺料。</p>');
       if(r.ingredients.some(i=>!i.available))bindForm('recipe-shopping',async(f,alive)=>{
