@@ -1,0 +1,43 @@
+"""食材同義詞對照表：唯一的一份。格式為「標準名 ← 別名」。
+
+用途（都只做「整個名稱」標準化後相等，不做部分字串比對）：
+- 推薦：庫存與食譜食材的比對（雙向：同一組任兩個名稱視為同一種食材）。
+- 效期估算／保鮮 tip：先用原名找規則，找不到再用標準名。
+- 過敏／忌口：由 recipe_rules.terms() 展開成整組名稱，再做包含比對。
+
+這不是完整的食材本體論；新增時請只放「同一種食材、彼此可以互相替代」的名稱。
+"""
+import unicodedata
+
+SYNONYMS={
+    "豬肉":("絞肉","豬絞肉","豬五花","豬五花肉","五花肉","梅花肉","里肌肉","豬里肌"),
+    "雞肉":("雞胸肉","雞胸","雞腿","雞腿肉","雞柳"),
+    "牛奶":("鮮奶","鮮乳","牛乳"),
+    "雞蛋":("蛋",),
+    "白飯":("米飯","飯"),
+    "青蔥":("蔥",),
+    "番茄":("蕃茄",),
+    "豆腐":("盒裝豆腐","板豆腐"),
+    "大蒜":("蒜頭","蒜"),
+    "胡蘿蔔":("紅蘿蔔",),
+}
+
+def norm(s):
+    return unicodedata.normalize("NFKC",s).strip().casefold()
+
+GROUPS={norm(k):frozenset({norm(k),*(norm(a) for a in v)}) for k,v in SYNONYMS.items()}
+CANONICAL={name:key for key,group in GROUPS.items() for name in group}
+assert len(CANONICAL)==sum(len(g) for g in GROUPS.values()),"同一個名稱不能出現在兩組"
+
+def canonical(name):
+    """標準名（已正規化）；不在表中時回傳正規化後的原名。"""
+    n=norm(name)
+    return CANONICAL.get(n,n)
+
+def same_food(a,b):
+    return canonical(a)==canonical(b)
+
+def group(name):
+    """同一組的所有名稱（已正規化）；不在表中時只有自己。"""
+    n=norm(name)
+    return GROUPS.get(CANONICAL.get(n),frozenset({n}))
