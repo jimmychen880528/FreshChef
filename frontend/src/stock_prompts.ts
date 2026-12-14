@@ -5,7 +5,7 @@ import {cleanText,quantity} from './market_rules';
 import type {Ingredient} from './inventory';
 import type {ShoppingDraft,ShoppingItem} from './shopping';
 
-/** 購買（或最後更新）超過幾天仍標示有剩餘時，首頁詢問「還有剩嗎？」。 */
+/** 超過幾天沒有確認或更新、仍標示有剩餘時，首頁詢問「還有剩嗎？」。 */
 export const STALE_DAYS=14;
 const DEFAULT_UNIT='份';
 
@@ -17,12 +17,12 @@ function taipeiDay(iso:string):string|null{
 function validDay(v:unknown):v is string{return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T00:00:00Z'));}
 export function daysBetween(from:string,to:string):number{return Math.round((Date.parse(to+'T00:00:00Z')-Date.parse(from+'T00:00:00Z'))/86400000);}
 
-/** 購買日與 updated_at（台北日期）取較晚者；後端 updated_at 不會因一般欄位修改而更新，故僅作輔助。 */
+/** 最後確認日：以 updated_at（台北日期）為準；後端在任何修改、狀態變更或「還有剩」確認時都會更新它。沒有 updated_at 才退回購買日。 */
 export function lastTouched(x:Pick<Ingredient,'purchase_date'|'updated_at'>):string|null{
-  const days=[validDay(x.purchase_date)?x.purchase_date:null,x.updated_at?taipeiDay(x.updated_at):null].filter((d):d is string=>!!d).sort();
-  return days.length?days[days.length-1]:null;
+  const updated=x.updated_at?taipeiDay(x.updated_at):null;
+  return updated??(validDay(x.purchase_date)?x.purchase_date:null);
 }
-/** 有剩餘，且已過期或超過 STALE_DAYS 天沒有購買／更新紀錄。 */
+/** 有剩餘，且已過期或超過 STALE_DAYS 天沒有確認或更新。 */
 export function needsStockCheck(x:Ingredient,today:string,days=STALE_DAYS):boolean{
   if(x.stock_status!=='remaining')return false;
   if(x.status==='expired')return true;
@@ -32,7 +32,7 @@ export function needsStockCheck(x:Ingredient,today:string,days=STALE_DAYS):boole
 export function stockCheckReason(x:Ingredient,today:string):string{
   if(x.status==='expired')return '已過期'+(x.expiry_date?'（'+x.expiry_date+'）':'');
   const t=lastTouched(x);
-  return t?'已 '+daysBetween(t,today)+' 天沒有更新':'';
+  return t?'已經 '+daysBetween(t,today)+' 天沒有確認還有沒有剩':'';
 }
 
 export type ShoppingPlan={action:'create'}|{action:'raise';id:number;quantity:number}|{action:'exists';id:number;quantity:number};
@@ -89,29 +89,31 @@ export function showShoppingPrompts(container:HTMLElement,items:PromptItem[],ali
   }
 }
 
-/** 首頁「還有剩嗎？」：按「還有剩」只在本次開啟頁面期間隱藏，不寫入後端。 */
-const confirmedRemaining=new Set<number>();
+/** 首頁「還有剩嗎？」：按「還有剩」會呼叫 consume remaining，後端記下確認時間，14 天內不再詢問。 */
 export function stockCheckItems(items:Ingredient[],today:string):Ingredient[]{
-  return items.filter(x=>needsStockCheck(x,today)&&!confirmedRemaining.has(x.id));
+  return items.filter(x=>needsStockCheck(x,today));
 }
 export function showStockCheck(container:HTMLElement,items:Ingredient[],today:string,alive:()=>boolean,toast:(m:string)=>void):void{
   const list=stockCheckItems(items,today);
   if(!list.length){container.hidden=true;container.replaceChildren();return;}
   container.hidden=false;
-  container.innerHTML='<div class="panel-head"><h3>還有剩嗎？</h3><span class="muted">已過期或超過 '+STALE_DAYS+' 天沒有更新的剩餘食材，確認一下吧</span></div><div class="stock-check-list">'+
+  container.innerHTML='<div class="panel-head"><h3>還有剩嗎？</h3><span class="muted">這些食材已過期，或超過 '+STALE_DAYS+' 天沒有確認，看一下冰箱再回答吧</span></div><div class="stock-check-list">'+
     list.map(x=>'<div class="listrow stock-check-row" id="stock-check-'+x.id+'"><div class="grow"><a class="text-link" href="#6/'+E(x.id)+'">'+E(x.name)+'</a><p class="muted">'+E(stockCheckReason(x,today))+'</p><p class="error" role="alert" data-error></p></div><div class="bar"><button type="button" data-act="keep">還有剩</button><button type="button" data-act="depleted" class="danger">已用完</button><button type="button" data-act="delete" class="danger">刪除</button></div></div>').join('')+'</div>';
   const refresh=()=>{if(!container.querySelector('.stock-check-row'))container.hidden=true;};
   for(const x of list){
     const row=container.querySelector<HTMLElement>('#stock-check-'+x.id)!,error=row.querySelector<HTMLElement>('[data-error]')!;
     for(const b of row.querySelectorAll<HTMLButtonElement>('[data-act]'))b.onclick=async()=>{
       const act=b.dataset.act;
-      if(act==='keep'){confirmedRemaining.add(x.id);row.remove();refresh();toast('好的，「'+x.name+'」先保留在冰箱');return;}
       if(act==='depleted'&&!confirm('確定標記「'+x.name+'」已用完？此狀態不可恢復。'))return;
       if(act==='delete'&&!confirm('確定刪除「'+x.name+'」？它將不再出現在庫存。'))return;
       for(const other of row.querySelectorAll<HTMLButtonElement>('button'))other.disabled=true;
       error.textContent='';
       try{
-        if(act==='depleted'){
+        if(act==='keep'){
+          await api('member','/ingredients/'+x.id+'/consume',{method:'POST',data:{stock_status:'remaining'}});
+          if(!alive())return;
+          toast('已記下「'+x.name+'」還有剩，'+STALE_DAYS+' 天內不會再問');row.remove();refresh();
+        }else if(act==='depleted'){
           await api('member','/ingredients/'+x.id+'/consume',{method:'POST',data:{stock_status:'depleted'}});
           if(!alive())return;
           toast('「'+x.name+'」已標記用完');
