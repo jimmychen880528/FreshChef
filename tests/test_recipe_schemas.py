@@ -56,9 +56,19 @@ class RecipeRules(unittest.TestCase):
         x=copy.deepcopy(BASE);x["ingredients"].append(x["ingredients"][0])
         with self.assertRaises(ValueError): validate(x)
     def test_prioritize_expiring(self):
-        a=validate();b=copy.deepcopy(a);b["ingredients"]=[b["ingredients"][1]];b["title"]="番茄"
-        self.assertEqual(rank_recipes([b,a],req(count=1),FOODS,TODAY),[a])
-        self.assertEqual(rank_recipes([b,a],req(count=1,prioritize_expiring=False),FOODS,TODAY),[b])
+        # 雞蛋今天到期（即期），番茄 4 天後到期；鹽為常備調味料，視為可用。
+        egg=validate({**BASE,"title":"水煮蛋","ingredients":[{"name":"雞蛋","quantity":2,"unit":"顆"}]})
+        tomato=validate({**BASE,"title":"番茄湯","ingredients":[{"name":"番茄","quantity":1,"unit":"顆"},{"name":"鹽","quantity":1,"unit":"克"}]})
+        self.assertTrue(all(i["available"] for r in (egg,tomato) for i in r["ingredients"]))
+        # 勾選：即期食材數優先於可用食材數。
+        self.assertEqual(rank_recipes([tomato,egg],req(count=2),FOODS,TODAY),[egg,tomato])
+        # 未勾選：只看可用食材數，與輸入順序無關。
+        self.assertEqual(rank_recipes([egg,tomato],req(count=2,prioritize_expiring=False),FOODS,TODAY),[tomato,egg])
+        self.assertEqual(rank_recipes([tomato,egg],req(count=2,prioritize_expiring=False),FOODS,TODAY),[tomato,egg])
+        # 齊全的食譜仍排在缺料食譜之前，不論是否勾選。
+        missing=validate({**BASE,"title":"雞蛋炒肉","ingredients":[{"name":"雞蛋","quantity":2,"unit":"顆"},{"name":"豬肉","quantity":100,"unit":"克"}]})
+        for flag in (True,False):
+            self.assertEqual(rank_recipes([missing,egg],req(count=1,prioritize_expiring=flag),FOODS,TODAY),[egg])
     def test_completion_hash(self):
         a={"ingredient_id":1,"stock_status":"remaining"};b={"ingredient_id":2,"stock_status":"depleted"}
         one=CompleteRecipe(request_id=UUID,consumptions=[a,b]);two=CompleteRecipe(request_id=UUID.upper(),consumptions=[b,a])
