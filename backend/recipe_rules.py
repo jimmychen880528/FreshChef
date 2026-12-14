@@ -72,13 +72,17 @@ def validate_candidate(raw,data,foods,tools,restrictions):
         ingredients=rows,steps=c.steps,required_kitchenware=[tool_map[i] for i in ids],warnings=warnings,tool_ids=ids)
 
 def rank_recipes(recipes,data,foods,today):
+    """食材齊全者優先，再依可用食材數、難度排序；
+    僅在 prioritize_expiring 為真時，才把即期食材數放在可用食材數之前。"""
     urgent={r["id"] for r in foods if r["expiry_date"]<=today+timedelta(days=3)}
     difficulty_order={"easy":0,"medium":1,"hard":2}
     def key(r):
+        complete=0 if all(i["available"] for i in r["ingredients"]) else 1
         available=sum(1 for i in r["ingredients"] if i["available"])
-        complete=all(i["available"] for i in r["ingredients"])
+        if not data["prioritize_expiring"]:
+            return (complete,-available,difficulty_order[r["difficulty"]])
         expiring=sum(i["ingredient_id"] in urgent for i in r["ingredients"])
-        return (0 if complete else 1,-available,-expiring,difficulty_order[r["difficulty"]])
+        return (complete,-expiring,-available,difficulty_order[r["difficulty"]])
     recipes.sort(key=key)
     return recipes[:data["count"]]
 

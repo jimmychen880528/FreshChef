@@ -7,6 +7,9 @@ from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
 from .inventory_rules import expiry_status,today_tw
 from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
+from .models import ShelfLifeRule
+from .recipe_rules import norm
+from .shelf_life_rules import estimate_expiry, no_rule
 
 router=APIRouter(prefix="/api/v1")
 Member=Annotated[Claims,Depends(require("user"))]
@@ -149,9 +152,21 @@ def catalog(claims:Member,keyword:str="",category_id:QueryID=None):
 
 @router.post("/ingredients/estimate-expiry",operation_id="post_ingredients_estimate_expiry")
 def estimate(data:Estimate,claims:Member):
-    with authorized(claims):
-        # 沒有核准保存期限規則，不造出可能誤導使用者的日期。
-        return ok({"estimated_date":None,"basis":"尚無可核驗的保存期限規則，請依產品標示或人工確認","warning":"僅供參考，不代表食用安全"})
+    with authorized(claims) as (s,_,__):
+        # 只用人工查證來源的規則；查不到回 null，不造出可能誤導使用者的日期，也不呼叫 AI。
+        rules=[{"id":r.id,"food_name":r.food_name,"category_id":r.category_id,"storage":r.storage,
+                "opened":r.opened,"days_min":r.days_min,"tip":r.tip,"source_name":r.source_name}
+               for r in s.scalars(select(ShelfLifeRule).where(ShelfLifeRule.storage==data.storage))]
+        catalog_categories=[]
+        if rules:
+            target=norm(data.name)
+            ids=[c.id for c in s.scalars(select(FoodCatalog).where(func.lower(FoodCatalog.name)==data.name.lower()))
+                 if norm(c.name)==target]
+            if ids:
+                catalog_categories=list(s.scalars(select(FoodCatalogCategory.category_id).where(FoodCatalogCategory.catalog_id.in_(ids))))
+        result=estimate_expiry(rules,data.name,data.storage,data.purchase_date,data.opened_date,
+                               catalog_categories,data.category_ids or [])
+        return ok(result or no_rule())
 
 @router.get("/ingredients/{id}",operation_id="get_ingredients_id")
 def detail(id:Ident,claims:Member):
