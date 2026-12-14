@@ -22,7 +22,7 @@ const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,recipeShoppingPayload}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -64,6 +64,10 @@ const eligible=[{id:1},{id:2},{id:3}],req='123e4567-e89b-42d3-a456-426614174000'
 assert.deepEqual(completionPayload(comp,eligible,req),{request_id:req,consumptions:[{ingredient_id:2,stock_status:'remaining'},{ingredient_id:3,stock_status:'depleted'}]});
 comp.set('status-2','unused');comp.set('status-3','unused');assert.throws(()=>completionPayload(comp,eligible,req));
 console.log('PASS 未使用食材不異動與 UUID 保留');
+assert.equal(sourceLink('javascript:alert(1)','維基<教科書>'),'維基&lt;教科書&gt;');
+assert.equal(sourceLink(null,'來源'),'來源');
+assert.equal(sourceLink('https://zh.wikibooks.org/wiki/x?a=1&b=2','維基教科書'),'<a href="https://zh.wikibooks.org/wiki/x?a=1&amp;b=2" target="_blank" rel="noreferrer">維基教科書</a>');
+console.log('PASS 食譜來源連結拒絕 javascript: 網址');
 
 const {shoppingPayload,shoppingChanges}=await import(pathToFileURL(join(out,'shopping.mjs')));
 const {priceQuery,quoteMath,quotesFor,totalText,safeSource,quantity}=await import(pathToFileURL(join(out,'market_rules.mjs')));
