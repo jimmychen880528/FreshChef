@@ -4,14 +4,14 @@
 `tip` 是我們自己改寫的文字，會顯示在 UI；API 的 `basis` 只顯示來源名稱。查不到具體天數就不寫，不自行推估。
 查核日期：2026-12-14。本檔案**不會**被任何 seed 或 migration 自動匯入，需經核可後手動執行 `scripts/import_shelf_life_rules.py`。
 
-## 筆數與來源分布（共 62 筆）
+## 筆數與來源分布（共 64 筆）
 
 | 來源 | 筆數 | 涵蓋 |
 |------|------|------|
 | S1 農業部 冷凍肉品 | 2 | 肉（冷藏、真空冷凍） |
 | S2 農業部 雞蛋 | 1 | 水煮蛋（剝殼）冷藏 |
 | S3 食藥署 PDF 第 133 頁表 | 18 | 牛排、豬排、絞肉、香腸、燻肉（品名）；牛肉、羊肉、豬肉、雞肉、魚、蛋（只有冷藏）、蔬菜、水果（分類） |
-| S4 USDA FSIS FoodKeeper | 41 | 豆腐（只有冷凍）、乳品、剩菜、熟飯／麵、主食乾貨、調味料、罐頭、麵包（只有冷凍）；其中開封規則 13 筆 |
+| S4 USDA FSIS FoodKeeper | 43 | 盒裝豆腐、乳品（含奶油＝butter）、剩菜、熟飯／麵、主食乾貨、調味料、罐頭、麵包（只有冷凍）；其中開封規則 13 筆 |
 
 台灣來源（S1–S3）已涵蓋的品項與分類（肉、禽、魚、蛋、蔬菜、水果）**沒有**用 S4 補充或覆蓋。
 
@@ -48,9 +48,10 @@ S3 出自給**餐飲業**的食材衛生管理教材。表格的冷藏欄是 **0
 - 儲存方式：Pantry → room_temperature、Refrigerate → refrigerated、Freeze → frozen。
 - 單位換算與 S3 一致：1 星期 = 7 天、1 個月 = 30 天，另加 **1 年 = 365 天**（S3 沒有年）。只有下限或只有上限時，以有值的那一端當作 min=max。
 - 不轉成規則的值：Metric 為 `Indefinitely`（例如鹽、未開封的糖）、`Not Recommended`、`Package use-by date`（例如鮮奶冷藏）、`When Ripe`。
-- 翻譯與對應（品名規則，完整比對）：Tofu→豆腐、板豆腐（只有冷凍）；Milk (plain)→牛奶（只有冷凍）；Milk (shelf-stable)→保久乳；Yogurt→優格；Cheese hard→硬質起司；Cheese processed slices→起司片；Leftovers with/without meat, fish, poultry, or egg→剩菜（含肉魚蛋）／剩菜（不含肉魚蛋）；Cooked rice→白飯；Cooked pasta→義大利麵（煮熟）；Rice white→白米；Pasta dry→義大利麵（乾）；Flour white→麵粉；Oils olive or vegetable→食用油；Sugar granulated→砂糖（只有開封）；Soy sauce→醬油；Beans dried→乾豆；Canned goods low/high acid→罐頭（低酸性）／罐頭（高酸性）；Tuna canned→鮪魚罐頭；Commercial bread products→麵包（只有冷凍）；Peanut butter commercial→花生醬。
+- `source_name` 一律為「美國農業部 FoodKeeper（美國保存條件）」，讓 API 的 basis 看得出是美國資料（決定 j）；產品 ID 保留在 source_quote。
+- 翻譯與對應（品名規則，完整比對）：Tofu→盒裝豆腐（決定 g：只套用盒裝，不建立通用「豆腐」規則，散裝豆腐沒有可查證數值所以不建規則）；Milk (plain)→牛奶（只有冷凍）；Milk (shelf-stable)→保久乳；Yogurt→優格；Butter→奶油（決定 h：台灣「奶油」通常指 butter；tip 註明「指固態奶油（butter）」；完整比對下「鮮奶油」不會對應到）；Cheese hard→硬質起司；Cheese processed slices→起司片；Leftovers with/without meat, fish, poultry, or egg→剩菜（含肉魚蛋）／剩菜（不含肉魚蛋）；Cooked rice→白飯；Cooked pasta→義大利麵（煮熟）；Rice white→白米；Pasta dry→義大利麵（乾）；Flour white→麵粉；Oils olive or vegetable→食用油；Sugar granulated→砂糖（只有開封）；Soy sauce→醬油；Beans dried→乾豆；Canned goods low/high acid→罐頭（低酸性）／罐頭（高酸性）；Tuna canned→鮪魚罐頭；Commercial bread products→麵包（只有冷凍）；Peanut butter commercial→花生醬。
 - 分類規則只有一組：「罐頭」分類合併低酸 #372 與高酸 #373，days_min 取兩者較短者（未開封 360 天、開封冷藏 3 天），days_max 取較長者；source_quote 同時保留兩列原文。
-- 其他注意事項：「剩菜」的兩個品名使用者不太可能直接輸入，實際上要靠前端提供選項才會用到；美國的保存條件（冰箱溫度、包裝方式）可能與台灣不同。
+- 其他注意事項：「剩菜」的兩個品名先保留（決定 i），前端提供選項另外排任務；美國的保存條件（冰箱溫度、包裝方式）可能與台灣不同。
 
 ## 已刪除的規則（從嚴刪除，主管決定 b）
 
@@ -59,13 +60,10 @@ S3 出自給**餐飲業**的食材衛生管理教材。表格的冷藏欄是 **0
 | 規則 | 原值 | 來源 | 刪除理由 |
 |------|------|------|---------|
 | 蛋（分類）冷凍 | 270 天（9 個月） | S3 | 餐飲業的冷凍蛋多半是指蛋液；帶殼蛋不可冷凍（主管決定） |
-| 豆腐 冷藏 | 7 天（1 週） | S4 #168 | 美國盒裝豆腐的數值；台灣常見的傳統市場散裝豆腐可能更不耐放 |
-| 板豆腐 冷藏 | 7 天（1 週） | S4 #168 | 同上；板豆腐多為散裝販售 |
-| 奶油 冷藏 | 30–60 天（1–2 個月） | S4 #1 Butter | 「奶油」在台灣也常指鮮奶油，而鮮奶油冷藏遠短於 butter（S4 heavy cream 為 10 天） |
-| 奶油 冷凍 | 180–270 天（6–9 個月） | S4 #1 Butter | 同上 |
+| 豆腐、板豆腐（冷藏、冷凍） | 7 天／150 天 | S4 #168 | 改為只對「盒裝豆腐」建規則（決定 g） |
 | 麵包 常溫 | 14–18 天 | S4 #195 Commercial bread products | 美國市售包裝麵包（通常含防腐劑）的數值；台灣麵包店的麵包可能更不耐放（S4 自製麵包 #574 常溫只有 3–5 天） |
 
-保留但已考慮過的規則：豆腐／板豆腐冷凍 150 天、麵包冷凍 90–150 天（冷凍條件下散裝與包裝差異較小；S4 自製全麥麵包 #460 冷凍也是 3 個月）、牛奶冷凍 90 天。
+保留但已考慮過的規則：麵包冷凍 90–150 天（S4 自製全麥麵包 #460 冷凍也是 3 個月）、牛奶冷凍 90 天。
 
 ### 授權 A：食農教育資訊整合平臺（https://fae.moa.gov.tw/ws.php?id=64）
 採**著作權保護**，不是開放授權。平臺允許在合理範圍內引用、重製，但須「註明出處」。
@@ -107,6 +105,6 @@ FoodKeeper 是美國農業部食品安全檢驗局（FSIS）發布的資料。�
 ## 仍未涵蓋
 
 - 分類規則：豆、主食、乾貨三個分類內容太雜，沒有建立分類規則（只有品名規則）。
-- 台灣常見但沒有可用天數的品項：豆腐冷藏、奶油、現做豆漿、鮮乳冷藏（FoodKeeper 只寫「依包裝日期」）、麵包常溫。
+- 台灣常見但沒有可用天數的品項：散裝豆腐、現做豆漿、鮮乳冷藏（FoodKeeper 只寫「依包裝日期」）、麵包常溫。
 - 鹽：FoodKeeper 寫 Indefinitely，沒有天數。
-- 價格 seed 的 14 個品項中：白米、食用油有品名規則；板豆腐只有冷凍規則；雞胸肉、雞蛋、蔬菜類只要食材有勾選分類，就能估算；鹽沒有規則。food_catalog 目前沒有任何 seed 資料，所以「目錄分類」這一層要等目錄有資料才會生效。
+- 價格 seed 的 14 個品項中：白米、食用油有品名規則；板豆腐沒有規則（只有「盒裝豆腐」）；雞胸肉、雞蛋、蔬菜類只要食材有勾選分類，就能估算；鹽沒有規則。food_catalog 目前沒有任何 seed 資料，所以「目錄分類」這一層要等目錄有資料才會生效。
