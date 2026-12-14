@@ -59,6 +59,7 @@
 | 端點 | 加在哪裡 |
 |------|---------|
 | GET /api/v1/notifications | 每一筆通知 |
+| PATCH /api/v1/notifications/{id} | 回應的那一筆通知（與 GET 同一個序列化，形狀相同） |
 | GET /api/v1/ingredients/expiring | 每一筆食材 |
 | GET /api/v1/dashboard | `expiring_items` 的每一筆食材 |
 
@@ -85,4 +86,4 @@
 
 查不到規則時為 `"tip": null`。
 
-注意：PATCH /notifications/{id} 與 GET /ingredients、GET /ingredients/{id} 等其他端點**沒有** `tip`。
+注意：GET /ingredients、GET /ingredients/{id} 等其他端點**沒有** `tip`。
