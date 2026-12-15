@@ -1,4 +1,5 @@
 /** UI-012 採買清單，勾選只表示已買，不會修改庫存。 */
+import {createShoppingActions} from './shopping_actions';
 import {api} from './api';
 import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
 import {cleanText,quantity,productPage} from './market_rules';
@@ -11,20 +12,23 @@ export function shoppingChanges(next:ShoppingDraft,previous:ShoppingItem):Partia
   return {...(next.name!==previous.name?{name:next.name}:{}),...(next.quantity!==previous.quantity?{quantity:next.quantity}:{}),
     ...(next.unit!==previous.unit?{unit:next.unit}:{}),...(next.checked!==previous.checked?{checked:next.checked}:{})};
 }
-export function createShopping({root,heading,go,toast,active,bindForm}:ViewContext,prefill:(item:ShoppingItem)=>void){
+export function createShopping(ctx:ViewContext,prefill:(item:ShoppingItem)=>void){
+  const {root,heading,go,toast,active,bindForm}=ctx;
+  const actions=createShoppingActions(ctx,x=>{prefill(x);go(productPage(x.name));});
   let filter='all',editing:number|null=null;
-  const reset=()=>{filter='all';editing=null;};
+  const reset=()=>{filter='all';editing=null;actions.reset();};
   async function show(n:number){
-    root.innerHTML=heading(12,'管理採買需求，不影響冰箱庫存')+'<p>讀取中…</p>';
+    root.innerHTML=heading(12,'管理採買與入庫')+'<p>讀取中…</p>';
     try{
       const rows=await api<ShoppingItem[]>('member','/shopping/items');if(!active(n))return;
       const selected=rows.find(x=>x.id===editing);
       const pending=rows.filter(x=>!x.checked).length,shown=rows.filter(x=>filter==='all'||(filter==='checked')===x.checked);
-      root.innerHTML=heading(12,'採買清單與食材庫存分開管理')+
+      root.innerHTML=heading(12,'勾選已買後，再確認入庫')+
         '<div class="summary-grid"><div class="metric"><span>全部</span><strong>'+rows.length+'</strong></div><div class="metric"><span>待採買</span><strong>'+pending+'</strong></div><div class="metric"><span>已採買</span><strong>'+(rows.length-pending)+'</strong></div></div>'+
         '<form id="shopping-form" class="card form"><h2>'+ (selected?'編輯採買項目':'新增採買項目')+'</h2><div class="filter-grid"><label>品名<input required name="name" maxlength="80" value="'+E(selected?.name??'')+'"></label><label>數量<input required name="quantity" type="number" min="0.001" max="999999" step="0.001" value="'+E(selected?.quantity??1)+'"></label><label>單位<input required name="unit" maxlength="30" value="'+E(selected?.unit??'')+'" placeholder="例如：顆、包、g"></label></div><label class="check-row"><input name="checked" type="checkbox" '+(selected?.checked?'checked':'')+'>已採買</label>'+errorBlock+'<div class="bar"><button type="submit" class="primary">'+(selected?'儲存修改':'＋ 新增')+'</button>'+(selected?'<button id="shopping-cancel" type="button">取消編輯</button>':'')+'</div></form>'+
-        '<section class="card"><div class="bar">'+[['all','全部'],['pending','待採買'],['checked','已採買']].map(([v,l])=>'<button data-shop-filter="'+v+'" aria-pressed="'+(filter===v)+'" class="'+(filter===v?'primary':'')+'">'+l+'</button>').join('')+'<a class="action" href="#13">賣場比價</a></div><p class="muted">勾選或刪除不會自動入庫；採買後請到我的冰箱登記。</p><p class="error" id="shopping-error" role="alert"></p>'+
-        (shown.map(x=>'<div class="listrow shopping-row"><div class="grow"><h3>'+E(x.name)+'</h3><p>'+E(x.quantity)+' '+E(x.unit)+' · '+(x.checked?'已買':'待買')+'</p></div><div class="bar"><button id="shop-toggle-'+x.id+'">'+(x.checked?'改待買':'標記已買')+'</button><button id="shop-edit-'+x.id+'">編輯</button><button id="shop-price-'+x.id+'">比價</button><button class="danger" id="shop-delete-'+x.id+'">刪除</button></div></div>').join('')||'<p class="empty">目前無符合項目。</p>')+'</section>';
+        '<section class="card"><p>線上比價會將食材名稱送至支援搜尋的賣場，報價以單包為單位。</p><div class="bar">'+[['all','全部'],['pending','待採買'],['checked','已採買']].map(([v,l])=>'<button data-shop-filter="'+v+'" aria-pressed="'+(filter===v)+'" class="'+(filter===v?'primary':'')+'">'+l+'</button>').join('')+'<a class="action" href="#13">賣場比價</a><button id="m7-restock" type="button" '+(rows.some(x=>x.checked)?'':'disabled')+'>買完入庫</button></div><p class="muted">勾選不會自動入庫。按「比價」查詢五家賣場的線上價格。</p><p class="error" id="shopping-error" role="alert"></p>'+
+        (shown.map(x=>'<div class="listrow shopping-row"><div class="grow"><h3>'+E(x.name)+'</h3><p>'+E(x.quantity)+' '+E(x.unit)+' · '+(x.checked?'已買':'待買')+'</p></div><div class="bar"><button id="shop-toggle-'+x.id+'">'+(x.checked?'改待買':'標記已買')+'</button><button id="shop-edit-'+x.id+'">編輯</button><button id="shop-price-'+x.id+'">比價</button><button class="danger" id="shop-delete-'+x.id+'">刪除</button></div></div><div id="m7-price-'+x.id+'"></div>').join('')||'<p class="empty">目前無符合項目。</p>')+'</section><div id="m7-summary"></div><div id="m7-intake"></div>';
+
       bindForm('shopping-form',async(f,alive)=>{
         const d=shoppingPayload(f);
         if(selected){
@@ -35,9 +39,11 @@ export function createShopping({root,heading,go,toast,active,bindForm}:ViewConte
       });
       if(selected)el('shopping-cancel').onclick=()=>{editing=null;go(12);};
       root.querySelectorAll<HTMLButtonElement>('[data-shop-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.shopFilter??'all';go(12);});
+      const all=root.querySelector<HTMLButtonElement>('[data-shop-filter="all"]');
+      if(all)all.id='m7-all';
+      actions.bind(n,rows,shown);
       for(const x of shown){
         el('shop-edit-'+x.id).onclick=()=>{editing=x.id;go(12);};
-        el('shop-price-'+x.id).onclick=()=>{prefill(x);go(productPage(x.name));};
         const action=(id:string,fn:()=>Promise<unknown>)=>{
           const b=el<HTMLButtonElement>(id);b.onclick=async()=>{if(b.disabled)return;b.disabled=true;el('shopping-error').textContent='';try{await fn();if(active(n)){if(editing===x.id)editing=null;toast('採買清單已更新');go(12);}}catch(e){if(active(n))el('shopping-error').textContent=errorText(e);}finally{b.disabled=false;}};
         };

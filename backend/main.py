@@ -16,6 +16,7 @@ from .notifications import router as notifications_router
 from .recognition import router as recognition_router
 from .recipes import router as recipes_router
 from .shopping import router as shopping_router
+from .shopping_actions import router as shopping_actions_router
 from .prices import router as prices_router
 from .nutrition import router as nutrition_router
 from .meal_plans import router as meal_plan_router
@@ -49,6 +50,7 @@ def create_app():
     app.include_router(notifications_router)
     app.include_router(recipes_router)
     app.include_router(shopping_router)
+    app.include_router(shopping_actions_router)
     app.include_router(prices_router)
     app.include_router(nutrition_router)
     app.include_router(meal_plan_router)
