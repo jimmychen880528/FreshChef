@@ -13,7 +13,7 @@ from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_in
     catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION)
 from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
-from .llm_rerank import choose,PROMPT_VERSION,RULE_MODEL
+from .llm_rerank import choose,rule_reason,days_left,PROMPT_VERSION,RULE_MODEL
 from .recipe_sources import RecipeSource,get_recipe_source
 from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
@@ -69,16 +69,20 @@ def candidates_for(s,uid,data,today,external_rows):
 def recipe_key(r):
     return (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
 
-def refresh(picks,fresh):
-    """LLM／翻譯等待後：改用重新檢查的食譜（庫存、可用性、廚具提醒都是最新），只沿用 LLM 的理由與翻譯。
-    已不在候選裡的菜（例如食材剛用完）直接略過。"""
+def use_external(restrictions):
+    """有任何忌口或不喜歡時不查外部食譜：英文食材名稱對不到中文忌口（例：Bacon 對「豬肉」），只用自家食譜資料庫。"""
+    return not any(r["kind"] in ("avoid","dislike") for r in restrictions)
+
+def refresh(picks,fresh,left):
+    """LLM／翻譯等待後：改用重新檢查的食譜（庫存、可用性、廚具提醒都是最新），只沿用翻譯；
+    理由用最新庫存（left＝days_left）重新產生。已不在候選裡的菜（例如食材剛用完）直接略過。"""
     by_key={recipe_key(r):r for r in fresh}
     out=[]
     for r in picks:
         f=by_key.get(recipe_key(r))
         if f is None: continue
         extra=[FAILED_NOTE] if FAILED_NOTE in r["warnings"] else []
-        out.append({**f,"title":r["title"],"steps":r["steps"],"warnings":[*f["warnings"],*extra],"reason":r["reason"],
+        out.append({**f,"title":r["title"],"steps":r["steps"],"warnings":[*f["warnings"],*extra],"reason":rule_reason(f,left),
                     **({"original_title":r["original_title"]} if "original_title" in r else {})})
     return by_group(out)   # 重新檢查後組別可能改變（例如食材剛用完），再照四組排一次
 
@@ -87,15 +91,15 @@ def recommend(body:RecipeRequest,claims:Member,
               llm:LLMClient|None=Depends(get_llm_client),
               clock:Clock=Depends(get_clock),
               source:RecipeSource|None=Depends(get_recipe_source)):
-    """今日推薦：程式先挑候選 → 地端 LLM（Qwen）從候選選 count 道並寫理由 → 失敗時用程式分數排序。"""
+    """今日推薦：程式先挑候選 → 地端 LLM（Qwen）排順序 → 失敗時用程式分數排序。理由一律由程式產生。"""
     data=body.model_dump(exclude_none=True)
     # 不再有「主要食材」：為相容仍接受此欄位，但完全忽略（不過濾、不排序、不傳給 AI、不記錄）。
     data.pop("primary_ingredient_id",None)
     if data.get("member_ids")==[]: data.pop("member_ids")
     with authorized(claims) as (s,u,_):
-        foods,_,_,_=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
+        foods,_,_,restrictions=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
     # 外部查詢與 LLM 都不在資料庫交易裡等待。外部只送食材名稱，不送任何使用者資料。
-    external=source.search([f["name"] for f in foods]) if source is not None else []
+    external=source.search([f["name"] for f in foods]) if source is not None and use_external(restrictions) else []
     with authorized(claims) as (s,u,_):
         today=clock.today()
         candidates,foods=candidates_for(s,u.id,data,today,external)
@@ -104,8 +108,8 @@ def recommend(body:RecipeRequest,claims:Member,
     # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。
     with authorized(claims) as (s,u,_):
         today=clock.today()
-        fresh,_=candidates_for(s,u.id,data,today,external)
-        final=refresh(picks,fresh)
+        fresh,fresh_foods=candidates_for(s,u.id,data,today,external)
+        final=refresh(picks,fresh,days_left(fresh_foods,today))
         version=PROMPT_VERSION if model!=RULE_MODEL else CATALOG_VERSION
         saved=store_rows(s,u.id,data,model,version,final)
         return ok([{**row,"reason":r["reason"],"source":r.get("source"),"source_url":r.get("source_url")}

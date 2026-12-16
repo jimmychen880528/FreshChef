@@ -56,6 +56,11 @@ EN_TO_ZH={
     "olive oil":"橄欖油","sesame oil":"香油","black pepper":"黑胡椒","pepper":"胡椒粉","rice vinegar":"醋",
     "vinegar":"醋","rice wine":"米酒","oil":"食用油","sesame seed oil":"香油","unsalted butter":"奶油",
     "lemon juice":"檸檬汁","cheese":"起司","chicken stock":"雞高湯",
+    # 主管 2026-12-16：補常見食材，讓忌口／少油少鹽比對得到（油脂類會被 health_rules 算進油量）
+    "bacon":"培根","streaky bacon":"培根","smoked bacon":"培根","beef brisket":"牛腩","fish sauce":"魚露",
+    "sunflower oil":"葵花油","lard":"豬油","lamb":"羊肉","prawn":"蝦","coriander":"香菜","fresh coriander":"香菜",
+    "cilantro":"香菜","cream":"鮮奶油","double cream":"鮮奶油","heavy cream":"鮮奶油","single cream":"鮮奶油",
+    "mushroom":"蘑菇","peanut":"花生","peanuts":"花生",
 }
 
 # 英文關鍵字 → 過敏原（固定清單 11 類 + 常見品項）。翻不到中文的食材也要能擋過敏，所以另外用英文掃一次。

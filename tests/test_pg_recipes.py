@@ -88,10 +88,11 @@ def test_recipe_workflow(monkeypatch):
                              *({"index":i,"reason":"備選"} for i in others)]}
         before=call("GET","/ingredients",token=u)
         assert call("POST","/ingredients/recognize?mode=receipt",token=u,files={"file":("test.png",raw,"image/png")})["items"][0]["alternatives"]==["鴨蛋"]
-        # LLM 挑的順序與理由會照用；回應多 reason／source（不存資料庫）。
+        # LLM 挑的順序會照用，但理由一律由程式產生（LLM 寫的「明天」是錯的：雞蛋 2 天後到期）；回應多 reason／source（不存資料庫）。
         llm[0]=FakeLLM(pick)
         recipes=call("POST","/recipes/recommendations",data=data,token=u)
-        assert recipes[0]["title"]==dish and recipes[0]["reason"]=="用掉明天到期的雞蛋" and llm[0].seen
+        assert recipes[0]["title"]==dish and recipes[0]["reason"]=="用掉 2 天後到期的雞蛋；食材齊全" and llm[0].seen
+        assert all(r["reason"]!="備選" for r in recipes)
         strip=lambda r:{k:v for k,v in r.items() if k not in ("reason","source","source_url")}
         rid=recipes[0]["id"];assert call("GET",f"/recipes/{rid}",token=u)==strip(recipes[0])
         # LLM 挑了不存在的候選、或逾時：退回程式分數排序，附規則理由。

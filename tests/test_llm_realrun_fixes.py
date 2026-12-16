@@ -30,8 +30,7 @@ class TooFewPicks(unittest.TestCase):
         llm=FakeLLM({"picks":[{"index":self.titles.index(t),"reason":"LLM 理由"} for t in "cba"]})
         out,model=choose(llm,self.cands,FOODS,TODAY,DATA,5)
         self.assertEqual([x["title"] for x in out],["c","b","a","d","e"])   # 前 3 道 LLM 順序，後 2 道規則順序
-        self.assertEqual([x["reason"] for x in out[:3]],["LLM 理由"]*3)
-        self.assertEqual([x["reason"] for x in out[3:]],[rule_reason(x,{1:1}) for x in out[3:]])
+        self.assertEqual([x["reason"] for x in out],[rule_reason(x,{1:1}) for x in out])   # 理由一律由程式產生
         self.assertEqual(model,"fake")
         self.assertEqual([x["group"] for x in out],sorted(x["group"] for x in out))   # 仍符合四組
 
@@ -66,9 +65,7 @@ class LlmCannotDropBetterGroups(unittest.TestCase):
         llm=FakeLLM({"picks":[{"index":titles.index(t),"reason":"LLM 理由"} for t in ("缺4","缺2","缺5")]})
         out,_=choose(llm,cands,FOODS,TODAY,DATA,5)
         self.assertEqual([x["title"] for x in out],["蒸蛋","缺4","缺2","缺5","缺1"])
-        self.assertEqual(out[0]["reason"],rule_reason(out[0],{1:1}))
-        self.assertEqual([x["reason"] for x in out[1:4]],["LLM 理由"]*3)
-        self.assertEqual(out[4]["reason"],rule_reason(out[4],{1:1}))
+        self.assertEqual([x["reason"] for x in out],[rule_reason(x,{1:1}) for x in out])
 
     def test_llm_filling_count_with_worse_groups_cannot_drop_group1(self):
         # 實測情境：Qwen 挑滿 5 道，全是缺料的菜。蒸蛋仍要第 1，LLM 只影響第 3 組內挑哪幾道與順序。
