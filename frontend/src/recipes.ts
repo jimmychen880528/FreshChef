@@ -105,11 +105,15 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     root.innerHTML=heading(10,'讀取料理食譜')+'<p>讀取中…</p>';
     try{
       const r=await api<Recipe>('member','/recipes/'+id);if(!active(n))return;
+      const inventory=r.ingredients.some(i=>!i.available)
+        ? await api<{name:string;status:string}[]>('member','/ingredients') : [];
+      if(!active(n))return;
+      const stocked=new Set(inventory.filter(x=>!['expired','depleted'].includes(x.status)).map(x=>x.name));
       root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+
         '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(i.quantity)+' '+E(i.unit)+'</span><span class="tag '+(i.available?'':'warn')+'">'+(i.available?'有庫存':'缺少')+'</span></div>').join('')+'</div>'+
         '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p><h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+
         '<div class="bar">'+link('11/'+id,'料理完成確認')+link(9,'回推薦結果')+link(21,'料理日記')+'</div><p class="muted">圖片目前使用原介面圖示，未生成料理照片。</p></div>'+
-        (r.ingredients.some(i=>!i.available)?'<form id="recipe-shopping" class="card form"><h2>確認缺料轉採買</h2><p class="muted">依推薦時的缺料紀錄，請核對現有庫存與實際需求。待買同名同單位取較大數量，不累加、不入庫。</p>'+r.ingredients.map((i,k)=>i.available?'':'<div class="filter-grid"><label class="check-row"><input type="checkbox" name="missing" value="'+k+'" checked>'+E(i.name)+'（'+E(i.unit)+'）</label><label>確認需求<input type="number" name="missing-qty-'+k+'" min="0.001" max="999999" step="0.001" required value="'+E(i.quantity)+'"></label></div>').join('')+errorBlock+'<button type="submit" class="primary">加入採買清單</button></form>':'<p class="card">此食譜推薦時沒有缺料。</p>');
+        (r.ingredients.some(i=>!i.available)?'<form id="recipe-shopping" class="card form"><h2>確認缺料轉採買</h2><p class="muted">依推薦時的缺料紀錄，請核對現有庫存與實際需求。待買同名同單位取較大數量，不累加、不入庫。</p>'+r.ingredients.map((i,k)=>i.available?'':'<div class="filter-grid"><label class="check-row"><input type="checkbox" name="missing" value="'+k+'" '+(stocked.has(i.name)?'':'checked')+'>'+E(i.name)+(stocked.has(i.name)?' · 目前已有，可再買':'')+'（'+E(i.unit)+'）</label><label>確認需求<input type="number" name="missing-qty-'+k+'" min="0.001" max="999999" step="0.001" required value="'+E(i.quantity)+'"></label></div>').join('')+errorBlock+'<button type="submit" class="primary">加入採買清單</button>'+link(9,'否，返回推薦')+'</form>':'<p class="card">此食譜推薦時沒有缺料。</p>');
       if(r.ingredients.some(i=>!i.available))bindForm('recipe-shopping',async(f,alive)=>{
         await api('member','/shopping/from-recipe',{method:'POST',data:recipeShoppingPayload(r,f)});
         if(alive()){toast('缺料已加入採買清單');go(12);}
