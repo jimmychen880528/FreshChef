@@ -106,7 +106,8 @@ def test_recipe_workflow(monkeypatch):
         call("GET",f"/recipes/{rid}",404,token=v)
         assert call("GET","/recipes/history",token=u)==[]
         assert call("GET","/recipes/history",token=v)==[]
-        assert call("POST","/recipes/recommendations",data={**data,"difficulty":"medium"},token=u)==[]
+        # 資料庫可能有真實食譜：只看本測試 tag 的菜（都是 easy），選 medium 時不應出現。
+        assert [r for r in call("POST","/recipes/recommendations",data={**data,"difficulty":"medium"},token=u) if r["title"].endswith(tag)]==[]
         # 完成時重新檢查全家庭過敏及所有食材，失敗不可部分更新。
         add=call("POST","/family/members",201,{"name":"驗收過敏","allergens":["蛋"]},u)
         payload={"request_id":str(uuid.uuid4()),"consumptions":[{"ingredient_id":egg,"stock_status":"depleted"},{"ingredient_id":tomato,"stock_status":"remaining"}]}
