@@ -8,13 +8,14 @@ from .ingredients import Member,Ident,owned,cat_map,serialize
 from .inventory_rules import today_tw
 from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
-from .recipe_schemas import RecipeRequest,CompleteRecipe
+from .recipe_schemas import RecipeRequest,ChatRequest,CompleteRecipe
 from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
     catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION)
 from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,rule_reason,days_left,PROMPT_VERSION,RULE_MODEL
-from .recipe_sources import RecipeSource,get_recipe_source
+from .recipe_sources import RecipeSource,get_recipe_source,SOURCE
+from .recipe_chat import CHAT_PROMPT_VERSION,parse,chooser,understood,matched
 from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
 
@@ -59,10 +60,12 @@ def catalog_rows(s):
              "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
             for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
 
-def candidates_for(s,uid,data,today,external_rows):
-    """程式篩候選：資料庫＋外部食譜 → 忌口／過敏／難度檢查 → 依「食材 → 廚具 → 即期」排序，取前 CANDIDATE_LIMIT 道。"""
+def candidates_for(s,uid,data,today,external_rows,pick=None):
+    """程式篩候選：資料庫＋外部食譜 →（對話推薦時先用 pick 篩）→ 忌口／過敏／難度檢查 → 依「食材 → 廚具 → 即期」排序，
+    取前 CANDIDATE_LIMIT 道。"""
     foods,tools,owned_tool_ids,restrictions=snapshot(s,uid,data,today)
     rows=catalog_rows(s)+list(external_rows)
+    if pick is not None: rows=[r for r in rows if pick(r)]
     valid=catalog_recipes(rows,data,foods,tools,restrictions)
     return finish(valid,{**data,"count":CANDIDATE_LIMIT},foods,owned_tool_ids,today),foods
 
@@ -97,28 +100,79 @@ def recommend(body:RecipeRequest,claims:Member,
               clock:Clock=Depends(get_clock),
               source:RecipeSource|None=Depends(get_recipe_source)):
     """今日推薦：程式先挑候選 → 地端 LLM（Qwen）排順序 → 失敗時用程式分數排序。理由一律由程式產生。"""
-    data=body.model_dump(exclude_none=True)
+    data=request_data(body)
+    with authorized(claims) as (s,u,_):
+        foods,_,_,restrictions=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
+    items,_=run(claims,data,llm,clock,general_external(source,foods,restrictions))
+    return ok(items)
+
+def request_data(body,exclude=None):
+    data=body.model_dump(exclude_none=True,exclude=exclude)
     # 不再有「主要食材」：為相容仍接受此欄位，但完全忽略（不過濾、不排序、不傳給 AI、不記錄）。
     data.pop("primary_ingredient_id",None)
     if data.get("member_ids")==[]: data.pop("member_ids")
-    with authorized(claims) as (s,u,_):
-        foods,_,_,restrictions=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
+    return data
+
+def general_external(source,foods,restrictions):
     # 外部查詢與 LLM 都不在資料庫交易裡等待。外部只送食材名稱，不送任何使用者資料。
-    external=source.search([f["name"] for f in foods]) if source is not None and use_external(restrictions) else []
+    return source.search([f["name"] for f in foods]) if source is not None and use_external(restrictions) else []
+
+def run(claims,data,llm,clock,external,pick=None,version=PROMPT_VERSION,extra=lambda r:""):
+    """候選 → LLM 排序 → 翻譯 → 重新檢查 → 存檔；回傳 (回應列, 模型名稱)。extra(r) 會接在理由後面（不存資料庫）。"""
     with authorized(claims) as (s,u,_):
         today=clock.today()
-        candidates,foods=candidates_for(s,u.id,data,today,external)
+        candidates,foods=candidates_for(s,u.id,data,today,external,pick)
     picks,model=choose(llm,candidates,foods,today,data,data["count"])
     picks=[translate(llm,r) if r.get("needs_translation") else r for r in picks]
     # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。
     with authorized(claims) as (s,u,_):
         today=clock.today()
-        fresh,fresh_foods=candidates_for(s,u.id,data,today,external)
+        fresh,fresh_foods=candidates_for(s,u.id,data,today,external,pick)
         final=refresh(picks,fresh,days_left(fresh_foods,today))
-        version=PROMPT_VERSION if model!=RULE_MODEL else CATALOG_VERSION
-        saved=store_rows(s,u.id,data,model,version,final)
-        return ok([{**row,"reason":r["reason"],"source":r.get("source"),"source_url":r.get("source_url"),"ranked_by":ranked_by(model)}
-                   for row,r in zip(saved,final)])
+        saved=store_rows(s,u.id,data,model,version if model!=RULE_MODEL else CATALOG_VERSION,final)
+        return [{**row,"reason":r["reason"]+extra(r),"source":r.get("source"),"source_url":r.get("source_url"),
+                 "ranked_by":ranked_by(model)} for row,r in zip(saved,final)],model
+
+GATE_NOTE="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜"
+
+@router.post("/recipes/chat",operation_id="post_recipes_chat")
+def chat(body:ChatRequest,claims:Member,
+         llm:LLMClient|None=Depends(get_llm_client),
+         clock:Clock=Depends(get_clock),
+         source:RecipeSource|None=Depends(get_recipe_source)):
+    """對話推薦：描述想煮什麼 → 本機 Qwen 解析成關鍵字 → 先找食譜庫，不夠且沒有任何飲食限制時再依菜名找 TheMealDB。
+    回覆一律是食譜清單（Qwen 不回自由文字）；解析失敗或都找不到時改用一般推薦，並在 note 說明。"""
+    data=request_data(body,exclude={"message","history"})   # 描述只給本機 Qwen，不存進資料庫
+    with authorized(claims) as (s,u,_):
+        foods,_,_,restrictions=snapshot(s,u.id,data,clock.today())
+    def reply(items,model,said,note):
+        return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model)})
+    wish=parse(llm,body.message,body.history)
+    if wish is None:   # 連解析都失敗：一般推薦也不再等 LLM，橫幅與 note 一致顯示「依規則」
+        return reply(*run(claims,data,None,clock,general_external(source,foods,restrictions)),"","AI 暫時無法使用，以下是一般推薦")
+    pick,said=chooser(wish),understood(wish)
+    with authorized(claims) as (s,u,_):
+        hits,_=candidates_for(s,u.id,data,clock.today(),[],pick)
+    external=[];blocked=False
+    # 外部食譜沒有烹調時間：有時間上限時查了也不會符合，所以不查。
+    if len(hits)<data["count"] and wish.keywords_en and wish.max_minutes is None and source is not None:
+        if use_external(restrictions): external=source.search_names(wish.keywords_en)   # 1A：任何限制都不查外部
+        else: blocked=True
+    if external and not hits:
+        with authorized(claims) as (s,u,_):
+            hits,_=candidates_for(s,u.id,data,clock.today(),external,pick)
+    if not hits:
+        miss=f"找不到符合「{said}」的食譜，以下是一般推薦" if said else "找不到符合的食譜，以下是一般推薦"
+        items,model=run(claims,data,llm,clock,general_external(source,foods,restrictions))
+        return reply(items,model,said,f"{GATE_NOTE}；{miss}" if blocked else miss)
+    def extra(r):
+        words=[] if r.get("source")==SOURCE else matched(r,wish)
+        return "；符合："+"、".join(words) if words else ""
+    items,model=run(claims,data,llm,clock,external,pick,CHAT_PROMPT_VERSION,extra)
+    n_ext=sum(r["source"]==SOURCE for r in items)
+    note=(f"食譜庫不夠，另從外部食譜補 {n_ext} 道" if n_ext else GATE_NOTE if blocked
+          else f"從你的食譜庫找到 {len(items)} 道")
+    return reply(items,model,said,note)
 
 def finish(valid,data,foods,owned_tool_ids,today):
     """補缺廚具提醒，再依「食材 → 廚具」四組排序。"""
