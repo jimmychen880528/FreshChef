@@ -95,14 +95,12 @@ def create_batch(session,uid,values,source="confirmed_intake"):
     shelf_life=values.pop("shelf_life",None)
     if values.get("purchase_date") is None:
         values["purchase_date"]=today_tw()
-    suggestion=estimate_values(values["name"],values.get("storage"),values["purchase_date"],
-                               values.get("opened_date"),shelf_life)
-    if values.get("storage") is None:
-        values["storage"]=suggestion["recommended_storage"]
-    if values.get("expiry_date") is None:
+    if values.get("expiry_date") is None and shelf_life:
+        suggestion=estimate_values(values["name"],values.get("storage"),values["purchase_date"],
+                                   values.get("opened_date"),shelf_life)
         values["expiry_date"]=suggestion["estimated_date"]
         values["expiry_source"]="estimated" if suggestion["estimated_date"] else "unknown"
-    elif values.get("expiry_source","unknown")=="unknown":
+    elif values.get("expiry_date") is not None and values.get("expiry_source","unknown")=="unknown":
         values["expiry_source"]="label"
     checked_refs(session,values)
     categories=values.pop("category_ids",[])
@@ -209,6 +207,8 @@ def detail(id:Ident,claims:Member):
     with authorized(claims) as (s,u,_): return ok(single(s,u.id,owned(s,u.id,id)))
 
 def transition(s,row,new,code):
+    if row.stock_status=="depleted" and new=="remaining":
+        fail(code,"CONFLICT" if code==409 else "VALIDATION_ERROR","已用完不可恢復有剩餘，請新增食材")
     change_stock_status(s,row,new)
 
 @router.patch("/ingredients/{id}",operation_id="patch_ingredients_id")

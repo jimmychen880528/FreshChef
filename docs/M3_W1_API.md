@@ -27,28 +27,28 @@
 }
 ```
 
-`storage` 與 `purchase_date` 可省略；M3 會回傳預設保存方式，並以台灣當日作為購買日起算。`shelf_life` 可帶包裝標示的保存期限文字；只有明確的 `N 天`、`N 日` 或 `N days` 會解析。若提供的文字無法明確解析，不套用一般預設日期，避免忽略包裝上的另一個期限。
+`storage` 與 `purchase_date` 沿用既有必要欄位；呼叫端需提供保存方式與購買日。`shelf_life` 可帶包裝標示的保存期限文字；只有明確的 `N 天`、`N 日` 或 `N days` 會解析。若提供的文字無法明確解析，不套用一般預設日期，避免忽略包裝上的另一個期限。
 
 回應包含 `estimated_date`、`recommended_storage`、`days`、`basis`、`warning`；日期或 `basis` 無法推得時回傳 `null`。起算日算第 1 天。沒有適用規則或起算日期時，`estimated_date` 為 `null`，並提示手動輸入。保存提醒不構成食品安全保證，包裝標示優先。
 
 ### `POST /api/v1/ingredients`
 
-使用者確認食材後建立一筆庫存批次。既有欄位維持相容；新增的 `shelf_life` 是可選包裝文字，`storage` 可省略以套用 M3 預設。若購買日省略或為 `null`，M3 使用台灣當日。未提供效期時依包裝保存期間或 M3 規則估算；無規則就保留未知效期。提供 `expiry_date` 而來源省略或為 `unknown` 時，來源記為 `label`。此流程將 `batch_source` 設為 `confirmed_intake`。
+使用者確認食材後建立一筆庫存批次。既有必填欄位與入庫效期行為維持不變；新增的 `shelf_life` 是可選包裝文字，只有明確可解析時才用它補算缺少的效期。未提供效期且沒有可解析的 `shelf_life` 時，維持未知效期。效期估算 API 可供呼叫端在確認後採用 W1 建議。此流程將 `batch_source` 設為 `confirmed_intake`。
 
 ### 既有庫存 API
 
 - `GET /api/v1/ingredients`：目前會員的食材清單；可用既有參數查詢已用完項目。
 - `GET /api/v1/ingredients/expiring`：保鮮提醒清單。
 - `GET /api/v1/dashboard`：首頁食材與效期統計。
-- `PATCH /api/v1/ingredients/{id}`、`POST /api/v1/ingredients/{id}/consume`：更新狀態；已用完可改回剩餘。
+- `PATCH /api/v1/ingredients/{id}`、`POST /api/v1/ingredients/{id}/consume`：更新狀態；已用完不可恢復，重新入庫請新增批次。
 - `DELETE /api/v1/ingredients/{id}`：軟刪除。
 
 所有 API 仍依登入會員隔離資料。M4、M7 的內部程式透過 `backend.ingredients` 中的 M3 服務函式查詢或建立庫存，不直接操作 M3 資料表。
 
 ## M2／M7 對接
 
-- M2 辨識契約不變。使用者確認後走既有食材建立流程；包裝 `expiry_date` 優先，明確可解析的 `shelf_life` 次之，再使用 M3 預設。`storage_method` 原文需由呼叫端確認／映射為 M3 受控保存方式。
-- M7 `/shopping/restock` 請求與回應不變。M7 內部在原交易中呼叫 M3 `create_batch`；提供包裝效期時沿用，未提供時由 M3 建議，無適用規則則維持未知。M3 設定 `batch_source=shopping_restock`。
+- M2 辨識契約不變。使用者確認後走既有食材建立流程；包裝 `expiry_date` 優先，明確可解析的 `shelf_life` 次之。若包裝兩者皆無，呼叫端可用效期估算 API 取得 M3 建議，再由使用者確認是否採用。`storage_method` 原文需由呼叫端確認／映射為 M3 受控保存方式。
+- M7 `/shopping/restock` 請求與回應不變。M7 內部在原交易中呼叫 M3 `create_batch`；提供效期時沿用，未提供時維持未知，不自動補入 W1 預設。M3 設定 `batch_source=shopping_restock`。
 
 ## W1 保存預設
 
