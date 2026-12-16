@@ -10,7 +10,7 @@ from datetime import date,timedelta
 from typing import Annotated
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
 from .llm_client import LLMClient,LLMError
-from .recipe_rules import is_staple,missing_ingredients,by_group,CATALOG_MODEL
+from .recipe_rules import is_staple,missing_ingredients,CATALOG_MODEL
 
 PROMPT_VERSION="rerank-v1"
 RULE_MODEL=CATALOG_MODEL   # 沒用 LLM 時記成 recipe-catalog，與舊資料相容
@@ -89,12 +89,13 @@ def choose(llm:LLMClient|None,candidates,foods,today:date,data,count):
         try:
             raw=llm.chat_json(SYSTEM,build_context(candidates,foods,today,data,count))
             picks=validate_picks(raw,len(candidates),count)
-            chosen=[{**candidates[p.index],"reason":p.reason} for p in picks]
-            # LLM 挑太少（實測 qwen2.5:7b 常常只挑 3 道）：從剩下的候選依規則順序補齊，理由用規則產生。
-            taken={p.index for p in picks}
-            chosen+=[{**r,"reason":rule_reason(r,left)} for n,r in enumerate(candidates) if n not in taken][:count-len(chosen)]
-            # LLM 只決定挑哪幾道與組內順序；組別仍照 W1 四組（食材 → 廚具）。
-            return by_group(chosen),llm.name
+            # LLM 只給「偏好順序」，不決定誰入選：依 (四組組別, LLM 名次, 規則名次) 排序後取前 count 道。
+            # 所以較好組別的菜一定在前面（W1：食材齊全的一定排最前），LLM 只影響同組內的順序，
+            # 以及最後一個放不滿的組要挑哪幾道。沒被 LLM 挑到的菜（含挑太少時補上的）理由用規則產生。
+            rank={p.index:(n,p.reason) for n,p in enumerate(picks)}
+            order=sorted(range(len(candidates)),key=lambda i:(candidates[i]["group"],rank.get(i,(len(picks),))[0],i))
+            return [{**candidates[i],"reason":rank[i][1] if i in rank else rule_reason(candidates[i],left)}
+                    for i in order[:count]],llm.name
         except (LLMError,ValidationError,ValueError,TypeError) as e:
             # 任何失敗都退回規則推薦，使用者照樣拿到結果。只記錯誤類別與訊息，不記候選或使用者資料。
             log.warning("LLM 退回規則推薦：%s %s",type(e).__name__,short(e))

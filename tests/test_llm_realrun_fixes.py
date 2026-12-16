@@ -55,6 +55,31 @@ class TooFewPicks(unittest.TestCase):
             choose(FakeLLM(LLMError("Ollama 呼叫失敗：TimeoutError")),self.cands,FOODS,TODAY,DATA,5)
         self.assertIn("LLMError",logs.output[0])
 
+class LlmCannotDropBetterGroups(unittest.TestCase):
+    """實測：Qwen 沒挑唯一食材齊全的「蒸蛋」，它就整道消失。LLM 只給偏好順序，不決定誰入選。"""
+    def test_group1_dish_stays_first_even_if_llm_skips_it(self):
+        # 第 1 組只有「蒸蛋」，其餘 5 道都是第 3 組（缺料）
+        valid=[*(r(f"缺{n}",False) for n in range(1,6)),r("蒸蛋",True)]
+        cands=finish(valid,{**DATA,"count":12},FOODS,set(),TODAY)
+        titles=[c["title"] for c in cands]
+        self.assertEqual(titles[0],"蒸蛋")
+        llm=FakeLLM({"picks":[{"index":titles.index(t),"reason":"LLM 理由"} for t in ("缺4","缺2","缺5")]})
+        out,_=choose(llm,cands,FOODS,TODAY,DATA,5)
+        self.assertEqual([x["title"] for x in out],["蒸蛋","缺4","缺2","缺5","缺1"])
+        self.assertEqual(out[0]["reason"],rule_reason(out[0],{1:1}))
+        self.assertEqual([x["reason"] for x in out[1:4]],["LLM 理由"]*3)
+        self.assertEqual(out[4]["reason"],rule_reason(out[4],{1:1}))
+
+    def test_llm_filling_count_with_worse_groups_cannot_drop_group1(self):
+        # 實測情境：Qwen 挑滿 5 道，全是缺料的菜。蒸蛋仍要第 1，LLM 只影響第 3 組內挑哪幾道與順序。
+        valid=[*(r(f"缺{n}",False) for n in range(1,7)),r("蒸蛋",True)]
+        cands=finish(valid,{**DATA,"count":12},FOODS,set(),TODAY)
+        titles=[c["title"] for c in cands]
+        order=("缺6","缺3","缺5","缺1","缺2")
+        out,_=choose(FakeLLM({"picks":[{"index":titles.index(t),"reason":"LLM 理由"} for t in order]}),cands,FOODS,TODAY,DATA,5)
+        self.assertEqual([x["title"] for x in out],["蒸蛋","缺6","缺3","缺5","缺1"])
+        self.assertEqual(out[0]["reason"],rule_reason(out[0],{1:1}))
+
 class Prompt(unittest.TestCase):
     def test_days_left_meaning_is_explained(self):
         for words in ("days_left","0","今天到期","1","明天","負數","已過期"):
