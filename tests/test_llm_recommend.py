@@ -45,7 +45,6 @@ class Choose(unittest.TestCase):
     def test_bad_llm_answers_fall_back_to_score_order(self):
         bad=[{"picks":[{"index":7,"reason":"x"},{"index":0,"reason":"y"}]},       # 不存在的候選
              {"picks":[{"index":0,"reason":"x"},{"index":0,"reason":"y"}]},       # 重複
-             {"picks":[{"index":0,"reason":"x"}]},                                # 數量不對
              {"picks":[{"index":0,"reason":""},{"index":1,"reason":"y"}]},        # 空理由
              {"recipes":[{"title":"自己編的菜"}]},                                  # 自己編食譜
              LLMError("timeout")]

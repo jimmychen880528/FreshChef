@@ -33,7 +33,8 @@ class OllamaLLMClient:
         self.name="ollama:"+model
 
     def chat_json(self,system:str,user:dict)->dict:
-        payload={"model":self.model,"stream":False,"format":"json",
+        # keep_alive：模型留在顯示卡 30 分鐘；第一次載入（冷啟動）可能超過逾時，見 .env.example 的預熱說明。
+        payload={"model":self.model,"stream":False,"format":"json","keep_alive":"30m",
                  "options":{"temperature":0.2},
                  "messages":[{"role":"system","content":system},
                              {"role":"user","content":json.dumps(user,ensure_ascii=False)}]}
