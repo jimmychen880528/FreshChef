@@ -2,7 +2,7 @@
 import unittest
 from pydantic import ValidationError
 from backend.llm_client import LLMError
-from backend.recipe_chat import Wish,parse,chooser,understood,matched,SYSTEM,CHAT_PROMPT_VERSION
+from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,SYSTEM,CHAT_PROMPT_VERSION
 from backend.recipe_schemas import ChatRequest
 from backend.recipe_sources import MealDbRecipeSource,SOURCE
 from tests.test_llm_recommend import FakeLLM
@@ -36,45 +36,72 @@ class Parse(unittest.TestCase):
         self.assertNotIn("秘密",logs.output[0])
 
 class Match(unittest.TestCase):
+    def titles(self,wish,rows):
+        return [r["title"] for r in chooser(wish)(rows)]
+
     def test_keyword_hits_title_tags_ingredients_or_steps(self):
-        pick=chooser(Wish(keywords_zh=["番茄","湯"]))
-        self.assertTrue(pick(row("番茄炒蛋")))
-        self.assertTrue(pick(row("炒蛋",tags=["湯品"])))
-        self.assertTrue(pick(row("炒蛋",ingredients=("雞蛋","牛番茄"))))
-        self.assertTrue(pick(row("炒蛋",steps=("最後加番茄",))))
-        self.assertFalse(pick(row("炒蛋")))
+        rows=[row("番茄炒蛋"),row("湯A",tags=["湯品"]),row("炒蛋B",ingredients=("雞蛋","牛番茄")),
+              row("炒蛋C",steps=("最後加番茄",)),row("炒蛋D"),row("炒青菜",steps=("加一湯匙鹽",))]
         # 單字關鍵字不比對步驟：「湯」不能因為「一湯匙鹽」就命中
-        self.assertFalse(pick(row("炒青菜",steps=("加一湯匙鹽",))))
+        self.assertEqual(self.titles(Wish(keywords_zh=["番茄","湯"]),rows),["番茄炒蛋","湯A","炒蛋B","炒蛋C"])
 
     def test_synonyms_count(self):
-        self.assertTrue(chooser(Wish(keywords_zh=["豬肉"]))(row("滷肉",ingredients=("五花肉",))))
+        self.assertEqual(self.titles(Wish(keywords_zh=["豬肉"]),[row("滷肉",ingredients=("五花肉",)),row("炒蛋")]),["滷肉"])
+
+    def test_live_bug_tofu_does_not_match_soy_allergen_tag(self):
+        # 實測：豆腐被過敏用的 terms() 展開成大豆，命中幾乎每道菜的「過敏原:大豆」，結果出現紅燒牛肉麵
+        rows=[row("紅燒牛肉麵",tags=["主食材:牛腩","過敏原:大豆"],ingredients=("牛腩","醬油")),
+              row("麻婆豆腐",tags=["主食材:豆腐","過敏原:大豆"]),row("味噌湯",tags=["主食材:豆腐"]),
+              row("蘑菇燒",ingredients=("板豆腐",))]
+        self.assertEqual(self.titles(Wish(keywords_zh=["豆腐","清淡"]),rows),["麻婆豆腐","味噌湯","蘑菇燒"])
+
+    def test_keyword_no_recipe_has_is_soft(self):
+        rows=[row("麻婆豆腐"),row("清燉豆腐",tags=["口味:清淡"]),row("炒蛋")]
+        # 清淡有找得到：豆腐或清淡命中都算；咖哩完全找不到：不影響豆腐的命中
+        self.assertEqual(self.titles(Wish(keywords_zh=["豆腐","咖哩"]),rows),["麻婆豆腐","清燉豆腐"])
+        # 所有關鍵字都找不到：食譜庫算沒命中（交給外部或一般推薦）
+        self.assertEqual(self.titles(Wish(keywords_zh=["咖哩"]),rows),[])
+        # 只有口味（styles）沒有關鍵字：全部都算，口味只影響排序
+        self.assertEqual(len(self.titles(Wish(styles=["清淡"]),rows)),3)
+
+    def test_score_prefers_more_matches(self):
+        w=Wish(keywords_zh=["豆腐"],styles=["清淡"])
+        self.assertEqual(score({"title":"清淡豆腐湯","ingredients":[],"steps":[]},w),2)
+        self.assertEqual(score({"title":"麻婆豆腐","ingredients":[],"steps":[]},w),1)
 
     def test_max_minutes(self):
-        pick=chooser(Wish(keywords_zh=["蛋"],max_minutes=15))
-        self.assertTrue(pick(row("蒸蛋",minutes=15)))
-        self.assertFalse(pick(row("烤蛋",minutes=30)))
-        self.assertFalse(pick(row("蛋",minutes=None)))   # 不知道時間就不算符合「15 分鐘內」
+        rows=[row("蒸蛋",minutes=15),row("烤蛋",minutes=30),row("蛋",minutes=None)]   # 不知道時間就不算符合
+        self.assertEqual(self.titles(Wish(keywords_zh=["蛋"],max_minutes=15),rows),["蒸蛋"])
 
     def test_avoid_only_narrows(self):
-        pick=chooser(Wish(keywords_zh=["蛋"],avoid=["湯"]))
-        self.assertFalse(pick(row("蛋花湯")))
-        self.assertTrue(pick(row("番茄炒蛋",steps=("加一湯匙油",))))   # 避開也只看菜名、標籤、食材
+        rows=[row("蛋花湯"),row("番茄炒蛋",steps=("加一湯匙油",))]   # 避開也只看菜名、標籤、食材
+        self.assertEqual(self.titles(Wish(keywords_zh=["蛋"],avoid=["湯"]),rows),["番茄炒蛋"])
 
     def test_no_keywords_means_every_recipe_within_limits(self):
-        pick=chooser(Wish(max_minutes=20))
-        self.assertTrue(pick(row("任何菜",minutes=20)));self.assertFalse(pick(row("慢燉",minutes=90)))
+        self.assertEqual(self.titles(Wish(max_minutes=20),[row("任何菜",minutes=20),row("慢燉",minutes=90)]),["任何菜"])
 
     def test_external_rows_pass_keyword_but_not_limits(self):
-        pick=chooser(Wish(keywords_zh=["湯"],avoid=["牛肉"]))
-        self.assertTrue(pick(row("Beef-free stew",minutes=None,source=SOURCE)))
-        self.assertFalse(pick(row("Beef stew",ingredients=("牛肉",),source=SOURCE)))
+        rows=[row("Beef-free stew",minutes=None,source=SOURCE),row("Beef stew",ingredients=("牛肉",),source=SOURCE)]
+        self.assertEqual(self.titles(Wish(keywords_zh=["湯"],avoid=["牛肉"]),rows),["Beef-free stew"])
 
     def test_understood_and_matched(self):
-        w=Wish(keywords_zh=["湯","清淡"],max_minutes=15,avoid=["辣","牛肉"])
+        w=Wish(keywords_zh=["湯"],styles=["清淡"],max_minutes=15,avoid=["辣","牛肉"])
         self.assertEqual(understood(w),"湯、清淡、15 分鐘內、不要辣、不要牛肉")
         self.assertEqual(understood(Wish()),"")
         r={"title":"番茄蛋花湯","ingredients":[{"name":"雞蛋"}],"steps":["煮"]}
-        self.assertEqual(matched(r,Wish(keywords_zh=["湯","清淡","蛋"])),["湯","蛋"])
+        self.assertEqual(matched(r,Wish(keywords_zh=["湯","蛋"],styles=["清淡"])),["湯","蛋"])
+
+class HistoryPrompt(unittest.TestCase):
+    """實測：第三句「想做咖哩」後仍保留舊的豆腐、不要湯。只能檢查提示詞與解析；真模型由 pm 實測。"""
+    def test_prompt_says_latest_message_replaces_old_dish(self):
+        for words in ("以最新的 message 為準","換了新的菜或主要食材","丟掉 history 裡舊的菜名與食材","衝突","styles"):
+            self.assertIn(words,SYSTEM)
+
+    def test_new_dish_wish_is_parsed(self):
+        llm=FakeLLM({"keywords_zh":["咖哩"],"styles":[],"keywords_en":["curry"],"max_minutes":15,"avoid":[]})
+        w=parse(llm,"想做咖哩",["想吃豆腐，清淡一點","不要湯，15 分鐘內"])
+        self.assertEqual(understood(w),"咖哩、15 分鐘內")
+        self.assertEqual(llm.calls[0]["history"],["想吃豆腐，清淡一點","不要湯，15 分鐘內"])
 
 class SearchNames(unittest.TestCase):
     def meal(self,i,title):

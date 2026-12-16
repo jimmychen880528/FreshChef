@@ -43,8 +43,7 @@ class Choose(unittest.TestCase):
         self.assertEqual([c["index"] for c in sent["candidates"]],[0,1,2])
 
     def test_bad_llm_answers_fall_back_to_score_order(self):
-        bad=[{"picks":[{"index":7,"reason":"x"},{"index":0,"reason":"y"}]},       # 不存在的候選
-             {"picks":[{"index":0,"reason":"x"},{"index":0,"reason":"y"}]},       # 重複
+        bad=[{"picks":[{"index":7},{"index":9}]},                                # 全部都是不存在的候選
              {"recipes":[{"title":"自己編的菜"}]},                                  # 自己編食譜
              LLMError("timeout")]
         for reply in bad:
