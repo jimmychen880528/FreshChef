@@ -43,6 +43,7 @@ def test_inventory_workflow(monkeypatch):
         payload={"name":"測試食材","storage":"refrigerated","category_ids":[cid],"expiry_date":expiry}
         item=call("POST","/ingredients",201,payload,u);iid=item["id"]
         assert item["category_ids"]==[cid] and item["status"]=="expiring"
+        assert (item["expiry_level"],item["days_left"],item["expiry_level_label"])==("soon",1,"3 天內到期")
         call("GET",f"/ingredients/{iid}",404,token=v)
         call("PATCH",f"/ingredients/{iid}",404,{"name":"他人資料"},v)
         call("DELETE",f"/ingredients/{iid}",404,token=v)

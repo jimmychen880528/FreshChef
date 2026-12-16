@@ -18,12 +18,12 @@ for(const n of ['api','common','inventory','dashboard','household','notification
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
   writeFileSync(join(out,n+'.mjs'),plain);
 }
-const {listQuery,formPayload,estimateBlocker,estimateRequest,estimatedDate,estimateResultHtml,sourceAfterExpiryInput,expiryText}=await import(pathToFileURL(join(out,'inventory.mjs')));
+const {levelTag,listQuery,formPayload,estimateBlocker,estimateRequest,estimatedDate,estimateResultHtml,sourceAfterExpiryInput,expiryText}=await import(pathToFileURL(join(out,'inventory.mjs')));
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
 const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
-const {weekDates,expiryCell}=await import(pathToFileURL(join(out,'dashboard.mjs')));
+const {weekDates,expiryCell,wasteHtml}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText,tipLine}=await import(pathToFileURL(join(out,'common.mjs')));
 assert.equal(escape('<img onerror="x">&'), '&lt;img onerror=&quot;x&quot;&gt;&amp;');
@@ -34,6 +34,14 @@ assert.match(expiryCell({expiry_date:'2026-12-20',expiry_source:'estimated'}),/^
 assert.match(expiryCell({expiry_date:'2026-12-20',expiry_source:'label'}),/>標示<\/span>$/);
 assert.equal(expiryCell({expiry_date:null,expiry_source:'unknown'}),'效期未知');
 console.log('PASS 首頁到期清單標示估算／標示');
+assert.equal(levelTag({}),'');
+assert.match(levelTag({expiry_level:'soon',expiry_level_label:'3 天內到期',days_left:2}),/class="tag level-tag warn">3 天內到期・剩 2 天<\/span>$/);
+assert.match(levelTag({expiry_level:'expired',expiry_level_label:'已過期',days_left:-4}),/level-tag bad">已過期・過期 4 天</);
+assert.match(levelTag({expiry_level:'today',expiry_level_label:'今天到期',days_left:0}),/>今天到期<\/span>$/);
+console.log('PASS 到期分級標籤（W1）');
+assert.match(wasteHtml({days:30,total_ended:4,wasted:1,waste_rate:0.25,still_expired:0,top_wasted:[{name:'<b>奶',count:1}]}),/25%.*&lt;b&gt;奶 ×1/s);
+assert.match(wasteHtml({days:30,total_ended:0,wasted:0,waste_rate:0,still_expired:2,top_wasted:[]}),/還沒有.*2 樣食材已過期/s);
+console.log('PASS 浪費統計文字與跳脫（W1）');
 const q=new URL('https://example.invalid'+listQuery({days:'1',sort_by:'status',order:'asc',include_depleted:false,keyword:'蛋 & 菜',category_id:'1',storage:'frozen',status:'depleted'})).searchParams;
 assert.equal(q.get('include_depleted'),'true');assert.equal(q.get('keyword'),'蛋 & 菜');
 console.log('PASS 庫存查詢條件');

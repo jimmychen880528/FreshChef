@@ -5,7 +5,7 @@ from sqlalchemy import select, delete, text, func
 from .auth import ok, message, utc
 from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
-from .inventory_rules import expiry_status,today_tw,stock_transition
+from .inventory_rules import expiry_status,today_tw,stock_transition,expiry_level,EXPIRY_LEVELS,waste_summary
 from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
 from .models import ShelfLifeRule
 from .recipe_rules import norm
@@ -44,6 +44,11 @@ def serialize(row,cats,today,days=3):
     result={k:getattr(row,k) for k in COLUMNS}
     result["category_ids"]=[i for i,_ in cats]
     result["status"]=expiry_status(row.stock_status,row.expiry_date,today,days)
+    # W1 擴充（選填欄位）：更細的到期分級與剩餘天數，舊用戶端可直接忽略。
+    level,days_left=expiry_level(row.stock_status,row.expiry_date,today)
+    result["expiry_level"]=level
+    result["expiry_level_label"]=EXPIRY_LEVELS[level]
+    result["days_left"]=days_left
     result["updated_at"]=utc(row.updated_at)
     for k in ("purchase_date","expiry_date","opened_date"):
         result[k]=result[k].isoformat() if result[k] else None
@@ -150,6 +155,33 @@ def expiring(claims:Member,days:int=Depends(days_value)):
         cats=cat_map(s,u.id,[r.id for r in rows])
         tips=tips_for(s,rows,cats)
         return ok([{**serialize(r,cats[r.id],today,days),"tip":tips[r.id]} for r in rows])
+
+@router.get("/ingredients/waste-summary",operation_id="get_ingredients_waste_summary")
+def waste(claims:Member,days:int=Query(30,ge=7,le=365)):
+    """W1 擴充端點：最近 days 天「過期後才用完或刪除」的食材統計（可能浪費）。
+
+    資料來源：
+    - 刪除的食材：deleted_at 的台灣日期就是結束日。
+    - 已用完的食材：ingredient_usage_logs 裡最後一筆「變成 depleted」的紀錄日期。
+    只讀資料，不寫入；計算邏輯在 inventory_rules.waste_summary（純函式）。
+    """
+    with authorized(claims) as (s,u,_):
+        today=today_tw()
+        # AT TIME ZONE 'Asia/Taipei'：把 UTC 時間換成台灣日期，避免半夜的資料算到前一天。
+        rows=s.execute(text("""
+            SELECT i.name, i.expiry_date, i.stock_status,
+                   (i.deleted_at AT TIME ZONE 'Asia/Taipei')::date AS deleted_on,
+                   (SELECT max(l.created_at AT TIME ZONE 'Asia/Taipei')::date FROM ingredient_usage_logs l
+                     WHERE l.user_id=i.user_id AND l.ingredient_id=i.id AND l.after_status='depleted') AS depleted_on
+            FROM ingredients i WHERE i.user_id=:uid"""),{"uid":u.id})
+        items=[]
+        for name,expiry,stock,deleted_on,depleted_on in rows:
+            if deleted_on is not None: ended_on,how=deleted_on,"deleted"
+            # 已用完卻沒有 usage log（例如舊資料）時 depleted_on 是 None：不列入期間統計，也不算「還有剩」。
+            elif stock=="depleted": ended_on,how=depleted_on,"depleted"
+            else: ended_on,how=None,None
+            items.append({"name":name,"expiry_date":expiry,"ended_on":ended_on,"ended_how":how})
+        return ok(waste_summary(items,today,days))
 
 @router.get("/ingredients/categories",operation_id="get_ingredients_categories")
 def categories(claims:Member):
