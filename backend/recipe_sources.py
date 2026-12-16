@@ -61,6 +61,10 @@ EN_TO_ZH={
     "sunflower oil":"葵花油","lard":"豬油","lamb":"羊肉","prawn":"蝦","coriander":"香菜","fresh coriander":"香菜",
     "cilantro":"香菜","cream":"鮮奶油","double cream":"鮮奶油","heavy cream":"鮮奶油","single cream":"鮮奶油",
     "mushroom":"蘑菇","peanut":"花生","peanuts":"花生",
+    "chorizo":"西班牙臘腸","pancetta":"義式培根","prosciutto":"生火腿","ham":"火腿","sausage":"香腸","sausages":"香腸",
+    "anchovy fillet":"鯷魚","anchovy fillets":"鯷魚","lamb mince":"羊絞肉","pork chop":"豬排","pork chops":"豬排",
+    "salted butter":"奶油","sea salt":"鹽","dark soy sauce":"老抽","light soy sauce":"生抽","oyster sauce":"蠔油",
+    "spring onion":"青蔥",
 }
 
 # 英文關鍵字 → 過敏原（固定清單 11 類 + 常見品項）。翻不到中文的食材也要能擋過敏，所以另外用英文掃一次。

@@ -177,8 +177,8 @@
 
 - **設定（`.env`）**：`MEALDB_ENABLED=1` 才啟用（預設 0）；`MEALDB_API_KEY`（預設 `1`，只限開發與學習用途，正式上線請換付費金鑰）；`MEALDB_TIMEOUT_SECONDS`（1～15，預設 4）。
 - 只送出庫存食材的英文名稱（依效期排序，最多 3 個），不送任何使用者資料。連線不走環境代理、不跟隨轉址，單次回應上限 2 MiB。
-- 外部食譜轉成與 `recipe_catalog` 相同的格式，再走同一套檢查：過敏（英文食材另以關鍵字標成 11 類過敏原，類別也會擋到該類的品種）、忌口、難度、少油少鹽（英文 deep/shallow fry 視為油炸）、廚具（由步驟文字推測，只會是固定 8 項）。常見食材（肉類、培根、牛腩、海鮮、蔥蒜、香菜、乳製品、油脂、醬料等）以 `EN_TO_ZH` 對照成中文；對不到中文的英文食材保留英文，會算成缺料。英文的油脂名稱（含 oil、lard、ghee、dripping、suet、goose/duck/bacon/beef fat）即使對不到中文，也會算進少油少鹽的油量。
-- **有忌口或不喜歡時不查外部**：本次推薦適用的成員（`member_ids`；沒指定＝全部成員）只要有任何忌口（`avoid_foods`）或不喜歡（`dislikes`），就完全不查 TheMealDB，只用 `recipe_catalog`（不論 `exclude_dislikes`），因為中文的忌口詞比不到英文食材名稱。只有過敏時照常查：11 類過敏原有英文關鍵字保護。
+- 外部食譜轉成與 `recipe_catalog` 相同的格式，再走同一套檢查：過敏（英文食材另以關鍵字標成 11 類過敏原，類別也會擋到該類的品種）、忌口、難度、少油少鹽（英文 deep/shallow fry 視為油炸）、廚具（由步驟文字推測，只會是固定 8 項）。常見食材（肉類、培根、牛腩、海鮮、蔥蒜、香菜、乳製品、油脂、醬料等）以 `EN_TO_ZH` 對照成中文；對不到中文的英文食材保留英文，會算成缺料。英文名稱即使對不到中文，少油少鹽也會計入：油脂（oil、lard、ghee、dripping、suet、goose/duck/bacon/beef fat，比例 1；butter、margarine 比例 0.8，butter beans 不算）、鹽（salt，不含 salted；stock cube、bouillon 沒有可用份量時以 3 克估算）、醬料（soy/oyster/fish sauce，含鹽比例 0.15）。
+- **有任何飲食限制時不查外部**：本次推薦適用的成員（`member_ids`；沒指定＝全部成員）只要有任何過敏（`allergens`）、忌口（`avoid_foods`）或不喜歡（`dislikes`），就完全不查 TheMealDB，只用 `recipe_catalog`（不論 `exclude_dislikes`）。原因：限制是自由輸入，中文詞比不到英文食材名稱（例：過敏「豬肉」擋不到 Bacon），英文關鍵字也只涵蓋 11 類過敏原。
 - **退回行為**：逾時、連不上或格式不對時，外部結果視為空清單，只用資料庫推薦；不會因此失敗。
 - 外部食譜的 `warnings` 會多一句「此食譜來自 TheMealDB（英文食譜，經翻譯），份量與步驟請自行確認。」，沒有烹調時間（`minutes` 為 null），難度依步驟數粗估。
 

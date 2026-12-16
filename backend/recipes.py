@@ -70,8 +70,9 @@ def recipe_key(r):
     return (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
 
 def use_external(restrictions):
-    """有任何忌口或不喜歡時不查外部食譜：英文食材名稱對不到中文忌口（例：Bacon 對「豬肉」），只用自家食譜資料庫。"""
-    return not any(r["kind"] in ("avoid","dislike") for r in restrictions)
+    """有任何飲食限制（過敏、忌口、不喜歡）時不查外部食譜，只用自家食譜資料庫：
+    限制是自由輸入，英文食材名稱對不到中文（例：過敏「豬肉」擋不到 Bacon），英文關鍵字也只涵蓋 11 類過敏原。"""
+    return not restrictions
 
 def refresh(picks,fresh,left):
     """LLM／翻譯等待後：改用重新檢查的食譜（庫存、可用性、廚具提醒都是最新），只沿用翻譯；

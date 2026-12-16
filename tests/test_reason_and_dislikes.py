@@ -1,6 +1,7 @@
 """主管決定（2026-12-16）：
 1. 推薦理由全部由程式用真實資料產生，Qwen 只排序；Qwen 回的理由（可能寫錯日期或是簡體字）不給使用者看。
-2. TheMealDB：擴充英文食材對照表；有設定忌口／不喜歡時完全不查外部食譜。全部離線。
+2. TheMealDB：擴充英文食材對照表；有設定任何飲食限制（過敏、忌口、不喜歡）時完全不查外部食譜。全部離線。
+   過敏是自由輸入（例：牛肉、豬肉），英文關鍵字只涵蓋 11 類，所以過敏也要擋（jim review 75b2171）。
 """
 import unittest
 from datetime import date,timedelta
@@ -90,6 +91,13 @@ class EnglishNames(unittest.TestCase):
                 "Soy Sauce":"醬油","Sugar":"砂糖","Salt":"鹽","Vegetable Oil":"食用油","Olive Oil":"橄欖油"}
         self.assertEqual({en:zh_name(en) for en in expect},expect)
 
+    def test_review_additions(self):
+        expect={"Chorizo":"西班牙臘腸","Pancetta":"義式培根","Prosciutto":"生火腿","Ham":"火腿","Sausages":"香腸",
+                "Sausage":"香腸","Anchovy Fillet":"鯷魚","Anchovy Fillets":"鯷魚","King Prawns":"蝦","Lamb Mince":"羊絞肉",
+                "Pork Chops":"豬排","Pork Chop":"豬排","Salted Butter":"奶油","Sea Salt":"鹽","Dark Soy Sauce":"老抽",
+                "Light Soy Sauce":"生抽","Oyster Sauce":"蠔油","Spring Onion":"青蔥"}
+        self.assertEqual({en:zh_name(en) for en in expect},expect)
+
     def test_oils_and_lard_count_for_low_oil_check(self):
         # 2 人份、各 3 大匙＝每人約 22 毫升油，超過 10 毫升
         for fat in ("Lard","Sunflower Oil","Vegetable Oil","Olive Oil","Rapeseed Oil","Coconut Oil","Ghee","Goose Fat"):
@@ -103,14 +111,41 @@ class EnglishNames(unittest.TestCase):
                 self.assertGreater(assess(meal_to_row(meal(("Eggs","2"),(sauce,"3 tbsp"))))["salt_g"],2)
 
     def test_non_fat_words_are_not_oil(self):
-        self.assertEqual(assess(meal_to_row(meal(("Eggs","2"),("Boiling Water","3 tbsp"),("Foil","1"))))["oil_ml"],0)
+        self.assertEqual(assess(meal_to_row(meal(("Eggs","2"),("Boiling Water","3 tbsp"),("Foil","1"),
+                                                 ("Butter Beans","3 tbsp"),("Buttermilk","3 tbsp"))))["oil_ml"],0)
 
-class DislikesSkipExternal(unittest.TestCase):
-    def test_any_avoid_or_dislike_disables_external(self):
+    def test_butter_and_margarine_count_as_fat(self):
+        for fat in ("Butter","Salted Butter","Margarine","Clarified Butter"):
+            with self.subTest(fat=fat):
+                self.assertGreater(assess(meal_to_row(meal(("Eggs","2"),(fat,"3 tbsp"))))["oil_ml"],10)
+
+    def test_english_salt_and_salty_sauces(self):
+        # 2 人份；1 小匙鹽＝每人 2.5 克；3 大匙醬料×0.15＝每人約 3.4 克；高湯塊沒有可用份量時以 3 克估算
+        for item,measure in (("Sea Salt","1 tsp"),("Kosher Salt","1 tsp"),("Celery Salt","1 tsp"),
+                             ("Dark Soy Sauce","3 tbsp"),("Oyster Sauce","3 tbsp"),("Light Soy Sauce","3 tbsp"),
+                             ("Thai Fish Sauce","3 tbsp"),("Chicken Stock Cube","2")):
+            with self.subTest(item=item):
+                a=assess(meal_to_row(meal(("Eggs","2"),(item,measure))))
+                self.assertGreater(a["salt_g"],0)
+                if item!="Chicken Stock Cube": self.assertFalse(a["low"])
+        a=assess(meal_to_row(meal(("Eggs","2"),("Beef Bouillon","1 cube"))));self.assertGreater(a["salt_g"],0)
+
+    def test_salted_is_not_salt(self):
+        self.assertEqual(assess(meal_to_row(meal(("Eggs","2"),("Salted Peanuts","3 tbsp"))))["salt_g"],0)
+
+class RestrictionsSkipExternal(unittest.TestCase):
+    def test_any_restriction_disables_external(self):
         self.assertTrue(use_external([]))
-        self.assertTrue(use_external([{"kind":"allergen","name":"花生"}]))
-        self.assertFalse(use_external([{"kind":"dislike","name":"苦瓜"}]))
-        self.assertFalse(use_external([{"kind":"avoid","name":"豬肉"},{"kind":"allergen","name":"花生"}]))
+        for r in ({"kind":"allergen","name":"花生"},{"kind":"allergen","name":"豬肉"},
+                  {"kind":"dislike","name":"苦瓜"},{"kind":"avoid","name":"豬肉"}):
+            with self.subTest(r=r): self.assertFalse(use_external([r]))
+
+    def test_why_allergy_must_block(self):
+        # 自由輸入的過敏「豬肉」：英文 Bacon 翻成培根，中文比對與 11 類關鍵字都擋不到
+        from backend.recipe_rules import catalog_recipes
+        row=meal_to_row(meal(("Eggs","2"),("Bacon","4 slices")))
+        foods_=[{"id":1,"name":"雞蛋","expiry_date":TODAY}]
+        self.assertEqual(len(catalog_recipes([row],DATA,foods_,[],[{"kind":"allergen","name":"豬肉"}])),1)
 
 if __name__=="__main__":
     unittest.main()
