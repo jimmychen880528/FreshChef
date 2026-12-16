@@ -63,16 +63,17 @@ class IngredientFields(StrictBody):
 
     @model_validator(mode="after")
     def nonnull_fields(self):
-        for field in self.model_fields_set-{"catalog_id","purchase_date","expiry_date","opened_date"}:
+        for field in self.model_fields_set-{"catalog_id","storage","purchase_date","expiry_date","opened_date","shelf_life"}:
             if getattr(self,field) is None:
                 raise ValueError(f"{field} 不得為 null")
         return self
 
 class IngredientCreate(IngredientFields):
     name: FoodName
-    storage: Storage
+    storage: Storage|None=None
     expiry_source: ExpirySource="unknown"
     stock_status: Stock="remaining"
+    shelf_life: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=40)]|None=None
 
 class IngredientPatch(IngredientFields):
     @model_validator(mode="after")
@@ -86,9 +87,10 @@ class Consume(StrictBody):
 
 class Estimate(StrictBody):
     name: FoodName
-    storage: Storage
-    purchase_date: date
+    storage: Storage|None=None
+    purchase_date: date|None=None
     opened_date: date|None=None
+    shelf_life: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=40)]|None=None
     _dates=field_validator("purchase_date","opened_date",mode="before")(IngredientFields.parse_date.__func__)
 
 class MasterCreate(StrictBody):

@@ -96,6 +96,7 @@ class Ingredient(Base):
     catalog_id: Mapped[int|None]=mapped_column(ForeignKey("food_catalog.id"))
     name: Mapped[str]=mapped_column(String(80))
     storage: Mapped[str|None]=mapped_column(String(32))
+    batch_source: Mapped[str|None]=mapped_column(String(32))
     stock_status: Mapped[str]=mapped_column(String(32),server_default="remaining")
     purchase_date: Mapped[date|None]=mapped_column(Date)
     expiry_date: Mapped[date|None]=mapped_column(Date)

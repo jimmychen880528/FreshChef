@@ -1,11 +1,12 @@
 """API-010～020：會員隔離、日期狀態、庫存與類別關聯（SQLAlchemy ORM）。"""
+from datetime import timedelta
 from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Query, Path
 from sqlalchemy import select, delete, text, func
 from .auth import ok, message, utc
 from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
-from .inventory_rules import expiry_status,today_tw
+from .inventory_rules import estimate_expiry as suggest_expiry, expiry_status, storage_rule, today_tw
 from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
 
 router=APIRouter(prefix="/api/v1")
@@ -13,7 +14,7 @@ Member=Annotated[Claims,Depends(require("user"))]
 Ident=Annotated[int,Path(ge=1,lt=2**63)]
 QueryID=Annotated[int|None,Query(ge=1,lt=2**63)]
 STATUSES=("expired","expiring","fresh","unknown","depleted")
-COLUMNS=("id","name","catalog_id","purchase_date","expiry_date","opened_date","expiry_source","storage","notes","stock_status","updated_at")
+COLUMNS=("id","name","catalog_id","purchase_date","expiry_date","opened_date","expiry_source","batch_source","storage","notes","stock_status","updated_at")
 
 def days_value(days:int=Query(3)):
     if days not in (1,3,5): invalid("days 僅接受 1、3、5")
@@ -83,6 +84,59 @@ def sort_rows(rows,cats,sort_by,order):
         return row[sort_by]
     return sorted([r for r in rows if value(r) is not None],key=value,reverse=order=="desc")+[r for r in rows if value(r) is None]
 
+def estimate_values(name,storage,purchase_date,opened_date=None,shelf_life=None):
+    rule=storage_rule(name)
+    chosen_storage=storage or (rule["storage"] if rule else None)
+    return suggest_expiry(name,chosen_storage,purchase_date,opened_date,shelf_life)
+
+def create_batch(session,uid,values,source="confirmed_intake"):
+    """Create one stock batch through the M3-owned inventory path."""
+    values=dict(values)
+    shelf_life=values.pop("shelf_life",None)
+    if values.get("purchase_date") is None:
+        values["purchase_date"]=today_tw()
+    suggestion=estimate_values(values["name"],values.get("storage"),values["purchase_date"],
+                               values.get("opened_date"),shelf_life)
+    if values.get("storage") is None:
+        values["storage"]=suggestion["recommended_storage"]
+    if values.get("expiry_date") is None:
+        values["expiry_date"]=suggestion["estimated_date"]
+        values["expiry_source"]="estimated" if suggestion["estimated_date"] else "unknown"
+    elif values.get("expiry_source","unknown")=="unknown":
+        values["expiry_source"]="label"
+    checked_refs(session,values)
+    categories=values.pop("category_ids",[])
+    row=Ingredient(user_id=uid,batch_source=source,**values)
+    session.add(row)
+    session.flush()
+    replace_cats(session,row,categories)
+    session.flush()
+    session.refresh(row)
+    return row
+
+def remaining_batches(session,uid,include_expired=True,today=None):
+    today=today or today_tw()
+    rows=list(session.scalars(select(Ingredient).where(
+        Ingredient.user_id==uid,Ingredient.deleted_at.is_(None),Ingredient.stock_status=="remaining"
+    )))
+    if not include_expired:
+        rows=[row for row in rows if row.expiry_date is None or row.expiry_date>=today]
+    return sorted(rows,key=lambda row:(row.expiry_date is None,row.expiry_date or today,row.id))
+
+def priority_items(session,uid,days=3,today=None):
+    today=today or today_tw()
+    cutoff=today+timedelta(days=days)
+    return [row for row in remaining_batches(session,uid,include_expired=False,today=today)
+            if row.expiry_date is not None and row.expiry_date<=cutoff]
+
+def change_stock_status(session,row,new,cooking_id=None,log_noop=False):
+    old=row.stock_status
+    if old!=new or log_noop:
+        session.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,cooking_id,before_status,after_status) VALUES (:uid,:id,:cid,:old,:new)"),
+                        {"uid":row.user_id,"id":row.id,"cid":cooking_id,"old":old,"new":new})
+    if old!=new:
+        row.stock_status=new
+
 @router.get("/dashboard",operation_id="get_dashboard")
 def dashboard(claims:Member,days:int=Depends(days_value)):
     with authorized(claims) as (s,u,_):
@@ -108,12 +162,7 @@ def ingredients(claims:Member,days:int=Depends(days_value),status:Status|None=No
 def create(data:IngredientCreate,claims:Member):
     values=data.model_dump(exclude_unset=True)
     with authorized(claims) as (s,u,_):
-        checked_refs(s,values)
-        cats=values.pop("category_ids",[])
-        row=Ingredient(user_id=u.id,**values)
-        s.add(row);s.flush()
-        replace_cats(s,row,cats)
-        s.flush();s.refresh(row)
+        row=create_batch(s,u.id,values)
         return ok(single(s,u.id,row))
 
 # 固定字串路由必須在 /ingredients/{id} 之前註冊。
@@ -150,20 +199,17 @@ def catalog(claims:Member,keyword:str="",category_id:QueryID=None):
 @router.post("/ingredients/estimate-expiry",operation_id="post_ingredients_estimate_expiry")
 def estimate(data:Estimate,claims:Member):
     with authorized(claims):
-        # 沒有核准保存期限規則，不造出可能誤導使用者的日期。
-        return ok({"estimated_date":None,"basis":"尚無可核驗的保存期限規則，請依產品標示或人工確認","warning":"僅供參考，不代表食用安全"})
+        result=estimate_values(data.name,data.storage,data.purchase_date or today_tw(),data.opened_date,data.shelf_life)
+        if result["estimated_date"] is not None:
+            result["estimated_date"]=result["estimated_date"].isoformat()
+        return ok(result)
 
 @router.get("/ingredients/{id}",operation_id="get_ingredients_id")
 def detail(id:Ident,claims:Member):
     with authorized(claims) as (s,u,_): return ok(single(s,u.id,owned(s,u.id,id)))
 
 def transition(s,row,new,code):
-    old=row.stock_status
-    if old=="depleted" and new=="remaining":
-        fail(code,"CONFLICT" if code==409 else "VALIDATION_ERROR","已用完不可恢復有剩餘，請新增食材")
-    if old!=new:
-        s.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,before_status,after_status) VALUES (:uid,:id,:old,:new)"),{"uid":row.user_id,"id":row.id,"old":old,"new":new})
-        row.stock_status=new
+    change_stock_status(s,row,new)
 
 @router.patch("/ingredients/{id}",operation_id="patch_ingredients_id")
 def patch(id:Ident,data:IngredientPatch,claims:Member):

@@ -3,8 +3,8 @@ from fastapi import APIRouter
 from sqlalchemy import select
 from . import shopping_live
 from .auth import ok
-from .ingredients import Member, Ident
-from .models import Ingredient, ShoppingItem
+from .ingredients import Member, Ident, create_batch
+from .models import ShoppingItem
 from .security import authorized, fail, invalid
 from .shopping import merge_pending, owned, shopping_list
 from .shopping_schemas import RestockInput, ShoppingInput
@@ -45,10 +45,11 @@ def restock(data:RestockInput,claims:Member):
             row=rows[card.item_id]
             if not row.checked or row.name!=card.name:
                 invalid("採買項目已修改或尚未勾選")
-            ingredient=Ingredient(user_id=u.id,name=row.name,storage=card.storage,
-                stock_status="remaining",purchase_date=card.purchase_date,
-                expiry_date=card.expiry_date,expiry_source=card.expiry_source)
-            s.add(ingredient)
+            ingredient=create_batch(s,u.id,{
+                "name":row.name,"storage":card.storage,"stock_status":"remaining",
+                "purchase_date":card.purchase_date,"expiry_date":card.expiry_date,
+                "expiry_source":card.expiry_source,
+            },source="shopping_restock")
             created.append(ingredient)
         for row in rows.values():
             s.delete(row)
