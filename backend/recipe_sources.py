@@ -11,13 +11,15 @@ from concurrent.futures import ThreadPoolExecutor,wait
 from fractions import Fraction
 from typing import Protocol
 from urllib.parse import quote
-from urllib.request import Request,urlopen
+from urllib.request import Request,build_opener,ProxyHandler
+from .ai_provider import NoRedirect
 from .master_lists import KITCHENWARE
 from .synonyms import canonical,norm
 
 log=logging.getLogger(__name__)
 
 SOURCE="themealdb"
+MAX_RESPONSE=2*1024*1024   # 單次回應上限；lookup 一筆約數 KB
 NOTE="此食譜來自 TheMealDB（英文食譜，經翻譯），份量與步驟請自行確認。"
 
 class RecipeSource(Protocol):
@@ -159,8 +161,11 @@ class MealDbRecipeSource:
 
     def _fetch(self,path):
         req=Request(self.base+path,headers={"Accept":"application/json","User-Agent":"FreshChef/1.0"})
-        with urlopen(req,timeout=self.timeout) as r:
-            return json.loads(r.read(2*1024*1024))
+        # 與 llm_client 相同：不走環境代理、不跟隨轉址；超過上限直接丟錯（search 會回空清單）。
+        with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=self.timeout) as r:
+            raw=r.read(MAX_RESPONSE+1)
+        if len(raw)>MAX_RESPONSE: raise ValueError("TheMealDB 回應過大")
+        return json.loads(raw)
 
     def _meals(self,path):
         data=self.fetch_json(path)

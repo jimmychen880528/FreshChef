@@ -1,9 +1,10 @@
 """D1 偵錯修正：外部食譜的過敏品種比對、英文油炸作法的少油判定、LLM 等待後改用最新庫存。全部離線。"""
-import unittest
+import json,threading,unittest
+from http.server import BaseHTTPRequestHandler,HTTPServer
 from datetime import date,timedelta
 from backend.health_rules import is_low_oil_low_salt
 from backend.recipe_rules import catalog_recipes
-from backend.recipe_sources import meal_to_row
+from backend.recipe_sources import meal_to_row,MealDbRecipeSource,MAX_RESPONSE
 from backend.recipe_translate import FAILED_NOTE
 from backend.recipes import refresh,finish
 from backend.llm_rerank import choose,RULE_MODEL
@@ -91,6 +92,31 @@ class FourGroups(unittest.TestCase):
         picks=[{**c,"reason":"r"} for c in self.cands[:2]]
         fresh=[{**c,"group":(True,False)} if c["title"]=="g1" else c for c in self.cands]
         self.assertEqual([x["title"] for x in refresh(picks,fresh)],["g2","g1"])
+
+class MealDbHandler(BaseHTTPRequestHandler):
+    def log_message(self,*a):pass
+    def do_GET(self):
+        self.server.paths.append(self.path)
+        if "redirect" in self.path:   # 轉址到別的位置（模擬被導向內網）
+            self.send_response(302);self.send_header("Location","/other");self.end_headers();return
+        if self.path=="/other": body=b'{"meals":null}'
+        else: body=b'{"meals":[]}'+b" "*(MAX_RESPONSE+10)   # 合法 JSON，但超過上限
+        self.send_response(200);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
+
+class MealDbFetch(unittest.TestCase):
+    """TheMealDB 連線與 llm_client 相同：不走環境代理、不跟隨轉址、回應有大小上限。"""
+    def setUp(self):
+        self.server=HTTPServer(("127.0.0.1",0),MealDbHandler);self.server.paths=[]
+        threading.Thread(target=self.server.serve_forever,daemon=True).start()
+        self.addCleanup(lambda:(self.server.shutdown(),self.server.server_close()))
+        self.src=MealDbRecipeSource(timeout=5);self.src.base=f"http://127.0.0.1:{self.server.server_port}"
+
+    def test_redirect_is_not_followed(self):
+        with self.assertRaises(Exception):self.src._fetch("/redirect")
+        self.assertNotIn("/other",self.server.paths)
+
+    def test_oversized_response_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,"過大"):self.src._fetch("/big")
 
 if __name__=="__main__":
     unittest.main()
