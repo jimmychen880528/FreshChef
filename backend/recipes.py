@@ -1,5 +1,5 @@
 """API-036～039：真實 LLM 推薦、會員食譜、交易式完成與料理日記。"""
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select,text
 from pydantic import ValidationError
 from .auth import ok
@@ -9,9 +9,13 @@ from .inventory_rules import today_tw
 from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,CompleteRecipe
-from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
+from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
     catalog_recipes,CATALOG_MODEL,CATALOG_VERSION)
-from . import ai_provider
+from .clock import Clock,get_clock
+from .llm_client import LLMClient,get_llm_client
+from .llm_rerank import choose,PROMPT_VERSION,RULE_MODEL
+from .recipe_sources import RecipeSource,get_recipe_source
+from .recipe_translate import translate
 from .synonyms import canonical
 
 router=APIRouter(prefix="/api/v1")
@@ -47,60 +51,65 @@ def save_recipe(s,uid,rec_id,recipe):
     # 與 GET /recipes/{id} 共用 details()，確保推薦與詳細回應欄位一致（含 missing_kitchenware）。
     return details(s,row)
 
+# 先由程式挑出的候選數量上限；再交給 LLM 從中選 count 道。
+CANDIDATE_LIMIT=12
+
+def catalog_rows(s):
+    return [{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"servings":r.servings,"ingredients":r.ingredients,
+             "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
+            for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
+
+def candidates_for(s,uid,data,today,external_rows):
+    """程式篩候選：資料庫＋外部食譜 → 忌口／過敏／難度檢查 → 依「食材 → 廚具 → 即期」排序，取前 CANDIDATE_LIMIT 道。"""
+    foods,tools,owned_tool_ids,restrictions=snapshot(s,uid,data,today)
+    rows=catalog_rows(s)+list(external_rows)
+    valid=catalog_recipes(rows,data,foods,tools,restrictions)
+    return finish(valid,{**data,"count":CANDIDATE_LIMIT},foods,owned_tool_ids,today),foods
+
+def recipe_key(r):
+    return (r.get("source"),r.get("source_url"),r["title"])
+
 @router.post("/recipes/recommendations",operation_id="post_recipes_recommendations")
-def recommend(body:RecipeRequest,claims:Member):
-    from datetime import timedelta
+def recommend(body:RecipeRequest,claims:Member,
+              llm:LLMClient|None=Depends(get_llm_client),
+              clock:Clock=Depends(get_clock),
+              source:RecipeSource|None=Depends(get_recipe_source)):
+    """今日推薦：程式先挑候選 → 地端 LLM（Qwen）從候選選 count 道並寫理由 → 失敗時用程式分數排序。"""
     data=body.model_dump(exclude_none=True)
     # 不再有「主要食材」：為相容仍接受此欄位，但完全忽略（不過濾、不排序、不傳給 AI、不記錄）。
     data.pop("primary_ingredient_id",None)
     if data.get("member_ids")==[]: data.pop("member_ids")
-    today=today_tw()
-    if not ai_provider.configured():
-        return recommend_from_catalog(claims,data)
     with authorized(claims) as (s,u,_):
-        foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
-    # 不持有資料庫交易等待外部模型。只傳必要的食材/廚具/限制，不傳人名或帳密。
-    context={k:v for k,v in data.items() if not k.endswith("_ids")}
-    context.update(ingredients=[{"name":r["name"],"expiring":r["expiry_date"]<=today+timedelta(days=3)} for r in foods],
-                   selected_kitchenware_ids=data.get("kitchenware_ids") or [],
-                   kitchenware=[{**r,"owned":r["id"] in owned_tool_ids} for r in tools],restrictions=restrictions)
-    response,model=ai_provider.generate(SYSTEM,context)
-    if set(response)!={"recipes"} or not isinstance(response["recipes"],list) or len(response["recipes"])>20:
-        ai_provider.unavailable()
-    # 重新取得憑證、庫存、限制及廚具狀態，避免模型等待期間資料已變更。
+        foods,_,_,_=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
+    # 外部查詢與 LLM 都不在資料庫交易裡等待。外部只送食材名稱，不送任何使用者資料。
+    external=source.search([f["name"] for f in foods]) if source is not None else []
     with authorized(claims) as (s,u,_):
-        today=today_tw()
-        foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
-        valid=[];malformed=0
-        for raw in response["recipes"]:
-            try: recipe=validate_candidate(raw,data,foods,tools,restrictions)
-            except (ValidationError,ValueError,OverflowError): malformed+=1;continue
-            if recipe is not None: valid.append(recipe)
-        if response["recipes"] and malformed==len(response["recipes"]): ai_provider.unavailable()
-        return store(s,u.id,data,model,PROMPT_VERSION,finish(valid,data,foods,owned_tool_ids,today))
+        today=clock.today()
+        candidates,foods=candidates_for(s,u.id,data,today,external)
+    picks,model=choose(llm,candidates,foods,today,data,data["count"])
+    picks=[translate(llm,r) if r.get("needs_translation") else r for r in picks]
+    # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。
+    with authorized(claims) as (s,u,_):
+        today=clock.today()
+        fresh,_=candidates_for(s,u.id,data,today,external)
+        still={recipe_key(r) for r in fresh}
+        final=[r for r in picks if (r.get("source"),r.get("source_url"),r.get("original_title",r["title"])) in still]
+        version=PROMPT_VERSION if model!=RULE_MODEL else CATALOG_VERSION
+        saved=store_rows(s,u.id,data,model,version,final)
+        return ok([{**row,"reason":r["reason"],"source":r.get("source"),"source_url":r.get("source_url")}
+                   for row,r in zip(saved,final)])
 
 def finish(valid,data,foods,owned_tool_ids,today):
-    """AI 與 catalog 共用：補缺廚具提醒，再依「食材 → 廚具」四組排序。"""
+    """補缺廚具提醒，再依「食材 → 廚具」四組排序。"""
     selected=data.get("kitchenware_ids")
     valid=[kitchenware_note(r,owned_tool_ids,selected) for r in valid]
     return rank_recipes(valid,data,foods,today,usable_tools(owned_tool_ids,selected))
 
-def store(s,uid,data,model,version,final):
+def store_rows(s,uid,data,model,version,final):
     rec=Recommendation(user_id=uid,request_json=data,model=model,prompt_version=version,
                        status="success" if final else "empty")
     s.add(rec);s.flush()
-    return ok([save_recipe(s,uid,rec.id,r) for r in final])
-
-def recommend_from_catalog(claims,data):
-    """AI 停用或缺少設定時，改由 recipe_catalog 推薦；驗證、排序與存檔都和 AI 路徑相同。"""
-    with authorized(claims) as (s,u,_):
-        today=today_tw()
-        foods,tools,owned_tool_ids,restrictions=snapshot(s,u.id,data,today)
-        rows=[{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"servings":r.servings,"ingredients":r.ingredients,
-               "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
-              for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
-        final=finish(catalog_recipes(rows,data,foods,tools,restrictions),data,foods,owned_tool_ids,today)
-        return store(s,u.id,data,CATALOG_MODEL,CATALOG_VERSION,final)
+    return [save_recipe(s,uid,rec.id,r) for r in final]
 
 def owned_recipe(s,uid,ident,lock=False):
     q=select(Recipe).where(Recipe.id==ident,Recipe.user_id==uid)

@@ -1,0 +1,68 @@
+"""LLMClient 介面與地端 Qwen（Ollama）實作。
+
+服務層只依賴 LLMClient 介面；實際連線的 OllamaLLMClient 由 get_llm_client() 依 .env 建立，
+再用 FastAPI Depends 注入。測試時換成假的 client，不需要真的開 Ollama。
+"""
+import json,os
+from typing import Protocol
+from urllib.parse import urlsplit
+from urllib.request import Request,build_opener,ProxyHandler
+from .ai_provider import NoRedirect,strict_json
+
+MAX_RESPONSE=1024*1024
+
+class LLMError(Exception):
+    """LLM 逾時、連不上、回傳格式錯誤時丟出；呼叫端應改用規則推薦。"""
+
+class LLMClient(Protocol):
+    name:str
+    def chat_json(self,system:str,user:dict)->dict:
+        """送出 system 與 user（會轉成 JSON 字串），回傳模型輸出的 JSON 物件；失敗丟 LLMError。"""
+        ...
+
+class OllamaLLMClient:
+    """呼叫 Ollama 的 /api/chat，並用 format=json 要求模型只回 JSON。"""
+    def __init__(self,base_url:str,model:str,timeout:float=20.0):
+        u=urlsplit(base_url)
+        # 只允許 http(s)，且不得夾帶帳密；避免設定錯誤把資料送到奇怪的地方。
+        if u.scheme not in ("http","https") or not u.hostname or u.username or u.password:
+            raise ValueError("OLLAMA_BASE_URL 格式錯誤")
+        self.base_url=base_url.rstrip("/")
+        self.model=model
+        self.timeout=timeout
+        self.name="ollama:"+model
+
+    def chat_json(self,system:str,user:dict)->dict:
+        payload={"model":self.model,"stream":False,"format":"json",
+                 "options":{"temperature":0.2},
+                 "messages":[{"role":"system","content":system},
+                             {"role":"user","content":json.dumps(user,ensure_ascii=False)}]}
+        req=Request(self.base_url+"/api/chat",data=json.dumps(payload,ensure_ascii=False).encode("utf-8"),
+                    headers={"Content-Type":"application/json","Accept":"application/json"},method="POST")
+        try:
+            # 不走環境代理、不跟隨轉址（與 ai_provider 相同的安全做法）。
+            with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=self.timeout) as resp:
+                raw=resp.read(MAX_RESPONSE+1)
+            if len(raw)>MAX_RESPONSE: raise LLMError("回應過大")
+            content=strict_json(raw)["message"]["content"]
+            parsed=strict_json(content)
+        except LLMError: raise
+        except (OSError,ValueError,TypeError,KeyError,RecursionError) as e:
+            raise LLMError(f"Ollama 呼叫失敗：{type(e).__name__}") from e
+        if not isinstance(parsed,dict): raise LLMError("模型輸出不是 JSON 物件")
+        return parsed
+
+def get_llm_client()->LLMClient|None:
+    """依 .env 建立 LLM client；沒設定 OLLAMA_BASE_URL 或 OLLAMA_MODEL 時回 None（直接用規則推薦）。
+
+    這裡是組裝層，可以讀環境變數；服務層不讀。
+    """
+    base=os.getenv("OLLAMA_BASE_URL","").strip()
+    model=os.getenv("OLLAMA_MODEL","").strip()
+    if not base or not model: return None
+    try:
+        timeout=float(os.getenv("OLLAMA_TIMEOUT_SECONDS","20"))
+        if not 1<=timeout<=120: raise ValueError
+        return OllamaLLMClient(base,model,timeout)
+    except ValueError:
+        return None

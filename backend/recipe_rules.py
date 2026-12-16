@@ -105,7 +105,7 @@ def catalog_candidate(row,tools):
         ident=tool_ids.get(norm(name))
         if ident is not None and ident not in kitchenware: kitchenware.append(ident)
     return {'title':row['title'],'difficulty':row['difficulty'],'minutes':row['minutes'] or 1,
-            'ingredients':ingredients,'steps':row['steps'],'kitchenware_ids':kitchenware,'warnings':[CATALOG_NOTE]}
+            'ingredients':ingredients,'steps':row['steps'],'kitchenware_ids':kitchenware,'warnings':[row.get('note') or CATALOG_NOTE]}
 
 def catalog_recipes(rows,data,foods,tools,restrictions):
     """AI 未設定時由食譜資料庫產生候選，沿用 validate_candidate 的全部規則。
@@ -122,6 +122,10 @@ def catalog_recipes(rows,data,foods,tools,restrictions):
         allergens=[t.split(':',1)[1] for t in row.get('tags') or [] if isinstance(t,str) and t.startswith('過敏原:')]
         if conflict(allergens,restrictions,{'allergen'}): continue
         recipe['minutes']=row['minutes']
+        # 外部來源（TheMealDB）的標記，給後續翻譯與回應使用；資料庫食譜沒有這些欄位。
+        recipe['source']=row.get('source') or CATALOG_MODEL
+        recipe['source_url']=row.get('source_url')
+        recipe['needs_translation']=bool(row.get('needs_translation'))
         out.append(recipe)
     return out
 

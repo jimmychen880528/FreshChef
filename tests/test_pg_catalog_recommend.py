@@ -57,6 +57,9 @@ def test_catalog_recommendation_workflow(monkeypatch):
         assert "minutes" not in mine and CATALOG_NOTE in mine["warnings"]
         assert mine["ingredients"][0]=={"ingredient_id":food,"name":egg,"quantity":2.0,"unit":"顆","available":True}
         assert mine["ingredients"][1]["ingredient_id"] is None and mine["ingredients"][1]["available"] is True
+        # 推薦回應多了 reason／source／source_url（不存資料庫），其餘欄位與 GET /recipes/{id} 相同。
+        assert mine["reason"]=="用掉2天內到期的"+egg and mine["source"]==CATALOG_MODEL and mine["source_url"] is None
+        mine={k:v for k,v in mine.items() if k not in ("reason","source","source_url")}
         assert call("GET",f"/recipes/{mine['id']}",token=u)==mine
         with transaction() as s:
             models=set(s.scalars(text("SELECT model FROM recipe_recommendations WHERE user_id=(SELECT id FROM users WHERE email=:e)"),{"e":email}))
@@ -70,7 +73,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         fry=next(r for r in picked if r["title"]==f"炒蛋-{tag}")
         assert fry["missing_kitchenware"]==["炒鍋"] and fry["warnings"][-1]=="需要：炒鍋（未勾選）"
         assert next(r for r in picked if r["title"]==f"蒸蛋-{tag}")["missing_kitchenware"]==[]
-        assert call("GET",f"/recipes/{fry['id']}",token=u)==fry
+        assert call("GET",f"/recipes/{fry['id']}",token=u)=={k:v for k,v in fry.items() if k not in ("reason","source","source_url")}
 
         # 過敏排除：成員對花生過敏 →「花生蛋」不再出現（食材與 catalog 過敏原標籤都會比對）。
         member=call("POST","/family/members",201,{"name":"過敏測試","allergens":["花生"]},u)
