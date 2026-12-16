@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "freshchef-modern-backup-v1"
-REVISION = "0001"
+REVISION = "0002"
 SOURCE_DEFAULT = "freshchef-modern"
 RESTORE_PREFIX = "freshchef-modern-restore"
 NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,62}\Z")

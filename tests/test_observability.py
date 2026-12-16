@@ -163,7 +163,7 @@ def test_probe_cache_and_in_progress(monkeypatch):
     assert len(calls)==2
 
 
-@pytest.mark.parametrize("versions,exists,expected",[(["0001"],True,"ready"),(["other"],True,"schema_mismatch"),([],False,"schema_mismatch")])
+@pytest.mark.parametrize("versions,exists,expected",[([ops.REVISION],True,"ready"),(["other"],True,"schema_mismatch"),([],False,"schema_mismatch")])
 def test_probe_read_only_and_disconnect(monkeypatch,versions,exists,expected):
     eng=MagicMock()
     conn=eng.connect.return_value.__enter__.return_value

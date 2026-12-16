@@ -4,6 +4,9 @@ from __future__ import annotations
 from threading import Lock
 import time
 import os
+from pathlib import Path
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine, text
@@ -13,7 +16,8 @@ from .security import Claims, require, authorized
 from . import ai_provider, mail_provider
 
 router = APIRouter(prefix="/api/v1", include_in_schema=False)
-REVISION = "0001"
+ROOT = Path(__file__).resolve().parents[1]
+REVISION = ScriptDirectory.from_config(Config(str(ROOT/"alembic.ini"))).get_current_head()
 PROBE_TTL_SECONDS = 5
 
 
