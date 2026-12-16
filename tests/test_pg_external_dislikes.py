@@ -1,4 +1,4 @@
-"""主管決定（2026-12-16）：有設定忌口／不喜歡時完全不查 TheMealDB，只用自家食譜資料庫。"""
+"""主管決定（2026-12-16）：有任何飲食限制（過敏、忌口、不喜歡）時完全不查 TheMealDB，只用自家食譜資料庫。"""
 import os,secrets
 from datetime import timedelta
 import pytest
@@ -29,7 +29,7 @@ class CountingSource:
     def search(self,names):
         self.calls.append(list(names));return []
 
-def test_dislikes_skip_external_recipes(monkeypatch):
+def test_restrictions_skip_external_recipes(monkeypatch):
     url=database_url()
     assert (url.host,url.port,url.database,url.username)==("127.0.0.1",5434,"freshchef_test","freshchef_test")
     monkeypatch.setenv("JWT_SECRET_KEY",secrets.token_hex(32));monkeypatch.setenv("AI_ENABLED","0")
@@ -52,15 +52,21 @@ def test_dislikes_skip_external_recipes(monkeypatch):
              "expiry_date":(today+timedelta(days=2)).isoformat()},u)
         data={"servings":2,"count":3}
         assert searched(data)                                   # 沒有任何限制：照常查外部
+        free=call("POST","/family/members",201,{"name":"沒限制"},u)["id"]
+        assert searched(data)                                   # 成員沒填任何限制：照常查
         allergic=call("POST","/family/members",201,{"name":"過敏","allergens":["花生"]},u)["id"]
-        assert searched(data)                                   # 只有過敏：過敏原由英文關鍵字另外擋，照常查
+        assert not searched(data)                               # 只有過敏：不查
+        assert searched({**data,"member_ids":[free]})           # 只為沒有限制的成員推薦：照常查
+        assert not searched({**data,"member_ids":[allergic]})
+        call("DELETE",f"/family/members/{allergic}",token=u);assert searched(data)
+        pork=call("POST","/family/members",201,{"name":"豬肉過敏","allergens":["豬肉"]},u)["id"]
+        assert not searched(data)                               # 自由輸入、不在 11 類的過敏（Bacon 擋不到）：不查
+        call("DELETE",f"/family/members/{pork}",token=u)
         picky=call("POST","/family/members",201,{"name":"挑食","dislikes":["苦瓜"]},u)["id"]
-        assert not searched(data)                               # 有人不喜歡某食材：不查
+        assert not searched(data)                               # 不喜歡：不查
         assert not searched({**data,"exclude_dislikes":False})  # 不排除時也不查（英文名對不到，連提醒都做不到）
-        assert searched({**data,"member_ids":[allergic]})       # 只為沒有忌口的成員推薦：照常查
-        assert not searched({**data,"member_ids":[picky]})
-        call("POST","/family/members",201,{"name":"忌口","avoid_foods":["豬肉"]},u)
         call("DELETE",f"/family/members/{picky}",token=u)
+        call("POST","/family/members",201,{"name":"忌口","avoid_foods":["豬肉"]},u)
         assert not searched(data)                               # 忌口（avoid_foods）也一樣不查
     finally:
         with transaction() as s:
