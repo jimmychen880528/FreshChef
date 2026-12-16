@@ -63,13 +63,14 @@ def hit(r,word):
     return contains(short_texts(r),word) or (len(word)>=2 and contains(r.get("steps") or [],word))
 
 def chooser(wish:Wish):
-    """回傳 narrow(rows)：先套時間上限（不知道時間＝不符合）與 avoid（只看菜名、標籤、食材），
+    """回傳 narrow(rows)：先套時間上限（沒標時間＝算符合，排序時排在有標時間的後面；食譜庫只有約 1/3 標了時間）
+    與 avoid（只看菜名、標籤、食材），
     再要求食譜庫的列命中任一「找得到的」關鍵字；外部（已依菜名搜尋）免比對關鍵字。
 
     keywords_zh 裡完全找不到食譜的詞（例如 Qwen 把「清淡」放進來）當成軟條件：不擋其他關鍵字的命中，只影響排序（score）。
     沒有任何關鍵字找得到時，食譜庫算沒命中（交給外部或一般推薦）；沒有關鍵字（只有口味或時間）時全部都算。"""
     def allowed(r):
-        if wish.max_minutes is not None and (r.get("minutes") is None or r["minutes"]>wish.max_minutes): return False
+        if wish.max_minutes is not None and r.get("minutes") is not None and r["minutes"]>wish.max_minutes: return False
         return not any(contains(short_texts(r),a) for a in wish.avoid)
     def narrow(rows):
         rows=[r for r in rows if allowed(r)]
@@ -80,8 +81,12 @@ def chooser(wish:Wish):
     return narrow
 
 def score(recipe,wish:Wish):
-    """組內排序用：命中幾個關鍵字與口味（越多越前面）。"""
+    """命中幾個關鍵字與口味。"""
     return sum(hit(recipe,k) for k in [*wish.keywords_zh,*wish.styles])
+
+def prefer(recipe,wish:Wish):
+    """組內排序鍵（小的在前）：有時間上限時，有標時間的排在沒標的前面；再來是命中的關鍵字與口味多的。"""
+    return (wish.max_minutes is not None and recipe.get("minutes") is None,-score(recipe,wish))
 
 def understood(wish:Wish):
     """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。"""

@@ -15,7 +15,7 @@ from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,rule_reason,days_left,PROMPT_VERSION,RULE_MODEL
 from .recipe_sources import RecipeSource,get_recipe_source,SOURCE
-from .recipe_chat import CHAT_PROMPT_VERSION,parse,chooser,understood,matched,score
+from .recipe_chat import CHAT_PROMPT_VERSION,parse,chooser,understood,matched,prefer
 from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
 
@@ -67,8 +67,8 @@ def candidates_for(s,uid,data,today,external_rows,wish=None):
     rows=catalog_rows(s)+list(external_rows)
     if wish is not None: rows=chooser(wish)(rows)
     valid=catalog_recipes(rows,data,foods,tools,restrictions,require_stock=wish is None)
-    prefer=None if wish is None else lambda r:score(r,wish)
-    return finish(valid,{**data,"count":CANDIDATE_LIMIT},foods,owned_tool_ids,today,prefer),foods
+    order=None if wish is None else lambda r:prefer(r,wish)
+    return finish(valid,{**data,"count":CANDIDATE_LIMIT},foods,owned_tool_ids,today,order),foods
 
 def recipe_key(r):
     return (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
@@ -155,8 +155,7 @@ def chat(body:ChatRequest,claims:Member,
     with authorized(claims) as (s,u,_):
         hits,_=candidates_for(s,u.id,data,clock.today(),[],wish)
     external=[];blocked=False
-    # 外部食譜沒有烹調時間：有時間上限時查了也不會符合，所以不查。
-    if len(hits)<data["count"] and wish.keywords_en and wish.max_minutes is None and source is not None:
+    if len(hits)<data["count"] and wish.keywords_en and source is not None:
         if use_external(restrictions): external=source.search_names(wish.keywords_en)   # 1A：任何限制都不查外部
         else: blocked=True
     if external and not hits:
@@ -173,17 +172,18 @@ def chat(body:ChatRequest,claims:Member,
     n_ext=sum(r["source"]==SOURCE for r in items)
     note=(f"食譜庫不夠，另從外部食譜補 {n_ext} 道" if n_ext else GATE_NOTE if blocked
           else f"從你的食譜庫找到 {len(items)} 道")
+    if wish.max_minutes is not None and any(r.get("minutes") is None for r in items): note+="；部分食譜未標示時間"
     return reply(items,model,said,note)
 
 def finish(valid,data,foods,owned_tool_ids,today,prefer=None):
     """補缺廚具提醒，再依「食材 → 廚具」四組排序，取前 data["count"] 道。
-    prefer(r) 有給時（對話推薦命中的關鍵字數），同組內分數高的排前面；同分維持規則順序。"""
+    prefer(r) 有給時（對話推薦的排序鍵，小的在前），同組內依它排序；相同時維持規則順序。"""
     selected=data.get("kitchenware_ids")
     valid=[kitchenware_note(r,owned_tool_ids,selected) for r in valid]
     usable=usable_tools(owned_tool_ids,selected)
     # 標上組別，讓 LLM 重排後仍能依四組排序（llm_rerank.choose、refresh）。
     out=[{**r,"group":rank_group(r,usable)} for r in rank_recipes(valid,{**data,"count":len(valid)},foods,today,usable)]
-    if prefer is not None: out=sorted(out,key=lambda r:(r["group"],-prefer(r)))
+    if prefer is not None: out=sorted(out,key=lambda r:(r["group"],prefer(r)))
     return out[:data["count"]]
 
 def store_rows(s,uid,data,model,version,final):

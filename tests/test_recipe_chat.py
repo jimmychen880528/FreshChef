@@ -2,7 +2,7 @@
 import unittest
 from pydantic import ValidationError
 from backend.llm_client import LLMError
-from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,SYSTEM,CHAT_PROMPT_VERSION
+from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,SYSTEM,CHAT_PROMPT_VERSION
 from backend.recipe_schemas import ChatRequest
 from backend.recipe_sources import MealDbRecipeSource,SOURCE
 from tests.test_llm_recommend import FakeLLM
@@ -69,9 +69,26 @@ class Match(unittest.TestCase):
         self.assertEqual(score({"title":"清淡豆腐湯","ingredients":[],"steps":[]},w),2)
         self.assertEqual(score({"title":"麻婆豆腐","ingredients":[],"steps":[]},w),1)
 
-    def test_max_minutes(self):
-        rows=[row("蒸蛋",minutes=15),row("烤蛋",minutes=30),row("蛋",minutes=None)]   # 不知道時間就不算符合
-        self.assertEqual(self.titles(Wish(keywords_zh=["蛋"],max_minutes=15),rows),["蒸蛋"])
+    def test_max_minutes_unknown_time_passes(self):
+        # 主管決定：食譜庫只有 34/94 標了時間，沒標的算符合（排序排在有標的後面）
+        rows=[row("蒸蛋",minutes=15),row("烤蛋",minutes=30),row("蛋",minutes=None)]
+        self.assertEqual(self.titles(Wish(keywords_zh=["蛋"],max_minutes=15),rows),["蒸蛋","蛋"])
+
+    def test_known_time_first_within_group(self):
+        from datetime import date
+        from backend.recipes import finish
+        def cand(title,minutes):
+            return {"title":title,"minutes":minutes,"difficulty":"easy","steps":["煮"],"warnings":[],"tool_ids":[],
+                    "required_kitchenware":[],"ingredients":[{"ingredient_id":1,"name":"雞蛋","available":True}]}
+        data={"count":12,"prioritize_expiring":True}
+        valid=[cand("沒標蛋",None),cand("蒸蛋",10),cand("沒標蛋2",None),cand("炒蛋",5)]
+        foods=[{"id":1,"name":"雞蛋","expiry_date":date(2026,12,20)}]
+        w=Wish(keywords_zh=["蛋"],max_minutes=15)
+        out=finish(valid,data,foods,set(),date(2026,12,17),lambda r:prefer(r,w))
+        self.assertEqual([r["title"] for r in out],["蒸蛋","炒蛋","沒標蛋","沒標蛋2"])
+        # 沒有時間上限：不因時間調整順序
+        out=finish(valid,data,foods,set(),date(2026,12,17),lambda r:prefer(r,Wish(keywords_zh=["蛋"])))
+        self.assertEqual([r["title"] for r in out],["沒標蛋","蒸蛋","沒標蛋2","炒蛋"])
 
     def test_avoid_only_narrows(self):
         rows=[row("蛋花湯"),row("番茄炒蛋",steps=("加一湯匙油",))]   # 避開也只看菜名、標籤、食材

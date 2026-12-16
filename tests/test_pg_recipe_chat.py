@@ -61,7 +61,7 @@ def test_recipe_chat(monkeypatch):
                     ingredients=[{"name":"雞蛋","quantity":2,"unit":"顆"}],servings=2,minutes=minutes,difficulty="easy")
     with transaction() as s:
         s.execute(insert(RecipeCatalog),[entry(1,"蛋花湯",10),entry(2,"蒸蛋",30),entry(3,"炒蛋",5),
-            {**entry(4,"豆腐煲",20),"title":f"豆腐煲-{tag[::-1]}","tags":["主食材:豆腐","過敏原:大豆"],
+            {**entry(4,"豆腐煲",None),"title":f"豆腐煲-{tag[::-1]}","tags":["主食材:豆腐","過敏原:大豆"],
              "ingredients":[{"name":"豆腐","quantity":1,"unit":"盒"}]}])
     def call(method,path,status=200,data=None,token=None):
         r=client.request(method,"/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
@@ -99,6 +99,9 @@ def test_recipe_chat(monkeypatch):
         assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道"
         assert out["recipes"][0]["reason"]==f"還缺 1 樣：豆腐；符合：豆腐煲-{tag[::-1]}"
         assert out["understood"]==f"豆腐煲-{tag[::-1]}、清淡"
+        # 沒標時間算符合時間上限，note 提醒
+        out,titles=ask("豆腐，15 分鐘內",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"max_minutes":15})
+        assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道；部分食譜未標示時間"
 
         # 2. 時間上限：30 分鐘的蒸蛋不算；understood 由程式組成
         out,titles=ask("15 分鐘內",{"keywords_zh":[tag],"max_minutes":15})
