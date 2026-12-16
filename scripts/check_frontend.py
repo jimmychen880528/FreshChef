@@ -22,7 +22,7 @@ const {levelTag,listQuery,formPayload,estimateBlocker,estimateRequest,estimatedD
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates,expiryCell,wasteHtml}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText,tipLine}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -118,6 +118,19 @@ assert.ok(completenessBadge({missing_ingredients:['番茄',' 蛋 ','番茄','<b>
 console.log('PASS 推薦食材齊全／缺 N 項標示（欄位不存在不顯示）');
 assert.equal(kitchenwareLine({}),'');assert.equal(kitchenwareLine({missing_kitchenware:[]}),'');assert.equal(kitchenwareLine({missing_kitchenware:null}),'');assert.equal(kitchenwareLine({missing_kitchenware:[3]}),'');
 assert.ok(kitchenwareLine({missing_kitchenware:['烤箱','<鍋>','烤箱']}).includes('🍳 需要：烤箱、&lt;鍋&gt;（你目前沒有）'));
+assert.match(rankedBanner([{ranked_by:'ai'}]),/class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</);
+assert.match(rankedBanner([{ranked_by:'rule'}]),/class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</);
+assert.equal(rankedBanner([{}]),'');assert.equal(rankedBanner([]),'');assert.equal(rankedBanner([{ranked_by:'x'}]),'');
+console.log('PASS 推薦結果橫幅：AI／規則排序，舊結果不顯示');
+assert.equal(reasonLine({}),'');assert.equal(reasonLine({reason:'  '}),'');assert.equal(reasonLine({reason:3}),'');
+assert.equal(reasonLine({reason:'用掉今天到期的<豆腐>'}),'<p class="reason-line">💡 推薦理由：用掉今天到期的&lt;豆腐&gt;</p>');
+console.log('PASS 推薦理由：有值才顯示且跳脫');
+assert.equal(externalTag({}),'');assert.equal(externalTag({source:'recipe-catalog',source_url:null}),'');
+const ext=externalTag({source:'themealdb',source_url:'https://www.themealdb.com/meal/1',warnings:[]});
+assert.ok(ext.includes('🌐 外部食譜（TheMealDB）· AI 翻譯'));assert.ok(ext.includes('href="https://www.themealdb.com/meal/1"'));
+assert.ok(externalTag({source:'themealdb',source_url:'https://x.invalid/',warnings:['翻譯暫時無法使用，以下為英文原文。']}).includes('· 英文原文'));
+assert.ok(!externalTag({source:'themealdb',source_url:'javascript:alert(1)'}).includes('href'));
+console.log('PASS 外部食譜標籤與安全來源連結');
 console.log('PASS 缺少廚具提示（空陣列或欄位不存在不顯示）');
 assert.equal(usable({stock_status:'remaining',status:'unknown',expiry_date:null}),false);
 assert.equal(usable({stock_status:'remaining',status:'expired',expiry_date:'2026-12-11'}),false);

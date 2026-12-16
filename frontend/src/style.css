@@ -97,6 +97,12 @@ main {min-width:0;padding:0 1px}
 .tag {display:inline-block;font-size:12px;border-radius:5px;background:var(--secondary);padding:3px 8px}
 .tag.warn,.warn {background:#f3e5c7;color:var(--warning)}
 .tag.bad,.bad {background:#f6dada;color:var(--danger)}
+/* 推薦結果：AI 排序（主色）與規則排序（灰）要一眼分得出來 */
+.rank-banner {margin:0 0 12px;padding:10px 14px;border-radius:8px;border:1px solid var(--line)}
+.rank-banner.ai {background:var(--tint);border-left:4px solid var(--action);color:var(--text)}
+.rank-banner.rule {background:#eeeeee;border-left:4px solid #8a8a8a;color:#555}
+.reason-line {margin:6px 0;color:var(--text)}
+.tag.external {background:#e3ecf5;color:#34506b}
 dialog {width:min(540px,calc(100% - 26px));max-height:90vh;overflow:auto;padding:23px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
 dialog::backdrop {background:#25252565}
 dialog input:not([type=checkbox]),dialog select,dialog textarea {width:100%}
