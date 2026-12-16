@@ -41,7 +41,7 @@ class EnglishFrying(unittest.TestCase):
         self.assertTrue(is_low_oil_low_salt(row))
 
 class Refresh(unittest.TestCase):
-    """LLM／翻譯等待期間庫存可能變動：存檔要用重新檢查後的食譜，只保留 LLM 的理由與翻譯。"""
+    """LLM／翻譯等待期間庫存可能變動：存檔要用重新檢查後的食譜，只保留翻譯；理由用最新庫存重算。"""
     def fresh(self,available):
         return {"title":"Test Dish","source":"themealdb","source_url":"u","steps":["Mix."],"warnings":["新提醒"],
                 "group":(not available,False),
@@ -50,15 +50,15 @@ class Refresh(unittest.TestCase):
     def test_uses_fresh_ingredients_and_keeps_translation(self):
         old={**self.fresh(True),"title":"測試菜","original_title":"Test Dish","steps":["混合。"],
              "warnings":["舊提醒"],"reason":"用掉雞蛋"}
-        out=refresh([old],[self.fresh(False)])
+        out=refresh([old],[self.fresh(False)],{})
         self.assertEqual(out[0]["ingredients"][0]["available"],False)
-        self.assertEqual((out[0]["title"],out[0]["steps"],out[0]["reason"]),("測試菜",["混合。"],"用掉雞蛋"))
+        self.assertEqual((out[0]["title"],out[0]["steps"],out[0]["reason"]),("測試菜",["混合。"],"還缺 1 樣：雞蛋"))
         self.assertEqual(out[0]["warnings"],["新提醒"])
 
     def test_keeps_translation_failed_note_and_drops_gone_recipes(self):
         old={**self.fresh(True),"warnings":["舊提醒",FAILED_NOTE],"reason":"r"}
         gone={**old,"title":"Other"}
-        out=refresh([old,gone],[self.fresh(True)])
+        out=refresh([old,gone],[self.fresh(True)],{1:5})
         self.assertEqual([r["title"] for r in out],["Test Dish"])
         self.assertEqual(out[0]["warnings"],["新提醒",FAILED_NOTE])
 
@@ -91,7 +91,7 @@ class FourGroups(unittest.TestCase):
         # 等待期間 g1 的雞蛋用完：重新檢查後 g1 變成缺料，要排到全齊的 g2 後面
         picks=[{**c,"reason":"r"} for c in self.cands[:2]]
         fresh=[{**c,"group":(True,False)} if c["title"]=="g1" else c for c in self.cands]
-        self.assertEqual([x["title"] for x in refresh(picks,fresh)],["g2","g1"])
+        self.assertEqual([x["title"] for x in refresh(picks,fresh,{1:2})],["g2","g1"])
 
 class MealDbHandler(BaseHTTPRequestHandler):
     def log_message(self,*a):pass

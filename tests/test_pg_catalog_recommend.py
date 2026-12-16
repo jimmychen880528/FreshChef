@@ -58,7 +58,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         assert mine["ingredients"][0]=={"ingredient_id":food,"name":egg,"quantity":2.0,"unit":"顆","available":True}
         assert mine["ingredients"][1]["ingredient_id"] is None and mine["ingredients"][1]["available"] is True
         # 推薦回應多了 reason／source／source_url（不存資料庫），其餘欄位與 GET /recipes/{id} 相同。
-        assert mine["reason"]=="用掉2天內到期的"+egg and mine["source"]==CATALOG_MODEL and mine["source_url"] is None
+        assert mine["reason"]==f"用掉 2 天後到期的{egg}；食材齊全；需要：炒鍋（你目前沒有）" and mine["source"]==CATALOG_MODEL and mine["source_url"] is None
         mine={k:v for k,v in mine.items() if k not in ("reason","source","source_url")}
         assert call("GET",f"/recipes/{mine['id']}",token=u)==mine
         with transaction() as s:

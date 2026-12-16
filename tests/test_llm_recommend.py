@@ -33,11 +33,11 @@ class FakeLLM:
         return self.reply
 
 class Choose(unittest.TestCase):
-    def test_llm_order_and_reason_are_used(self):
+    def test_llm_order_is_used_but_not_its_reason(self):
         llm=FakeLLM({"picks":[{"index":1,"reason":"簡單快速"},{"index":0,"reason":"用掉明天到期的板豆腐"}]})
         out,model=choose(llm,CANDS,FOODS,TODAY,DATA,2)
         self.assertEqual([r["title"] for r in out],["炒蛋","麻婆豆腐"])   # 同一組內照 LLM 的順序
-        self.assertEqual(out[0]["reason"],"簡單快速");self.assertEqual(model,"fake")
+        self.assertEqual(out[0]["reason"],"食材齊全");self.assertEqual(model,"fake")   # 理由由程式產生
         sent=llm.calls[0]   # 只送必要資料：剩餘天數、候選編號
         self.assertEqual(sent["inventory"][0],{"name":"板豆腐","days_left":1})
         self.assertEqual([c["index"] for c in sent["candidates"]],[0,1,2])
@@ -45,7 +45,6 @@ class Choose(unittest.TestCase):
     def test_bad_llm_answers_fall_back_to_score_order(self):
         bad=[{"picks":[{"index":7,"reason":"x"},{"index":0,"reason":"y"}]},       # 不存在的候選
              {"picks":[{"index":0,"reason":"x"},{"index":0,"reason":"y"}]},       # 重複
-             {"picks":[{"index":0,"reason":""},{"index":1,"reason":"y"}]},        # 空理由
              {"recipes":[{"title":"自己編的菜"}]},                                  # 自己編食譜
              LLMError("timeout")]
         for reply in bad:
@@ -53,7 +52,7 @@ class Choose(unittest.TestCase):
                 out,model=choose(FakeLLM(reply),CANDS,FOODS,TODAY,DATA,2)
                 self.assertEqual([r["title"] for r in out],["麻婆豆腐","炒蛋"])
                 self.assertEqual(model,RULE_MODEL)
-                self.assertEqual(out[0]["reason"],"用掉明天到期的板豆腐")
+                self.assertEqual(out[0]["reason"],"用掉明天到期的板豆腐；食材齊全")
 
     def test_no_llm_configured(self):
         out,model=choose(None,CANDS,FOODS,TODAY,DATA,5)
@@ -61,9 +60,9 @@ class Choose(unittest.TestCase):
 
     def test_rule_reason(self):
         left={1:1,2:6}
-        self.assertEqual(rule_reason(CANDS[0],left),"用掉明天到期的板豆腐")
-        self.assertEqual(rule_reason(CANDS[1],left),"食材都齊全")
-        self.assertEqual(rule_reason(CANDS[2],left),"還缺：青蔥")
+        self.assertEqual(rule_reason(CANDS[0],left),"用掉明天到期的板豆腐；食材齊全")
+        self.assertEqual(rule_reason(CANDS[1],left),"食材齊全")
+        self.assertEqual(rule_reason(CANDS[2],left),"還缺 1 樣：青蔥")
 
     def test_fixed_clock(self):
         self.assertEqual(FixedClock(TODAY).today(),TODAY)

@@ -23,8 +23,11 @@ UNIT={"克":1,"g":1,"公克":1,"毫升":1,"ml":1,"cc":1,"湯匙":15,"大匙":15,
 
 # 油脂換算成「油」的比例（約略脂肪含量，取整）：植物油、豬油 1；奶油（butter）約 0.8；
 # 鮮奶油約 0.35；奶油乳酪約 0.33。
-OILS={**{n:1.0 for n in ("食用油","油","沙拉油","橄欖油","香油","麻油","黑麻油","豬油","花生油","蔥油")},
+OILS={**{n:1.0 for n in ("食用油","油","沙拉油","橄欖油","香油","麻油","黑麻油","豬油","花生油","蔥油",
+                         "葵花油","植物油","調和油","蔬菜油")},
       "奶油":0.8,"無鹽奶油":0.8,"鮮奶油":0.35,"動物性鮮奶油":0.35,"奶油乳酪":0.33}
+# 外部（TheMealDB）翻不到中文的英文油脂：Rapeseed Oil、Coconut Oil、Ghee、Goose Fat…一律當油（比例 1）。
+ENGLISH_FAT=re.compile(r"\b(?:oil|lard|ghee|dripping|suet|(?:goose|duck|bacon|beef) fat)\b")
 SALT={"鹽","食鹽"}
 # 醬料的含鹽比例（每毫升或每克約含幾克鹽），取整：醬油類約 15%，甜辣類醬料約 5%。
 SAUCES={**{n:0.15 for n in ("醬油","生抽","老抽","醬油膏","柴魚醬油","鰹魚醬油","蒸魚豉油","蠔油","豆瓣醬",
@@ -49,6 +52,7 @@ def assess(row):
     for item in row.get("ingredients") or []:
         name=norm(str(item.get("name","")))
         if name in OILS: oil+=amount(item,"oil")*OILS[name]
+        elif ENGLISH_FAT.search(name): oil+=amount(item,"oil")
         elif name in SALT: salt+=amount(item,"salt")
         elif name in SAUCES: salt+=amount(item,"sauce")*SAUCES[name]
     fried=FRIED_TAG in (row.get("tags") or []) or any(FRIED_STEP.search(str(s)) for s in row.get("steps") or [])

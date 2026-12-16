@@ -57,7 +57,8 @@ def test_saved_recipe_uses_inventory_after_llm_wait(monkeypatch):
                        "expiry_date":(today+timedelta(days=days)).isoformat()},token)["id"]
             if name=="雞蛋": egg[0]=ident
         out=call("POST","/recipes/recommendations",data={"servings":2,"count":1,"difficulty":"easy"},token=token)
-        assert [r["title"] for r in out]==[dish] and out[0]["reason"]=="用掉雞蛋"
+        # 理由用等待後的最新庫存產生（不是 LLM 回的「用掉雞蛋」）
+        assert [r["title"] for r in out]==[dish] and out[0]["reason"]=="用掉 3 天後到期的番茄；還缺 1 樣：雞蛋"
         eggs=[i for i in out[0]["ingredients"] if i["name"]=="雞蛋"]
         assert eggs==[{**eggs[0],"ingredient_id":None,"available":False}]
     finally:
