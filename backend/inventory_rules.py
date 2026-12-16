@@ -51,6 +51,17 @@ def expiry_level(stock,expiry,today):
     return level,days_left
 
 # ── W1 新增：浪費統計 ──────────────────────────────────────────────
+def ending(stock,deleted_on,depleted_on):
+    """食材的結束日與結束方式 (ended_on, ended_how)。純函式。
+
+    已用完且有用完紀錄時，一律以用完日為準：先用完、之後才刪除紀錄（清理清單）不能算成「過期後刪除」。
+    已用完但沒有用完紀錄的舊資料：有刪除日就用刪除日，否則 ended_on 為 None（不列入期間統計）。
+    """
+    if stock=="depleted" and depleted_on is not None: return depleted_on,"depleted"
+    if deleted_on is not None: return deleted_on,"deleted"
+    if stock=="depleted": return None,"depleted"
+    return None,None
+
 def waste_summary(items,today,days=30):
     """統計最近 days 天內「過期後才被用完或刪除」的食材，也就是可能被浪費掉的食材。
 
@@ -61,7 +72,8 @@ def waste_summary(items,today,days=30):
     注意：過期後才標示用完，不一定代表真的丟掉，所以畫面上稱為「可能浪費」。
     """
     from collections import Counter
-    start=today-timedelta(days=days)
+    # 「最近 days 天」含今天：today-(days-1) ～ today，共 days 個日期。
+    start=today-timedelta(days=days-1)
     ended=[i for i in items if i["ended_on"] is not None and start<=i["ended_on"]<=today]
     wasted=[i for i in ended if i["expiry_date"] is not None and i["ended_on"]>i["expiry_date"]]
     # ended_how 是 None 才代表「還有剩」；已用完但找不到用完日期的舊資料（ended_on 為 None）不能算進來。

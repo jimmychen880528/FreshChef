@@ -1,7 +1,7 @@
 """W1：到期分級、浪費統計與同義詞擴充的離線測試（純函式，不需要資料庫）。"""
 import unittest
 from datetime import date,timedelta
-from backend.inventory_rules import expiry_level,EXPIRY_LEVELS,waste_summary
+from backend.inventory_rules import expiry_level,EXPIRY_LEVELS,waste_summary,ending
 from backend.synonyms import canonical,same_food
 from backend.recipe_rules import conflict
 
@@ -51,6 +51,12 @@ class Waste(unittest.TestCase):
         r=waste_summary([{"name":"舊牛奶","expiry_date":d(-5),"ended_on":None,"ended_how":"depleted"}],TODAY)
         self.assertEqual((r["total_ended"],r["still_expired"]),(0,0))
 
+    def test_window_is_exactly_days_long(self):
+        # 回歸測試：「最近 30 天」＝今天往前 29 天到今天，共 30 個日期；第 30 天前不算。
+        items=[self.item("A",d(-40),d(-29)),self.item("B",d(-40),d(-30))]
+        self.assertEqual(waste_summary(items,TODAY,30)["total_ended"],1)
+        self.assertEqual(waste_summary([self.item("C",d(-40),d(-7))],TODAY,7)["total_ended"],0)
+
     def test_no_expiry_never_wasted(self):
         self.assertEqual(waste_summary([self.item("鹽",None,d(-1))],TODAY)["wasted"],0)
 
@@ -67,3 +73,17 @@ class SynonymsW1(unittest.TestCase):
     def test_peanut_not_potato(self):
         # 「土豆」在台灣多指花生，刻意不放進馬鈴薯。
         self.assertNotEqual(canonical("土豆"),"馬鈴薯")
+
+class Ending(unittest.TestCase):
+    def test_used_up_before_expiry_then_deleted_later_is_not_waste(self):
+        # 回歸測試：牛奶在到期前用完，過期後才把已用完的紀錄刪掉清理清單 → 結束日是用完那天，不算浪費。
+        self.assertEqual(ending("depleted",d(-1),d(-6)),(d(-6),"depleted"))
+        r=waste_summary([{"name":"牛奶","expiry_date":d(-3),"ended_on":d(-6),"ended_how":"depleted"}],TODAY)
+        self.assertEqual(r["wasted"],0)
+
+    def test_other_cases(self):
+        self.assertEqual(ending("remaining",d(-1),None),(d(-1),"deleted"))      # 還有剩就刪掉
+        self.assertEqual(ending("depleted",None,d(-2)),(d(-2),"depleted"))
+        self.assertEqual(ending("depleted",d(-1),None),(d(-1),"deleted"))       # 舊資料沒有用完紀錄：以刪除日為準
+        self.assertEqual(ending("depleted",None,None),(None,"depleted"))
+        self.assertEqual(ending("remaining",None,None),(None,None))

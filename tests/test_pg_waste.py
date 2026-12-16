@@ -38,6 +38,11 @@ def test_waste_summary(monkeypatch):
         for iid in (late,fine):
             call("POST",f"/ingredients/{iid}/consume",data={"stock_status":"depleted"},token=u)
         call("DELETE",f"/ingredients/{gone}",token=u)
+        # 回歸：雞蛋在到期前（3 天前）就用完，到期後才刪除已用完紀錄 → 結束日以用完日為準，不算浪費。
+        with transaction() as s:
+            s.execute(text("UPDATE ingredient_usage_logs SET created_at=now()-interval '3 days' WHERE ingredient_id=:id"),{"id":fine})
+            s.execute(text("UPDATE ingredients SET expiry_date=:d WHERE id=:id"),{"id":fine,"d":today-timedelta(days=1)})
+        call("DELETE",f"/ingredients/{fine}",token=u)
 
         r=call("GET","/ingredients/waste-summary",token=u)
         assert (r["days"],r["total_ended"],r["wasted"],r["still_expired"])==(30,3,2,1)
