@@ -118,5 +118,14 @@ class MealDbFetch(unittest.TestCase):
     def test_oversized_response_is_rejected(self):
         with self.assertRaisesRegex(ValueError,"過大"):self.src._fetch("/big")
 
+class ExtensionDocs(unittest.TestCase):
+    def test_rerank_fields_and_settings_are_documented(self):
+        from pathlib import Path
+        doc=(Path(__file__).resolve().parents[1]/"docs"/"api_extensions.md").read_text(encoding="utf-8")
+        for word in ("## LLM 重排","## TheMealDB 來源","`reason`","`source`","`source_url`","不存進資料庫",
+                     "OLLAMA_BASE_URL","OLLAMA_MODEL","OLLAMA_TIMEOUT_SECONDS","MEALDB_ENABLED","MEALDB_API_KEY",
+                     "MEALDB_TIMEOUT_SECONDS","退回行為"):
+            self.assertIn(word,doc)
+
 if __name__=="__main__":
     unittest.main()
