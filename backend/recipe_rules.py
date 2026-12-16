@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
 from .synonyms import same_food,group
 from .health_rules import is_low_oil_low_salt
+from .master_lists import ALLERGEN_CATEGORIES
 DIFFICULTIES=('easy','medium','hard')
 PROMPT_VERSION='recipe-v2'
 WARNING='食材存在不代表份量足夠或可安全食用；過敏原比對有限，請人工核對成分、調味料與交叉接觸。'
@@ -120,6 +121,8 @@ def catalog_recipes(rows,data,foods,tools,restrictions):
         except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
         if recipe is None or not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
         allergens=[t.split(':',1)[1] for t in row.get('tags') or [] if isinstance(t,str) and t.startswith('過敏原:')]
+        # 類別標記（例：堅果類）也要擋到成員單選的品種（例：核桃）；外部英文食材翻不到中文時只靠這個。
+        allergens+=[v for a in allergens for v in ALLERGEN_CATEGORIES.get(a,())]
         if conflict(allergens,restrictions,{'allergen'}): continue
         recipe['minutes']=row['minutes']
         # 外部來源（TheMealDB）的標記，給後續翻譯與回應使用；資料庫食譜沒有這些欄位。

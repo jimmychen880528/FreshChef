@@ -15,7 +15,7 @@ from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,PROMPT_VERSION,RULE_MODEL
 from .recipe_sources import RecipeSource,get_recipe_source
-from .recipe_translate import translate
+from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
 
 router=APIRouter(prefix="/api/v1")
@@ -67,7 +67,20 @@ def candidates_for(s,uid,data,today,external_rows):
     return finish(valid,{**data,"count":CANDIDATE_LIMIT},foods,owned_tool_ids,today),foods
 
 def recipe_key(r):
-    return (r.get("source"),r.get("source_url"),r["title"])
+    return (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
+
+def refresh(picks,fresh):
+    """LLM／翻譯等待後：改用重新檢查的食譜（庫存、可用性、廚具提醒都是最新），只沿用 LLM 的理由與翻譯。
+    已不在候選裡的菜（例如食材剛用完）直接略過。"""
+    by_key={recipe_key(r):r for r in fresh}
+    out=[]
+    for r in picks:
+        f=by_key.get(recipe_key(r))
+        if f is None: continue
+        extra=[FAILED_NOTE] if FAILED_NOTE in r["warnings"] else []
+        out.append({**f,"title":r["title"],"steps":r["steps"],"warnings":[*f["warnings"],*extra],"reason":r["reason"],
+                    **({"original_title":r["original_title"]} if "original_title" in r else {})})
+    return out
 
 @router.post("/recipes/recommendations",operation_id="post_recipes_recommendations")
 def recommend(body:RecipeRequest,claims:Member,
@@ -92,8 +105,7 @@ def recommend(body:RecipeRequest,claims:Member,
     with authorized(claims) as (s,u,_):
         today=clock.today()
         fresh,_=candidates_for(s,u.id,data,today,external)
-        still={recipe_key(r) for r in fresh}
-        final=[r for r in picks if (r.get("source"),r.get("source_url"),r.get("original_title",r["title"])) in still]
+        final=refresh(picks,fresh)
         version=PROMPT_VERSION if model!=RULE_MODEL else CATALOG_VERSION
         saved=store_rows(s,u.id,data,model,version,final)
         return ok([{**row,"reason":r["reason"],"source":r.get("source"),"source_url":r.get("source_url")}

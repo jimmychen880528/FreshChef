@@ -84,6 +84,8 @@ NUMBER=re.compile(r"^\s*(\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)\s*(.*)$")
 TOOL_KEYWORDS=((r"air[ -]?fryer","氣炸鍋"),(r"microwave","微波爐"),(r"oven|bake[sd]?|baking|roast\w*","烤箱"),
                (r"steam\w*","蒸籠"),(r"wok|stir[ -]?fr\w*","炒鍋"),(r"frying pan|skillet|pan","平底鍋"),
                (r"saucepan|pot|boil\w*","湯鍋"))
+# 英文的油炸作法（不含 stir fry）；命中時加上 health_rules 的「料理方式:炸」標籤，少油少鹽才不會放行。
+FRIED=re.compile(r"\b(?:deep|shallow)[- ]?fr(?:y|ied|ying)\b|\bfor (?:deep )?frying\b",re.I)
 AREAS={"Japanese":"日式","Italian":"義式","Chinese":"台式","Korean":"韓式","Thai":"東南亞","Vietnamese":"東南亞",
        "Malaysian":"東南亞","Filipino":"東南亞","Indonesian":"東南亞"}
 
@@ -135,13 +137,14 @@ def meal_to_row(meal):
         qty,unit=parse_measure(meal.get(f"strMeasure{n}"))
         en.append(name);ingredients.append({"name":zh_name(name),"quantity":qty,"unit":unit})
     steps=split_steps(meal.get("strInstructions"))
+    fried=any(FRIED.search(t) for t in [meal.get("strInstructions") or "",*(meal.get(f"strMeasure{n}") or "" for n in range(1,21))])
     title=(meal.get("strMeal") or "").strip()[:200]
     if not ingredients or not steps or not title or not meal.get("idMeal"): return None
     # TheMealDB 沒有難度與時間：難度用步驟數粗估，時間不編造（None）。
     difficulty="easy" if len(steps)<=4 else "medium" if len(steps)<=8 else "hard"
     return {"title":title,"difficulty":difficulty,"minutes":None,"servings":2,"ingredients":ingredients,
             "steps":steps,"required_kitchenware":guess_tools(meal.get("strInstructions") or ""),
-            "tags":["過敏原:"+a for a in allergens(en+[title])],
+            "tags":["過敏原:"+a for a in allergens(en+[title])]+(["料理方式:炸"] if fried else []),
             "cuisine_tag":AREAS.get(meal.get("strArea") or "","西式"),
             "source":SOURCE,"source_url":f"https://www.themealdb.com/meal/{meal['idMeal']}",
             "note":NOTE,"needs_translation":True}
