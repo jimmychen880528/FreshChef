@@ -10,7 +10,7 @@ from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberF
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,CompleteRecipe
 from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
-    catalog_recipes,CATALOG_MODEL,CATALOG_VERSION)
+    catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION)
 from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,PROMPT_VERSION,RULE_MODEL
@@ -80,7 +80,7 @@ def refresh(picks,fresh):
         extra=[FAILED_NOTE] if FAILED_NOTE in r["warnings"] else []
         out.append({**f,"title":r["title"],"steps":r["steps"],"warnings":[*f["warnings"],*extra],"reason":r["reason"],
                     **({"original_title":r["original_title"]} if "original_title" in r else {})})
-    return out
+    return by_group(out)   # 重新檢查後組別可能改變（例如食材剛用完），再照四組排一次
 
 @router.post("/recipes/recommendations",operation_id="post_recipes_recommendations")
 def recommend(body:RecipeRequest,claims:Member,
@@ -115,7 +115,9 @@ def finish(valid,data,foods,owned_tool_ids,today):
     """補缺廚具提醒，再依「食材 → 廚具」四組排序。"""
     selected=data.get("kitchenware_ids")
     valid=[kitchenware_note(r,owned_tool_ids,selected) for r in valid]
-    return rank_recipes(valid,data,foods,today,usable_tools(owned_tool_ids,selected))
+    usable=usable_tools(owned_tool_ids,selected)
+    # 標上組別，讓 LLM 重排後仍能依四組排序（llm_rerank.choose、refresh）。
+    return [{**r,"group":rank_group(r,usable)} for r in rank_recipes(valid,data,foods,today,usable)]
 
 def store_rows(s,uid,data,model,version,final):
     rec=Recommendation(user_id=uid,request_json=data,model=model,prompt_version=version,

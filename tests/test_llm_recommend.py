@@ -9,7 +9,7 @@ from backend.llm_rerank import choose,rule_reason,validate_picks,build_context,R
 from backend.recipe_sources import (MealDbRecipeSource,meal_to_row,parse_measure,guess_tools,allergens,
                                     get_recipe_source,NOTE)
 from backend.recipe_translate import translate,FAILED_NOTE
-from backend.recipe_rules import catalog_recipes
+from backend.recipe_rules import catalog_recipes,rank_group
 
 TODAY=date(2026,12,16)
 FOODS=[{"id":1,"name":"板豆腐","expiry_date":TODAY+timedelta(days=1)},
@@ -18,8 +18,9 @@ DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"prioritize_expi
       "low_oil_low_salt":False,"count":2,"difficulty":"all"}
 
 def recipe(title,ids_names):
-    return {"title":title,"difficulty":"easy","minutes":10,"steps":["煮"],"warnings":[],
-            "ingredients":[{"ingredient_id":i,"name":n,"available":i is not None or n=="鹽"} for i,n in ids_names]}
+    r={"title":title,"difficulty":"easy","minutes":10,"steps":["煮"],"warnings":[],"tool_ids":[],
+       "ingredients":[{"ingredient_id":i,"name":n,"available":i is not None or n=="鹽"} for i,n in ids_names]}
+    return {**r,"group":rank_group(r,None)}   # 與 recipes.finish 相同：候選都標好四組組別
 
 CANDS=[recipe("麻婆豆腐",[(1,"板豆腐"),(None,"鹽")]),recipe("炒蛋",[(2,"雞蛋")]),recipe("蛋花湯",[(2,"雞蛋"),(None,"青蔥")])]
 
@@ -33,10 +34,10 @@ class FakeLLM:
 
 class Choose(unittest.TestCase):
     def test_llm_order_and_reason_are_used(self):
-        llm=FakeLLM({"picks":[{"index":2,"reason":"湯品暖胃"},{"index":0,"reason":"用掉明天到期的板豆腐"}]})
+        llm=FakeLLM({"picks":[{"index":1,"reason":"簡單快速"},{"index":0,"reason":"用掉明天到期的板豆腐"}]})
         out,model=choose(llm,CANDS,FOODS,TODAY,DATA,2)
-        self.assertEqual([r["title"] for r in out],["蛋花湯","麻婆豆腐"])
-        self.assertEqual(out[0]["reason"],"湯品暖胃");self.assertEqual(model,"fake")
+        self.assertEqual([r["title"] for r in out],["炒蛋","麻婆豆腐"])   # 同一組內照 LLM 的順序
+        self.assertEqual(out[0]["reason"],"簡單快速");self.assertEqual(model,"fake")
         sent=llm.calls[0]   # 只送必要資料：剩餘天數、候選編號
         self.assertEqual(sent["inventory"][0],{"name":"板豆腐","days_left":1})
         self.assertEqual([c["index"] for c in sent["candidates"]],[0,1,2])

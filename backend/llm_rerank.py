@@ -9,7 +9,7 @@ from datetime import date,timedelta
 from typing import Annotated
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
 from .llm_client import LLMClient,LLMError
-from .recipe_rules import is_staple,missing_ingredients,CATALOG_MODEL
+from .recipe_rules import is_staple,missing_ingredients,by_group,CATALOG_MODEL
 
 PROMPT_VERSION="rerank-v1"
 RULE_MODEL=CATALOG_MODEL   # 沒用 LLM 時記成 recipe-catalog，與舊資料相容
@@ -82,7 +82,8 @@ def choose(llm:LLMClient|None,candidates,foods,today:date,data,count):
         try:
             raw=llm.chat_json(SYSTEM,build_context(candidates,foods,today,data,count))
             picks=validate_picks(raw,len(candidates),count)
-            return [{**candidates[p.index],"reason":p.reason} for p in picks],llm.name
+            # LLM 只決定挑哪幾道與組內順序；組別仍照 W1 四組（食材 → 廚具）。
+            return by_group([{**candidates[p.index],"reason":p.reason} for p in picks]),llm.name
         except (LLMError,ValidationError,ValueError,TypeError):
             pass  # 任何失敗都退回規則推薦，使用者照樣拿到結果。
     return [{**r,"reason":rule_reason(r,left)} for r in candidates[:count]],RULE_MODEL

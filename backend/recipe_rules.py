@@ -154,6 +154,14 @@ def oil_allergy_note(names,restrictions):
     kinds=[f"{x}油" for x in ("花生","芝麻") if conflict([x],restrictions,{"allergen"})]
     return f"家庭成員有{'、'.join(x[:-1] for x in kinds)}過敏：請確認食用油不是{'／'.join(kinds)}。" if kinds else None
 
+def rank_group(r,usable):
+    """四組的組別鍵：(缺食材, 缺廚具)；False 排前面，所以 (F,F)<(F,T)<(T,F)<(T,T) 就是第 1～4 組。"""
+    return (bool(missing_ingredients(r["ingredients"])),usable is not None and not set(r["tool_ids"])<=usable)
+
+def by_group(recipes):
+    """依 finish() 標好的 group 做穩定排序：組別照四組，組內保留原順序（例如 LLM 挑的順序）。"""
+    return sorted(recipes,key=lambda r:r["group"])
+
 def rank_recipes(recipes,data,foods,today,usable=None):
     """四組，食材優先於廚具：1) 食材齊全且廚具齊全 2) 食材齊全但缺廚具 3) 部分食材且廚具齊全 4) 部分食材且缺廚具。
 
@@ -168,8 +176,7 @@ def rank_recipes(recipes,data,foods,today,usable=None):
         have=sum(1 for i in main if i["available"])
         ratio=Fraction(have,len(main)) if main else Fraction(1)
         expiring=sum(i["ingredient_id"] in urgent for i in r["ingredients"]) if data["prioritize_expiring"] else 0
-        no_tools=usable is not None and not set(r["tool_ids"])<=usable
-        return (bool(missing_ingredients(r["ingredients"])),no_tools,-ratio,-expiring,-have,difficulty_order[r["difficulty"]])
+        return (*rank_group(r,usable),-ratio,-expiring,-have,difficulty_order[r["difficulty"]])
     recipes.sort(key=key)
     return recipes[:data["count"]]
 

@@ -5,7 +5,9 @@ from backend.health_rules import is_low_oil_low_salt
 from backend.recipe_rules import catalog_recipes
 from backend.recipe_sources import meal_to_row
 from backend.recipe_translate import FAILED_NOTE
-from backend.recipes import refresh
+from backend.recipes import refresh,finish
+from backend.llm_rerank import choose,RULE_MODEL
+from tests.test_llm_recommend import FakeLLM
 
 DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"prioritize_expiring":True,
       "low_oil_low_salt":False,"count":3,"difficulty":"all"}
@@ -41,6 +43,7 @@ class Refresh(unittest.TestCase):
     """LLM／翻譯等待期間庫存可能變動：存檔要用重新檢查後的食譜，只保留 LLM 的理由與翻譯。"""
     def fresh(self,available):
         return {"title":"Test Dish","source":"themealdb","source_url":"u","steps":["Mix."],"warnings":["新提醒"],
+                "group":(not available,False),
                 "ingredients":[{"ingredient_id":1 if available else None,"name":"雞蛋","available":available}]}
 
     def test_uses_fresh_ingredients_and_keeps_translation(self):
@@ -57,6 +60,37 @@ class Refresh(unittest.TestCase):
         out=refresh([old,gone],[self.fresh(True)])
         self.assertEqual([r["title"] for r in out],["Test Dish"])
         self.assertEqual(out[0]["warnings"],["新提醒",FAILED_NOTE])
+
+class FourGroups(unittest.TestCase):
+    """W1 排序四組：LLM 只決定挑哪幾道與組內順序，組別一定照「食材 → 廚具」。"""
+    TODAY=date(2026,12,16)
+    def setUp(self):
+        def r(title,have_egg,tool):
+            return {"title":title,"difficulty":"easy","minutes":10,"steps":["煮"],"warnings":[],
+                    "required_kitchenware":["烤箱"] if tool else [],"tool_ids":[7] if tool else [],
+                    "ingredients":[{"ingredient_id":1 if have_egg else None,"name":"雞蛋","available":have_egg}]}
+        # 使用者沒有烤箱（7）：g1 全齊、g2 缺廚具、g3 缺料、g4 缺料又缺廚具
+        valid=[r("g4",False,True),r("g3",False,False),r("g2",True,True),r("g1",True,False)]
+        self.cands=finish(valid,{**DATA,"count":12},FOODS,set(),self.TODAY)
+
+    def test_llm_putting_group4_first_is_regrouped(self):
+        titles=[c["title"] for c in self.cands]
+        self.assertEqual(titles,["g1","g2","g3","g4"])   # 規則排序本身就是四組
+        order=["g4","g3","g2","g1"]
+        llm=FakeLLM({"picks":[{"index":titles.index(t),"reason":"理由"} for t in order]})
+        out,_=choose(llm,self.cands,FOODS,self.TODAY,DATA,4)
+        self.assertEqual([x["title"] for x in out],["g1","g2","g3","g4"])
+
+    def test_rule_fallback_keeps_groups(self):
+        out,model=choose(None,self.cands,FOODS,self.TODAY,DATA,4)
+        self.assertEqual([x["title"] for x in out],["g1","g2","g3","g4"])
+        self.assertEqual(model,RULE_MODEL)
+
+    def test_refresh_regroups_after_inventory_change(self):
+        # 等待期間 g1 的雞蛋用完：重新檢查後 g1 變成缺料，要排到全齊的 g2 後面
+        picks=[{**c,"reason":"r"} for c in self.cands[:2]]
+        fresh=[{**c,"group":(True,False)} if c["title"]=="g1" else c for c in self.cands]
+        self.assertEqual([x["title"] for x in refresh(picks,fresh)],["g2","g1"])
 
 if __name__=="__main__":
     unittest.main()
