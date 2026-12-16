@@ -8,7 +8,8 @@ from datetime import date,timedelta
 from backend.health_rules import assess
 from backend.llm_rerank import choose,rule_reason,validate_picks,SYSTEM,PROMPT_VERSION
 from backend.recipe_sources import meal_to_row,zh_name
-from backend.recipes import refresh,use_external
+from backend.recipes import refresh,use_external,ranked_by
+from backend.llm_rerank import RULE_MODEL
 from tests.test_llm_recommend import FakeLLM,recipe,DATA
 
 TODAY=date(2026,12,16)
@@ -146,6 +147,12 @@ class RestrictionsSkipExternal(unittest.TestCase):
         row=meal_to_row(meal(("Eggs","2"),("Bacon","4 slices")))
         foods_=[{"id":1,"name":"雞蛋","expiry_date":TODAY}]
         self.assertEqual(len(catalog_recipes([row],DATA,foods_,[],[{"kind":"allergen","name":"豬肉"}])),1)
+
+class RankedBy(unittest.TestCase):
+    """前端要分得出「本機 AI 排序」或「AI 無法使用、依規則排序」。"""
+    def test_values(self):
+        self.assertEqual(ranked_by("ollama:qwen2.5:7b"),"ai")
+        self.assertEqual(ranked_by(RULE_MODEL),"rule")
 
 if __name__=="__main__":
     unittest.main()

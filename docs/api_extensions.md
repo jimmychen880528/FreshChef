@@ -170,8 +170,9 @@
 | `reason` | string | 推薦理由（程式依庫存效期、缺料與廚具產生，見上方） |
 | `source` | string | 食譜來源：`recipe-catalog`（食譜資料庫）或 `themealdb` |
 | `source_url` | string \| null | 外部食譜的原始網址；資料庫食譜為 null |
+| `ranked_by` | string | `ai`：本機 LLM（Qwen）排序；`rule`：沒設定 LLM、或 LLM 失敗而改用規則排序。同一次回應每筆都相同，前端據此顯示橫幅 |
 
-這三個欄位**不存進資料庫**，所以 GET /recipes/{id} 與 GET /recipes/history 不會有；其餘欄位兩者相同。
+這四個欄位**不存進資料庫**，所以 GET /recipes/{id} 與 GET /recipes/history 不會有；其餘欄位兩者相同。
 
 ## TheMealDB 來源（POST /api/v1/recipes/recommendations）
 

@@ -69,6 +69,10 @@ def candidates_for(s,uid,data,today,external_rows):
 def recipe_key(r):
     return (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
 
+def ranked_by(model):
+    """回應的 ranked_by：本機 LLM 排序為 "ai"；沒設定、失敗而改用規則排序為 "rule"。"""
+    return "rule" if model==RULE_MODEL else "ai"
+
 def use_external(restrictions):
     """有任何飲食限制（過敏、忌口、不喜歡）時不查外部食譜，只用自家食譜資料庫：
     限制是自由輸入，英文食材名稱對不到中文（例：過敏「豬肉」擋不到 Bacon），英文關鍵字也只涵蓋 11 類過敏原。"""
@@ -113,7 +117,7 @@ def recommend(body:RecipeRequest,claims:Member,
         final=refresh(picks,fresh,days_left(fresh_foods,today))
         version=PROMPT_VERSION if model!=RULE_MODEL else CATALOG_VERSION
         saved=store_rows(s,u.id,data,model,version,final)
-        return ok([{**row,"reason":r["reason"],"source":r.get("source"),"source_url":r.get("source_url")}
+        return ok([{**row,"reason":r["reason"],"source":r.get("source"),"source_url":r.get("source_url"),"ranked_by":ranked_by(model)}
                    for row,r in zip(saved,final)])
 
 def finish(valid,data,foods,owned_tool_ids,today):

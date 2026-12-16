@@ -93,7 +93,8 @@ def test_recipe_workflow(monkeypatch):
         recipes=call("POST","/recipes/recommendations",data=data,token=u)
         assert recipes[0]["title"]==dish and recipes[0]["reason"]=="用掉 2 天後到期的雞蛋；食材齊全" and llm[0].seen
         assert all(r["reason"]!="備選" for r in recipes)
-        strip=lambda r:{k:v for k,v in r.items() if k not in ("reason","source","source_url")}
+        assert {r["ranked_by"] for r in recipes}=={"ai"}   # 前端顯示「本機 AI（Qwen）排序」
+        strip=lambda r:{k:v for k,v in r.items() if k not in ("reason","source","source_url","ranked_by")}
         rid=recipes[0]["id"];assert call("GET",f"/recipes/{rid}",token=u)==strip(recipes[0])
         # LLM 挑了不存在的候選、或逾時：退回程式分數排序，附規則理由。
         for decide in (lambda c:{"picks":[{"index":999,"reason":"亂編"}]},
@@ -101,8 +102,10 @@ def test_recipe_workflow(monkeypatch):
             llm[0]=FakeLLM(decide)
             fallback=[r for r in call("POST","/recipes/recommendations",data=data,token=u) if r["title"].endswith(tag)]
             assert fallback and all(r["reason"]!="亂編" for r in fallback)
+            assert all(r["ranked_by"]=="rule" for r in fallback)   # LLM 失敗：前端顯示「依規則排序」
             assert {r["title"] for r in fallback}<={dish,other_dish}
         llm[0]=None
+        assert {r["ranked_by"] for r in call("POST","/recipes/recommendations",data=data,token=u)}=={"rule"}   # 沒設定 LLM
         assert call("GET","/ingredients",token=u)==before
         call("GET",f"/recipes/{rid}",404,token=v)
         assert call("GET","/recipes/history",token=u)==[]

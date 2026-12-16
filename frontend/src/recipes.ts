@@ -8,7 +8,9 @@ import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
 export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[];
   /** 暫定欄位（待後端確定）：缺少的食材名稱，不含常備調味料；不存在時不顯示齊全標示。 */
-  missing_ingredients?:string[]|null}
+  missing_ingredients?:string[]|null;
+  /** 只在 POST /recipes/recommendations 的回應中（不存資料庫）：推薦理由、來源、排序方式。 */
+  reason?:string;source?:string|null;source_url?:string|null;ranked_by?:'ai'|'rule'}
 /** 缺少廚具時顯示「🍳 需要：A、B（你目前沒有）」；空陣列、欄位不存在或格式不符時回傳空字串。 */
 export function kitchenwareLine(r:{missing_kitchenware?:unknown}):string{
   const m=r.missing_kitchenware;
@@ -22,6 +24,23 @@ export function completenessBadge(r:{missing_ingredients?:unknown}):string{
   if(!Array.isArray(m)||!m.every(x=>typeof x==='string'))return '';
   const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
   return names.length?'<p class="completeness missing"><span class="tag warn">缺 '+names.length+' 項：'+E(names.join('、'))+'</span></p>':'<p class="completeness ok"><span class="tag">✅ 食材齊全</span></p>';
+}
+/** 結果頁頂端：ai＝本機 AI 排序、rule＝AI 無法使用而依規則排序；舊結果沒有欄位時不顯示。 */
+export function rankedBanner(items:{ranked_by?:unknown}[]):string{
+  const by=items[0]?.ranked_by;
+  if(by==='ai')return '<p class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</p>';
+  if(by==='rule')return '<p class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</p>';
+  return '';
+}
+/** 「💡 推薦理由：…」；沒有理由時回傳空字串。 */
+export function reasonLine(r:{reason?:unknown}):string{
+  return typeof r.reason==='string'&&r.reason.trim()?'<p class="reason-line">💡 推薦理由：'+E(r.reason.trim())+'</p>':'';
+}
+/** 外部食譜（source 不是食譜資料庫）加標籤與來源連結；翻譯失敗時標「英文原文」。 */
+export function externalTag(r:{source?:unknown;source_url?:unknown;warnings?:unknown}):string{
+  if(typeof r.source!=='string'||!r.source||r.source==='recipe-catalog')return '';
+  const failed=Array.isArray(r.warnings)&&r.warnings.some(w=>typeof w==='string'&&w.startsWith('翻譯暫時無法使用'));
+  return '<p class="external-line"><span class="tag external">🌐 外部食譜（TheMealDB）· '+(failed?'英文原文':'AI 翻譯')+'</span> '+sourceLink(r.source_url,r.source)+'</p>';
 }
 interface CatalogRecipe {id:number;title:string;cuisine_tag:string;tags:string[];ingredients:{name:string;quantity:number;unit:string}[];steps:string[];source_text?:string;required_kitchenware:string[];servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';source:string;source_url:string;source_license:string}
 interface Tool {id:number;name:string;owned:boolean}
@@ -125,11 +144,11 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
-    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
+    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+reasonLine(r)+externalTag(r)+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
   }
   function result(){
     root.innerHTML=heading(9,'推薦結果已由後端保存，不會扣庫存')+'<div class="bar">'+link(8,'重新設定推薦')+link(21,'料理日記')+'</div>'+
-      (results===null?'<p class="card">目前沒有此次推薦結果。重新整理後仍可從已完成的料理日記查詢食譜。</p>':results.length?cards(results):'<p class="card">沒有符合條件的食譜。可調整難度或允許缺料；不要放寬過敏限制。</p>');
+      (results===null?'<p class="card">目前沒有此次推薦結果。重新整理後仍可從已完成的料理日記查詢食譜。</p>':results.length?rankedBanner(results)+cards(results):'<p class="card">沒有符合條件的食譜。可調整難度或允許缺料；不要放寬過敏限制。</p>');
   }
   async function detail(n:number,id:string){
     root.innerHTML=heading(10,'讀取料理食譜')+'<p>讀取中…</p>';
