@@ -12,6 +12,28 @@
 - 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～200，預設 100），依 `id` 排序。
 - 回應：`data` 為陣列，每筆含 `id`、`title`、`cuisine_tag`、`tags`、`ingredients`、`steps`、`source_text`、`required_kitchenware`、`servings`、`minutes`、`difficulty`、`source`、`source_url`、`source_license`。
 
+### GET /api/v1/ingredients/waste-summary
+
+- 會員登入後，統計最近 `days` 天內「過期後才標示用完或刪除」的食材（畫面稱為「可能浪費」，因為過期後才標示用完不一定真的丟掉）。
+- 查詢參數：`days`（選填，7～365，預設 30）；超出範圍回 400 `VALIDATION_ERROR`。
+- 期間：含今天往前共 `days` 個台灣日期（`days=30` 為今天與前 29 天）。
+- 判斷方式：已用完的食材以 `ingredient_usage_logs` 最後一筆變成 `depleted` 的台灣日期為結束日（之後才刪除紀錄也以用完日為準）；沒有用完紀錄而被刪除的食材，以 `deleted_at` 的台灣日期為結束日。結束日晚於 `expiry_date` 才算可能浪費；到期當天用完不算。沒有效期的食材不列入。
+- 只讀取本人的資料，不寫入任何資料。
+- 回應：
+
+```json
+{"success": true, "data": {"days": 30, "total_ended": 12, "wasted": 3, "waste_rate": 0.25,
+  "still_expired": 1, "top_wasted": [{"name": "牛奶", "count": 2}, {"name": "豆腐", "count": 1}]}}
+```
+
+| 欄位 | 說明 |
+|---|---|
+| `total_ended` | 期間內用完或刪除的食材數 |
+| `wasted` | 其中過期後才結束的數量 |
+| `waste_rate` | `wasted / total_ended`，四捨五入到小數 3 位；沒有資料時為 0 |
+| `still_expired` | 目前仍標示有剩餘、但已過期的數量（不限期間） |
+| `top_wasted` | 可能浪費次數最多的品名，最多 5 筆 |
+
 以下各節為原 60 項端點的**選填欄位**擴充（路由與 operationId 不變），登記於 `FIELD_EXTENSIONS`。
 
 ## POST /api/v1/ingredients/estimate-expiry（API-020）
@@ -202,3 +224,15 @@
 
 - 芝麻過敏：香油、麻油、黑麻油、芝麻油都直接排除（它們本身就是芝麻製品）。
 - 花生或芝麻過敏，但食譜只寫一般食用油（食用油、油、沙拉油、植物油、調和油、蔬菜油）時，不排除食譜，`warnings` 加一句：`家庭成員有花生過敏：請確認食用油不是花生油。`（芝麻、或兩者都有時依此類推：`家庭成員有花生、芝麻過敏：請確認食用油不是花生油／芝麻油。`）。AI 與資料庫推薦都會加。
+
+## 到期分級：GET /api/v1/ingredients、GET /api/v1/ingredients/{id} 等食材回應新增選填欄位
+
+所有回傳食材物件的端點（包含 `GET /ingredients`、`GET /ingredients/{id}`、`GET /ingredients/expiring`、`GET /dashboard` 的 `expiring_items`、新增與修改食材）都多了三個欄位，原本的 `status` 不變：
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| `expiry_level` | string | `expired`（已過期）、`today`（今天到期）、`soon`（1～3 天）、`week`（4～7 天）、`fresh`（8 天以上）、`unknown`（未填效期）、`depleted`（已用完） |
+| `expiry_level_label` | string | 上面分級的中文文字，可直接顯示 |
+| `days_left` | integer 或 null | 到期日減今天（台灣日期），已過期為負數；未填效期或已用完為 `null` |
+
+分級固定以 3 天、7 天為界，與查詢參數 `days`（決定 `status` 是否為 `expiring`）無關。
