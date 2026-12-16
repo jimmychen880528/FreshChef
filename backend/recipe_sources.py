@@ -26,6 +26,9 @@ class RecipeSource(Protocol):
     def search(self,ingredient_names:list[str])->list[dict]:
         """依庫存食材名稱（依效期排序）找外部食譜；回傳 recipe_catalog 格式的清單，失敗回 []。"""
         ...
+    def search_names(self,words:list[str])->list[dict]:
+        """依英文菜名（最多 3 個）找外部食譜；格式同 search，失敗回 []。"""
+        ...
 
 # 庫存名稱（中文）→ TheMealDB 搜尋用的英文食材。只放查過 TheMealDB 有結果的寫法。
 # 小白菜在 TheMealDB 沒有對應（Bok Choi 是青江菜），所以不放。
@@ -183,6 +186,20 @@ class MealDbRecipeSource:
 
     def search(self,ingredient_names):
         try: return self._search(ingredient_names)
+        except Exception as e:  # 外部服務出任何錯都不影響推薦
+            log.warning("TheMealDB 查詢失敗：%s",type(e).__name__)
+            return []
+
+    def search_names(self,words):
+        """POST /recipes/chat 用：search.php?s=菜名（網址編碼），回傳的已是完整食譜，不必再 lookup。"""
+        try:
+            rows=[]
+            for w in words[:3]:
+                for meal in self._meals("/search.php?s="+quote(w,safe=""))[:self.max_meals]:
+                    row=meal_to_row(meal) if isinstance(meal,dict) else None
+                    if row and row["source_url"] not in {r["source_url"] for r in rows}: rows.append(row)
+                if len(rows)>=self.max_meals: break
+            return rows[:self.max_meals]
         except Exception as e:  # 外部服務出任何錯都不影響推薦
             log.warning("TheMealDB 查詢失敗：%s",type(e).__name__)
             return []
