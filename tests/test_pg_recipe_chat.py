@@ -60,7 +60,9 @@ def test_recipe_chat(monkeypatch):
                     title=f"{title}-{tag}",cuisine_tag="台式",tags=[],steps=["煮熟"],required_kitchenware=[],
                     ingredients=[{"name":"雞蛋","quantity":2,"unit":"顆"}],servings=2,minutes=minutes,difficulty="easy")
     with transaction() as s:
-        s.execute(insert(RecipeCatalog),[entry(1,"蛋花湯",10),entry(2,"蒸蛋",30),entry(3,"炒蛋",5)])
+        s.execute(insert(RecipeCatalog),[entry(1,"蛋花湯",10),entry(2,"蒸蛋",30),entry(3,"炒蛋",5),
+            {**entry(4,"豆腐煲",20),"title":f"豆腐煲-{tag[::-1]}","tags":["主食材:豆腐","過敏原:大豆"],
+             "ingredients":[{"name":"豆腐","quantity":1,"unit":"盒"}]}])
     def call(method,path,status=200,data=None,token=None):
         r=client.request(method,"/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
         assert r.status_code==status,(method,path,r.status_code,r.text)
@@ -91,6 +93,12 @@ def test_recipe_chat(monkeypatch):
             rec=s.scalars(select(Recommendation).where(Recommendation.user_id==uid).order_by(Recommendation.id.desc())).first()
             assert "message" not in rec.request_json and "history" not in rec.request_json
             assert rec.prompt_version=="chat-v1"
+
+        # 1b. 實測：豆腐過期（沒有庫存）時，指名的豆腐菜仍要列出並標缺料，不能因「至少一項有庫存」被濾掉
+        out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"styles":["清淡"]})
+        assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道"
+        assert out["recipes"][0]["reason"]==f"還缺 1 樣：豆腐；符合：豆腐煲-{tag[::-1]}"
+        assert out["understood"]==f"豆腐煲-{tag[::-1]}、清淡"
 
         # 2. 時間上限：30 分鐘的蒸蛋不算；understood 由程式組成
         out,titles=ask("15 分鐘內",{"keywords_zh":[tag],"max_minutes":15})

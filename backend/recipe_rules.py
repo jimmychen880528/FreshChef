@@ -108,10 +108,10 @@ def catalog_candidate(row,tools):
     return {'title':row['title'],'difficulty':row['difficulty'],'minutes':row['minutes'] or 1,
             'ingredients':ingredients,'steps':row['steps'],'kitchenware_ids':kitchenware,'warnings':[row.get('note') or CATALOG_NOTE]}
 
-def catalog_recipes(rows,data,foods,tools,restrictions):
+def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
     """AI 未設定時由食譜資料庫產生候選，沿用 validate_candidate 的全部規則。
 
-    另外：至少一項食材要和庫存相符；catalog 標記的「過敏原:X」也視為過敏衝突；
+    另外：至少一項食材要和庫存相符（require_stock；對話推薦指名的菜不要求，缺料照常標示）；catalog 標記的「過敏原:X」也視為過敏衝突；
     勾選 low_oil_low_salt 時只保留 health_rules 判定為少油少鹽的食譜（AI 路徑不受影響）。
     """
     out=[]
@@ -119,7 +119,8 @@ def catalog_recipes(rows,data,foods,tools,restrictions):
         if data.get("low_oil_low_salt") and not is_low_oil_low_salt(row): continue
         try: recipe=validate_candidate(catalog_candidate(row,tools),data,foods,tools,restrictions)
         except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
-        if recipe is None or not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
+        if recipe is None: continue
+        if require_stock and not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
         allergens=[t.split(':',1)[1] for t in row.get('tags') or [] if isinstance(t,str) and t.startswith('過敏原:')]
         # 類別標記（例：堅果類）也要擋到成員單選的品種（例：核桃）；外部英文食材翻不到中文時只靠這個。
         allergens+=[v for a in allergens for v in ALLERGEN_CATEGORIES.get(a,())]

@@ -37,11 +37,18 @@ class TooFewPicks(unittest.TestCase):
     def test_count_rules(self):
         ok=lambda n:validate_picks({"picks":[{"index":i,"reason":"x"} for i in range(n)]},6,5)
         self.assertEqual(len(ok(1)),1);self.assertEqual(len(ok(5)),5)
-        for bad in ({"picks":[]},{"picks":[{"index":0,"reason":"x"},{"index":0,"reason":"y"}]},
-                    {"picks":[{"index":9,"reason":"x"}]}):
+        for bad in ({"picks":[]},{"picks":[{"index":9}]},{"picks":[{"index":9},{"index":6}]}):   # 一個有效的都沒有
             with self.subTest(bad=bad),self.assertRaises(ValueError):validate_picks(bad,6,5)
-        with self.assertRaises(ValueError):   # 比 count 多
-            validate_picks({"picks":[{"index":i,"reason":"x"} for i in range(3)]},6,2)
+        idx=lambda raw,n,count:[p.index for p in validate_picks(raw,n,count)]
+        # 實測：候選少時 Qwen 常回不存在或重複的編號 → 略過它們、保留有效的；挑太多只取前 count 道
+        self.assertEqual(idx({"picks":[{"index":0},{"index":0}]},6,5),[0])
+        self.assertEqual(idx({"picks":[{"index":5},{"index":1},{"index":2},{"index":1},{"index":0}]},2,3),[1,0])
+        self.assertEqual(idx({"picks":[{"index":i} for i in range(3)]},6,2),[0,1])
+
+    def test_few_candidates_with_bad_indices_still_use_llm(self):
+        cands=self.cands[:2]
+        out,model=choose(FakeLLM({"picks":[{"index":3},{"index":1},{"index":7}]}),cands,FOODS,TODAY,DATA,3)
+        self.assertEqual(model,"fake");self.assertEqual([x["title"] for x in out],[cands[1]["title"],cands[0]["title"]])
 
     def test_fallback_is_logged_without_candidate_data(self):
         with self.assertLogs("backend.llm_rerank","WARNING") as logs:

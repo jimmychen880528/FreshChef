@@ -70,13 +70,16 @@ def build_context(candidates,foods,today,data,count):
     }
 
 def validate_picks(raw,n_candidates,count):
-    """驗證 LLM 回答；不合格丟 ValueError / ValidationError。"""
+    """驗證 LLM 回答；不合格丟 ValueError / ValidationError。
+
+    超出範圍或重複的編號直接略過、挑太多只取前 count 道，保留其餘有效的（實測：候選只有 1～3 道時 Qwen 常回不存在的編號）；
+    一個有效的都不剩才算失敗。挑太少由 choose 依規則補齊。"""
     picks=LLMPicks.model_validate(raw).picks
-    idx=[p.index for p in picks]
-    if len(idx)!=len(set(idx)): raise ValueError("重複挑選")
-    if any(i>=n_candidates for i in idx): raise ValueError("挑了不存在的候選")
-    if len(picks)>min(count,n_candidates): raise ValueError("數量太多")   # 至少 1 道由 LLMPicks 保證；太少由 choose 補齊
-    return picks
+    seen=set();kept=[]
+    for p in picks:
+        if p.index<n_candidates and p.index not in seen: seen.add(p.index);kept.append(p)
+    if not kept: raise ValueError("挑了不存在的候選")
+    return kept[:min(count,n_candidates)]   # 挑太多只取前 count 道
 
 def short(e):
     """錯誤訊息只取第一行、最多 120 字（ValidationError 的完整訊息會帶出 LLM 輸入的值）。"""
