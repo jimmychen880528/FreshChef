@@ -18,11 +18,11 @@ for(const n of ['api','common','inventory','dashboard','household','notification
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
   writeFileSync(join(out,n+'.mjs'),plain);
 }
-const {levelTag,listQuery,formPayload,estimateBlocker,estimateRequest,estimatedDate,estimateResultHtml,sourceAfterExpiryInput,expiryText}=await import(pathToFileURL(join(out,'inventory.mjs')));
+const {levelTag,listQuery,formPayload,estimateBlocker,estimateRequest,estimatedDate,estimateResultHtml,sourceAfterExpiryInput,expiryText,amountText,num}=await import(pathToFileURL(join(out,'inventory.mjs')));
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,chatPayload,pushHistory,chatBubble}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,chatPayload,pushHistory,chatBubble,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates,expiryCell,wasteHtml}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText,tipLine}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -86,6 +86,32 @@ const lf=new FormData();lf.set('name','牛奶');lf.set('storage','refrigerated')
 assert.deepEqual(formPayload(lf,legacy,null),{notes:'改備註'});
 const {expiry_source:_omit,...noSource}=legacy;assert.deepEqual(formPayload(lf,noSource,null),{notes:'改備註'});
 console.log('PASS 舊資料未動日期時不改寫 expiry_source');
+const af=new FormData();af.set('name','雞蛋');af.set('storage','refrigerated');af.set('expiry_source','unknown');
+assert.ok(!('quantity' in formPayload(af,null,null))&&!('unit' in formPayload(af,null,null)));
+af.set('quantity','6');af.set('unit','顆');assert.deepEqual([formPayload(af,null,null).quantity,formPayload(af,null,null).unit],[6,'顆']);
+af.set('unit','');assert.throws(()=>formPayload(af,null,null),/一起填/);
+af.set('quantity','');af.set('unit','克');assert.throws(()=>formPayload(af,null,null),/一起填/);
+for(const v of ['0','-1','abc','1e3','1.234','1000000']){af.set('quantity',v);assert.throws(()=>formPayload(af,null,null),/大於 0/);}
+af.set('quantity','1.25');assert.equal(formPayload(af,null,null).quantity,1.25);af.set('quantity','4.5');af.set('unit','其他');af.set('unit_other',' 袋 ');assert.equal(formPayload(af,null,null).unit,'袋');
+af.set('unit_other','');assert.throws(()=>formPayload(af,null,null),/一起填/);af.set('unit_other','字'.repeat(17));assert.throws(()=>formPayload(af,null,null),/最多 16/);
+const eggs={name:'雞蛋',storage:'refrigerated',category_ids:[],catalog_id:null,expiry_source:'unknown',notes:'',quantity:6,unit:'顆'};
+af.set('quantity','6');af.set('unit','顆');assert.deepEqual(formPayload(af,eggs,null),{});
+af.set('quantity','3');assert.deepEqual(formPayload(af,eggs,null),{quantity:3,unit:'顆'});
+af.set('quantity','6');af.set('unit','個');assert.deepEqual(formPayload(af,eggs,null),{quantity:6,unit:'個'});
+af.set('quantity','');af.set('unit','');assert.deepEqual(formPayload(af,eggs,null),{quantity:null,unit:null});
+console.log('PASS 食材數量與單位：一起填或都不填、其他單位、PATCH 一起送');
+assert.equal(num(6),'6');assert.equal(num(6.0),'6');assert.equal(num(4.5),'4.5');assert.equal(num(0.1+0.2),'0.3');
+assert.equal(amountText({quantity:6,unit:'顆'}),'6 顆');assert.equal(amountText({quantity:300,unit:'克'}),'300 克');
+assert.equal(amountText({}),'');assert.equal(amountText({quantity:null,unit:null}),'');assert.equal(amountText({quantity:2,unit:' '}),'');
+console.log('PASS 數量顯示：6 顆、300 克，空的不顯示');
+assert.equal(recipeAmount({quantity:300,unit:'克'}),'300 克');assert.equal(recipeAmount({quantity:4.50,unit:'顆'}),'4.5 顆');
+assert.equal(recipeAmount({quantity:null,unit:'適量'}),'適量');assert.equal(recipeAmount({quantity:1,unit:'適量'}),'適量');assert.equal(recipeAmount({quantity:null,unit:''}),'適量');
+assert.equal(ingredientLine({name:'豬五花',quantity:300,unit:'克'}),'豬五花 300 克');assert.equal(ingredientLine({name:'鹽',quantity:null,unit:'適量'}),'鹽 適量');
+assert.equal(ingredientLine({name:'<蛋>',quantity:2,unit:'顆'}),'&lt;蛋&gt; 2 顆');
+console.log('PASS 食譜食材份量：去尾零、適量、跳脫');
+assert.equal(servingsText({servings:4,base_servings:2}),'已依 4 人份換算（原食譜 2 人份）');
+assert.equal(servingsText({servings:2,base_servings:2}),'2 人份');assert.equal(servingsText({servings:3,base_servings:null}),'3 人份');assert.equal(servingsText({servings:3}),'3 人份');
+console.log('PASS 人份換算提示：不同才顯示換算');
 assert.ok(expiryText({expiry_date:'2026-12-20',expiry_source:'estimated'}).includes('expiry-estimated'));assert.match(expiryText({expiry_date:'2026-12-20',expiry_source:'estimated'}),/^2026-12-20<span[^>]*>估算<\/span>$/);
 assert.ok(expiryText({expiry_date:'2026-12-20',expiry_source:'label'}).includes('expiry-label'));assert.match(expiryText({expiry_date:'2026-12-20',expiry_source:'label'}),/>標示<\/span>$/);
 assert.ok(!expiryText({expiry_date:'2026-12-20',expiry_source:'label'}).includes('估算'));
