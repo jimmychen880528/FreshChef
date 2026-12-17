@@ -10,7 +10,7 @@ from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberF
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,ChatRequest,CompleteRecipe
 from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
-    catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION)
+    catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION,TO_TASTE)
 from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,rule_reason,days_left,PROMPT_VERSION,RULE_MODEL
@@ -42,7 +42,7 @@ def snapshot(s,uid,data,today):
     return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
 
 def save_recipe(s,uid,rec_id,recipe):
-    row=Recipe(user_id=uid,recommendation_id=rec_id,**{k:recipe[k] for k in
+    row=Recipe(user_id=uid,recommendation_id=rec_id,base_servings=recipe.get("base_servings"),**{k:recipe[k] for k in
         ("title","image_url","servings","minutes","difficulty","warnings")})
     s.add(row);s.flush()
     s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**i) for i in recipe["ingredients"]])
@@ -212,7 +212,8 @@ def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=
                     "source":r.source,"source_url":r.source_url,"source_license":r.source_license} for r in rows])
 
 def details(s,row):
-    ingredients=[{"ingredient_id":r.ingredient_id,"name":r.name,"quantity":float(r.quantity),
+    # 「適量」保存原始數字，但回應 quantity 為 null，畫面只顯示「適量」。
+    ingredients=[{"ingredient_id":r.ingredient_id,"name":r.name,"quantity":None if r.unit==TO_TASTE else float(r.quantity),
                   "unit":r.unit,"available":r.available}
                  for r in s.scalars(select(RecipeIngredient).where(RecipeIngredient.user_id==row.user_id,
                     RecipeIngredient.recipe_id==row.id).order_by(RecipeIngredient.id))]
@@ -225,7 +226,7 @@ def details(s,row):
     usable=usable_tools(owned,(request or {}).get("kitchenware_ids"))
     tools=[name for _,name in tool_rows]
     missing_tools=[name for ident,name in tool_rows if ident not in usable]
-    out={k:getattr(row,k) for k in ("id","title","image_url","servings","difficulty")}
+    out={k:getattr(row,k) for k in ("id","title","image_url","servings","base_servings","difficulty")}
     if row.minutes is not None: out["minutes"]=row.minutes
     return {**out,"missing_ingredients":missing_ingredients(ingredients),"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,
             "missing_kitchenware":missing_tools,"warnings":row.warnings or []}

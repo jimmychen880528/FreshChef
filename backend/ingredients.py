@@ -48,6 +48,9 @@ def serialize(row,cats,today,days=3):
     for k in ("purchase_date","expiry_date","opened_date"):
         result[k]=result[k].isoformat() if result[k] else None
     result["notes"]=row.notes or ""
+    # 擴充欄位：數量以 JSON 數字回傳（不是字串）；未記錄為 null。
+    result["quantity"]=float(row.quantity) if row.quantity is not None else None
+    result["unit"]=row.unit
     return result
 
 def load_rules(session,storage=None):

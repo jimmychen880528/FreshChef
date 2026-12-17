@@ -19,6 +19,7 @@ FIELD_EXTENSIONS={
     ("/ingredients/estimate-expiry","post"),
     ("/notifications","get"),("/notifications/{id}","patch"),("/ingredients/expiring","get"),("/dashboard","get"),
     ("/recipes/recommendations","post"),("/recipes/{id}","get"),("/recipes/history","get"),
+    ("/ingredients","post"),("/ingredients","get"),("/ingredients/{id}","get"),("/ingredients/{id}","patch"),
 }
 EXTENSIONS_DOC="docs/api_extensions.md"
 

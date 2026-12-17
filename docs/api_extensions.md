@@ -143,10 +143,10 @@
 範例：
 
 ```json
-{"id": 31, "title": "炒蛋", "servings": 2, "difficulty": "easy",
+{"id": 31, "title": "炒蛋", "servings": 2, "base_servings": 2, "difficulty": "easy",
  "missing_ingredients": [], "missing_kitchenware": ["炒鍋"],
  "ingredients": [{"ingredient_id": 12, "name": "雞蛋", "quantity": 2.0, "unit": "顆", "available": true},
-                 {"ingredient_id": null, "name": "鹽", "quantity": 1.0, "unit": "適量", "available": true}],
+                 {"ingredient_id": null, "name": "鹽", "quantity": null, "unit": "適量", "available": true}],
  "steps": ["..."], "required_kitchenware": ["炒鍋"],
  "warnings": ["食材存在不代表份量足夠...", "需要：炒鍋（未勾選）"]}
 ```
@@ -237,3 +237,28 @@
 
 - 芝麻過敏：香油、麻油、黑麻油、芝麻油都直接排除（它們本身就是芝麻製品）。
 - 花生或芝麻過敏，但食譜只寫一般食用油（食用油、油、沙拉油、植物油、調和油、蔬菜油）時，不排除食譜，`warnings` 加一句：`家庭成員有花生過敏：請確認食用油不是花生油。`（芝麻、或兩者都有時依此類推：`家庭成員有花生、芝麻過敏：請確認食用油不是花生油／芝麻油。`）。AI 與資料庫推薦都會加。
+
+## 食材數量與單位：新增選填欄位 `quantity`、`unit`（migration 0005）
+
+| 端點 | 位置 |
+|------|------|
+| POST /api/v1/ingredients | 請求（選填）與回應 |
+| PATCH /api/v1/ingredients/{id} | 請求（選填）與回應 |
+| GET /api/v1/ingredients | 每一筆食材 |
+| GET /api/v1/ingredients/{id} | 回應 |
+
+- `quantity`：數字（JSON number，不是字串），大於 0、最多 100000、最多兩位小數；`unit`：1～16 字（前後空白會去掉）。未記錄時兩者皆為 `null`。
+- 兩者必須同時給值或同時為 `null`（例：PATCH 只送 `quantity` 或 `{"quantity": 2, "unit": null}`）→ 400 `VALIDATION_ERROR`。PATCH 送 `{"quantity": null, "unit": null}` 會清除；不送則不變。
+- 只記錄，不自動扣庫存；推薦也不比較數量。共用同一個序列化，所以 GET /ingredients/expiring、GET /dashboard 的食材與完成料理回應的 `updated_ingredients` 也會帶這兩個欄位。
+
+## 依人數換算食譜份量（POST /recipes/recommendations、POST /recipes/chat、GET /recipes/{id}、GET /recipes/history）
+
+- `servings`：本次請求的人數（原本就是）；新增 `base_servings`：食譜資料庫那筆的原始份量。外部（TheMealDB）食譜沒有可信份量，`base_servings` 為 `null`、數量不換算。
+- 食材 `quantity` = 原始數量 × `servings` / `base_servings`，再依單位取整：
+  - 克、公克、毫升、g、ml：≥10 取到 5 的倍數，否則取整數（至少 1）。
+  - 顆、個、根、條、片、塊、瓣、朵、粒、隻、支、盒、包、碗、杯、份，以及大匙、小匙、湯匙、茶匙、匙：取到 0.5（至少 0.5）。
+  - 其他單位：取到小數 1 位。
+  - 例：原 2 人份、請求 4 人份：3 顆蛋 → 6 顆、150 克 → 300 克、1 塊豆腐 → 2 塊；請求 3 人份：3 顆 → 4.5 顆、1 塊 → 1.5 塊。
+- 單位為「適量」時不換算，且回應的 `quantity` 為 `null`（資料庫仍保存原始數字）。畫面只顯示「適量」。
+- 換算在存檔前完成，所以推薦結果、GET /recipes/{id} 與料理日記的數量一致。
+- 加入採買清單（POST /shopping/from-recipe）時 `quantity` 仍必須是大於 0 的數字（不可送 null）；遇到「適量」請由使用者輸入，預設 1。
