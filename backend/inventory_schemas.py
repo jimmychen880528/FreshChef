@@ -1,5 +1,6 @@
 """食材與主檔 Pydantic 驗證；保留 V1.3.5 欄位與 PATCH 未傳語意。"""
 from datetime import date
+from decimal import Decimal,InvalidOperation
 import re
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
@@ -12,6 +13,7 @@ Stock=Literal["remaining","depleted"]
 ExpirySource=Literal["label","estimated","unknown"]
 Status=Literal["expired","expiring","fresh","unknown","depleted"]
 Days=Literal[1,3,5]
+QtyUnit=Annotated[str,StringConstraints(strict=True,strip_whitespace=True,min_length=1,max_length=16)]
 
 class StrictBody(BaseModel):
     model_config=ConfigDict(extra="forbid",strict=True)
@@ -36,6 +38,20 @@ class IngredientFields(StrictBody):
     expiry_source: ExpirySource|None=None
     stock_status: Stock|None=None
     notes: str|None=None
+    # 選填擴充：只記錄數量與單位，不自動扣庫存；兩者必須同時給值或同時為 null。
+    quantity: Decimal|None=None
+    unit: QtyUnit|None=None
+
+    @field_validator("quantity",mode="before")
+    @classmethod
+    def quantity_ok(cls,v):
+        if v is None: return None
+        if type(v) not in (int,float): raise ValueError("數量必須為數值")
+        try: d=Decimal(str(v))
+        except InvalidOperation: raise ValueError("數量不合法")
+        if not d.is_finite() or not 0<d<=100000 or d!=d.quantize(Decimal("0.01")):
+            raise ValueError("數量須大於 0、最多 100000、最多兩位小數")
+        return d
 
     @field_validator("purchase_date","expiry_date","opened_date",mode="before")
     @classmethod
@@ -63,7 +79,11 @@ class IngredientFields(StrictBody):
 
     @model_validator(mode="after")
     def nonnull_fields(self):
-        for field in self.model_fields_set-{"catalog_id","purchase_date","expiry_date","opened_date"}:
+        # 兩者要一起送（PATCH 只送一個會讓資料庫出現有數量沒單位），且同時有值或同時為 null。
+        pair={"quantity","unit"}&self.model_fields_set
+        if pair and (len(pair)==1 or (self.quantity is None)!=(self.unit is None)):
+            raise ValueError("quantity 與 unit 必須同時提供或同時為 null")
+        for field in self.model_fields_set-{"catalog_id","purchase_date","expiry_date","opened_date","quantity","unit"}:
             if getattr(self,field) is None:
                 raise ValueError(f"{field} 不得為 null")
         return self

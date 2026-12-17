@@ -62,7 +62,8 @@ class AdminLog(Base):
 
 # Batch 02：既有 baseline 表的 ORM 對應，不建立或變更任何資料表。
 from datetime import date
-from sqlalchemy import Boolean, Date
+from sqlalchemy import Boolean, Date, Numeric
+from decimal import Decimal
 
 class MasterFields:
     id: Mapped[int]=mapped_column(BigInteger,Identity(),primary_key=True)
@@ -102,6 +103,9 @@ class Ingredient(Base):
     opened_date: Mapped[date|None]=mapped_column(Date)
     expiry_source: Mapped[str]=mapped_column(String(32),server_default="unknown")
     notes: Mapped[str|None]=mapped_column(Text)
+    # migration 0005：只記錄數量，不自動扣庫存；兩者同時有值或同時為 NULL。
+    quantity: Mapped[Decimal|None]=mapped_column(Numeric(10,2))
+    unit: Mapped[str|None]=mapped_column(String(16))
     deleted_at: Mapped[datetime|None]=mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
     updated_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
@@ -168,6 +172,8 @@ class Recipe(Base):
     title: Mapped[str]=mapped_column(String(200))
     image_url: Mapped[str|None]=mapped_column(String(1000))
     servings: Mapped[int]=mapped_column(Integer)
+    # migration 0005：食譜資料庫的原始份量；外部食譜、AI 生成為 NULL（不換算）。
+    base_servings: Mapped[int|None]=mapped_column(Integer)
     minutes: Mapped[int|None]=mapped_column(Integer)
     difficulty: Mapped[str]=mapped_column(String(32))
     warnings: Mapped[list|None]=mapped_column(JSONB)

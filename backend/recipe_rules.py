@@ -1,5 +1,6 @@
 """可獨立測試的推薦規則；保守過敏字串比對，不是完整過敏原資料庫。"""
 import hashlib,json,unicodedata
+from decimal import Decimal,ROUND_HALF_UP
 from fractions import Fraction
 from datetime import timedelta
 from pydantic import ValidationError
@@ -130,8 +131,39 @@ def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
         recipe['source']=row.get('source') or CATALOG_MODEL
         recipe['source_url']=row.get('source_url')
         recipe['needs_translation']=bool(row.get('needs_translation'))
-        out.append(recipe)
+        # 外部食譜（有 source）沒有可信的份量：base_servings 為 null，不換算。
+        base=None if row.get('source') else row.get('servings')
+        out.append(scale_recipe(recipe,base if isinstance(base,int) and base>0 else None,data['servings']))
     return out
+
+# 依人數換算份量的取整規則（norm 後比對）。「適量」不換算，回應時數量為 null。
+VOLUME_UNITS=frozenset(norm(x) for x in ("克","公克","毫升","g","ml"))
+COUNT_UNITS=frozenset(norm(x) for x in ("顆","個","根","條","片","塊","瓣","朵","粒","隻","支","盒","包","碗","杯","份",
+                                         "大匙","小匙","湯匙","茶匙","匙"))
+TO_TASTE="適量"
+
+def scale_quantity(quantity,unit,factor):
+    """quantity×factor 後取整：克／毫升 ≥10 取到 5 的倍數、否則取整數（至少 1）；
+    顆、塊、匙等可數單位取到 0.5（至少 0.5）；其他單位取到小數 1 位（至少 0.1）。factor 為 1 或單位是「適量」時原樣回傳。"""
+    if factor==1 or unit==TO_TASTE: return quantity
+    q=Decimal(str(quantity))*Decimal(factor.numerator)/Decimal(factor.denominator)
+    key=norm(unit)
+    if key in VOLUME_UNITS:
+        step=Decimal(5) if q>=10 else Decimal(1)
+        out=max((q/step).quantize(Decimal(1),ROUND_HALF_UP)*step,Decimal(1))
+    elif key in COUNT_UNITS:
+        out=max((q*2).quantize(Decimal(1),ROUND_HALF_UP)/2,Decimal("0.5"))
+    else:
+        out=max(q.quantize(Decimal("0.1"),ROUND_HALF_UP),Decimal("0.1"))
+    return float(min(out,Decimal(999999)))
+
+def scale_recipe(recipe,base,servings):
+    """食譜資料庫的份量依人數換算；base 為 None（外部食譜沒有份量）時不換算。"""
+    recipe['base_servings']=base
+    if base:
+        factor=Fraction(servings,base)
+        recipe['ingredients']=[{**i,'quantity':scale_quantity(i['quantity'],i['unit'],factor)} for i in recipe['ingredients']]
+    return recipe
 
 def missing_ingredients(ingredients):
     """缺少的食材名稱；常備調味料一律視為已有（available 為真），不會列入。空陣列＝食材齊全。"""
