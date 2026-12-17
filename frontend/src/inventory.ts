@@ -12,6 +12,28 @@ export interface Ingredient {
   expiry_source?:string;notes?:string;stock_status:'remaining'|'depleted';status:Status;updated_at?:string;
   /** 選填：到期清單的保存建議（後端擴充）。 */
   tip?:string|null;
+  /** 選填：數量與單位，兩者同時有值或同時為 null。 */
+  quantity?:number|null;unit?:string|null;
+}
+export const UNITS=['克','公斤','毫升','公升','顆','個','包','盒','瓶','罐','條','片','把','根','塊','份'];
+export const OTHER_UNIT='其他',UNIT_MAX=16;
+/** 數字去掉多餘的 0：6、4.5、0.125（最多 3 位小數）。 */
+export function num(n:number):string{return String(Math.round(n*1000)/1000);}
+/** 「6 顆」「300 克」；沒有數量或單位時回傳空字串（呼叫端自行跳脫）。 */
+export function amountText(x:{quantity?:unknown;unit?:unknown}):string{
+  const u=typeof x.unit==='string'?x.unit.trim():'';
+  return typeof x.quantity==='number'&&Number.isFinite(x.quantity)&&u?num(x.quantity)+' '+u:'';
+}
+/** 表單的數量／單位：都不填＝null；只填一個或數字不合法就丟錯。 */
+export function amountFields(form:FormData):{quantity:number|null;unit:string|null}{
+  const raw=value(form,'quantity').trim(),pick=value(form,'unit');
+  const unit=(pick===OTHER_UNIT?value(form,'unit_other'):pick).trim();
+  if(!raw&&!unit)return {quantity:null,unit:null};
+  if(!raw||!unit)throw Error('數量和單位要一起填，或兩個都不填');
+  const quantity=Number(raw);
+  if(!/^\d+(\.\d{1,3})?$/.test(raw)||!Number.isFinite(quantity)||quantity<=0||quantity>999999)throw Error('數量要大於 0（最多 3 位小數）');
+  if([...unit].length>UNIT_MAX)throw Error('單位最多 '+UNIT_MAX+' 個字');
+  return {quantity,unit};
 }
 export interface Estimate {estimated_date:string|null;basis:string;warning:string;tip?:string|null}
 export interface EstimateFields {name:string;storage:string;purchase_date:string;opened_date:string;expiry_date:string;category_ids?:number[]}
@@ -39,11 +61,17 @@ export function formPayload(form:FormData,original:Ingredient|null,catalogId:num
     purchase_date:value(form,'purchase_date')||null,expiry_date:value(form,'expiry_date')||null,opened_date:value(form,'opened_date')||null,
     expiry_source:value(form,'expiry_source'),notes:value(form,'notes')};
   if(!data.name)throw Error('請輸入食材名稱');
-  if(!original){if(!data.storage||data.storage==='unknown')throw Error('請選擇保存方式');return data;}
+  const amount=amountFields(form);
+  if(!original){if(!data.storage||data.storage==='unknown')throw Error('請選擇保存方式');return amount.unit===null?data:{...data,...amount};}
+  Object.assign(data,amount);
   if(data.storage==='unknown'&&original.storage==null)delete data.storage;
   const old:Record<string,unknown>={...original,category_ids:[...(original.category_ids||[])].sort((a,b)=>a-b),notes:original.notes||'',catalog_id:original.catalog_id??null,
-    purchase_date:original.purchase_date??null,expiry_date:original.expiry_date??null,opened_date:original.opened_date??null,expiry_source:original.expiry_source??'unknown'};
-  return Object.fromEntries(Object.entries(data).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(old[k])));
+    purchase_date:original.purchase_date??null,expiry_date:original.expiry_date??null,opened_date:original.opened_date??null,expiry_source:original.expiry_source??'unknown',
+    quantity:original.quantity??null,unit:original.unit??null};
+  const out=Object.fromEntries(Object.entries(data).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(old[k])));
+  // 數量與單位必須一起送：其中一個有變就兩個都送。
+  if('quantity' in out||'unit' in out)Object.assign(out,amount);
+  return out;
 }
 /** 估算按鈕可用條件：未填有效日期，且已填名稱、保存方式、購買日；回傳空字串代表可估算。 */
 export function estimateBlocker(f:EstimateFields):string{
@@ -94,7 +122,7 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
       const categories=Object.fromEntries(cats.map(c=>[c.id,c.name]));
       const daysSelect=select('效期範圍','days',{'1':'1 天內','3':'3 天內','5':'5 天內'},filters.days);
       const filterForm='<form id="inventory-filter" class="card"><div class="filter-grid">'+daysSelect+(expiring?'':input('搜尋食材','keyword','search',filters.keyword,'maxlength="80"')+select('分類','category_id',{'':'全部',...categories},filters.category_id)+select('保存方式','storage',{'':'全部',...stores},filters.storage)+select('效期狀態','status',{'':'全部',...statuses},filters.status)+select('排序','sort_by',sorts,filters.sort_by)+select('順序','order',{asc:'升冪',desc:'降冪'},filters.order))+'</div>'+(expiring?'':'<label class="check-row"><input name="include_depleted" type="checkbox" '+(filters.include_depleted?'checked':'')+'>包含已用完食材</label>')+'<div class="bar"><button type="submit">套用篩選</button>'+button('清除篩選','reset-filter')+'</div></form>';
-      root.innerHTML=heading(4,expiring?'即將到期食材（由 API 查詢）':'管理你自己的食材庫存')+'<div class="bar">'+link(5,'＋ 新增食材','action primary-link')+link(4,'全部庫存','action')+link('4/expiring','即將到期','action')+link('5/recognize','AI 圖片辨識','action')+link(18,'效期通知','action')+'</div>'+filterForm+'<div class="section-title"><h2>食材清單</h2><span class="muted">共 '+items.length+' 筆</span></div><div class="grid inventory-grid">'+(items.length?items.map(x=>'<article class="card"><div class="bar">'+statusTag(x)+'<span class="muted">'+E(stores[x.storage??'unknown'])+'</span></div><h3>'+E(x.name)+'</h3><p>'+E(catNames(x.category_ids,cats))+'</p><p>有效日期：'+expiryText(x)+'</p>'+tipLine(x.tip)+link('6/'+x.id,'詳細資料','action')+'</article>').join(''):'<div class="card">沒有符合條件的食材。 '+link(5,'新增食材')+'</div>')+'</div>';
+      root.innerHTML=heading(4,expiring?'即將到期食材（由 API 查詢）':'管理你自己的食材庫存')+'<div class="bar">'+link(5,'＋ 新增食材','action primary-link')+link(4,'全部庫存','action')+link('4/expiring','即將到期','action')+link('5/recognize','AI 圖片辨識','action')+link(18,'效期通知','action')+'</div>'+filterForm+'<div class="section-title"><h2>食材清單</h2><span class="muted">共 '+items.length+' 筆</span></div><div class="grid inventory-grid">'+(items.length?items.map(x=>'<article class="card"><div class="bar">'+statusTag(x)+'<span class="muted">'+E(stores[x.storage??'unknown'])+'</span></div><h3>'+E(x.name)+'</h3><p>'+E(catNames(x.category_ids,cats))+'</p><p>有效日期：'+expiryText(x)+'</p>'+(amountText(x)?'<p>數量：'+E(amountText(x))+'</p>':'')+tipLine(x.tip)+link('6/'+x.id,'詳細資料','action')+'</article>').join(''):'<div class="card">沒有符合條件的食材。 '+link(5,'新增食材')+'</div>')+'</div>';
       const form=el<HTMLFormElement>('inventory-filter');
       form.onsubmit=e=>{
         e.preventDefault();const f=new FormData(form);
@@ -113,11 +141,15 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
       if(!original)draftName='';
       let catalogId=x.catalog_id??null;
       const missing=(x.category_ids||[]).filter(cid=>!cats.some(c=>c.id===cid)).map(cid=>({id:cid,name:'原分類 #'+cid+'（已停用）',active:false}));
+      const unitPick=!x.unit?'':UNITS.includes(x.unit)?x.unit:OTHER_UNIT;
       const categoryChecks=[...cats,...missing].map(c=>'<label class="check-row"><input type="checkbox" name="category_ids" value="'+E(c.id)+'" '+((x.category_ids||[]).includes(c.id)?'checked':'')+'>'+E(c.name)+'</label>').join('');
       root.innerHTML=heading(5,id?'修改食材（未變動欄位不送出）':'新增食材，效期無法確認時可保留未知')+
       '<div class="card"><form id="ingredient-form" class="form inventory-form">'+input('食材名稱','name','text',x.name,'required maxlength="80"')+(id?'':link('5/recognize','圖片辨識候選','action'))+
       '<div class="bar"><button id="catalog-search" type="button">搜尋食材字典</button><button id="catalog-clear" type="button">取消品種連結</button></div><p id="catalog-current" class="muted"></p><div id="catalog-results" aria-live="polite"></div>'+
       '<fieldset><legend>食材分類（可複選）</legend><div class="category-grid">'+(categoryChecks||'目前沒有啟用分類')+'</div></fieldset>'+
+      '<div class="filter-grid">'+input('數量（選填）','quantity','number',x.quantity??'','min="0" step="0.5" max="999999"')+
+      '<label>單位（選填）<select name="unit"><option value="">不填</option>'+[...UNITS,OTHER_UNIT].map(u=>'<option'+(u===unitPick?' selected':'')+'>'+E(u)+'</option>').join('')+'</select></label>'+
+      '<label id="unit-other-row"'+(unitPick===OTHER_UNIT?'':' hidden')+'>其他單位<input name="unit_other" maxlength="'+UNIT_MAX+'" value="'+E(unitPick===OTHER_UNIT?x.unit:'')+'"></label></div>'+
       select('保存方式','storage',{...(x.storage==null?{unknown:'保存方式未知（舊資料）'}:{}),refrigerated:'冷藏',frozen:'冷凍',room_temperature:'常溫'},x.storage||'unknown')+
       '<div class="filter-grid">'+input('購買日','purchase_date','date',x.purchase_date,'min="1000-01-01" max="9999-12-31"')+input('有效日期','expiry_date','date',x.expiry_date,'min="1000-01-01" max="9999-12-31"')+input('開封日','opened_date','date',x.opened_date,'min="1000-01-01" max="9999-12-31"')+'</div>'+
       '<input type="hidden" name="expiry_source" value="'+E(x.expiry_source||'unknown')+'"><p class="muted">效期來源：<strong id="expiry-source-text"></strong>（自行輸入日期記為「產品標示」，採用估算記為「估算」）</p>'+
@@ -125,6 +157,7 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
       '<label>備註<textarea name="notes" rows="3">'+E(x.notes)+'</textarea></label>'+errorBlock+'<div class="bar"><button type="submit" class="primary">儲存食材</button>'+link(id?'6/'+id:4,'取消')+'</div></form></div>';
       const form=el<HTMLFormElement>('ingredient-form');
       const ctrl=(name:string)=>form.elements.namedItem(name) as HTMLInputElement|HTMLSelectElement;
+      ctrl('unit').addEventListener('change',()=>{el('unit-other-row').hidden=ctrl('unit').value!==OTHER_UNIT;});
       const renderCatalog=()=>{el('catalog-current').textContent=catalogId==null?'目前未連結品種，可手動輸入。':'已連結品種 ID：'+catalogId;};renderCatalog();
       ctrl('name').addEventListener('input',()=>{catalogId=null;renderCatalog();el('catalog-results').replaceChildren();});
       el('catalog-clear').onclick=()=>{catalogId=null;renderCatalog();};
@@ -183,7 +216,7 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
     try{
       const [cats,x]=await Promise.all([categoriesFor(),api<Ingredient>('/ingredients/'+id)]);
       if(!active(current))return;
-      const rows:[string,string,boolean?][]=[['分類',catNames(x.category_ids,cats)],['保存方式',stores[x.storage??'unknown']],['購買日期',x.purchase_date||'未知'],['有效日期',expiryText(x),true],['開封日期',x.opened_date||'未知'],['效期來源',sources[x.expiry_source??'unknown']],['庫存狀態',x.stock_status==='depleted'?'已用完':'有剩餘'],['備註',x.notes||'無']];
+      const rows:[string,string,boolean?][]=[['分類',catNames(x.category_ids,cats)],['保存方式',stores[x.storage??'unknown']],['購買日期',x.purchase_date||'未知'],['有效日期',expiryText(x),true],['開封日期',x.opened_date||'未知'],...(amountText(x)?[['數量',amountText(x)] as [string,string]]:[]),['效期來源',sources[x.expiry_source??'unknown']],['庫存狀態',x.stock_status==='depleted'?'已用完':'有剩餘'],['備註',x.notes||'無']];
       root.innerHTML=heading(6,x.name)+'<div class="card">'+statusTag(x)+'<dl class="detail-grid">'+rows.map(([k,v,html])=>'<div><dt>'+E(k)+'</dt><dd>'+(html?v:E(v))+'</dd></div>').join('')+'</dl>'+errorBlock+'<div class="bar">'+link('5/'+id,'修改食材','action')+(x.stock_status==='remaining'?button('確認還有剩','remain')+button('標記已用完','consume','danger'):'')+button('刪除食材','delete','danger')+link('15/'+encodeURIComponent(x.name),'查詢營養')+link(4,'返回冰箱')+'</div><p class="muted">已用完不可恢復有剩餘；需要補貨請新增食材。效期資訊不代表食用安全。</p><div id="shop-prompt-slot"></div></div>';
       if(askShoppingFor===id&&x.stock_status==='depleted'){askShoppingFor=null;showShoppingPrompts(el('shop-prompt-slot'),[x],()=>active(current),toast);}
       for(const [key,v] of [['remain','remaining'],['consume','depleted']])if(document.getElementById(key))actions(current,key,async alive=>{
