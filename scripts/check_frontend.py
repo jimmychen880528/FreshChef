@@ -83,8 +83,8 @@ assert.ok(!('quantity' in formPayload(af,null,null))&&!('unit' in formPayload(af
 af.set('quantity','6');af.set('unit','顆');assert.deepEqual([formPayload(af,null,null).quantity,formPayload(af,null,null).unit],[6,'顆']);
 af.set('unit','');assert.throws(()=>formPayload(af,null,null),/一起填/);
 af.set('quantity','');af.set('unit','克');assert.throws(()=>formPayload(af,null,null),/一起填/);
-for(const v of ['0','-1','abc','1e3','1.2345','1000000']){af.set('quantity',v);assert.throws(()=>formPayload(af,null,null),/大於 0/);}
-af.set('quantity','4.5');af.set('unit','其他');af.set('unit_other',' 袋 ');assert.equal(formPayload(af,null,null).unit,'袋');
+for(const v of ['0','-1','abc','1e3','1.234','1000000']){af.set('quantity',v);assert.throws(()=>formPayload(af,null,null),/大於 0/);}
+af.set('quantity','1.25');assert.equal(formPayload(af,null,null).quantity,1.25);af.set('quantity','4.5');af.set('unit','其他');af.set('unit_other',' 袋 ');assert.equal(formPayload(af,null,null).unit,'袋');
 af.set('unit_other','');assert.throws(()=>formPayload(af,null,null),/一起填/);af.set('unit_other','字'.repeat(17));assert.throws(()=>formPayload(af,null,null),/最多 16/);
 const eggs={name:'雞蛋',storage:'refrigerated',category_ids:[],catalog_id:null,expiry_source:'unknown',notes:'',quantity:6,unit:'顆'};
 af.set('quantity','6');af.set('unit','顆');assert.deepEqual(formPayload(af,eggs,null),{});

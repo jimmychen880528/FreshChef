@@ -31,7 +31,7 @@ export function amountFields(form:FormData):{quantity:number|null;unit:string|nu
   if(!raw&&!unit)return {quantity:null,unit:null};
   if(!raw||!unit)throw Error('數量和單位要一起填，或兩個都不填');
   const quantity=Number(raw);
-  if(!/^\d+(\.\d{1,3})?$/.test(raw)||!Number.isFinite(quantity)||quantity<=0||quantity>999999)throw Error('數量要大於 0（最多 3 位小數）');
+  if(!/^\d+(\.\d{1,2})?$/.test(raw)||!Number.isFinite(quantity)||quantity<=0||quantity>999999)throw Error('數量要大於 0（最多 2 位小數）');
   if([...unit].length>UNIT_MAX)throw Error('單位最多 '+UNIT_MAX+' 個字');
   return {quantity,unit};
 }
@@ -147,7 +147,7 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
       '<div class="card"><form id="ingredient-form" class="form inventory-form">'+input('食材名稱','name','text',x.name,'required maxlength="80"')+(id?'':link('5/recognize','圖片辨識候選','action'))+
       '<div class="bar"><button id="catalog-search" type="button">搜尋食材字典</button><button id="catalog-clear" type="button">取消品種連結</button></div><p id="catalog-current" class="muted"></p><div id="catalog-results" aria-live="polite"></div>'+
       '<fieldset><legend>食材分類（可複選）</legend><div class="category-grid">'+(categoryChecks||'目前沒有啟用分類')+'</div></fieldset>'+
-      '<div class="filter-grid">'+input('數量（選填）','quantity','number',x.quantity??'','min="0" step="0.5" max="999999"')+
+      '<div class="filter-grid">'+input('數量（選填）','quantity','number',x.quantity??'','min="0" step="any" max="999999"')+
       '<label>單位（選填）<select name="unit"><option value="">不填</option>'+[...UNITS,OTHER_UNIT].map(u=>'<option'+(u===unitPick?' selected':'')+'>'+E(u)+'</option>').join('')+'</select></label>'+
       '<label id="unit-other-row"'+(unitPick===OTHER_UNIT?'':' hidden')+'>其他單位<input name="unit_other" maxlength="'+UNIT_MAX+'" value="'+E(unitPick===OTHER_UNIT?x.unit:'')+'"></label></div>'+
       select('保存方式','storage',{...(x.storage==null?{unknown:'保存方式未知（舊資料）'}:{}),refrigerated:'冷藏',frozen:'冷凍',room_temperature:'常溫'},x.storage||'unknown')+
