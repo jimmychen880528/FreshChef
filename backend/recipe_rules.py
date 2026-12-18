@@ -1,17 +1,19 @@
 """可獨立測試的推薦規則；保守過敏字串比對，不是完整過敏原資料庫。"""
 import hashlib,json,unicodedata
+from decimal import Decimal,ROUND_HALF_UP
 from fractions import Fraction
 from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
 from .synonyms import same_food,group
 from .health_rules import is_low_oil_low_salt
+from .master_lists import ALLERGEN_CATEGORIES
 DIFFICULTIES=('easy','medium','hard')
 PROMPT_VERSION='recipe-v2'
 WARNING='食材存在不代表份量足夠或可安全食用；過敏原比對有限，請人工核對成分、調味料與交叉接觸。'
 # 常備調味料：唯一的清單。視為家中都有，不算缺料，也不計入「已有食材比例」。
 STAPLES={"水","冷開水","清水","鹽","食鹽","醬油","生抽","老抽","食用油","油","沙拉油","橄欖油","香油","麻油",
-         "白醋","醋","米酒","料酒","砂糖","白糖","糖","胡椒粉","黑胡椒","白胡椒","黑胡椒粉","白胡椒粉"}
+         "白醋","醋","米酒","料酒","砂糖","白糖","糖","胡椒粉","黑胡椒","白胡椒","黑胡椒粉","白胡椒粉","葵花油"}
 # 沿用 V1.3.5 原型別名，並保守擴充常見名稱。不是完整過敏原資料庫。
 # 不放單字別名「雞」「油」「米」：包含比對下會讓蛋過敏排除雞肉、奶／花生／芝麻過敏排除所有食用油、蝦過敏排除白米。
 ALIASES={
@@ -105,12 +107,12 @@ def catalog_candidate(row,tools):
         ident=tool_ids.get(norm(name))
         if ident is not None and ident not in kitchenware: kitchenware.append(ident)
     return {'title':row['title'],'difficulty':row['difficulty'],'minutes':row['minutes'] or 1,
-            'ingredients':ingredients,'steps':row['steps'],'kitchenware_ids':kitchenware,'warnings':[CATALOG_NOTE]}
+            'ingredients':ingredients,'steps':row['steps'],'kitchenware_ids':kitchenware,'warnings':[row.get('note') or CATALOG_NOTE]}
 
-def catalog_recipes(rows,data,foods,tools,restrictions):
+def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
     """AI 未設定時由食譜資料庫產生候選，沿用 validate_candidate 的全部規則。
 
-    另外：至少一項食材要和庫存相符；catalog 標記的「過敏原:X」也視為過敏衝突；
+    另外：至少一項食材要和庫存相符（require_stock；對話推薦指名的菜不要求，缺料照常標示）；catalog 標記的「過敏原:X」也視為過敏衝突；
     勾選 low_oil_low_salt 時只保留 health_rules 判定為少油少鹽的食譜（AI 路徑不受影響）。
     """
     out=[]
@@ -118,12 +120,50 @@ def catalog_recipes(rows,data,foods,tools,restrictions):
         if data.get("low_oil_low_salt") and not is_low_oil_low_salt(row): continue
         try: recipe=validate_candidate(catalog_candidate(row,tools),data,foods,tools,restrictions)
         except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
-        if recipe is None or not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
+        if recipe is None: continue
+        if require_stock and not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
         allergens=[t.split(':',1)[1] for t in row.get('tags') or [] if isinstance(t,str) and t.startswith('過敏原:')]
+        # 類別標記（例：堅果類）也要擋到成員單選的品種（例：核桃）；外部英文食材翻不到中文時只靠這個。
+        allergens+=[v for a in allergens for v in ALLERGEN_CATEGORIES.get(a,())]
         if conflict(allergens,restrictions,{'allergen'}): continue
         recipe['minutes']=row['minutes']
-        out.append(recipe)
+        # 外部來源（TheMealDB）的標記，給後續翻譯與回應使用；資料庫食譜沒有這些欄位。
+        recipe['source']=row.get('source') or CATALOG_MODEL
+        recipe['source_url']=row.get('source_url')
+        recipe['needs_translation']=bool(row.get('needs_translation'))
+        # 外部食譜（有 source）沒有可信的份量：base_servings 為 null，不換算。
+        base=None if row.get('source') else row.get('servings')
+        out.append(scale_recipe(recipe,base if isinstance(base,int) and base>0 else None,data['servings']))
     return out
+
+# 依人數換算份量的取整規則（norm 後比對）。「適量」不換算，回應時數量為 null。
+VOLUME_UNITS=frozenset(norm(x) for x in ("克","公克","毫升","g","ml"))
+COUNT_UNITS=frozenset(norm(x) for x in ("顆","個","根","條","片","塊","瓣","朵","粒","隻","支","盒","包","碗","杯","份",
+                                         "大匙","小匙","湯匙","茶匙","匙"))
+TO_TASTE="適量"
+
+def scale_quantity(quantity,unit,factor):
+    """quantity×factor 後取整：克／毫升 ≥10 取到 5 的倍數、否則取整數（至少 1）；
+    顆、塊、匙等可數單位取到 0.5（至少 0.5）；其他單位取到小數 1 位（至少 0.1）。factor 為 1 或單位是「適量」時原樣回傳。"""
+    if factor==1 or unit==TO_TASTE: return quantity
+    q=Decimal(str(quantity))*Decimal(factor.numerator)/Decimal(factor.denominator)
+    key=norm(unit)
+    if key in VOLUME_UNITS:
+        step=Decimal(5) if q>=10 else Decimal(1)
+        out=max((q/step).quantize(Decimal(1),ROUND_HALF_UP)*step,Decimal(1))
+    elif key in COUNT_UNITS:
+        out=max((q*2).quantize(Decimal(1),ROUND_HALF_UP)/2,Decimal("0.5"))
+    else:
+        out=max(q.quantize(Decimal("0.1"),ROUND_HALF_UP),Decimal("0.1"))
+    return float(min(out,Decimal(999999)))
+
+def scale_recipe(recipe,base,servings):
+    """食譜資料庫的份量依人數換算；base 為 None（外部食譜沒有份量）時不換算。"""
+    recipe['base_servings']=base
+    if base:
+        factor=Fraction(servings,base)
+        recipe['ingredients']=[{**i,'quantity':scale_quantity(i['quantity'],i['unit'],factor)} for i in recipe['ingredients']]
+    return recipe
 
 def missing_ingredients(ingredients):
     """缺少的食材名稱；常備調味料一律視為已有（available 為真），不會列入。空陣列＝食材齊全。"""
@@ -147,6 +187,14 @@ def oil_allergy_note(names,restrictions):
     kinds=[f"{x}油" for x in ("花生","芝麻") if conflict([x],restrictions,{"allergen"})]
     return f"家庭成員有{'、'.join(x[:-1] for x in kinds)}過敏：請確認食用油不是{'／'.join(kinds)}。" if kinds else None
 
+def rank_group(r,usable):
+    """四組的組別鍵：(缺食材, 缺廚具)；False 排前面，所以 (F,F)<(F,T)<(T,F)<(T,T) 就是第 1～4 組。"""
+    return (bool(missing_ingredients(r["ingredients"])),usable is not None and not set(r["tool_ids"])<=usable)
+
+def by_group(recipes):
+    """依 finish() 標好的 group 做穩定排序：組別照四組，組內保留原順序（例如 LLM 挑的順序）。"""
+    return sorted(recipes,key=lambda r:r["group"])
+
 def rank_recipes(recipes,data,foods,today,usable=None):
     """四組，食材優先於廚具：1) 食材齊全且廚具齊全 2) 食材齊全但缺廚具 3) 部分食材且廚具齊全 4) 部分食材且缺廚具。
 
@@ -161,8 +209,7 @@ def rank_recipes(recipes,data,foods,today,usable=None):
         have=sum(1 for i in main if i["available"])
         ratio=Fraction(have,len(main)) if main else Fraction(1)
         expiring=sum(i["ingredient_id"] in urgent for i in r["ingredients"]) if data["prioritize_expiring"] else 0
-        no_tools=usable is not None and not set(r["tool_ids"])<=usable
-        return (bool(missing_ingredients(r["ingredients"])),no_tools,-ratio,-expiring,-have,difficulty_order[r["difficulty"]])
+        return (*rank_group(r,usable),-ratio,-expiring,-have,difficulty_order[r["difficulty"]])
     recipes.sort(key=key)
     return recipes[:data["count"]]
 

@@ -96,6 +96,7 @@ class Ingredient(Base):
     catalog_id: Mapped[int|None]=mapped_column(ForeignKey("food_catalog.id"))
     name: Mapped[str]=mapped_column(String(80))
     storage: Mapped[str|None]=mapped_column(String(32))
+    batch_source: Mapped[str|None]=mapped_column(String(32))
     stock_status: Mapped[str]=mapped_column(String(32),server_default="remaining")
     purchase_date: Mapped[date|None]=mapped_column(Date)
     expiry_date: Mapped[date|None]=mapped_column(Date)
@@ -168,6 +169,8 @@ class Recipe(Base):
     title: Mapped[str]=mapped_column(String(200))
     image_url: Mapped[str|None]=mapped_column(String(1000))
     servings: Mapped[int]=mapped_column(Integer)
+    # migration 0007：食譜資料庫的原始份量；外部食譜、AI 生成為 NULL（不換算）。
+    base_servings: Mapped[int|None]=mapped_column(Integer)
     minutes: Mapped[int|None]=mapped_column(Integer)
     difficulty: Mapped[str]=mapped_column(String(32))
     warnings: Mapped[list|None]=mapped_column(JSONB)

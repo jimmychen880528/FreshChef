@@ -12,6 +12,7 @@ EXPECTED={
 # 原 60 項契約以外、已登記的擴充端點（與 Batch 14 營運端點同樣不列入 60 項）；每項須記載於 docs/api_extensions.md。
 EXTENSION_ROUTES={
     ("/recipe-catalog","get"):"get_recipe_catalog",
+    ("/recipes/chat","post"):"post_recipes_chat",
 }
 # 原 60 項中只新增「選填欄位」的端點：路由與 operationId 不變（仍算原 60 項），擴充內容須記載於 docs/api_extensions.md。
 FIELD_EXTENSIONS={
