@@ -1,12 +1,12 @@
 """API-036～039：真實 LLM 推薦、會員食譜、交易式完成與料理日記。"""
 from fastapi import APIRouter, Query
-from sqlalchemy import select,text
+from sqlalchemy import select
 from pydantic import ValidationError
 from .auth import ok
 from .security import authorized,invalid,fail
-from .ingredients import Member,Ident,owned,cat_map,serialize
+from .ingredients import Member,Ident,owned,cat_map,serialize,remaining_batches,change_stock_status
 from .inventory_rules import today_tw
-from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
+from .models import (Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,CompleteRecipe
 from .recipe_rules import (SYSTEM,PROMPT_VERSION,norm,conflict,validate_candidate,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
@@ -25,9 +25,8 @@ def restrictions_for(s,uid,member_ids=None):
 
 def snapshot(s,uid,data,today):
     foods=[{"id":r.id,"name":r.name,"expiry_date":r.expiry_date}
-           for r in s.scalars(select(Ingredient).where(Ingredient.user_id==uid,
-               Ingredient.deleted_at.is_(None),Ingredient.stock_status=="remaining",
-               Ingredient.expiry_date>=today).order_by(Ingredient.expiry_date,Ingredient.id))]
+           for r in remaining_batches(s,uid,include_expired=False,today=today)
+           if r.expiry_date is not None]
     tools=[{"id":r.id,"name":r.name} for r in s.scalars(select(Kitchenware)
            .where(Kitchenware.active.is_(True)).order_by(Kitchenware.id).with_for_update(read=True,of=Kitchenware))]
     owned_tool_ids=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==uid)))
@@ -182,9 +181,7 @@ def complete(id:Ident,body:CompleteRecipe,claims:Member):
         s.add(cooking);s.flush()
         for food in rows:
             new=changes[food.id]
-            if new=="depleted": food.stock_status=new
-            s.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,cooking_id,before_status,after_status) VALUES (:uid,:iid,:cid,'remaining',:after)"),
-                {"uid":u.id,"iid":food.id,"cid":cooking.id,"after":new})
+            change_stock_status(s,food,new,cooking_id=cooking.id,log_noop=True)
         s.flush()
         cats=cat_map(s,u.id,[r.id for r in rows])
         for r in rows: s.refresh(r)

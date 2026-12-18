@@ -1,8 +1,8 @@
 """建立不綁定會員的共用食譜目錄。"""
 from alembic import op
 
-revision = "0002"
-down_revision = "0001"
+revision = "0003"
+down_revision = "0002"
 branch_labels = None
 depends_on = None
 

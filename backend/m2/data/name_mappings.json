@@ -1,0 +1,2408 @@
+[
+  {
+    "alias": "空心菜",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "蕹菜",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "通菜",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "市場空心菜",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "water spinach",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "water-spinach",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "water_spinach",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "water spinach 1",
+    "standard_food_candidate": "空心菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "黃豆芽",
+    "standard_food_candidate": "黃豆芽",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "大豆芽",
+    "standard_food_candidate": "黃豆芽",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Soybean-sprouts",
+    "standard_food_candidate": "黃豆芽",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "蒜頭",
+    "standard_food_candidate": "蒜頭",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "大蒜",
+    "standard_food_candidate": "蒜頭",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "蒜瓣",
+    "standard_food_candidate": "蒜頭",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "garlic",
+    "standard_food_candidate": "蒜頭",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "萵苣",
+    "standard_food_candidate": "萵苣",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "萵苣葉",
+    "standard_food_candidate": "萵苣",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "福山萵苣",
+    "standard_food_candidate": "萵苣",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Fushan-lettuce",
+    "standard_food_candidate": "萵苣",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "lettuce",
+    "standard_food_candidate": "萵苣",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "蘿蔓萵苣",
+    "standard_food_candidate": "萵苣",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "雞肉",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "雞",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞胸",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "雞胸肉",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "去皮雞胸肉",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "大雞胸",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞腿",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞腿肉",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "雞小腿",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞翅",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "翅小腿",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞丁",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞肉塊",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞腿排",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "國產雞腿排",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "雞腿切塊",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "去骨雞腿",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "胡桃木香燻雞胸肉",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "chicken",
+    "standard_food_candidate": "雞肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "高麗菜",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "甘藍",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "包心菜",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "包菜",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "捲心菜",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "卷心菜",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "結球甘藍",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "紫高麗菜",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Cabbage",
+    "standard_food_candidate": "高麗菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "菠菜",
+    "standard_food_candidate": "菠菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "spinach",
+    "standard_food_candidate": "菠菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "小黃瓜",
+    "standard_food_candidate": "小黃瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "黃瓜",
+    "standard_food_candidate": "小黃瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "青瓜",
+    "standard_food_candidate": "小黃瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Cucumber",
+    "standard_food_candidate": "小黃瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "馬鈴薯",
+    "standard_food_candidate": "馬鈴薯",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "馬鈴薯(土豆)",
+    "standard_food_candidate": "馬鈴薯",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "洋芋",
+    "standard_food_candidate": "馬鈴薯",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "potato",
+    "standard_food_candidate": "馬鈴薯",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "大白菜",
+    "standard_food_candidate": "大白菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "結球白菜",
+    "standard_food_candidate": "大白菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "山東白菜",
+    "standard_food_candidate": "大白菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Napa-cabbage",
+    "standard_food_candidate": "大白菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "紅蘿蔔",
+    "standard_food_candidate": "紅蘿蔔",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "胡蘿蔔",
+    "standard_food_candidate": "紅蘿蔔",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "紅蘿蔔片",
+    "standard_food_candidate": "紅蘿蔔",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "carrot",
+    "standard_food_candidate": "紅蘿蔔",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "芹菜",
+    "standard_food_candidate": "芹菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "Celery",
+    "standard_food_candidate": "芹菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "地瓜",
+    "standard_food_candidate": "地瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "甘藷",
+    "standard_food_candidate": "地瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "番薯",
+    "standard_food_candidate": "地瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Sweet-potato",
+    "standard_food_candidate": "地瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "茄子",
+    "standard_food_candidate": "茄子",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "eggplant",
+    "standard_food_candidate": "茄子",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "地瓜葉",
+    "standard_food_candidate": "地瓜葉",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "番薯葉",
+    "standard_food_candidate": "地瓜葉",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "sweet-potato-leaves",
+    "standard_food_candidate": "地瓜葉",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "南瓜",
+    "standard_food_candidate": "南瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "Pumpkin",
+    "standard_food_candidate": "南瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "青蔥",
+    "standard_food_candidate": "青蔥",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "蔥",
+    "standard_food_candidate": "青蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "蔥段",
+    "standard_food_candidate": "青蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "green-onion",
+    "standard_food_candidate": "青蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "絲瓜",
+    "standard_food_candidate": "絲瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "絲瓜條",
+    "standard_food_candidate": "絲瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "絲瓜片",
+    "standard_food_candidate": "絲瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Loofah-strips",
+    "standard_food_candidate": "絲瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "綠花椰菜",
+    "standard_food_candidate": "綠花椰菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "綠花菜",
+    "standard_food_candidate": "綠花椰菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "青花菜",
+    "standard_food_candidate": "綠花椰菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "鮮青花菜",
+    "standard_food_candidate": "綠花椰菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "西蘭花",
+    "standard_food_candidate": "綠花椰菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Broccoli",
+    "standard_food_candidate": "綠花椰菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "薑",
+    "standard_food_candidate": "薑",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "生薑",
+    "standard_food_candidate": "薑",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "薑片",
+    "standard_food_candidate": "薑",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "ginger",
+    "standard_food_candidate": "薑",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "秋葵",
+    "standard_food_candidate": "秋葵",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "okra",
+    "standard_food_candidate": "秋葵",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "玉米",
+    "standard_food_candidate": "玉米",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "甜玉米",
+    "standard_food_candidate": "玉米",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "玉米粒",
+    "standard_food_candidate": "玉米",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "corn",
+    "standard_food_candidate": "玉米",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "小白菜",
+    "standard_food_candidate": "小白菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "bok-choy",
+    "standard_food_candidate": "小白菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "香菜",
+    "standard_food_candidate": "香菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "芫荽",
+    "standard_food_candidate": "香菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "coriander",
+    "standard_food_candidate": "香菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "白蘿蔔",
+    "standard_food_candidate": "白蘿蔔",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "白蘿蔔片",
+    "standard_food_candidate": "白蘿蔔",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "white-radish",
+    "standard_food_candidate": "白蘿蔔",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "辣椒",
+    "standard_food_candidate": "辣椒",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "紅辣椒",
+    "standard_food_candidate": "辣椒",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "青辣椒",
+    "standard_food_candidate": "辣椒",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Chili-pepper",
+    "standard_food_candidate": "辣椒",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "甜椒",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "彩椒",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "紅甜椒",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "黃甜椒",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "綠甜椒",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "橙甜椒",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "Bell-peppers",
+    "standard_food_candidate": "甜椒",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "水蓮",
+    "standard_food_candidate": "水蓮",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "white-water-snowflake",
+    "standard_food_candidate": "水蓮",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "雞蛋",
+    "standard_food_candidate": "雞蛋",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "白殼雞蛋",
+    "standard_food_candidate": "雞蛋",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "白玉子",
+    "standard_food_candidate": "雞蛋",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "egg",
+    "standard_food_candidate": "雞蛋",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "番茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "蕃茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛番茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "牛蕃茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "小番茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "小蕃茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "聖女番茄",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "番茄片",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "Beef-tomato",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "tomato",
+    "standard_food_candidate": "番茄",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "苦瓜",
+    "standard_food_candidate": "苦瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "bitter-gourd",
+    "standard_food_candidate": "苦瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "韭菜",
+    "standard_food_candidate": "韭菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "chives",
+    "standard_food_candidate": "韭菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "洋蔥",
+    "standard_food_candidate": "洋蔥",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "洋蔥頭",
+    "standard_food_candidate": "洋蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "洋蔥絲",
+    "standard_food_candidate": "洋蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "紫洋蔥",
+    "standard_food_candidate": "洋蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Onion",
+    "standard_food_candidate": "洋蔥",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "冬瓜",
+    "standard_food_candidate": "冬瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "winter-melon",
+    "standard_food_candidate": "冬瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "芥藍",
+    "standard_food_candidate": "芥藍",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "芥蘭",
+    "standard_food_candidate": "芥藍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Chinese-kale",
+    "standard_food_candidate": "芥藍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "羅勒",
+    "standard_food_candidate": "羅勒",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "羅勒（九層塔）",
+    "standard_food_candidate": "羅勒",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "九層塔",
+    "standard_food_candidate": "羅勒",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "basil",
+    "standard_food_candidate": "羅勒",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "櫛瓜",
+    "standard_food_candidate": "櫛瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "西葫蘆",
+    "standard_food_candidate": "櫛瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "Zucchini",
+    "standard_food_candidate": "櫛瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "豬肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "豬",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬五花",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "豬五花肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "五花肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "薄切豬肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬五花火鍋／薄切肉片",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬肩肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "梅花豬",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬後腿肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬肉片",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬肉塊",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豬絞肉",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "pork",
+    "standard_food_candidate": "豬肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "豆腐",
+    "standard_food_candidate": "豆腐",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "板豆腐",
+    "standard_food_candidate": "豆腐",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "嫩豆腐",
+    "standard_food_candidate": "豆腐",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "豆腐塊",
+    "standard_food_candidate": "豆腐",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "tofu",
+    "standard_food_candidate": "豆腐",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "魚肉",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "魚",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "鮭魚",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "鯖魚",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "鮭魚片",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "鯖魚片",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "三文魚",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "三文魚排",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "魚片",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "白毛魚",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "salmon",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "mackerel",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "fish",
+    "standard_food_candidate": "魚肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛肉",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "和牛",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛五花",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "細部名稱 → 基本類別"
+  },
+  {
+    "alias": "牛五花肉",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛排",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛腱",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛肉片",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛肉塊",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "牛絞肉",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "beef",
+    "standard_food_candidate": "牛肉",
+    "possible_targets": [],
+    "relationship": "同義、來源標籤或詳細名稱"
+  },
+  {
+    "alias": "茭白筍",
+    "standard_food_candidate": "茭白筍",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "茭白",
+    "standard_food_candidate": "茭白筍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "筊白筍",
+    "standard_food_candidate": "茭白筍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "蘋果",
+    "standard_food_candidate": "蘋果",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "apple",
+    "standard_food_candidate": "蘋果",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "香菇",
+    "standard_food_candidate": "香菇",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "冬菇",
+    "standard_food_candidate": "香菇",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "しいたけ",
+    "standard_food_candidate": "香菇",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "shiitake",
+    "standard_food_candidate": "香菇",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "哈密瓜",
+    "standard_food_candidate": "哈密瓜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "哈蜜瓜",
+    "standard_food_candidate": "哈密瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "網紋甜瓜",
+    "standard_food_candidate": "哈密瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "cantaloupe",
+    "standard_food_candidate": "哈密瓜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "橘子",
+    "standard_food_candidate": "橘子",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "桔子",
+    "standard_food_candidate": "橘子",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "mandarin",
+    "standard_food_candidate": "橘子",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "毛豆",
+    "standard_food_candidate": "毛豆",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "冷凍鹽味毛豆",
+    "standard_food_candidate": "毛豆",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "edamame",
+    "standard_food_candidate": "毛豆",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "水菜",
+    "standard_food_candidate": "水菜",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "mizuna",
+    "standard_food_candidate": "水菜",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "火龍果",
+    "standard_food_candidate": "火龍果",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "紅龍果",
+    "standard_food_candidate": "火龍果",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "dragon fruit",
+    "standard_food_candidate": "火龍果",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "玉米筍",
+    "standard_food_candidate": "玉米筍",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "玉米笋",
+    "standard_food_candidate": "玉米筍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "baby corn",
+    "standard_food_candidate": "玉米筍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "羽衣甘藍",
+    "standard_food_candidate": "羽衣甘藍",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "kale",
+    "standard_food_candidate": "羽衣甘藍",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "芒果",
+    "standard_food_candidate": "芒果",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "mango",
+    "standard_food_candidate": "芒果",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "豇豆",
+    "standard_food_candidate": "豇豆",
+    "possible_targets": [],
+    "relationship": "標準名"
+  },
+  {
+    "alias": "長豆",
+    "standard_food_candidate": "豇豆",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "長豇豆",
+    "standard_food_candidate": "豇豆",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "yardlong bean",
+    "standard_food_candidate": "豇豆",
+    "possible_targets": [],
+    "relationship": "既有研究別名"
+  },
+  {
+    "alias": "生菜",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "萵苣"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豆芽",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "黃豆芽"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豆芽菜",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "黃豆芽"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "醬油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "乳製品",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "白菜",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "大白菜",
+      "小白菜",
+      "高麗菜"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "青江菜",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "小白菜"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "綜合日式火鍋料",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "辣椒醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "甜瓜",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "哈密瓜"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "食材種類不確定",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "基隆手工天婦羅",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "海鹽",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "肉類",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "雞肉",
+      "豬肉",
+      "牛肉"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "醬油膏",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "黑胡椒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "即食食品",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "奶油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "柑橘",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "橘子"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "米醋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "綜合月式火鍋料",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "胡椒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豬五花火鍋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "辣椒油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "迷迭香",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "黃油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "raw chicken",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "雞肉"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "低筋麵粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "味醂",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "小青菜",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "白醬油膏",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "紅椒",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "辣椒",
+      "甜椒"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "綠葉蔬菜",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "肉末",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "蒜",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "蘑菇",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "香菇"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豆角",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "豇豆"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "醸造米醋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "青菜",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "食用油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "鴨肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "黃椒",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "甜椒",
+      "辣椒"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "Baby Leaf Mix",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "avocado",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "scallion",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "青蔥"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "乳鐵蛋白",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "包",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "咖喱粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "土豆",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "馬鈴薯"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "天婦羅",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "有機大豆の吟醸しょうゆ",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "樺瓜",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "正胡麻油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "海苔",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "滷味",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "牛奶",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "牛肋排",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "番茄醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "百里香",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "糖",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "純米酒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "純米酢",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "羊肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豬五花火腿",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "辣椒粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "醋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "醬料",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "金針菇",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "韓國醬油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "bell pepper",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "甜椒"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "enoki mushroom",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "other edible mushroom",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "shiitake mushroom",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "香菇"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "七味香辛子",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "五香粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "印度黑胡椒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "味噌",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "味淋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "味精",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "咖哩醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "啤酒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "大醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "奶製品",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "料理酒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "新鮮薑黃",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "木耳",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "橄欖油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "橙子",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "檸檬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "水芹",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "水餃",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "沙拉醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "沙茶醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "混合堅果醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "混合蔬菜",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "火腿腸",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "炸豆腐",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "烏龍麵醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "牙買加紅椒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "牛肚",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "生乳",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "番茄沙司",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "瘦肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "白胡椒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "白胡椒粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "真空包裝的牛肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "砂糖",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "秋葵黃",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "米油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "粉蔥",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "紅辣椒粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "義大利麵",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "肥肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "芝麻油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "芝麻粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "芥末",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "草菇老抽",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "葡萄",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "蒜粉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "蘿蔔",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "白蘿蔔",
+      "紅蘿蔔"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "蛋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "蟹肉棒",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "西芹",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "芹菜"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豆干",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豬五花肉條",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豬腳",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "起司吐司",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "鈣",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "陳醋",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "雞大腿",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "雞大腿肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "雞翅肉",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "雲南辣椒醬",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "青椒",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "甜椒",
+      "辣椒"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "韓式醬油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "食鹽",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "香油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "香草",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "香草籽",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "魚丸",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "魚漿丸",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "鯖魚罐頭",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "鴨精",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "鹽",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "麻油",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "黃芥末",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "黃豆",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "黑芝麻",
+    "standard_food_candidate": null,
+    "possible_targets": [],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "chicken_breast",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "雞肉"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "挪威薄鹽鯖魚",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "魚肉"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "甜薯",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "地瓜"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豬排",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "豬肉"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "豬肩排骨",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "豬肉"
+    ],
+    "relationship": "待核對照"
+  },
+  {
+    "alias": "鮭魚菲力",
+    "standard_food_candidate": null,
+    "possible_targets": [
+      "魚肉"
+    ],
+    "relationship": "待核對照"
+  }
+]

@@ -1,7 +1,7 @@
-"""保存期限規則表；只建表，不匯入任何資料。已由 0005 移除（效期屬 M3），保留本檔以維持 migration 鏈。"""
+"""保存期限規則表；只建表，不匯入任何資料。已由 0006 移除（效期屬 M3），保留本檔以維持 migration 鏈。"""
 from alembic import op
-revision="0004"
-down_revision="0003"
+revision="0005"
+down_revision="0004"
 branch_labels=None
 depends_on=None
 

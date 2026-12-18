@@ -12,7 +12,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const src=process.argv[1],out=process.argv[2];
-for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','market_rules','shopping','market','nutrition','meal_plans','admin_prices']){
+for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices']){
   const plain=stripTypeScriptTypes(readFileSync(join(src,n+'.ts'),'utf8'),{mode:'transform'})
     .replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm,'')
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");

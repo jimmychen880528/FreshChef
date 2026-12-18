@@ -2,7 +2,8 @@
 from decimal import Decimal,InvalidOperation
 from typing import Annotated
 from pydantic import Field,StringConstraints,field_validator,model_validator
-from .inventory_schemas import StrictBody,FoodName,ID
+from .inventory_schemas import StrictBody,FoodName,ID,Storage,IngredientFields,ExpirySource
+from datetime import date
 
 Unit=Annotated[str,StringConstraints(strict=True,strip_whitespace=True,min_length=1,max_length=30)]
 
@@ -52,3 +53,33 @@ class ConfirmedItems(StrictBody):
 
 class ShoppingFromRecipe(ConfirmedItems):
     recipe_id: ID
+
+
+class RestockLine(StrictBody):
+    item_id: ID
+    name: FoodName
+    storage: Storage
+    purchase_date: date
+    expiry_date: date | None = None
+    expiry_source: ExpirySource = "unknown"
+    _dates=field_validator("purchase_date","expiry_date",mode="before")(IngredientFields.parse_date.__func__)
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+        if self.expiry_date and self.expiry_date < self.purchase_date:
+            raise ValueError("有效日期不能早於購買日")
+        if (self.expiry_date is None) != (self.expiry_source=="unknown"):
+            raise ValueError("請確認有效日期來源")
+        return self
+
+
+class RestockInput(StrictBody):
+    items: Annotated[list[RestockLine],Field(min_length=1,max_length=100)]
+    remove_pending: Annotated[list[ID],Field(max_length=100)] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def distinct(self):
+        ids=[i.item_id for i in self.items]+self.remove_pending
+        if len(set(ids))!=len(ids):
+            raise ValueError("採買項目重複")
+        return self

@@ -1,7 +1,7 @@
-"""移除 0004 的保存期限規則表：效期與庫存屬於 M3，改由負責同學實作。表內規則資料一併刪除；downgrade 只重建空表。"""
+"""移除 0005 的保存期限規則表：效期與庫存屬於 M3，改由負責同學實作。表內規則資料一併刪除；downgrade 只重建空表。"""
 from alembic import op
-revision="0005"
-down_revision="0004"
+revision="0006"
+down_revision="0005"
 branch_labels=None
 depends_on=None
 
