@@ -1,5 +1,0 @@
-# 團隊 62100ed 部署基準。宿主已鎖相同版本時沿用其環境。
-fastapi==0.168.0
-starlette==1.10.0
-python-multipart==0.0.34
-Pillow==13.0.0

@@ -36,7 +36,7 @@ uv run --locked uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-acces
 | /api/v1/admin/system-status | 管理者 JWT + DB session | 200 監控資料；401 未登入或撤銷、403 會員憑證、DB 無法驗證時不放行 |
 | /api/v1/health | 不需登入（原有） | 相同 success/error 信封，Batch 14 改用 readiness probe |
 
-公開 health 不揭露 PostgreSQL host、帳號、查詢、憑證、資料筆數、外部服務設定或例外原因。Readiness 做 SELECT 1 與目前程式 Alembic head 版本檢查；不代表 29 張表的所有資料、外鍵或讀寫權限均正常。使用專用 NullPool probe，不占用業務連線池；單一 probe 加上 5 秒快取，並行 probe 回傳 checking/503，不排隊再開大量連線。連線 2 秒 timeout、SQL 1.5 秒 statement_timeout（每 statement 而非整個 HTTP 強制 deadline），不保證 DNS 或 OS 所有異常有硬性總秒數。正常業務 DB 連線加 5 秒 connect_timeout、5 秒 pool_timeout、hide_parameters；未變更業務 SQL statement timeout。
+公開 health 不揭露 PostgreSQL host、帳號、查詢、憑證、資料筆數、外部服務設定或例外原因。Readiness 做 SELECT 1 與 Alembic revision 0001 檢查；不代表 29 張表的所有資料、外鍵或讀寫權限均正常。使用專用 NullPool probe，不占用業務連線池；單一 probe 加上 5 秒快取，並行 probe 回傳 checking/503，不排隊再開大量連線。連線 2 秒 timeout、SQL 1.5 秒 statement_timeout（每 statement 而非整個 HTTP 強制 deadline），不保證 DNS 或 OS 所有異常有硬性總秒數。正常業務 DB 連線加 5 秒 connect_timeout、5 秒 pool_timeout、hide_parameters；未變更業務 SQL statement timeout。
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:5173/api/v1/health/live

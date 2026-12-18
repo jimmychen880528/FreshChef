@@ -26,12 +26,6 @@ class RecipeRequest(StrictBody):
         if v is None or len(v)!=len(set(v)): raise ValueError("ID 不得為 null 或重複")
         return v
 
-ChatText=Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=200)]
-class ChatRequest(RecipeRequest):
-    """POST /recipes/chat：今日推薦的全部欄位，加上這次的描述與先前的描述（只有使用者說的話，由舊到新）。"""
-    message: ChatText
-    history: Annotated[list[ChatText],Field(max_length=5)]=[]
-
 class Consumption(StrictBody):
     ingredient_id: ID
     stock_status: Stock

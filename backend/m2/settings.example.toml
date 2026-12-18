@@ -1,3 +1,0 @@
-# 這是宿主設定範例，M2 不會自行讀取此檔。
-[m2]
-gemini_enabled = false

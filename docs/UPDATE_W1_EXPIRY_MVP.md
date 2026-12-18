@@ -42,7 +42,7 @@
 ## 三、部署與資料匯入（升級既有環境必讀）
 
 ```powershell
-# 資料庫升級到 0006（0005 建立的 shelf_life_rules 表會在 0006 刪除，表內規則一併刪除）
+# 資料庫升級到 0005（0004 建立的 shelf_life_rules 表會在 0005 刪除，表內規則一併刪除）
 uv run --locked alembic upgrade head
 uv run --locked python scripts/check_db.py
 
@@ -89,7 +89,7 @@ Docker 全服務、PostgreSQL 版瀏覽器 E2E 與備份還原 job 由 GitHub Ac
 
 ## 七、主要異動檔案
 - 後端：`backend/synonyms.py`、`backend/health_rules.py`、`backend/recipe_rules.py`、`backend/recipes.py`、`backend/ops.py`
-- 資料庫：`alembic/versions/0003`～`0004`（食譜資料庫，接在組員 M3 的 `0002` 之後）；`0005` 建立、`0006` 移除 `shelf_life_rules`
+- 資料庫：`alembic/versions/0002`～`0003`（食譜資料庫）；`0004` 建立、`0005` 移除 `shelf_life_rules`
 - 前端：`frontend/src/recipes.ts`、`frontend/src/nutrition.ts`
 - 工具：`scripts/schema_state.py`、`scripts/backup_restore.py`、`scripts/check_db.py`、`scripts/check_structure.py`
 - 文件：`docs/api_extensions.md`、`docs/nutrition/`

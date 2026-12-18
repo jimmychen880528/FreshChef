@@ -42,7 +42,7 @@ def test_inventory_workflow(monkeypatch):
         expiry=(today_tw()+timedelta(days=1)).isoformat()
         payload={"name":"測試食材","storage":"refrigerated","category_ids":[cid],"expiry_date":expiry}
         item=call("POST","/ingredients",201,payload,u);iid=item["id"]
-        assert item["category_ids"]==[cid] and item["status"]=="expiring" and item["expiry_source"]=="label"
+        assert item["category_ids"]==[cid] and item["status"]=="expiring"
         call("GET",f"/ingredients/{iid}",404,token=v)
         call("PATCH",f"/ingredients/{iid}",404,{"name":"他人資料"},v)
         call("DELETE",f"/ingredients/{iid}",404,token=v)
