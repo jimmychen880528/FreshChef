@@ -1,28 +1,105 @@
 /** UI-008～011、021：料理推薦、詳細、完成確認與日記。 */
 import {api,ApiError} from './api';
 import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
-import {quantity} from './market_rules';
+import {quantity,safeSource} from './market_rules';
 import type {Ingredient} from './inventory';
+/** 數量最多顯示三位小數，去掉多餘的 0。 */
+function num(n:number):string{return String(Math.round(n*1000)/1000);}
 import type {FamilyMember,FamilySettings} from './household';
-export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
-export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];warnings?:string[]}
+/** quantity 已依使用者人數換算；unit 是「適量」時 quantity 為 null。 */
+export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number|null;unit:string;available:boolean}
+export interface Recipe {id:number;title:string;image_url:string|null;servings:number;
+  /** 原食譜人份；外部食譜為 null。和 servings 不同時表示份量已換算。 */
+  base_servings?:number|null;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[];
+  /** 暫定欄位（待後端確定）：缺少的食材名稱，不含常備調味料；不存在時不顯示齊全標示。 */
+  missing_ingredients?:string[]|null;
+  /** 只在 POST /recipes/recommendations 的回應中（不存資料庫）：推薦理由、來源、排序方式。 */
+  reason?:string;source?:string|null;source_url?:string|null;ranked_by?:'ai'|'rule'}
+/** 食材份量：「300 克」；適量或沒有數量時顯示「適量」（呼叫端自行跳脫）。 */
+export function recipeAmount(i:{quantity?:unknown;unit?:unknown}):string{
+  const u=typeof i.unit==='string'?i.unit.trim():'';
+  if(typeof i.quantity!=='number'||!Number.isFinite(i.quantity)||u==='適量')return u||'適量';
+  return num(i.quantity)+(u?' '+u:'');
+}
+/** 「豬五花 300 克」「鹽 適量」（已跳脫）。 */
+export function ingredientLine(i:{name:string;quantity?:unknown;unit?:unknown}):string{return E(i.name+' '+recipeAmount(i));}
+/** 人份：有換算時「已依 4 人份換算（原食譜 2 人份）」，否則「2 人份」（已跳脫）。 */
+export function servingsText(r:{servings:unknown;base_servings?:unknown}):string{
+  const b=r.base_servings;
+  return typeof b==='number'&&b>0&&b!==r.servings?'已依 '+E(r.servings)+' 人份換算（原食譜 '+E(b)+' 人份）':E(r.servings)+' 人份';
+}
+/** 缺少廚具時顯示「🍳 需要：A、B（你目前沒有）」；空陣列、欄位不存在或格式不符時回傳空字串。 */
+export function kitchenwareLine(r:{missing_kitchenware?:unknown}):string{
+  const m=r.missing_kitchenware;
+  if(!Array.isArray(m)||!m.every(x=>typeof x==='string'))return '';
+  const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
+  return names.length?'<p class="completeness tools"><span class="tag warn">🍳 需要：'+E(names.join('、'))+'（你目前沒有）</span></p>':'';
+}
+/** 「✅ 食材齊全」或「缺 N 項：A、B」；欄位不存在或格式不符時回傳空字串。 */
+export function completenessBadge(r:{missing_ingredients?:unknown}):string{
+  const m=r.missing_ingredients;
+  if(!Array.isArray(m)||!m.every(x=>typeof x==='string'))return '';
+  const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
+  return names.length?'<p class="completeness missing"><span class="tag warn">缺 '+names.length+' 項：'+E(names.join('、'))+'</span></p>':'<p class="completeness ok"><span class="tag">✅ 食材齊全</span></p>';
+}
+/** 結果頁頂端：ai＝本機 AI 排序、rule＝AI 無法使用而依規則排序；舊結果沒有欄位時不顯示。 */
+export function rankedBanner(items:{ranked_by?:unknown}[]):string{
+  const by=items[0]?.ranked_by;
+  if(by==='ai')return '<p class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</p>';
+  if(by==='rule')return '<p class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</p>';
+  return '';
+}
+/** 「💡 推薦理由：…」；沒有理由時回傳空字串。 */
+export function reasonLine(r:{reason?:unknown}):string{
+  return typeof r.reason==='string'&&r.reason.trim()?'<p class="reason-line">💡 推薦理由：'+E(r.reason.trim())+'</p>':'';
+}
+/** 外部食譜（source 不是食譜資料庫）加標籤與來源連結；翻譯失敗時標「英文原文」。 */
+export function externalTag(r:{source?:unknown;source_url?:unknown;warnings?:unknown}):string{
+  if(typeof r.source!=='string'||!r.source||r.source==='recipe-catalog')return '';
+  const failed=Array.isArray(r.warnings)&&r.warnings.some(w=>typeof w==='string'&&w.startsWith('翻譯暫時無法使用'));
+  return '<p class="external-line"><span class="tag external">🌐 外部食譜（TheMealDB）· '+(failed?'英文原文':'AI 翻譯')+'</span> '+sourceLink(r.source_url,r.source)+'</p>';
+}
+interface CatalogRecipe {id:number;title:string;cuisine_tag:string;tags:string[];ingredients:{name:string;quantity:number;unit:string}[];steps:string[];source_text?:string;required_kitchenware:string[];servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';source:string;source_url:string;source_license:string}
 interface Tool {id:number;name:string;owned:boolean}
 interface Consumption {ingredient_id:number;stock_status:'remaining'|'depleted'}
 interface Complete {request_id:string;consumptions:Consumption[]}
 interface Completed {cooking_id:number;updated_ingredients:Ingredient[]}
 const difficulty={easy:'簡單',medium:'中等',hard:'困難',all:'不限'};
 const link=(page:string|number,label:string)=>'<a class="action" href="#'+E(page)+'">'+label+'</a>';
-const check=(name:string,id:number,label:string,selected=true)=>'<label class="check-row"><input type="checkbox" name="'+name+'" value="'+id+'" '+(selected?'checked':'')+'>'+E(label)+'</label>';
+const check=(name:string,id:number,label:string,selected=true,disabled=false)=>'<label class="check-row"><input type="checkbox" name="'+name+'" value="'+id+'" '+(selected?'checked':'')+' '+(disabled?'disabled':'')+'>'+E(label)+'</label>';
 const warn=(r:Recipe)=>'<div class="notice">'+(r.warnings??[]).map(w=>'<p>'+E(w)+'</p>').join('')+'<p>請人工核對食材、調味料及交叉接觸；AI 不保證食用安全或份量。</p></div>';
+/** 來源連結僅允許 http(s)；不安全網址只顯示文字。 */
+export function sourceLink(url:unknown,label:unknown):string{const href=safeSource(url);return href?'<a href="'+E(href)+'" target="_blank" rel="noreferrer">'+E(label)+'</a>':E(label);}
 export const normalized=(s:string)=>s.normalize('NFKC').trim().toLowerCase();
 export function usable(x:Ingredient):boolean{return x.stock_status==='remaining'&&(x.status==='fresh'||x.status==='expiring')&&!!x.expiry_date;}
 function positiveIDs(f:FormData,name:string):number[]{return [...new Set(f.getAll(name).map(Number))].filter(x=>Number.isSafeInteger(x)&&x>0);}
 export function recipePayload(f:FormData){
   const servings=Number(value(f,'servings')),count=Number(value(f,'count')),diff=value(f,'difficulty');
+  const ingredient_ids=positiveIDs(f,'ingredient_ids');
   if(!Number.isInteger(servings)||servings<1||servings>12||!Number.isInteger(count)||count<1||count>5||!Object.hasOwn(difficulty,diff))throw Error('人數、筆數或難度不合法');
   if(!f.has('consent'))throw Error('請確認 AI 資料處理告知');
-  return {servings,count,difficulty:diff,ingredient_ids:positiveIDs(f,'ingredient_ids'),kitchenware_ids:positiveIDs(f,'kitchenware_ids'),
-    member_ids:positiveIDs(f,'member_ids'),exclude_dislikes:f.has('exclude_dislikes'),allow_missing:f.has('allow_missing'),prioritize_expiring:f.has('prioritize_expiring')};
+  return {servings,count,difficulty:diff,ingredient_ids,kitchenware_ids:positiveIDs(f,'kitchenware_ids'),
+    member_ids:positiveIDs(f,'member_ids'),exclude_dislikes:f.has('exclude_dislikes'),allow_missing:f.has('allow_missing'),prioritize_expiring:f.has('prioritize_expiring'),low_oil_low_salt:f.has('low_oil_low_salt')};
+}
+/** 對話推薦：沿用推薦設定（含同意勾選），加上這次的話與先前最多 5 則使用者訊息（舊→新）。 */
+export const CHAT_MAX=200,CHAT_HISTORY=5;
+export function chatPayload(f:FormData,message:string,history:string[]){
+  const m=message.trim();
+  if(!m)throw Error('請輸入想怎麼煮，例如「想吃清淡的湯，不要太辣」');
+  if([...m].length>CHAT_MAX)throw Error('一次最多 '+CHAT_MAX+' 個字');
+  return {...recipePayload(f),message:m,history:history.slice(-CHAT_HISTORY)};
+}
+/** 只保留最近 5 則使用者訊息。 */
+export function pushHistory(history:string[],message:string):string[]{return [...history,message].slice(-CHAT_HISTORY);}
+export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule'}
+export type ChatEntry={role:'user';text:string}|{role:'bot';understood:string;note:string;count:number};
+/** 對話泡泡：使用者在右、系統在左；所有文字都跳脫。 */
+export function chatBubble(m:ChatEntry):string{
+  if(m.role==='user')return '<div class="bubble user">'+E(m.text)+'</div>';
+  const understood=typeof m.understood==='string'?m.understood.trim():'',note=typeof m.note==='string'?m.note.trim():'';
+  const lines=[understood?'我理解為：'+E(understood):'',E(note),
+    m.count?'找到 '+m.count+' 道，結果在下方':'沒有找到符合的食譜，可以換個說法，或調整推薦設定'].filter(Boolean);
+  return '<div class="bubble bot">'+lines.map(x=>'<p>'+x+'</p>').join('')+'</div>';
 }
 export function completionPayload(f:FormData,eligible:Ingredient[],request_id:string):Complete{
   const consumptions:Consumption[]=[];
@@ -47,7 +124,10 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
   let results:Recipe[]|null=null;
   let completed:Completed|null=null,completedRecipe='';
   let pendingMemory=new Map<string,Complete>();
-  const reset=()=>{results=null;completed=null;completedRecipe='';pendingMemory.clear();};
+  // 對話推薦：只存在記憶體，重新整理或登出就清空。
+  let chatLog:ChatEntry[]=[],chatHistory:string[]=[],chatResults:Recipe[]|null=null,chatRound=0;
+  const clearChat=()=>{chatLog=[];chatHistory=[];chatResults=null;chatRound++;};
+  const reset=()=>{results=null;completed=null;completedRecipe='';pendingMemory.clear();clearChat();};
   const key=(id:string)=>'freshchef-modern.recipe-pending.'+userId()+'.'+id;
   function readPending(id:string):Complete|null{
     const k=key(id);if(pendingMemory.has(k))return pendingMemory.get(k)!;
@@ -70,36 +150,79 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
   async function setup(n:number){
     root.innerHTML=heading(8,'選擇食材、廚具與家庭成員')+'<p>讀取中…</p>';
     try{
-      const [all,tools,members,settings]=await Promise.all([api<Ingredient[]>('member','/ingredients'),api<Tool[]>('member','/kitchenware?owned=true'),
+      const [all,tools,members,settings]=await Promise.all([api<Ingredient[]>('member','/ingredients'),api<Tool[]>('member','/kitchenware'),
         api<FamilyMember[]>('member','/family/members'),api<FamilySettings>('member','/family/settings')]);
       if(!active(n))return;
       const foods=all.filter(usable);
       root.innerHTML=heading(8,'依有效庫存、廚具、用餐人數及飲食限制推薦')+
-        '<form id="recipe-form" class="card form"><div class="filter-grid"><label>用餐人數<input name="servings" type="number" min="1" max="12" required value="'+E(settings.servings)+'"></label>'+
+        '<div class="recipe-layout"><form id="recipe-form" class="card form"><div class="filter-grid"><label>用餐人數<input name="servings" type="number" min="1" max="12" required value="'+E(settings.servings)+'"></label>'+
         '<label>推薦筆數<input name="count" type="number" min="1" max="5" required value="3"></label>'+
         '<label>料理難度<select name="difficulty">'+Object.entries(difficulty).map(([k,l])=>'<option value="'+k+'" '+(k==='all'?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div>'+
-        '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）')).join('')||'無符合食材')+'</div>'+link(4,'管理食材')+'</fieldset>'+
-        '<fieldset><legend>已擁有的廚具</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name)).join('')||'無已擁有廚具')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
+        '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期；勾選要用的食材）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）',false)).join('')||'無符合食材')+'</div>'+link(4,'管理食材')+'</fieldset>'+
+        '<fieldset><legend>可使用的廚具（沒有的廚具也會推薦，但會排在後面並提醒你）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned,!x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
         '<fieldset><legend>用餐成員（未選時套用全部）</legend><div class="recipe-choices">'+(members.map(x=>check('member_ids',x.id,x.name)).join('')||'尚無家庭成員')+'</div>'+link(19,'家庭限制設定')+'</fieldset></div>'+
         '<label class="check-row"><input type="checkbox" name="exclude_dislikes" checked>排除忌口與不喜歡食材（選定成員的過敏原始終排除）</label>'+
         '<label class="check-row"><input type="checkbox" name="allow_missing" checked>允許推薦缺少的食材</label>'+
         '<label class="check-row"><input type="checkbox" name="prioritize_expiring" checked>優先使用即將到期食材</label>'+
+        '<label class="check-row"><input type="checkbox" name="low_oil_low_salt">健康選項：少油少鹽</label>'+
         '<p class="notice">會將必要食材名稱、廚具及飲食限制傳給伺服器設定的 AI（可能是外部供應商），不傳家人姓名或帳密。請確認同意再送出。過敏字串比對有限，仍須人工核對。</p>'+
         '<label class="check-row"><input type="checkbox" name="consent" required>我確認可傳送上述資料給設定的 AI</label>'+errorBlock+
-        '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>';
+        '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link('8/catalog','查看食譜資料庫')+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>'+chatPanel()+'</div><div id="chat-results"></div>';
+      renderChat();
+      bindForm('chat-form',async(_,alive)=>{
+        const box=el<HTMLTextAreaElement>('chat-message'),round=chatRound;
+        const data=chatPayload(new FormData(el<HTMLFormElement>('recipe-form')),box.value,chatHistory);
+        const again=el<HTMLButtonElement>('chat-reset');again.disabled=true;
+        el('chat-log').insertAdjacentHTML('beforeend',chatBubble({role:'user',text:data.message})+'<div class="bubble bot muted">AI 思考中…（約 5–10 秒）</div>');
+        el('chat-log').scrollTop=el('chat-log').scrollHeight;
+        try{
+          const out=await api<ChatReply>('member','/recipes/chat',{method:'POST',data});
+          if(round!==chatRound)return;
+          const list=(Array.isArray(out.recipes)?out.recipes:[]).map(r=>({ranked_by:out.ranked_by,...r}));
+          chatLog=[...chatLog,{role:'user',text:data.message},{role:'bot',understood:out.understood,note:out.note,count:list.length}];
+          chatHistory=pushHistory(chatHistory,data.message);chatResults=list;results=list;
+          if(alive())box.value='';
+        }finally{
+          // 失敗時拿掉暫時的泡泡，輸入的文字留在框裡，錯誤訊息顯示在送出按鈕上方。
+          if(alive()){again.disabled=false;renderChat();}
+        }
+      });
+      el('chat-reset').onclick=()=>{clearChat();renderChat();};
       bindForm('recipe-form',async(f,alive)=>{
-        const data=recipePayload(f);el('recipe-progress').textContent='模型生成中，請稍候…';
+        const data=recipePayload(f);
+        if(foods.length&&!data.ingredient_ids.length)throw Error('請至少勾選一樣食材');
+        el('recipe-progress').textContent='模型生成中，請稍候…';
         try{const list=await api<Recipe[]>('member','/recipes/recommendations',{method:'POST',data});if(alive()){results=list;go(9);}}
         finally{if(alive())el('recipe-progress').textContent='';}
       });
     }catch(e){failure(8,n,e);}
   }
+  function chatPanel():string{
+    return '<section class="card chat-panel" aria-label="用說的找食譜"><h3>💬 用說的找食譜</h3><p class="muted">例如「想吃清淡的湯，不要太辣」。會一起套用推薦設定的人數、食材與成員，送出前也要先勾選同意。</p>'+
+      '<div id="chat-log" class="chat-log" aria-live="polite"></div>'+
+      '<form id="chat-form" class="form"><label>想怎麼煮？<textarea id="chat-message" name="message" maxlength="'+CHAT_MAX+'" rows="3" required></textarea></label>'+errorBlock+
+      '<div class="bar"><button class="primary" type="submit">送出</button><button id="chat-reset" type="button">重新開始對話</button></div></form></section>';
+  }
+  function renderChat(){
+    const log=el('chat-log');
+    log.innerHTML=chatLog.length?chatLog.map(chatBubble).join(''):'<p class="muted">還沒有對話。</p>';
+    log.scrollTop=log.scrollHeight;
+    el('chat-results').innerHTML=chatResults?.length?'<h3>對話推薦結果</h3>'+rankedBanner(chatResults)+cards(chatResults):'';
+  }
+  async function catalog(n:number){
+    root.innerHTML=heading(8,'食譜資料庫')+'<p>讀取食譜與製作方法中…</p>';
+    try{
+      const rows=await api<CatalogRecipe[]>('member','/recipe-catalog?limit=120');if(!active(n))return;
+      root.innerHTML=heading(8,'查看來源、分類、食材與製作方法')+'<div class="bar">'+link(8,'回推薦設定')+'</div>'+
+        (rows.length?'<div class="grid">'+rows.map(r=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(r.source_text?'<details><summary>查看來源原文</summary><pre class="recipe-source">'+E(r.source_text)+'</pre></details>':'')+'<p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：'+sourceLink(r.source_url,r.source)+' · '+E(r.source_license)+'</p></article>').join('')+'</div>':'<div class="card">目前沒有食譜資料。</div>');
+    }catch(e){failure(8,n,e);}
+  }
   function cards(items:Recipe[]):string{
-    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p><p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
+    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+reasonLine(r)+externalTag(r)+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p><p class="muted">'+r.ingredients.map(ingredientLine).join('、')+'</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
   }
   function result(){
     root.innerHTML=heading(9,'推薦結果已由後端保存，不會扣庫存')+'<div class="bar">'+link(8,'重新設定推薦')+link(21,'料理日記')+'</div>'+
-      (results===null?'<p class="card">目前沒有此次推薦結果。重新整理後仍可從已完成的料理日記查詢食譜。</p>':results.length?cards(results):'<p class="card">沒有符合條件的食譜。可調整難度或允許缺料；不要放寬過敏限制。</p>');
+      (results===null?'<p class="card">目前沒有此次推薦結果。重新整理後仍可從已完成的料理日記查詢食譜。</p>':results.length?rankedBanner(results)+cards(results):'<p class="card">沒有符合條件的食譜。可調整難度或允許缺料；不要放寬過敏限制。</p>');
   }
   async function detail(n:number,id:string){
     root.innerHTML=heading(10,'讀取料理食譜')+'<p>讀取中…</p>';
@@ -109,11 +232,11 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         ? await api<{name:string;status:string}[]>('member','/ingredients') : [];
       if(!active(n))return;
       const stocked=new Set(inventory.filter(x=>!['expired','depleted'].includes(x.status)).map(x=>x.name));
-      root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+
-        '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(i.quantity)+' '+E(i.unit)+'</span><span class="tag '+(i.available?'':'warn')+'">'+(i.available?'有庫存':'缺少')+'</span></div>').join('')+'</div>'+
-        '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p><h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+
+      root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+servingsText(r)+' · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+kitchenwareLine(r)+
+        '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(recipeAmount(i))+'</span><span class="tag '+(i.available?'':'warn')+'">'+(i.available?'有庫存':'缺少')+'</span></div>').join('')+'</div>'+
+        '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p>'+(r.missing_kitchenware?.length?'<div class="notice"><strong>提醒：目前缺少必要廚具</strong><p class="tag warn">'+E(r.missing_kitchenware.join('、'))+'</p></div>':'')+'<h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+
         '<div class="bar">'+link('11/'+id,'料理完成確認')+link(9,'回推薦結果')+link(21,'料理日記')+'</div><p class="muted">圖片目前使用原介面圖示，未生成料理照片。</p></div>'+
-        (r.ingredients.some(i=>!i.available)?'<form id="recipe-shopping" class="card form"><h2>確認缺料轉採買</h2><p class="muted">依推薦時的缺料紀錄，請核對現有庫存與實際需求。待買同名同單位取較大數量，不累加、不入庫。</p>'+r.ingredients.map((i,k)=>i.available?'':'<div class="filter-grid"><label class="check-row"><input type="checkbox" name="missing" value="'+k+'" '+(stocked.has(i.name)?'':'checked')+'>'+E(i.name)+(stocked.has(i.name)?' · 目前已有，可再買':'')+'（'+E(i.unit)+'）</label><label>確認需求<input type="number" name="missing-qty-'+k+'" min="0.001" max="999999" step="0.001" required value="'+E(i.quantity)+'"></label></div>').join('')+errorBlock+'<button type="submit" class="primary">加入採買清單</button>'+link(9,'否，返回推薦')+'</form>':'<p class="card">此食譜推薦時沒有缺料。</p>');
+        (r.ingredients.some(i=>!i.available)?'<form id="recipe-shopping" class="card form"><h2>確認缺料轉採買</h2><p class="muted">依推薦時的缺料紀錄，請核對現有庫存與實際需求。待買同名同單位取較大數量，不累加、不入庫。</p>'+r.ingredients.map((i,k)=>i.available?'':'<div class="filter-grid"><label class="check-row"><input type="checkbox" name="missing" value="'+k+'" '+(stocked.has(i.name)?'':'checked')+'>'+ingredientLine(i)+(stocked.has(i.name)?' · 目前已有，可再買':'')+'</label><label>確認需求（'+E(i.unit)+'）<input type="number" name="missing-qty-'+k+'" min="0.001" max="999999" step="0.001" required value="'+E(i.quantity??1)+'"></label></div>').join('')+errorBlock+'<button type="submit" class="primary">加入採買清單</button>'+link(9,'否，返回推薦')+'</form>':'<p class="card">此食譜推薦時沒有缺料。</p>');
       if(r.ingredients.some(i=>!i.available))bindForm('recipe-shopping',async(f,alive)=>{
         await api('member','/shopping/from-recipe',{method:'POST',data:recipeShoppingPayload(r,f)});
         if(alive()){toast('缺料已加入採買清單');go(12);}
@@ -151,8 +274,8 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       const all=await api<Ingredient[]>('member','/ingredients');if(!active(n))return;
       const names=new Set(r.ingredients.map(x=>normalized(x.name)));
       const eligible=all.filter(x=>usable(x)&&names.has(normalized(x.name)));
-      root.innerHTML=heading(11,r.title)+'<div class="card"><p>請只選實際使用的食材。未使用不異動；有剩餘或已用完由你確認，已用完不可恢復。</p>'+warn(r)+
-        (eligible.length?'<form id="complete-form" class="form">'+eligible.map(x=>'<label>'+E(x.name)+'（效期 '+E(x.expiry_date)+'，批次 #'+E(x.id)+'）<select name="status-'+x.id+'"><option value="unused">未使用</option><option value="remaining">有剩餘</option><option value="depleted">已用完</option></select></label>').join('')+errorBlock+'<button class="primary" type="submit">確認完成料理</button></form>':'<p>沒有可確認的有效庫存食材，請先登記食材。原契約至少需一筆使用確認。</p>')+
+      root.innerHTML=heading(11,r.title)+'<div class="card"><h2>這道菜用掉了哪些？</h2><p>請逐項選擇：沒用到的維持「未使用」，庫存不變；用了一些選「用了一些，還有剩」；全部用光選「全部用完」（不可恢復，完成後會詢問是否加入採買清單）。</p>'+warn(r)+
+        (eligible.length?'<form id="complete-form" class="form">'+eligible.map(x=>'<label>'+E(x.name)+'（效期 '+E(x.expiry_date)+'，批次 #'+E(x.id)+'）<select name="status-'+x.id+'"><option value="unused">未使用（庫存不變）</option><option value="remaining">用了一些，還有剩</option><option value="depleted">全部用完</option></select></label>').join('')+errorBlock+'<button class="primary" type="submit">確認完成料理</button></form>':'<p>沒有可確認的有效庫存食材，請先登記食材。原契約至少需一筆使用確認。</p>')+
         '<div class="bar">'+link('10/'+id,'回料理詳細')+link(4,'回冰箱')+'</div></div>';
       if(eligible.length)bindForm('complete-form',async(f,alive)=>{
         const body=completionPayload(f,eligible,crypto.randomUUID());
@@ -166,5 +289,5 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     try{const rows=await api<Recipe[]>('member','/recipes/history');if(active(n))root.innerHTML=heading(21,'依完成順序顯示，每次料理一筆；原契約不回傳完成時間。')+link(8,'新增料理推薦')+(rows.length?cards(rows):'<div class="card">尚無料理紀錄。</div>');}
     catch(e){failure(21,n,e);}
   }
-  return {setup,result,detail,finish,history,reset};
+  return {setup,result,detail,finish,history,catalog,reset};
 }

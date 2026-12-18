@@ -1,3 +1,9 @@
+> **最新更新（2026-12-18）｜W1：今日推薦、AI 排序、對話找食譜、依人數換算份量**
+> 從食譜資料庫推薦，並依食材齊全、廚具、即期食材排序；可選用本機 Qwen（Ollama）排序並附推薦理由，也可串接 TheMealDB；新增「用說的找食譜」對話框；食譜依人數換算份量。沒裝 AI 也能用（自動改用規則排序）。效期與庫存（M3）由負責同學實作，本分支不含。升級需先執行 `alembic upgrade head`。
+> 👉 [W1 更新說明](docs/UPDATE_W1_EXPIRY_MVP.md)｜[AI 推薦與食譜更新說明](docs/UPDATE_EXPIRY_AI_RECIPES.md)
+
+---
+
 # FreshChef AI V1.3.5 Modern｜Batch 15 — RC1
 
 **V1.3.5 最終交付候選版**（不是已完成全部實機驗收的正式部署）。保留 Batch 01～14、原 60 項契約、29 張業務表、十二份原交接文件。新增候選驗收工具、隔離展示 Compose、使用及交付手冊與來源 SHA256 清單。V1.4.0 Agentic RAG 不在本批。

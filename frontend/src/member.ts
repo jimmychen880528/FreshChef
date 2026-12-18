@@ -58,7 +58,7 @@ function render(){
   if(!ready)return;
   const current=++epoch;
   let [page,sub,...extra]=(location.hash.slice(1)||'3').split('/');
-  if(extra.length||(sub&&!((['5','6','10','11','16','17'].includes(page)&&/^[1-9]\d*$/.test(sub))||(page==='4'&&sub==='expiring')||(page==='5'&&sub==='recognize')||(['14','15'].includes(page)&&sub.length<=1000)))){go(3);return;}
+  if(extra.length||(sub&&!((['5','6','10','11','16','17'].includes(page)&&/^[1-9]\d*$/.test(sub))||(page==='4'&&sub==='expiring')||(page==='5'&&sub==='recognize')||(page==='8'&&sub==='catalog')||(['14','15'].includes(page)&&sub.length<=1000)))){go(3);return;}
   if(!Object.hasOwn(titles,page))page='3';
   if(!user&&!publicPages.includes(page)){go(1);return;}
   if(user&&publicPages.includes(page)){go(3);return;}
@@ -71,6 +71,7 @@ function render(){
   else if(page==='6'&&sub)void inventory.detail(current,sub);
   else if(page==='6')go(4);
   else if(page==='7')void toolsPage(current);
+  else if(page==='8'&&sub==='catalog')void recipes.catalog(current);
   else if(page==='8')void recipes.setup(current);
   else if(page==='9')recipes.result();
   else if(page==='10'&&sub)void recipes.detail(current,sub);

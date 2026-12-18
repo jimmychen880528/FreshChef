@@ -2,7 +2,7 @@
 import os,json,base64
 from urllib.parse import urlsplit
 from urllib.request import Request,build_opener,HTTPRedirectHandler,ProxyHandler
-from .errors import fail
+from .errors import fail,APIError
 from .observability import observe_service
 
 MAX_RESPONSE=2*1024*1024
@@ -37,6 +37,12 @@ def model_config(vision=False):
         if u.path.endswith('/chat/completions'):unavailable()
     except ValueError:unavailable()
     return base,model,key
+
+def configured(vision=False):
+    """AI 是否已啟用且設定完整（不外送）；停用或缺少設定時為 False。"""
+    try: model_config(vision)
+    except APIError: return False
+    return True
 
 def request_settings():
     timeout=bounded_int('AI_TIMEOUT_SECONDS',30,1,120)

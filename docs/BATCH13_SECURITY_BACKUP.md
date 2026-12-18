@@ -89,7 +89,7 @@ uv run --no-project --python 3.12 python scripts/backup_restore.py restore --res
 
 - 不可使用原 project 或已存在資料表的 restore DB；不執行 --clean / --create。
 - 工具確認容器標籤、volume、無網路／port 以及 DB 名稱、角色、PostgreSQL 版本。archive 使用單一交易、忽略來源 owner/權限、遇錯即停止。這不是跨 DB + 檔案系統的原子交易。
-- 驗證 30 張表（29 業務 + Alembic）、migration revision、各表筆數與頭像清單；還原後撤銷 user_sessions、admin_sessions、password_resets 全部未撤銷 token，檢查 active count 為 0。帳號資料保留，但舊登入和重設憑證不可直接再使用。
+- 驗證實際資料庫全部 public 表（0001 基線 29 張不可缺，0002 以後 migration 新增的表如 recipe_catalog 一併納入，另含 Alembic 版本表）、migration revision（備份來源必須等於 alembic head；還原後必須等於 manifest 記錄的 revision）、各表筆數與頭像清單；還原後撤銷 user_sessions、admin_sessions、password_resets 全部未撤銷 token，檢查 active count 為 0。帳號資料保留，但舊登入和重設憑證不可直接再使用。
 - 頭像只輸出到不存在的新目錄。若 DB 還原成功後其他步驟失敗，保留隔離 DB，不會修改來源；調查並另用新 project 重做。勿嘗試以手動刪表繞過空白檢查。
 - PASS 是隔離資料完整性演練，不代表整套 API/前端已在還原環境成功啟動。
 

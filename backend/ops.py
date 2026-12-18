@@ -1,10 +1,11 @@
 """Batch 14｜營運端點，獨立於原 60 項 API 契約，不新增或異動 DB schema。"""
 from __future__ import annotations
 
+from functools import lru_cache
+from pathlib import Path
 from threading import Lock
 import time
 import os
-from pathlib import Path
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from fastapi import APIRouter, Depends, Request
@@ -16,9 +17,14 @@ from .security import Claims, require, authorized
 from . import ai_provider, mail_provider
 
 router = APIRouter(prefix="/api/v1", include_in_schema=False)
-ROOT = Path(__file__).resolve().parents[1]
-REVISION = ScriptDirectory.from_config(Config(str(ROOT/"alembic.ini"))).get_current_head()
+ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
 PROBE_TTL_SECONDS = 5
+
+
+@lru_cache(maxsize=1)
+def expected_revisions():
+    """從 alembic/versions 讀取 head，新增 migration 時不需同步修改此檔。"""
+    return tuple(sorted(ScriptDirectory.from_config(Config(str(ALEMBIC_INI))).get_heads()))
 
 
 def probe_database():
@@ -34,7 +40,7 @@ def probe_database():
             if conn.scalar(text("SELECT to_regclass('public.alembic_version')")) is None:
                 return "schema_mismatch"
             versions = list(conn.scalars(text("SELECT version_num FROM public.alembic_version")))
-            return "ready" if versions == [REVISION] else "schema_mismatch"
+            return "ready" if tuple(sorted(versions)) == expected_revisions() else "schema_mismatch"
     except Exception:
         return "unavailable"
     finally:
