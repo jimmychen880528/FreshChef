@@ -146,8 +146,12 @@ def run(browser, base, tag, password, admin_name, report):
         def recommendation():
             goto(a,"8")
             expect(a.locator("#recipe-form [name=servings]")).to_have_value("2")
-            expect(a.locator(f"#recipe-form [name=ingredient_ids][value='{ingredient_id}']")).to_be_checked()
+            food = a.locator(f"#recipe-form [name=ingredient_ids][value='{ingredient_id}']")
+            expect(food).not_to_be_checked()
             a.locator("#recipe-form [name=consent]").check()
+            submit(a,"#recipe-form")
+            expect(a.locator("#recipe-form [data-error]")).to_have_text("請至少勾選一樣食材")
+            food.check()
             rows = action(a,"POST","/recipes/recommendations",200,lambda:submit(a,"#recipe-form"))
             rid = rows[0]["id"]
             assert rows[0]["title"]==RECIPE_NAME and any(not i["available"] for i in rows[0]["ingredients"])

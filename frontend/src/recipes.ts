@@ -98,7 +98,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<form id="recipe-form" class="card form"><div class="filter-grid"><label>用餐人數<input name="servings" type="number" min="1" max="12" required value="'+E(settings.servings)+'"></label>'+
         '<label>推薦筆數<input name="count" type="number" min="1" max="5" required value="3"></label>'+
         '<label>料理難度<select name="difficulty">'+Object.entries(difficulty).map(([k,l])=>'<option value="'+k+'" '+(k==='all'?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div>'+
-        '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）')).join('')||'無符合食材')+'</div>'+link(4,'管理食材')+'</fieldset>'+
+        '<div class="grid"><fieldset><legend>有效食材（只列效期已確認且未過期；勾選要用的食材）</legend><div class="recipe-choices">'+(foods.map(x=>check('ingredient_ids',x.id,x.name+'（'+x.expiry_date+'）',false)).join('')||'無符合食材')+'</div>'+link(4,'管理食材')+'</fieldset>'+
         '<fieldset><legend>可使用的廚具（沒有的廚具也會推薦，但會排在後面並提醒你）</legend><div class="recipe-choices">'+(tools.map(x=>check('kitchenware_ids',x.id,x.name+'（'+(x.owned?'已擁有':'未擁有')+'）',x.owned,!x.owned)).join('')||'沒有廚具主檔')+'</div>'+link(7,'管理廚具')+'</fieldset>'+
         '<fieldset><legend>用餐成員（未選時套用全部）</legend><div class="recipe-choices">'+(members.map(x=>check('member_ids',x.id,x.name)).join('')||'尚無家庭成員')+'</div>'+link(19,'家庭限制設定')+'</fieldset></div>'+
         '<label class="check-row"><input type="checkbox" name="exclude_dislikes" checked>排除忌口與不喜歡食材（選定成員的過敏原始終排除）</label>'+
@@ -109,7 +109,9 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<label class="check-row"><input type="checkbox" name="consent" required>我確認可傳送上述資料給設定的 AI</label>'+errorBlock+
         '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link('8/catalog','查看食譜資料庫')+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>';
       bindForm('recipe-form',async(f,alive)=>{
-        const data=recipePayload(f);el('recipe-progress').textContent='模型生成中，請稍候…';
+        const data=recipePayload(f);
+        if(foods.length&&!data.ingredient_ids.length)throw Error('請至少勾選一樣食材');
+        el('recipe-progress').textContent='模型生成中，請稍候…';
         try{const list=await api<Recipe[]>('member','/recipes/recommendations',{method:'POST',data});if(alive()){results=list;go(9);}}
         finally{if(alive())el('recipe-progress').textContent='';}
       });
