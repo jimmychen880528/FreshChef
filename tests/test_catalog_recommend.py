@@ -3,7 +3,7 @@ import os,unittest
 from datetime import date,timedelta
 from unittest.mock import patch
 from backend import ai_provider
-from backend.recipe_rules import catalog_candidate,catalog_recipes,rank_recipes,CATALOG_NOTE,WARNING
+from backend.recipe_rules import catalog_candidate,catalog_recipes,rank_recipes,stock_tier,rank_group,CATALOG_NOTE,WARNING
 
 TODAY=date(2026,12,14)
 TOOLS=[{"id":1,"name":"炒鍋"},{"id":2,"name":"電鍋"}]
@@ -73,6 +73,23 @@ class CatalogRecipes(unittest.TestCase):
         top=rank_recipes(self.run_rows(rows),DATA,FOODS,TODAY)
         self.assertEqual(len(top),3)
         self.assertEqual(top[0]["title"],"炒蛋")  # 雞蛋即期，prioritize_expiring 時優先
+
+class StockTier(unittest.TestCase):
+    """使用者指定的優先順序：全部有庫存 → 有庫存的至少一半 → 不到一半 → 全部要買；常備調味料不算。"""
+    def recipe(self,have,lack,staples=("鹽",),tools=()):
+        ing=[{"name":f"有{n}","available":True} for n in range(have)]+[{"name":f"缺{n}","available":False} for n in range(lack)]
+        return {"ingredients":ing+[{"name":x,"available":True} for x in staples],"tool_ids":list(tools)}
+    def test_tiers(self):
+        cases=[((2,0),0),((1,1),1),((3,1),1),((1,2),2),((1,3),2),((0,2),3)]
+        for (have,lack),tier in cases:
+            with self.subTest(have=have,lack=lack):self.assertEqual(stock_tier(self.recipe(have,lack)),tier)
+        self.assertEqual(stock_tier(self.recipe(0,0)),0)   # 只有調味料＝不用另外買
+    def test_tier_before_kitchenware(self):
+        # 缺廚具但食材齊全 < 廚具齊全但缺一半食材 < 廚具齊全但大多要買
+        usable={1}
+        a=rank_group(self.recipe(2,0,tools=(2,)),usable);b=rank_group(self.recipe(1,1,tools=(1,)),usable)
+        c=rank_group(self.recipe(1,3,tools=(1,)),usable)
+        self.assertLess(a,b);self.assertLess(b,c)
 
 class Configured(unittest.TestCase):
     def test_configured_never_raises(self):

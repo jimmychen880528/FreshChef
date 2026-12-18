@@ -1,5 +1,5 @@
 """POST /recipes/chat：描述想煮什麼 → 先找食譜庫 → 不夠再找 TheMealDB（假 LLM、假外部來源，不連網路）。"""
-import os,secrets
+import os,re,secrets
 from datetime import timedelta
 import pytest
 from fastapi.testclient import TestClient
@@ -68,9 +68,16 @@ def test_recipe_chat(monkeypatch):
         assert r.status_code==status,(method,path,r.status_code,r.text)
         return r.json().get("data")
     def ask(message,wish,rows=(),**extra):
+        """回傳 (回應, 指名命中的菜名)；不滿 5 道時補上的「額外推薦」另外檢查（一定排在後面）。"""
         llm[0]=FakeQwen(wish);meal[0]=FakeMealDb([meal_to_row(m) for m in rows])
         out=call("POST","/recipes/chat",data={"servings":2,"count":3,"message":message,**extra},token=u)
-        return out,[r["title"].rsplit("-",1)[0] for r in out["recipes"]]
+        pads=[r["reason"].endswith("；額外推薦：用現有食材") for r in out["recipes"]]
+        assert pads==sorted(pads) and len(out["recipes"])<=5   # 補位的都在最後；每次最多 5 道
+        # note 的補位說明要和實際補了幾道一致；檢查完拿掉，下面照原本的 note 比對
+        m=re.search(r"；符合的只有 (\d+) 道，另外補 (\d+) 道用現有食材的推薦",out["note"])
+        assert (int(m[2]) if m else 0)==sum(pads)
+        out={**out,"note":out["note"].replace(m[0],"") if m else out["note"]}
+        return out,[r["title"].rsplit("-",1)[0] for r,pad in zip(out["recipes"],pads) if not pad]
     def egg_meal(i,title):
         return {"idMeal":str(i),"strMeal":title,"strInstructions":"Boil.\nServe.","strIngredient1":"Eggs","strMeasure1":"2"}
     try:
@@ -88,11 +95,11 @@ def test_recipe_chat(monkeypatch):
         assert r["id"] and r["ranked_by"]=="ai" and r["source"]=="recipe-catalog"
         assert r["reason"].startswith("用掉明天到期的雞蛋；食材齊全") and r["reason"].endswith("；符合："+tag)
         assert call("GET",f"/recipes/{r['id']}",token=u)["title"]==r["title"]   # 可走既有詳細／完成流程
-        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v1
+        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v2
             uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":email})
             rec=s.scalars(select(Recommendation).where(Recommendation.user_id==uid).order_by(Recommendation.id.desc())).first()
             assert "message" not in rec.request_json and "history" not in rec.request_json
-            assert rec.prompt_version=="chat-v1"
+            assert rec.prompt_version=="chat-v2"
 
         # 1b. 實測：豆腐過期（沒有庫存）時，指名的豆腐菜仍要列出並標缺料，不能因「至少一項有庫存」被濾掉
         out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"styles":["清淡"]})

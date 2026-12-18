@@ -187,29 +187,42 @@ def oil_allergy_note(names,restrictions):
     kinds=[f"{x}油" for x in ("花生","芝麻") if conflict([x],restrictions,{"allergen"})]
     return f"家庭成員有{'、'.join(x[:-1] for x in kinds)}過敏：請確認食用油不是{'／'.join(kinds)}。" if kinds else None
 
+def stock_ratio(r):
+    """(非調味料食材中有庫存的比例, 有庫存的數量)；沒有非調味料食材時比例算 1。"""
+    main=[i for i in r["ingredients"] if not is_staple(i["name"])]
+    have=sum(1 for i in main if i["available"])
+    return (Fraction(have,len(main)) if main else Fraction(1)),have
+
+def stock_tier(r):
+    """食材分級（0 最優先）：0 全部有庫存（不用另外買）→ 1 有庫存的至少一半（補買的少）
+    → 2 有庫存的不到一半（補買的多）→ 3 全部要買（只有對話推薦指名的菜會出現；一般推薦要求至少一樣有庫存）。"""
+    if not missing_ingredients(r["ingredients"]): return 0
+    ratio,_=stock_ratio(r)
+    return 1 if ratio>=Fraction(1,2) else 2 if ratio>0 else 3
+
 def rank_group(r,usable):
-    """四組的組別鍵：(缺食材, 缺廚具)；False 排前面，所以 (F,F)<(F,T)<(T,F)<(T,T) 就是第 1～4 組。"""
-    return (bool(missing_ingredients(r["ingredients"])),usable is not None and not set(r["tool_ids"])<=usable)
+    """組別鍵：(食材分級 stock_tier, 缺廚具)；食材分級優先，同一級裡廚具齊全的排前面。"""
+    return (stock_tier(r),usable is not None and not set(r["tool_ids"])<=usable)
 
 def by_group(recipes):
-    """依 finish() 標好的 group 做穩定排序：組別照四組，組內保留原順序（例如 LLM 挑的順序）。"""
+    """依 finish() 標好的 group 做穩定排序：組別照食材分級（見 rank_group），組內保留原順序（例如 LLM 挑的順序）。"""
     return sorted(recipes,key=lambda r:r["group"])
 
 def rank_recipes(recipes,data,foods,today,usable=None):
-    """四組，食材優先於廚具：1) 食材齊全且廚具齊全 2) 食材齊全但缺廚具 3) 部分食材且廚具齊全 4) 部分食材且缺廚具。
+    """依食材分級排序（使用者指定的優先順序）：1) 全部有庫存 2) 有庫存的至少一半 3) 有庫存的不到一半 4) 全部要買；
+    同一級裡廚具齊全的在前（見 rank_group）。
 
-    「食材齊全」＝除常備調味料外都有庫存；「廚具齊全」＝需要的廚具都在 usable（可用廚具，見 usable_tools）。
-    usable 為 None 時不判斷廚具。組內依序：非調味料的已有食材比例（高→低）→ 勾選 prioritize_expiring 時的
-    即期食材數 → 非調味料的已有食材數 → 難度。同分維持原順序（穩定排序）。
+    「有庫存」不算常備調味料；「廚具齊全」＝需要的廚具都在 usable（可用廚具，見 usable_tools），usable 為 None 時不判斷廚具。
+    同組內依序：已有食材比例（高→低）→ 食譜資料庫優先於外部食譜 → 勾選 prioritize_expiring 時的即期食材數
+    → 已有食材數 → 難度。同分維持原順序（穩定排序）。
     """
     urgent={r["id"] for r in foods if r["expiry_date"]<=today+timedelta(days=3)}
     difficulty_order={"easy":0,"medium":1,"hard":2}
     def key(r):
-        main=[i for i in r["ingredients"] if not is_staple(i["name"])]
-        have=sum(1 for i in main if i["available"])
-        ratio=Fraction(have,len(main)) if main else Fraction(1)
+        ratio,have=stock_ratio(r)
+        external=r.get("source") not in (None,CATALOG_MODEL)
         expiring=sum(i["ingredient_id"] in urgent for i in r["ingredients"]) if data["prioritize_expiring"] else 0
-        return (*rank_group(r,usable),-ratio,-expiring,-have,difficulty_order[r["difficulty"]])
+        return (*rank_group(r,usable),-ratio,external,-expiring,-have,difficulty_order[r["difficulty"]])
     recipes.sort(key=key)
     return recipes[:data["count"]]
 

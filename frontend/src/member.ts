@@ -34,7 +34,7 @@ function shell(page:string){
   el('who').textContent='👤 '+(user?.display_name||'訪客');
   for(const id of ['alerts','family-link','search'])el<HTMLButtonElement>(id).disabled=!user;
   const links:[number,string][]=user?navs:[[1,'👤'],[2,'🌱']];
-  el('nav').innerHTML=links.map(([n,icon])=>'<a href="#'+n+'" '+(String(n)===(['5','6'].includes(page)?'4':['9','10','11'].includes(page)?'8':page==='14'?'13':page==='17'?'16':page)?'class="active" aria-current="page"':'')+'>'+icon+' '+titles[n]+(user&&!migrated.includes(n)?'<span class="pending">尚未串接</span>':'')+'</a>').join('')+'<a href="./admin.html">🔧 管理者後台（獨立登入）</a>';
+  el('nav').innerHTML=links.map(([n,icon])=>'<a href="#'+n+'" '+(String(n)===(['5','6'].includes(page)?'4':['9','10','11'].includes(page)?'8':page==='14'?'13':page==='17'?'16':page)?'class="active" aria-current="page"':'')+'>'+icon+' '+titles[n]+(user&&!migrated.includes(n)?'<span class="pending">尚未串接</span>':'')+'</a>').join('')+'<a href="./admin.html" title="管理者後台需另外登入">🔧 管理者後台</a>';
 }
 function clearSession(msg:string){
   setToken(role,null);user=null;inventory.reset();home.reset();household.reset();notifications.reset();recognition.reset();recipes.reset();shopping.reset();market.reset();plans.reset();toolQuery='';toolOwned='';epoch++;
@@ -58,7 +58,7 @@ function render(){
   if(!ready)return;
   const current=++epoch;
   let [page,sub,...extra]=(location.hash.slice(1)||'3').split('/');
-  if(extra.length||(sub&&!((['5','6','10','11','16','17'].includes(page)&&/^[1-9]\d*$/.test(sub))||(page==='4'&&sub==='expiring')||(page==='5'&&sub==='recognize')||(page==='8'&&sub==='catalog')||(['14','15'].includes(page)&&sub.length<=1000)))){go(3);return;}
+  if(extra.length||(sub&&!((['5','6','10','11','16','17'].includes(page)&&/^[1-9]\d*$/.test(sub))||(page==='4'&&sub==='expiring')||(page==='5'&&sub==='recognize')||(page==='8'&&['catalog','results'].includes(sub))||(['14','15'].includes(page)&&sub.length<=1000)))){go(3);return;}
   if(!Object.hasOwn(titles,page))page='3';
   if(!user&&!publicPages.includes(page)){go(1);return;}
   if(user&&publicPages.includes(page)){go(3);return;}
@@ -72,7 +72,7 @@ function render(){
   else if(page==='6')go(4);
   else if(page==='7')void toolsPage(current);
   else if(page==='8'&&sub==='catalog')void recipes.catalog(current);
-  else if(page==='8')void recipes.setup(current);
+  else if(page==='8')void recipes.setup(current,sub==='results');
   else if(page==='9')recipes.result();
   else if(page==='10'&&sub)void recipes.detail(current,sub);
   else if(page==='11'&&sub)void recipes.finish(current,sub);

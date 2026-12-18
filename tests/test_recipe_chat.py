@@ -2,7 +2,7 @@
 import unittest
 from pydantic import ValidationError
 from backend.llm_client import LLMError
-from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,SYSTEM,CHAT_PROMPT_VERSION
+from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,wants_stock,SYSTEM,CHAT_PROMPT_VERSION
 from backend.recipe_schemas import ChatRequest
 from backend.recipe_sources import MealDbRecipeSource,SOURCE
 from tests.test_llm_recommend import FakeLLM
@@ -17,7 +17,25 @@ class Parse(unittest.TestCase):
         w=parse(llm,"想喝清淡的湯",["昨天吃太油"])
         self.assertEqual((w.keywords_zh,w.keywords_en,w.max_minutes,w.avoid),(["湯","清淡"],["soup"],15,["辣"]))
         self.assertEqual(llm.calls,[{"history":["昨天吃太油"],"message":"想喝清淡的湯"}])
-        self.assertEqual(CHAT_PROMPT_VERSION,"chat-v1");self.assertIn("keywords_en",SYSTEM)
+        self.assertEqual(CHAT_PROMPT_VERSION,"chat-v2");self.assertIn("keywords_en",SYSTEM);self.assertIn("use_stock",SYSTEM)
+
+    def test_use_existing_ingredients(self):
+        # 實測：「幫我用現有食材做成一道料理」→ Qwen 可能把「料理」當關鍵字，或根本沒標 use_stock
+        w=parse(FakeLLM({"keywords_zh":["料理","湯"],"use_stock":True}),"幫我用現有食材做成一道料理",[])
+        self.assertEqual((w.keywords_zh,w.use_stock),(["湯"],True))
+        self.assertEqual(understood(w),"用現有食材、湯")
+        fridge=parse(FakeLLM({"keywords_zh":["冰箱剩下的東西","湯"],"use_stock":True}),"冰箱剩下的東西可以煮什麼湯",[])
+        self.assertEqual(fridge.keywords_zh,["湯"])
+        dup=parse(FakeLLM({"keywords_zh":["湯"],"styles":["20分鐘內","不要辣","清淡"],"max_minutes":20,"avoid":["辣"]}),"x",[])
+        self.assertEqual((dup.styles,understood(dup)),(["清淡"],"湯、清淡、20 分鐘內、不要辣"))   # 不重複顯示
+        plain=parse(FakeLLM({"keywords_zh":["料理"]}),"幫我用現有食材做成一道料理",[])
+        self.assertEqual((plain.keywords_zh,plain.use_stock),([],False))
+        for msg in ("幫我用現有食材做成一道料理","冰箱剩下的東西能煮什麼","用手邊的食材"):
+            self.assertTrue(wants_stock(Wish(),msg),msg)
+        for msg in ("想喝清淡的湯","今天想吃咖哩"):
+            self.assertFalse(wants_stock(Wish(),msg),msg)
+        self.assertTrue(wants_stock(Wish(use_stock=True),"隨便煮"))
+        self.assertIsNone(parse(FakeLLM({"use_stock":"true"}),"x",[]))   # 一定要是布林值
 
     def test_bad_answers_return_none(self):
         for reply in ({"keywords_zh":["湯"],"reply":"好的！"},               # 自由文字欄位

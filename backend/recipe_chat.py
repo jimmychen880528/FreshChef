@@ -1,27 +1,29 @@
-"""POST /recipes/chat：使用者用一句話描述想煮什麼 → 本機 Qwen 解析成關鍵字 → 先找食譜庫，不夠再找 TheMealDB。
+"""POST /recipes/chat：使用者用一句話描述想煮什麼 → 本機 Qwen 解析成關鍵字 → 先找食譜庫，不夠再找外部食譜（TheMealDB／網路食譜）。
 
-- message 與 history 只送給本機 LLM（Qwen），不含使用者 ID 或姓名；log 不記原文，也不存進資料庫。
+- message 與 history 只送給設定的 LLM（有開時先 Gemini，失敗再本機 Qwen），不含使用者 ID 或姓名；log 不記原文，也不存進資料庫。
 - Qwen 只能輸出關鍵字 JSON（Pydantic extra=forbid 驗證），不寫自由文字；畫面上的 understood 由程式用關鍵字組成。
 - avoid（例：不要湯）只縮小範圍；過敏、忌口照樣由 catalog_recipes 檢查，不會因此放寬。
+- 「用現有食材做菜」（use_stock）：Qwen 標記或訊息含「現有、手邊、冰箱」等字就成立；流程見 recipes.from_stock。
 """
-import logging
+import logging,re
 from typing import Annotated
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
 from .llm_client import LLMClient,LLMError
 from .recipe_rules import norm
 from .synonyms import group
-from .recipe_sources import SOURCE
+from .recipe_sources import is_external
 
-CHAT_PROMPT_VERSION="chat-v1"
+CHAT_PROMPT_VERSION="chat-v2"   # v2：加上 use_stock
 log=logging.getLogger(__name__)
 
 SYSTEM='''你是料理需求解析器。使用者用中文描述今天想煮什麼；message 是這次的描述，history 是先前的描述（由舊到新）。
-只輸出 JSON：{"keywords_zh":[],"styles":[],"keywords_en":[],"max_minutes":null,"avoid":[]}
-- keywords_zh：最多 5 個繁體中文的菜名或食材（例如豆腐、雞肉、咖哩、湯）。
+只輸出 JSON：{"keywords_zh":[],"styles":[],"keywords_en":[],"max_minutes":null,"avoid":[],"use_stock":false}
+- keywords_zh：最多 5 個繁體中文的菜名或食材（例如豆腐、雞肉、咖哩、湯）；「料理」「菜」「食材」這類泛稱不要放。
 - styles：最多 3 個口味或做法的偏好（例如清淡、辣、快速、蒸）；不是菜名或食材的詞放這裡。
 - keywords_en：最多 3 個英文詞，用來搜尋英文食譜網站的菜名（例如 soup、chicken）；只能有英文字母、空白、連字號。
 - max_minutes：使用者有說時間上限才填整數分鐘，否則 null。
 - avoid：最多 5 個使用者說不要的東西（例如「不要湯」→「湯」）。
+- use_stock：使用者想用家裡現有、手邊、冰箱裡的食材來做菜時填 true，否則 false。
 合併 history 時以最新的 message 為準：
 - message 換了新的菜或主要食材（例如先說豆腐、後來說咖哩）時，丟掉 history 裡舊的菜名與食材，只保留新的。
 - 條件互相衝突時（例如先說要湯、後來說不要湯；或時間上限改變）照最新的 message。
@@ -38,14 +40,30 @@ class Wish(BaseModel):
     keywords_en:Annotated[list[EnWord],Field(max_length=3)]=[]
     max_minutes:Annotated[int,Field(ge=1,le=600,strict=True)]|None=None
     avoid:Annotated[list[ZhWord],Field(max_length=5)]=[]
+    use_stock:Annotated[bool,Field(strict=True)]=False
+
+# 泛稱不是菜名：「幫我用現有食材做成一道料理」若把「料理」當關鍵字，會只剩步驟裡剛好寫到「料理」的幾道菜。
+GENERIC_WORDS=frozenset(("料理","菜","一道菜","菜色","餐點","食材","現有食材","東西","晚餐","午餐","早餐","宵夜"))
+# 不只靠 Qwen 判斷：訊息出現這些字就算「用現有食材」。
+STOCK_WORDS=re.compile(r"現有|現成|手邊|手上|冰箱|剩下|剩的|庫存|家裡有|有的食材")
+
+def wants_stock(wish:Wish,message:str)->bool:
+    """這次是否要「用現有食材做菜」：Qwen 標記，或這次的訊息含 STOCK_WORDS。"""
+    return wish.use_stock or bool(STOCK_WORDS.search(message))
 
 def parse(llm:LLMClient|None,message:str,history:list[str]):
     """回傳 Wish；沒設定 LLM 或回答不合格回 None（呼叫端改用一般推薦）。"""
     if llm is None: return None
-    try: return Wish.model_validate(llm.chat_json(SYSTEM,{"history":list(history),"message":message}))
+    try: wish=Wish.model_validate(llm.chat_json(SYSTEM,{"history":list(history),"message":message}))
     except (LLMError,ValidationError,ValueError,TypeError) as e:
         log.warning("需求解析失敗，改用一般推薦：%s",type(e).__name__)   # 不記使用者原文
         return None
+    # 實測：Qwen 會把「冰箱剩下的東西」整串當關鍵字，食譜庫全部對不到，連食材齊全的菜都被排除。
+    wish.keywords_zh=[k for k in wish.keywords_zh if norm(k) not in GENERIC_WORDS and not STOCK_WORDS.search(k)]
+    # 實測：Gemini 會把「20分鐘內」「不要辣」同時放進 styles，畫面上就重複顯示；和時間上限、avoid、關鍵字重複的拿掉。
+    wish.styles=[x for x in wish.styles if not (wish.max_minutes and re.search(r"\d+\s*分",x))
+                 and x.removeprefix("不要").removeprefix("不") not in wish.avoid and x not in wish.keywords_zh]
+    return wish
 
 def contains(texts,word):
     """同義詞（synonyms.group）展開後做包含比對。不用過敏用的 terms()：那會把豆腐展開成大豆，
@@ -75,9 +93,9 @@ def chooser(wish:Wish):
     def narrow(rows):
         rows=[r for r in rows if allowed(r)]
         if not wish.keywords_zh: return rows
-        own=[r for r in rows if r.get("source")!=SOURCE]
+        own=[r for r in rows if not is_external(r)]
         hard=[k for k in wish.keywords_zh if any(hit(r,k) for r in own)]
-        return [r for r in rows if r.get("source")==SOURCE or any(hit(r,k) for k in hard)]
+        return [r for r in rows if is_external(r) or any(hit(r,k) for k in hard)]
     return narrow
 
 def score(recipe,wish:Wish):
@@ -90,7 +108,8 @@ def prefer(recipe,wish:Wish):
 
 def understood(wish:Wish):
     """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。"""
-    return "、".join([*wish.keywords_zh,*wish.styles,*([f"{wish.max_minutes} 分鐘內"] if wish.max_minutes else []),
+    return "、".join([*(["用現有食材"] if wish.use_stock else []),*wish.keywords_zh,*wish.styles,
+                     *([f"{wish.max_minutes} 分鐘內"] if wish.max_minutes else []),
                      *(f"不要{a}" for a in wish.avoid)])
 
 def matched(recipe,wish:Wish):

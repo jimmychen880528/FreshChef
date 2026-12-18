@@ -1,4 +1,4 @@
-"""外部食譜來源（RecipeSource）：TheMealDB。
+"""外部食譜來源（RecipeSource）：TheMealDB，以及網路食譜（web_recipes.py：Tavily 搜尋 + Gemini 整理）。
 
 - 服務層只依賴 RecipeSource 介面；MealDbRecipeSource 由 get_recipe_source() 依 .env 建立，用 Depends 注入。
 - 回傳的每一筆都轉成和 recipe_catalog 相同的格式，之後走同一套驗證（忌口、廚具、排序）。
@@ -15,10 +15,12 @@ from urllib.request import Request,build_opener,ProxyHandler
 from .ai_provider import NoRedirect
 from .master_lists import KITCHENWARE
 from .synonyms import canonical,norm
+from .web_recipes import SOURCE as WEB_SOURCE,get_web_recipe_source
 
 log=logging.getLogger(__name__)
 
 SOURCE="themealdb"
+EXTERNAL_SOURCES=frozenset((SOURCE,WEB_SOURCE))
 MAX_RESPONSE=2*1024*1024   # 單次回應上限；lookup 一筆約數 KB
 NOTE="此食譜來自 TheMealDB（英文食譜，經翻譯），份量與步驟請自行確認。"
 
@@ -234,10 +236,35 @@ class MealDbRecipeSource:
                     if row: rows.append(row)
         return rows
 
-def get_recipe_source()->RecipeSource|None:
-    """依 .env 建立外部食譜來源；MEALDB_ENABLED 不是 1 時回 None（只用資料庫）。"""
+class CombinedRecipeSource:
+    """同時查多個外部來源（TheMealDB、網路食譜），結果依來源順序接起來。各來源自己處理錯誤，失敗時回 []。"""
+    def __init__(self,sources):
+        self.sources=list(sources)
+
+    def _all(self,method,arg):
+        with ThreadPoolExecutor(max_workers=len(self.sources)) as pool:
+            return [row for rows in pool.map(lambda s:getattr(s,method)(arg),self.sources) for row in rows]
+
+    def search(self,ingredient_names):
+        return self._all("search",ingredient_names)
+
+    def search_names(self,words):
+        return self._all("search_names",words)
+
+def is_external(row)->bool:
+    """是否來自外部食譜（TheMealDB 或網路食譜），不是自家食譜資料庫。"""
+    return row.get("source") in EXTERNAL_SOURCES
+
+def get_mealdb_source()->RecipeSource|None:
+    """依 .env 建立 TheMealDB；MEALDB_ENABLED 不是 1 時回 None。"""
     if os.getenv("MEALDB_ENABLED")!="1": return None
     key=os.getenv("MEALDB_API_KEY","1").strip() or "1"
     try: timeout=float(os.getenv("MEALDB_TIMEOUT_SECONDS","4"))
     except ValueError: timeout=4.0
     return MealDbRecipeSource(api_key=key,timeout=min(max(timeout,1.0),15.0))
+
+def get_recipe_source()->RecipeSource|None:
+    """依 .env 建立外部食譜來源；TheMealDB 與網路食譜都沒開時回 None（只用資料庫）。"""
+    sources=[s for s in (get_mealdb_source(),get_web_recipe_source()) if s is not None]
+    if not sources: return None
+    return sources[0] if len(sources)==1 else CombinedRecipeSource(sources)

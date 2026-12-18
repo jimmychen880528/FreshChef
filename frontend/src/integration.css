@@ -84,3 +84,13 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;paddi
 .ops-status-counts{flex-wrap:wrap;gap:14px}
 .ops-route,.ops-id{overflow-wrap:anywhere;word-break:break-word}
 .ops-id{font-size:.78rem}
+/* 中文排版：避免斷在詞中間、行首出現「，。」或最後一行只剩一兩個字（2026-12-18 使用者回報） */
+p,li,label,legend,.notice,.bubble,.reason-line,.external-line,.rank-banner{text-wrap:pretty;line-break:strict}
+h1,h2,h3,legend{text-wrap:balance}
+.field-hint{margin:2px 0 8px;color:var(--muted);font-size:12px;line-height:1.5}
+.inline-hint{display:inline-block;color:var(--muted);font-size:12px}
+.check-row>span{min-width:0}
+.form .notice+.notice{margin-top:6px}
+.external-line a,.bubble a{overflow-wrap:anywhere}
+/* 說明文字優先在標點、空白處換行（keep-all）；整段太長放不下時才在字中間斷開（anywhere） */
+.notice,.field-hint,.inline-hint,.chat-panel p,.card p,.check-row>span,.bubble p,.rank-banner{word-break:keep-all;overflow-wrap:anywhere}

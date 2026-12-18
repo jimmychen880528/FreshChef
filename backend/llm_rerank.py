@@ -96,7 +96,7 @@ def choose(llm:LLMClient|None,candidates,foods,today:date,data,count):
         try:
             raw=llm.chat_json(SYSTEM,build_context(candidates,foods,today,data,count))
             picks=validate_picks(raw,len(candidates),count)
-            # LLM 只給「偏好順序」，不決定誰入選：依 (四組組別, LLM 名次, 規則名次) 排序後取前 count 道。
+            # LLM 只給「偏好順序」，不決定誰入選：依 (分級組別, LLM 名次, 規則名次) 排序後取前 count 道。
             # 所以較好組別的菜一定在前面（W1：食材齊全的一定排最前），LLM 只影響同組內的順序，
             # 以及最後一個放不滿的組要挑哪幾道。LLM 回的理由不使用。
             rank={p.index:n for n,p in enumerate(picks)}
