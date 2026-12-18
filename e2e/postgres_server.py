@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
+import json
 import secrets
 import socket
 import subprocess
@@ -59,6 +60,8 @@ def serve_postgres(dist, username, password, tag):
         from backend.recipe_sources import get_recipe_source
         from werkzeug.security import generate_password_hash
         from backend import ai_provider,nutrition
+        from backend.m2_host import build_service
+        from backend.m2_usage import LocalUsageLedger
         from backend.main import create_app
         from fastapi.staticfiles import StaticFiles
         import uvicorn
@@ -85,15 +88,54 @@ def serve_postgres(dist, username, password, tag):
         # 僅測試進程內替換外部 AI；保留辨識、推薦驗證和所有真實 DB 操作。
         nutrition.SOURCE=NUTRITION_SOURCE
         def model_stub(system,context,image=None):
-            # 只剩圖片辨識會呼叫 ai_provider；今日推薦改走食譜資料庫＋（選用）地端 LLM 排序。
-            assert image is not None,"今日推薦不應再呼叫 ai_provider.generate"
-            return {"items":[{"name":"雞蛋","confidence":0.5,"alternatives":["鴨蛋"],"expiry_date":None}]},"e2e-test-double"
-        ai_provider.generate=model_stub
-        ai_provider.configured=lambda vision=False:True
-        app=create_app()
-        # 不連 Ollama、不連 TheMealDB：推薦用規則排序，結果可重現。
-        app.dependency_overrides[get_llm_client]=lambda:None
-        app.dependency_overrides[get_recipe_source]=lambda:None
+            # 只有圖片辨識會呼叫 ai_provider；今日推薦改走食譜資料庫。
+            assert image is not None, "今日推薦不應再呼叫 ai_provider.generate"
+            return {
+                "items": [
+                    {
+                        "name": "雞蛋",
+                        "confidence": 0.5,
+                        "alternatives": ["鴨蛋"],
+                        "expiry_date": None,
+                    }
+                ]
+            }, "e2e-test-double"
+
+        def recognition_stub(url, payload, headers, *, timings=None):
+            answer = json.dumps(
+                {"ingredients": [{"candidates": ["雞蛋", "鴨蛋"]}]},
+                ensure_ascii=False,
+            )
+            return {
+                "candidates": [
+                    {
+                        "content": {"parts": [{"text": answer}]},
+                        "finishReason": "STOP",
+                    }
+                ],
+                "usageMetadata": {},
+            }
+
+        ai_provider.generate = model_stub
+        ai_provider.configured = lambda vision=False: True
+
+        app = create_app(
+            m2_service=build_service(
+                api_key="synthetic-e2e-key",
+                transport=recognition_stub,
+                ledger=LocalUsageLedger(
+                    Path(folder) / "m2-usage.sqlite3"
+                ),
+            )
+        )
+
+        # 不連 Ollama、不連 TheMealDB，推薦使用規則排序。
+        app.dependency_overrides[get_llm_client] = lambda: None
+        app.dependency_overrides[get_recipe_source] = lambda: None
+  
+          
+          
+          
         app.mount("/",StaticFiles(directory=str(dist),html=True),name="test-built-web")
         sock=socket.socket()
         sock.bind(("127.0.0.1",0))

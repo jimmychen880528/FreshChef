@@ -28,7 +28,8 @@ def test_shared_db_and_dependencies():
     s = overlay()
     assert base["name"] == "freshchef-modern"
     assert base["services"]["postgres"]["volumes"] == ["pg_data:/var/lib/postgresql/data"]
-    assert "postgres" not in s and "volumes" not in yaml.safe_load(read("compose.full.yaml"))
+    assert "postgres" not in s
+    assert yaml.safe_load(read("compose.full.yaml"))["volumes"] == {"m2_usage": None}
     assert s["migrate"]["depends_on"]["postgres"]["condition"] == "service_healthy"
     assert s["api"]["depends_on"]["migrate"]["condition"] == "service_completed_successfully"
     assert s["web"]["depends_on"]["api"]["condition"] == "service_healthy"
@@ -43,7 +44,7 @@ def test_local_ports_and_avatar_persistence():
     s = overlay()
     for name in ("api", "web"):
         assert s[name]["ports"][0].startswith("127.0.0.1:")
-    mount = s["api"]["volumes"][0]
+    mount = next(volume for volume in s["api"]["volumes"] if isinstance(volume, dict))
     assert mount["source"] == "${DOCKER_AVATAR_HOST_DIRECTORY:-./instance/avatars}"
     assert mount["bind"]["create_host_path"] is False
     assert mount["target"] == s["api"]["environment"]["AVATAR_DIRECTORY"]

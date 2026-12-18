@@ -14,6 +14,7 @@ from .masters import router as masters_router
 from .family import router as family_router
 from .notifications import router as notifications_router
 from .recognition import router as recognition_router
+from .m2_host import build_service
 from .recipes import router as recipes_router
 from .shopping import router as shopping_router
 from .shopping_actions import router as shopping_actions_router
@@ -31,7 +32,7 @@ CONTRACT=ROOT/"docs"/"FreshChef_API_V1.3.5.yaml"
 def failure(status,code,message):
     return JSONResponse({"success":False,"error":{"code":code,"message":message}},status_code=status)
 
-def create_app():
+def create_app(*, m2_service=None):
     app=FastAPI(title="FreshChef AI｜Modern V1.3.5 RC1",version="1.3.5",
                 description="60 項原契約操作程式碼已遷移；含管理者報價維護，實機驗收尚待執行。")
     app.add_middleware(ResponseSafetyMiddleware)
@@ -40,6 +41,7 @@ def create_app():
     # 後加入的 middleware 位於外層，包含 request size 拒絕及所有 API 例外。
     app.add_middleware(ObservabilityMiddleware, monitor=app.state.monitor)
     app.state.limiter=Limiter()
+    app.state.m2_food = build_service() if m2_service is None else m2_service
     app.include_router(ops_router)
     app.include_router(auth_router)
     app.include_router(avatar_router)
@@ -94,6 +96,11 @@ def create_app():
         spec["paths"]={p:{m:op for m,op in methods.items() if (p,m) in implemented}
                        for p,methods in spec["paths"].items() if any((p,m) in implemented for m in methods)}
         spec["info"]["description"]="Modern V1.3.5 RC1：保留原 60 項契約及原始 YAML（/openapi.yaml）。營運端點不納入原契約；驗收範圍見本批文件。"
+        # 保留原始 OpenAPI 檔的發布指紋，只在目前的 Swagger 合併 API-021 更新。
+        if "/ingredients/recognize" in spec["paths"]:
+            m2_contract = yaml.safe_load((CONTRACT.parent / "W2_M2_API.yaml").read_text(encoding="utf-8"))
+            spec["paths"]["/ingredients/recognize"]["post"] = m2_contract["operation"]
+            spec["components"]["schemas"].update(m2_contract["schemas"])
         spec["servers"]=[{"url":"/api/v1"}]
         app.openapi_schema=spec
         return spec
