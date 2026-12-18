@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
+import json
 import secrets
 import socket
 import subprocess
@@ -56,6 +57,8 @@ def serve_postgres(dist, username, password, tag):
         from backend.models import Admin,FoodNutrition
         from werkzeug.security import generate_password_hash
         from backend import ai_provider,nutrition
+        from backend.m2_host import build_service
+        from backend.m2_usage import LocalUsageLedger
         from backend.main import create_app
         from fastapi.staticfiles import StaticFiles
         import uvicorn
@@ -76,13 +79,18 @@ def serve_postgres(dist, username, password, tag):
         # 僅測試進程內替換外部 AI；保留辨識、推薦驗證和所有真實 DB 操作。
         nutrition.SOURCE=NUTRITION_SOURCE
         def model_stub(system,context,image=None):
-            if image is not None:
-                return {"items":[{"name":"雞蛋","confidence":0.5,"alternatives":["鴨蛋"],"expiry_date":None}]},"e2e-test-double"
             assert context["kitchenware"]
             assert "member_ids" not in context and "ingredient_ids" not in context
             return {"recipes":[recipe_candidate(context["kitchenware"][0]["id"])]},"e2e-test-double"
+
+        def recognition_stub(url,payload,headers,*,timings=None):
+            answer=json.dumps({"ingredients":[{"candidates":["雞蛋","鴨蛋"]}]},ensure_ascii=False)
+            return {"candidates":[{"content":{"parts":[{"text":answer}]},"finishReason":"STOP"}],
+                    "usageMetadata":{}}
+
         ai_provider.generate=model_stub
-        app=create_app()
+        app=create_app(m2_service=build_service(api_key="synthetic-e2e-key",transport=recognition_stub,
+                                                ledger=LocalUsageLedger(Path(folder)/"m2-usage.sqlite3")))
         app.mount("/",StaticFiles(directory=str(dist),html=True),name="test-built-web")
         sock=socket.socket()
         sock.bind(("127.0.0.1",0))

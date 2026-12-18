@@ -100,5 +100,5 @@ services:
       retries: 12
     restart: unless-stopped
 
-# volumes:
-  # m2_usage:
+volumes:
+  m2_usage:
