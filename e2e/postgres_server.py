@@ -82,6 +82,8 @@ def serve_postgres(dist, username, password, tag):
             assert "member_ids" not in context and "ingredient_ids" not in context
             return {"recipes":[recipe_candidate(context["kitchenware"][0]["id"])]},"e2e-test-double"
         ai_provider.generate=model_stub
+        # AI_ENABLED=0 時推薦會改走食譜資料庫；E2E 驗的是 AI 路徑，所以替身也要回報「AI 已設定」。
+        ai_provider.configured=lambda vision=False:True
         app=create_app()
         app.mount("/",StaticFiles(directory=str(dist),html=True),name="test-built-web")
         sock=socket.socket()
