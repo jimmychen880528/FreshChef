@@ -5,11 +5,8 @@ from sqlalchemy import select, delete, text, func
 from .auth import ok, message, utc
 from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
-from .inventory_rules import expiry_status,today_tw,stock_transition
+from .inventory_rules import expiry_status,today_tw
 from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
-from .models import ShelfLifeRule
-from .recipe_rules import norm
-from .shelf_life_rules import estimate_expiry, lookup_tip, no_rule
 
 router=APIRouter(prefix="/api/v1")
 Member=Annotated[Claims,Depends(require("user"))]
@@ -49,27 +46,6 @@ def serialize(row,cats,today,days=3):
         result[k]=result[k].isoformat() if result[k] else None
     result["notes"]=row.notes or ""
     return result
-
-def load_rules(session,storage=None):
-    """每次請求只讀一次規則表；規則表很小，直接整批載入。"""
-    q=select(ShelfLifeRule)
-    if storage is not None: q=q.where(ShelfLifeRule.storage==storage)
-    return [{"id":r.id,"food_name":r.food_name,"category_id":r.category_id,"storage":r.storage,
-             "opened":r.opened,"days_min":r.days_min,"tip":r.tip,"source_name":r.source_name}
-            for r in session.scalars(q)]
-
-def tips_for(session,rows,cats):
-    """到期提醒的保鮮建議：品名 → 目錄品項（catalog_id）的分類 → 食材本身的分類。查不到為 None。"""
-    rules=load_rules(session) if rows else []
-    if not rules: return {r.id:None for r in rows}
-    by_catalog={}
-    catalog_ids={r.catalog_id for r in rows if r.catalog_id is not None}
-    if catalog_ids:
-        for cid,cat in session.execute(select(FoodCatalogCategory.catalog_id,FoodCatalogCategory.category_id)
-                                       .where(FoodCatalogCategory.catalog_id.in_(catalog_ids))):
-            by_catalog.setdefault(cid,[]).append(cat)
-    return {r.id:lookup_tip(rules,r.name,r.storage,r.opened_date is not None,by_catalog.get(r.catalog_id,[]),
-                            [i for i,_ in cats.get(r.id,[])]) for r in rows}
 
 def single(session,uid,row):
     return serialize(row,cat_map(session,uid,[row.id])[row.id],today_tw())
@@ -115,9 +91,8 @@ def dashboard(claims:Member,days:int=Depends(days_value)):
         states=[expiry_status(r.stock_status,r.expiry_date,today,days) for r in rows]
         expiring=sorted([r for r,st in zip(rows,states) if st=="expiring"],key=lambda r:(r.expiry_date,r.id))
         cats=cat_map(s,u.id,[r.id for r in expiring])
-        tips=tips_for(s,expiring,cats)
         pending=s.scalar(text("SELECT count(*) FROM shopping_items WHERE user_id=:uid AND checked=FALSE"),{"uid":u.id})
-        return ok({"ingredient_count":len(rows),"expired_count":states.count("expired"),"unknown_expiry_count":states.count("unknown"),"expiring_count":len(expiring),"shopping_pending_count":pending,"expiring_items":[{**serialize(r,cats[r.id],today,days),"tip":tips[r.id]} for r in expiring]})
+        return ok({"ingredient_count":len(rows),"expired_count":states.count("expired"),"unknown_expiry_count":states.count("unknown"),"expiring_count":len(expiring),"shopping_pending_count":pending,"expiring_items":[serialize(r,cats[r.id],today,days) for r in expiring]})
 
 @router.get("/ingredients",operation_id="get_ingredients")
 def ingredients(claims:Member,days:int=Depends(days_value),status:Status|None=None,category_id:QueryID=None,keyword:str|None=None,storage:Literal["refrigerated","frozen","room_temperature","unknown"]|None=None,sort_by:Literal["status","category","purchase_date","expiry_date","opened_date","name"]="status",order:Literal["asc","desc"]="asc",include_depleted:Literal["true","false"]="false"):
@@ -148,8 +123,7 @@ def expiring(claims:Member,days:int=Depends(days_value)):
         today=today_tw()
         rows=sorted([r for r in list_rows(s,u.id) if expiry_status(r.stock_status,r.expiry_date,today,days)=="expiring"],key=lambda r:(r.expiry_date,r.id))
         cats=cat_map(s,u.id,[r.id for r in rows])
-        tips=tips_for(s,rows,cats)
-        return ok([{**serialize(r,cats[r.id],today,days),"tip":tips[r.id]} for r in rows])
+        return ok([serialize(r,cats[r.id],today,days) for r in rows])
 
 @router.get("/ingredients/categories",operation_id="get_ingredients_categories")
 def categories(claims:Member):
@@ -175,34 +149,21 @@ def catalog(claims:Member,keyword:str="",category_id:QueryID=None):
 
 @router.post("/ingredients/estimate-expiry",operation_id="post_ingredients_estimate_expiry")
 def estimate(data:Estimate,claims:Member):
-    with authorized(claims) as (s,_,__):
-        # 只用人工查證來源的規則；查不到回 null，不造出可能誤導使用者的日期，也不呼叫 AI。
-        rules=load_rules(s,data.storage)
-        catalog_categories=[]
-        if rules:
-            target=norm(data.name)
-            ids=[c.id for c in s.scalars(select(FoodCatalog).where(func.lower(FoodCatalog.name)==data.name.lower()))
-                 if norm(c.name)==target]
-            if ids:
-                catalog_categories=list(s.scalars(select(FoodCatalogCategory.category_id).where(FoodCatalogCategory.catalog_id.in_(ids))))
-        result=estimate_expiry(rules,data.name,data.storage,data.purchase_date,data.opened_date,
-                               catalog_categories,data.category_ids or [])
-        return ok(result or no_rule())
+    with authorized(claims):
+        # 沒有核准保存期限規則，不造出可能誤導使用者的日期。
+        return ok({"estimated_date":None,"basis":"尚無可核驗的保存期限規則，請依產品標示或人工確認","warning":"僅供參考，不代表食用安全"})
 
 @router.get("/ingredients/{id}",operation_id="get_ingredients_id")
 def detail(id:Ident,claims:Member):
     with authorized(claims) as (s,u,_): return ok(single(s,u.id,owned(s,u.id,id)))
 
-def transition(s,row,new,code,confirm=False):
-    """回傳是否更新了 row（狀態改變或 remaining 確認）；呼叫端據此更新 updated_at。"""
+def transition(s,row,new,code):
     old=row.stock_status
-    plan=stock_transition(old,new,confirm)
-    if plan=="reject":
+    if old=="depleted" and new=="remaining":
         fail(code,"CONFLICT" if code==409 else "VALIDATION_ERROR","已用完不可恢復有剩餘，請新增食材")
-    if plan=="change":
+    if old!=new:
         s.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,before_status,after_status) VALUES (:uid,:id,:old,:new)"),{"uid":row.user_id,"id":row.id,"old":old,"new":new})
         row.stock_status=new
-    return plan in ("change","confirm")
 
 @router.patch("/ingredients/{id}",operation_id="patch_ingredients_id")
 def patch(id:Ident,data:IngredientPatch,claims:Member):
@@ -212,14 +173,12 @@ def patch(id:Ident,data:IngredientPatch,claims:Member):
         existing=[i for i,_ in cat_map(s,u.id,[id])[id]]
         checked_refs(s,values,existing)
         cats=values.pop("category_ids",None)
-        # 任何欄位有實際變動才更新 updated_at；PATCH 送相同 stock_status 不算確認。
-        changed=transition(s,row,values.pop("stock_status"),400) if "stock_status" in values else False
+        if "stock_status" in values: transition(s,row,values.pop("stock_status"),400)
         for k,v in values.items():
-            if getattr(row,k)!=v: setattr(row,k,v);changed=True
+            if getattr(row,k)!=v: setattr(row,k,v)
         if cats is not None and cats!=existing:
             replace_cats(s,row,cats)
-            changed=True
-        if changed: row.updated_at=now()
+            row.updated_at=now()
         s.flush();s.refresh(row)
         return ok(single(s,u.id,row))
 
@@ -232,7 +191,6 @@ def remove(id:Ident,claims:Member):
 def consume(id:Ident,data:Consume,claims:Member):
     with authorized(claims) as (s,u,_):
         row=owned(s,u.id,id,True)
-        # remaining 再送 remaining＝使用者確認「還有剩」：只更新 updated_at，不寫 log。
-        if transition(s,row,data.stock_status,409,confirm=True): row.updated_at=now()
+        transition(s,row,data.stock_status,409)
         s.flush();s.refresh(row)
         return ok(single(s,u.id,row))

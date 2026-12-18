@@ -108,9 +108,7 @@ def run(browser, base, tag, password, admin_name, report):
         def inventory():
             expiry = (datetime.now(timezone(timedelta(hours=8))).date()+timedelta(days=1)).isoformat()
             a.locator("#ingredient-form [name=expiry_date]").fill(expiry)
-            expect(a.locator("#ingredient-form [name=expiry_source]")).to_have_value("label")
-            expect(a.locator("#expiry-source-text")).to_have_text("產品標示")
-            expect(a.locator("#estimate")).to_be_disabled()
+            a.locator("#ingredient-form [name=expiry_source]").select_option("label")
             a.locator("#ingredient-form [name=storage]").select_option("refrigerated")
             row = action(a,"POST","/ingredients",201,lambda:submit(a,"#ingredient-form"))
             ident = row["id"]
@@ -179,9 +177,6 @@ def run(browser, base, tag, password, admin_name, report):
             result = action(a,"POST",f"/recipes/{recipe_id}/complete",200,lambda:submit(a,"#complete-form"))
             assert result["updated_ingredients"][0]["stock_status"]=="depleted"
             expect(a.get_by_role("heading",name=re.compile("已保存料理紀錄"))).to_be_visible()
-            expect(a.get_by_text(re.compile("已用完，要加入採買清單嗎"))).to_be_visible()
-            a.get_by_role("button",name="否",exact=True).click()
-            expect(a.get_by_text(re.compile("未加入採買清單"))).to_be_visible()
             a.get_by_role("link",name="查看料理日記",exact=True).click()
             expect(a.get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
             assert direct(a,"GET","/ingredients",200)==[]

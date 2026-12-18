@@ -3,7 +3,7 @@ from fastapi import APIRouter, Query
 from sqlalchemy import select,text
 from pydantic import ValidationError
 from .auth import ok
-from .security import authorized,invalid,fail,now
+from .security import authorized,invalid,fail
 from .ingredients import Member,Ident,owned,cat_map,serialize
 from .inventory_rules import today_tw
 from .models import (Ingredient,Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
@@ -183,7 +183,6 @@ def complete(id:Ident,body:CompleteRecipe,claims:Member):
         for food in rows:
             new=changes[food.id]
             if new=="depleted": food.stock_status=new
-            food.updated_at=now()  # 使用者剛確認過剩餘／用完，首頁「還有剩嗎？」重新計時
             s.execute(text("INSERT INTO ingredient_usage_logs(user_id,ingredient_id,cooking_id,before_status,after_status) VALUES (:uid,:iid,:cid,'remaining',:after)"),
                 {"uid":u.id,"iid":food.id,"cid":cooking.id,"after":new})
         s.flush()

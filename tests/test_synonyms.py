@@ -1,9 +1,8 @@
-"""同義詞表的三種用途：推薦比對、效期／tip 品名、過敏與忌口。純函式離線測試。"""
+"""同義詞表的兩種用途：推薦比對、過敏與忌口。純函式離線測試。"""
 import unittest
 from datetime import date,timedelta
 from backend.synonyms import SYNONYMS,canonical,same_food,group
 from backend.recipe_rules import validate_candidate,conflict,catalog_recipes,missing_ingredients,oil_allergy_note
-from backend.shelf_life_rules import estimate_expiry,lookup_tip
 
 TODAY=date(2026,12,15)
 DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"prioritize_expiring":True,
@@ -45,20 +44,6 @@ class Recommend(unittest.TestCase):
              "ingredients":[{"name":"牛奶","quantity":1,"unit":"杯"},{"name":"白飯","quantity":1,"unit":"碗"}]}
         out=catalog_recipes([row],DATA,foods("鮮奶","米飯"),[],[])
         self.assertEqual(missing_ingredients(out[0]["ingredients"]),[])
-
-class ShelfLife(unittest.TestCase):
-    def rule(self,ident,food,days,storage="refrigerated"):
-        return {"id":ident,"food_name":food,"category_id":None,"storage":storage,"opened":False,
-                "days_min":days,"tip":f"tip-{food}","source_name":"來源"}
-    def test_original_name_first_then_canonical(self):
-        rules=[self.rule(1,"牛奶",90,"frozen"),self.rule(2,"鮮奶",80,"frozen"),self.rule(3,"盒裝豆腐",7),self.rule(4,"白飯",4)]
-        self.assertEqual(lookup_tip(rules,"鮮奶","frozen",False),"tip-鮮奶")  # 原名優先
-        self.assertEqual(lookup_tip(rules[:1],"鮮奶","frozen",False),"tip-牛奶")  # 找不到才用標準名
-        self.assertEqual(estimate_expiry(rules,"米飯","refrigerated",TODAY)["estimated_date"],"2026-12-19")
-        self.assertEqual(lookup_tip(rules,"盒裝豆腐","refrigerated",False),"tip-盒裝豆腐")
-        # 規則名稱不展開：盒裝豆腐的規則不能套到板豆腐或豆腐；西瓜不在表中，仍然找不到。
-        for name in ("板豆腐","豆腐","西瓜"):
-            self.assertIsNone(lookup_tip(rules,name,"refrigerated",False),name)
 
 class Allergy(unittest.TestCase):
     def test_strict_expansion_and_containment(self):

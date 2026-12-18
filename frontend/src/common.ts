@@ -12,8 +12,6 @@ export function escape(value: unknown): string {
 export const errorBlock='<p class="error" role="alert" data-error></p>';
 export function errorText(e:unknown):string {return e instanceof ApiError && e.requestId ? e.message+'（請求編號：'+e.requestId+'）' : e instanceof Error?e.message:'操作失敗';}
 export function value(form:FormData,name:string):string {return String(form.get(name)??'');}
-/** 選填的保存建議（tip）；null、空字串或欄位不存在時不顯示任何東西。 */
-export function tipLine(tip:unknown):string {return typeof tip==='string'&&tip.trim()?'<p class="tip-line">💡 建議：'+escape(tip.trim())+'</p>':'';}
 export type Page = string|number;
 export interface ViewContext {
   root:HTMLElement;

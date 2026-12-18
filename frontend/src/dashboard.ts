@@ -1,7 +1,6 @@
 import {api,type User} from './api';
-import {stores,expiryText,type Ingredient} from './inventory';
-import {el,escape as E,errorText,tipLine,type ViewContext} from './common';
-import {showStockCheck} from './stock_prompts';
+import {stores,type Ingredient} from './inventory';
+import {el,escape as E,errorText,type ViewContext} from './common';
 import type {PlanCalendar} from './meal_plans';
 import type {FamilySettings} from './household';
 interface Dashboard {ingredient_count:number;expiring_count:number;expired_count:number;unknown_expiry_count:number;shopping_pending_count:number;expiring_items:Ingredient[]}
@@ -13,12 +12,10 @@ export function weekDates(offset=0,today=taipeiDate()):string[]{
   const start=new Date(today+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-((start.getUTCDay()+6)%7)+offset*7);
   return Array.from({length:7},(_,i)=>{const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
 }
-/** 首頁到期清單與庫存頁一致：日期後標示「估算」或「標示」。 */
-export function expiryCell(x:Pick<Ingredient,'expiry_date'|'expiry_source'>):string{return x.expiry_date?expiryText(x):'效期未知';}
-export function createDashboard({root,active,go,toast}:ViewContext,plans:PlanCalendar){
+export function createDashboard({root,active,go}:ViewContext,plans:PlanCalendar){
   let days='3',storage='';
   const reset=()=>{days='3';storage='';};
-  const row=(x:Ingredient)=>'<a class="stock-row" href="#6/'+E(x.id)+'"><span class="food-icon" aria-hidden="true">🥬</span><span class="stock-name">'+E(x.name)+'</span><span class="stock-state">'+E(stores[x.storage??'unknown'])+'</span><span class="expiry '+(x.status==='expired'?'expired':x.status==='expiring'?'urgent':'')+'">'+expiryCell(x)+'</span></a>';
+  const row=(x:Ingredient)=>'<a class="stock-row" href="#6/'+E(x.id)+'"><span class="food-icon" aria-hidden="true">🥬</span><span class="stock-name">'+E(x.name)+'</span><span class="stock-state">'+E(stores[x.storage??'unknown'])+'</span><span class="expiry '+(x.status==='expired'?'expired':x.status==='expiring'?'urgent':'')+'">'+E(x.expiry_date||'效期未知')+'</span></a>';
   async function show(current:number,user:User){
     const today=taipeiDate(),week=weekDates(0,plans.getWeek()),plan=plans.getPlan(week[0]),short=(d:string)=>d.slice(5).replace('-','/');
     root.innerHTML='<section class="dashboard"><div class="dashboard-intro"><h1>首頁總覽</h1><h2>今天，也一起好好吃飯。</h2><div class="muted">'+E(today)+'　｜　你好，'+E(user.display_name)+'</div></div>'+
@@ -27,7 +24,6 @@ export function createDashboard({root,active,go,toast}:ViewContext,plans:PlanCal
       const meal=plan?.days.find(x=>x.day===i+1);
       return '<a class="week-day '+(d===today?'today':'')+'" href="#16"><span class="day-date">週'+weekdays[i]+'　'+d.slice(-2)+'</span><span class="meal-icon" aria-hidden="true">'+(meal?'🍳':'＋')+'</span><span class="week-meal">'+E(meal?.title??'尚未選定')+'</span><span class="week-state">'+(meal?'晚餐 · '+E(meal.tool):'規劃晚餐')+'</span></a>';
     }).join('')+'</div><div class="week-foot"><span id="week-family">讀取家庭人數中…</span><span>'+(plan?'計畫 #'+E(plan.id)+' · '+plan.people+' 人 · '+(plan.purchases.some(x=>x.offer.source_type==='demo')?'含合成估價':'觀測估價'):'本分頁未選定此週計畫')+' · 顯示週僅供安排</span>'+(plan?'<a class="mini-link" href="#17/'+E(plan.id)+'">查看整週採買</a>':'')+'</div></section>'+
-    '<section id="stock-check" class="panel stock-check" hidden aria-live="polite"></section>'+
     '<div class="dashboard-mid"><section class="panel"><div class="panel-head"><h3>我的食材</h3><a class="action primary-link" href="#5">＋ 新增食材</a></div><div class="inventory-tabs">'+[['','全部'],['refrigerated','冷藏'],['frozen','冷凍'],['room_temperature','常溫']].map(([v,label])=>'<button data-storage="'+v+'" class="'+(storage===v?'active':'')+'" aria-pressed="'+(storage===v)+'">'+label+'</button>').join('')+'</div><div id="food-preview" class="food-list">讀取中…</div><a class="mini-link" href="#4">查看所有食材 ›</a></section><section class="panel recommend"><h3>今日智慧料理推薦</h3><div class="rec-body"><span class="rec-icon" aria-hidden="true">🍳</span><span class="rec-name">一起準備下一餐</span><span class="rec-note">依庫存與家庭限制生成（須設定 AI）</span></div><a class="action" href="#8">智慧料理推薦 ›</a></section></div>'+
     '<div class="dashboard-bottom"><section class="panel mini-panel"><h3>採買清單</h3><div class="mini-content" id="shopping-preview">讀取待採買筆數…</div><a class="mini-link" href="#12">採買清單 ›</a></section><section class="panel mini-panel"><h3>賣場比價</h3><div class="mini-content"><p class="mini-note">資料庫報價；展示與有來源報價分列，非即時</p></div><a class="mini-link" href="#13">查看完整比價 ›</a></section><section class="panel mini-panel"><h3>健康生活</h3><div class="mini-content" id="family-preview">讀取家庭設定中…</div><a class="mini-link" href="#19">家庭及飲食限制設定 ›</a><a class="mini-link" href="#15">健康專區 · 食材營養 ›</a></section></div>'+
     '<section class="panel"><div class="panel-head"><h3>即將到期食材</h3><div class="bar"><label for="days">提醒範圍</label><select id="days">'+[1,3,5].map(n=>'<option value="'+n+'" '+(String(n)===days?'selected':'')+'>'+n+' 天內</option>').join('')+'</select><button id="refresh">重新整理</button><a class="text-link" href="#4/expiring">查看全部</a></div></div><div id="expiring-preview">讀取中…</div></section></section>';
@@ -44,8 +40,7 @@ export function createDashboard({root,active,go,toast}:ViewContext,plans:PlanCal
       update('week-family',family,f=>{el('week-family').textContent='家庭 '+f.servings+' 人';}),
       update('family-preview',family,f=>{el('family-preview').textContent='預設用餐 '+f.servings+' 人；可設定成員過敏、忌口與不喜歡的食材。';}),
       update('overview',stats,d=>{el('overview').innerHTML=[['庫存食材',d.ingredient_count,'4'],['即將到期',d.expiring_count,'4/expiring'],['待採買',d.shopping_pending_count,'12'],['顯示週預估差額',plan?'NT$ '+(Math.round((plan.budget-plan.estimated_total)*100)/100).toLocaleString('zh-TW'):'未選定','16']].map(([label,v,path],i)=>'<a class="metric '+(i===1?'alert':'')+'" href="#'+path+'"><span>'+label+'</span><strong>'+E(v)+'</strong></a>').join('');el('shopping-preview').textContent='待採買 '+d.shopping_pending_count+' 筆（統計由 API 取得）';}),
-      update('expiring-preview',stats,d=>{el('expiring-preview').innerHTML='<p class="muted">已過期 '+E(d.expired_count)+' 筆　｜　效期未知 '+E(d.unknown_expiry_count)+' 筆</p>'+(d.expiring_items.length?d.expiring_items.map(x=>row(x)+tipLine(x.tip)).join(''):'<p class="empty">目前沒有符合範圍的即將到期食材。</p>');}),
-      update('stock-check',api<Ingredient[]>('member','/ingredients?'+new URLSearchParams({days:'3',sort_by:'purchase_date',order:'asc',include_depleted:'false'})),items=>{showStockCheck(el('stock-check'),items,today,()=>active(current),toast);}),
+      update('expiring-preview',stats,d=>{el('expiring-preview').innerHTML='<p class="muted">已過期 '+E(d.expired_count)+' 筆　｜　效期未知 '+E(d.unknown_expiry_count)+' 筆</p>'+(d.expiring_items.length?d.expiring_items.map(row).join(''):'<p class="empty">目前沒有符合範圍的即將到期食材。</p>');}),
       update('food-preview',api<Ingredient[]>('member','/ingredients?'+new URLSearchParams({days,sort_by:'expiry_date',order:'asc',include_depleted:'false',...(storage?{storage}:{})})),items=>{el('food-preview').innerHTML=items.length?items.slice(0,4).map(row).join(''):'<p class="empty">目前沒有剩餘食材。</p>';})
     ]);
   }

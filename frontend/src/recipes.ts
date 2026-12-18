@@ -3,7 +3,6 @@ import {api,ApiError} from './api';
 import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
 import {quantity,safeSource} from './market_rules';
 import type {Ingredient} from './inventory';
-import {showShoppingPrompts} from './stock_prompts';
 import type {FamilyMember,FamilySettings} from './household';
 export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number;unit:string;available:boolean}
 export interface Recipe {id:number;title:string;image_url:string|null;servings:number;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[];
@@ -153,8 +152,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       const r=await api<Recipe>('member','/recipes/'+id);
       if(!active(n))return;
       if(completed&&completedRecipe===id){
-        root.innerHTML=heading(11,'料理完成')+'<div class="card"><h2>已保存料理紀錄 #'+E(completed.cooking_id)+'</h2>'+completed.updated_ingredients.map(x=>'<p>'+E(x.name)+'：'+(x.stock_status==='depleted'?'已用完':'有剩餘')+'</p>').join('')+'<div id="shop-prompt-slot"></div>'+link(21,'查看料理日記')+'<button id="another" type="button">開始另一次料理</button></div>';
-        showShoppingPrompts(el('shop-prompt-slot'),completed.updated_ingredients.filter(x=>x.stock_status==='depleted'),()=>active(n),toast);
+        root.innerHTML=heading(11,'料理完成')+'<div class="card"><h2>已保存料理紀錄 #'+E(completed.cooking_id)+'</h2>'+completed.updated_ingredients.map(x=>'<p>'+E(x.name)+'：'+(x.stock_status==='depleted'?'已用完':'有剩餘')+'</p>').join('')+link(21,'查看料理日記')+'<button id="another" type="button">開始另一次料理</button></div>';
         el('another').onclick=()=>{completed=null;completedRecipe='';go('11/'+id);};return;
       }
       const pending=readPending(id);

@@ -33,6 +33,3 @@ Thumbs.db
 # Batch 13：中斷後可能留下的私有暫存目錄
 .freshchef-backup-*/
 .freshchef-restore-*/
-
-# 效期規則：USDA FoodKeeper 原始檔不進 repo（版本與下載網址見 docs/shelf_life/SOURCES.md）
-docs/shelf_life/foodkeeper.json

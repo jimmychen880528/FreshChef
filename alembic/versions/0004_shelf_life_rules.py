@@ -1,4 +1,4 @@
-"""保存期限規則表；只建表，不匯入任何資料（資料需經人工核可後以 scripts/import_shelf_life_rules.py 匯入）。"""
+"""保存期限規則表；只建表，不匯入任何資料。已由 0005 移除（效期屬 M3），保留本檔以維持 migration 鏈。"""
 from alembic import op
 revision="0004"
 down_revision="0003"

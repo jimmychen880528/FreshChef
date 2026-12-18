@@ -1,7 +1,7 @@
 /** UI-018：過期／即將到期通知。由後端計算與生成，沒有假資料。 */
 import {api} from './api';
-import {el,escape as E,errorBlock,errorText,value,tipLine,type ViewContext} from './common';
-export interface Notification {id:number;ingredient_id:number;type:'expired'|'expiring';message:string;read:boolean;created_at:string;tip?:string|null}
+import {el,escape as E,errorBlock,errorText,value,type ViewContext} from './common';
+export interface Notification {id:number;ingredient_id:number;type:'expired'|'expiring';message:string;read:boolean;created_at:string}
 export type Days='1'|'3'|'5';
 export function notificationQuery(days:Days,unread:boolean):string{
   return '/notifications?'+new URLSearchParams({days,unread_only:String(unread)});
@@ -21,7 +21,7 @@ export function createNotifications({root,heading,go,toast,active}:ViewContext){
         '</select></label><label class="check-row"><input type="checkbox" name="unread" '+(unread?'checked':'')+'>只顯示未讀</label><button type="submit">重新查詢</button></form>'+
         '<div class="bar">'+button('全部標記已讀','read-all')+'<a class="text-link" href="#4/expiring">查看即將到期食材</a></div>'+errorBlock+
         '<div class="section-title"><h2>效期通知</h2><span class="muted">符合 '+items.length+' 筆'+(unread?'（只顯示未讀）':'')+'</span></div><div class="card">'+
-        (items.length?items.map(x=>'<div class="listrow notice-row"><div class="grow"><span class="tag '+(x.type==='expired'?'danger':'warn')+'">'+(x.type==='expired'?'已過期':'即將到期')+'</span> <span class="muted">'+(x.read?'已讀':'未讀')+'</span><p>'+E(x.message)+'</p>'+tipLine(x.tip)+'<small>'+E(x.created_at?new Date(x.created_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'')+'</small></div><a class="text-link" href="#6/'+E(x.ingredient_id)+'">查看食材</a>'+button(x.read?'標記未讀':'標記已讀','notice-'+x.id)+'</div>').join(''):'沒有符合條件的提醒。')+'</div>'+
+        (items.length?items.map(x=>'<div class="listrow notice-row"><div class="grow"><span class="tag '+(x.type==='expired'?'danger':'warn')+'">'+(x.type==='expired'?'已過期':'即將到期')+'</span> <span class="muted">'+(x.read?'已讀':'未讀')+'</span><p>'+E(x.message)+'</p><small>'+E(x.created_at?new Date(x.created_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'')+'</small></div><a class="text-link" href="#6/'+E(x.ingredient_id)+'">查看食材</a>'+button(x.read?'標記未讀':'標記已讀','notice-'+x.id)+'</div>').join(''):'沒有符合條件的提醒。')+'</div>'+
         '<p class="muted">全部標記已讀會更新目前帳號已產生的所有通知（包含未顯示的歷史提醒）。效期僅供管理參考，不代表食用安全。</p>';
       const form=el<HTMLFormElement>('notice-filter');
       form.onsubmit=e=>{

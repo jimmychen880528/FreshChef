@@ -15,8 +15,6 @@ EXTENSION_ROUTES={
 }
 # 原 60 項中只新增「選填欄位」的端點：路由與 operationId 不變（仍算原 60 項），擴充內容須記載於 docs/api_extensions.md。
 FIELD_EXTENSIONS={
-    ("/ingredients/estimate-expiry","post"),
-    ("/notifications","get"),("/notifications/{id}","patch"),("/ingredients/expiring","get"),("/dashboard","get"),
     ("/recipes/recommendations","post"),("/recipes/{id}","get"),("/recipes/history","get"),
 }
 EXTENSIONS_DOC="docs/api_extensions.md"
