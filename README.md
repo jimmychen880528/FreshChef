@@ -1,5 +1,7 @@
 # FreshChef AI V1.3.5 Modern｜Batch 15 — RC1
 
+本機 W2 食材辨識測試請從 [W2 M2 啟動與驗收](docs/W2_M2_LOCAL_SETUP.md) 開始。該流程會使用獨立的 Docker 專案及資料庫。
+
 **V1.3.5 最終交付候選版**（不是已完成全部實機驗收的正式部署）。保留 Batch 01～14、原 60 項契約、29 張業務表、十二份原交接文件。新增候選驗收工具、隔離展示 Compose、使用及交付手冊與來源 SHA256 清單。V1.4.0 Agentic RAG 不在本批。
 
 - [正式交付、環境及 GitHub 準備](docs/BATCH15_RELEASE.md)
