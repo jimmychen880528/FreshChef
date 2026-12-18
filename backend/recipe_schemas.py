@@ -9,12 +9,14 @@ Difficulty=Literal["easy","medium","hard"]
 IDs=Annotated[list[ID],Field(max_length=1000)]
 class RecipeRequest(StrictBody):
     ingredient_ids: IDs|None=None
+    primary_ingredient_id: ID|None=None
     kitchenware_ids: IDs|None=None
     member_ids: IDs|None=None
     servings: Annotated[int,Field(ge=1,le=12)]
     exclude_dislikes: bool=True
     allow_missing: bool=True
     prioritize_expiring: bool=True
+    low_oil_low_salt: bool=False
     count: Annotated[int,Field(ge=1,le=5)]=3
     difficulty: Literal["all","easy","medium","hard"]="all"
 
@@ -23,6 +25,12 @@ class RecipeRequest(StrictBody):
     def unique(cls,v):
         if v is None or len(v)!=len(set(v)): raise ValueError("ID 不得為 null 或重複")
         return v
+
+ChatText=Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=200)]
+class ChatRequest(RecipeRequest):
+    """POST /recipes/chat：今日推薦的全部欄位，加上這次的描述與先前的描述（只有使用者說的話，由舊到新）。"""
+    message: ChatText
+    history: Annotated[list[ChatText],Field(max_length=5)]=[]
 
 class Consumption(StrictBody):
     ingredient_id: ID

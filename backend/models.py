@@ -147,7 +147,7 @@ class Notification(Base):
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
 
 # Batch 04：料理推薦、完成與辨識結果；仍使用原 29 表基線。
-from sqlalchemy import Integer, Numeric, CHAR
+from sqlalchemy import Integer, Numeric, CHAR, Index
 from sqlalchemy.dialects.postgresql import JSONB
 from decimal import Decimal
 
@@ -169,10 +169,34 @@ class Recipe(Base):
     title: Mapped[str]=mapped_column(String(200))
     image_url: Mapped[str|None]=mapped_column(String(1000))
     servings: Mapped[int]=mapped_column(Integer)
+    # migration 0007：食譜資料庫的原始份量；外部食譜、AI 生成為 NULL（不換算）。
+    base_servings: Mapped[int|None]=mapped_column(Integer)
     minutes: Mapped[int|None]=mapped_column(Integer)
     difficulty: Mapped[str]=mapped_column(String(32))
     warnings: Mapped[list|None]=mapped_column(JSONB)
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
+
+class RecipeCatalog(Base):
+    """共用食譜資料；不綁定會員，匯入資料會保留來源與授權資訊。"""
+    __tablename__="recipe_catalog"
+    id: Mapped[int]=mapped_column(BigInteger,Identity(),primary_key=True)
+    source: Mapped[str]=mapped_column(String(50))
+    external_id: Mapped[str]=mapped_column(String(200))
+    source_url: Mapped[str]=mapped_column(String(1000))
+    source_license: Mapped[str]=mapped_column(String(200))
+    source_text: Mapped[str|None]=mapped_column(Text)
+    title: Mapped[str]=mapped_column(String(200))
+    cuisine_tag: Mapped[str]=mapped_column(String(50))
+    tags: Mapped[list]=mapped_column(JSONB)
+    ingredients: Mapped[list]=mapped_column(JSONB)
+    steps: Mapped[list]=mapped_column(JSONB)
+    required_kitchenware: Mapped[list]=mapped_column(JSONB)
+    servings: Mapped[int]=mapped_column(Integer,server_default="2")
+    minutes: Mapped[int|None]=mapped_column(Integer)
+    difficulty: Mapped[str]=mapped_column(String(32),server_default="medium")
+    imported_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
+
+Index("uq_recipe_catalog_source_external", RecipeCatalog.source, RecipeCatalog.external_id, unique=True)
 
 class RecipeIngredient(Base):
     __tablename__="recipe_ingredients"
@@ -269,3 +293,4 @@ class WeeklyMealPlan(Base):
     days: Mapped[list]=mapped_column(JSONB)
     purchases: Mapped[list]=mapped_column(JSONB)
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
+
