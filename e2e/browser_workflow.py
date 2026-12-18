@@ -160,7 +160,7 @@ def run(browser, base, tag, password, admin_name, report):
             expect(a.locator("#recipe-shopping")).to_be_visible()
             assert direct(a,"GET",f"/ingredients/{ingredient_id}",200)["stock_status"]=="remaining"
             return rid
-        recipe_id = step("E2E-06 AI推薦、缺料與未扣庫存（AI替身）",recommendation)
+        recipe_id = step("E2E-06 今日推薦（食譜資料庫）、缺料與未扣庫存",recommendation)
 
         def shopping():
             action(a,"POST","/shopping/from-recipe",200,lambda:submit(a,"#recipe-shopping"))
