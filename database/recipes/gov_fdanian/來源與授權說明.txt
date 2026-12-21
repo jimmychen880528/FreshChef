@@ -1,0 +1,19 @@
+FreshChef 官方教材食譜：衛福部食藥署 健康年菜食譜（年份未標）（4 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 衛生福利部食品藥物管理署 健康年菜食譜（放在食藥署網站，頁面未標年份與書名）：https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=t398226
+
+二、讀過但沒收的食譜
+- 蒜蓉香烤海虎蝦：海虎蝦不在主檔
+- 繽紛鮮果拼盤：水果拼盤
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-fdanian-01 花菇燉雞｜沒有圖片
+gov-fdanian-02 紅燒獅子頭｜沒有圖片
+gov-fdanian-03 香煎鱸魚燴三色｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-fdanian-04 五彩時蔬｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
