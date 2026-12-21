@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（199 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（204 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -102,6 +102,15 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 雙菇炒花枝（第72頁）：和第29頁同名同主料，算同一道
 - 香菇炊飯（第73頁）：和第68頁同名同主料，算同一道
 - 百香果（第73頁）：水果，不是料理
+- 照燒百菇豆腐（第74頁）：和第30頁同名同主料，算同一道
+- 青江菜炒飯（第74頁）：和第19頁同名同主料，算同一道
+- 柳丁（第74頁）：水果，不是料理
+- 豆豉排骨（第75頁）：和第16頁同名同主料，算同一道
+- 蝦醬空心菜（第75頁）：和第22頁同名同主料，算同一道
+- 梅醋蒟蒻凍（第75頁）：甜點
+- 珍菇煎蛋（第76頁）：和第20頁同名同主料，算同一道
+- 豆腐豆瓣魚（第76頁）：和第26頁同名同主料，算同一道
+- 世紀梨（第76頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -304,3 +313,8 @@ gov-ntpcfiber-196 蘿蔔關東煮｜代替圖（白蘿蔔照片）｜作者：Ki
 gov-ntpcfiber-197 涼拌豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-ntpcfiber-198 芋頭燒雞｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
 gov-ntpcfiber-199 秋葵滑湯｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcfiber-200 清炒荷蘭豆｜沒有圖片
+gov-ntpcfiber-201 高麗菜捲｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-202 滑蛋蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpcfiber-203 地瓜粥｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpcfiber-204 肉末炒麻筍｜沒有圖片
