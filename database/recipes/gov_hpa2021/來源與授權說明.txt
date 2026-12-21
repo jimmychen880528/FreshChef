@@ -13,7 +13,8 @@ FreshChef 官方教材食譜：國民健康署新聞稿附件食譜（2020 乳�
 
 二、讀過但沒收的食譜
 - 藜麥角飯糰、酪梨牛奶：主食與飲品
-- 愛媽咪一日三餐：整份套餐，不是單一道菜
+- 愛媽咪一日三餐的其他菜：早餐盤、晚餐是整份套餐；小松菜不在主檔
+- 乳品入菜其他 4 道：飲品、甜點，或泡菜、海苔飯捲
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -30,5 +31,5 @@ gov-hpa2021-10 香烤時蔬雞絲溫沙拉｜代替圖（櫛瓜照片）｜作�
 gov-hpa2021-11 焗烤鮪魚番茄盅｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
 gov-hpa2021-12 鮮果蝦仁沙拉佐優格醬｜沒有圖片
 gov-hpa2021-13 涼拌彩蔬干絲｜沒有圖片
-gov-hpa2021-14 雞肉豆腐排｜沒有圖片
-gov-hpa2021-15 雞肉螺旋麵沙拉罐｜沒有圖片
+gov-hpa2021-14 雞肉豆腐排｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-hpa2021-15 雞肉螺旋麵沙拉罐｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg

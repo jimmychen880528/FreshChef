@@ -77,4 +77,8 @@ IMAGES = {
  "嫩豆腐": img("0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG", "Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG", "DryPot", "CC BY-SA 3.0"),
  "青花菜": img("5/53/Broccoli_DSC00862.png", "Broccoli_DSC00862.png", "David Monniaux", "CC BY-SA 3.0"),
  "蛤蜊": img("4/4b/Ruditapes_philippinarum.jpg", "Ruditapes_philippinarum.jpg", "（Commons 未標作者）", "Public domain"),
+ "去骨雞腿肉": img("4/4e/Raw_chicken_thighs.jpg", "Raw_chicken_thighs.jpg", "gran", "CC BY 3.0"),
+ "雞腿": img("4/4e/Raw_chicken_thighs.jpg", "Raw_chicken_thighs.jpg", "gran", "CC BY 3.0"),
+ "雞肉": img("4/4e/Raw_chicken_thighs.jpg", "Raw_chicken_thighs.jpg", "gran", "CC BY 3.0"),
+ "雞胸肉": img("d/db/CHICKEN_BREAST.jpg", "CHICKEN_BREAST.jpg", "MrBeastRapper", "CC BY-SA 4.0"),
 }

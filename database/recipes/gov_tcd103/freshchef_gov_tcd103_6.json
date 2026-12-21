@@ -386,8 +386,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/3544/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
  },
  {
   "id": "gov-tcd103-05",
@@ -590,7 +594,11 @@
     "url": "https://fae.moa.gov.tw/files/topics/3538/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
  }
 ]

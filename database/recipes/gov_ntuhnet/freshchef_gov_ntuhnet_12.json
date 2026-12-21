@@ -636,8 +636,12 @@
     "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
  },
  {
   "id": "gov-ntuhnet-08",

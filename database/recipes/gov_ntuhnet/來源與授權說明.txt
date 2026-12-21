@@ -25,7 +25,7 @@ gov-ntuhnet-03 鮭魚舒芙蕾佐山藥醬｜代替圖（鮭魚照片）｜作�
 gov-ntuhnet-04 梅香山藥豬肉塊｜沒有圖片
 gov-ntuhnet-05 大黃瓜海鮮盅｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntuhnet-06 三色玉子燒｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
-gov-ntuhnet-07 烤雞胸地瓜沙拉罐｜沒有圖片
+gov-ntuhnet-07 烤雞胸地瓜沙拉罐｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
 gov-ntuhnet-08 蘆筍肉捲蔬菜串｜沒有圖片
 gov-ntuhnet-09 錦繡肉捲｜沒有圖片
 gov-ntuhnet-10 鮭魚夾豆腐蒸｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg

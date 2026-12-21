@@ -27,5 +27,5 @@ gov-swcb2023-12 蔥爆胡椒蝦｜代替圖（白蝦照片）｜作者：Herman 
 gov-swcb2023-13 鮮蝦烘蛋｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
 gov-swcb2023-14 絲瓜蒸蛤蜊｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
 gov-swcb2023-15 塔香蛤蜊｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
-gov-swcb2023-16 苦茶油雞｜沒有圖片
-gov-swcb2023-17 可可咖哩雞｜沒有圖片
+gov-swcb2023-16 苦茶油雞｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-swcb2023-17 可可咖哩雞｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
