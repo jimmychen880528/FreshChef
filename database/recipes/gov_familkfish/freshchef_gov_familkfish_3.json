@@ -92,8 +92,12 @@
     "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
  },
  {
   "id": "gov-familkfish-02",
@@ -179,8 +183,12 @@
     "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
  },
  {
   "id": "gov-familkfish-03",
@@ -250,7 +258,11 @@
     "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
  }
 ]

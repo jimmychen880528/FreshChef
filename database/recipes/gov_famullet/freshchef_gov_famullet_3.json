@@ -105,8 +105,12 @@
     "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/M%C3%BAjol_%28Mugil_cephalus%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg",
+  "image_match": "代替圖（烏魚照片）"
  },
  {
   "id": "gov-famullet-02",
@@ -233,8 +237,12 @@
     "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/M%C3%BAjol_%28Mugil_cephalus%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg",
+  "image_match": "代替圖（烏魚照片）"
  },
  {
   "id": "gov-famullet-03",
@@ -349,7 +357,11 @@
     "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/M%C3%BAjol_%28Mugil_cephalus%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg",
+  "image_match": "代替圖（烏魚照片）"
  }
 ]

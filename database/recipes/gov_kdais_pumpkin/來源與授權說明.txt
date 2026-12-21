@@ -12,9 +12,9 @@ FreshChef 官方教材食譜：行政院農業委員會高雄區農業改良場�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-kdaispumpkin-01 南瓜粉蒸肉｜沒有圖片
-gov-kdaispumpkin-02 南瓜雞肉沙拉｜沒有圖片
-gov-kdaispumpkin-03 南瓜蛤蜊鮮味湯｜沒有圖片
-gov-kdaispumpkin-04 滑蛋南瓜鯛魚鍋｜沒有圖片
-gov-kdaispumpkin-05 南瓜麻油雞燉飯｜沒有圖片
-gov-kdaispumpkin-06 南瓜皮蛋雞肉粥｜沒有圖片
+gov-kdaispumpkin-01 南瓜粉蒸肉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-02 南瓜雞肉沙拉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-03 南瓜蛤蜊鮮味湯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-04 滑蛋南瓜鯛魚鍋｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-kdaispumpkin-05 南瓜麻油雞燉飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-06 南瓜皮蛋雞肉粥｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg

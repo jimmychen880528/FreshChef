@@ -14,8 +14,8 @@ FreshChef 官方教材食譜：農業部《美好生活的實踐》食農教育�
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
 gov-moaedu-01 和風豆腐漢堡排｜沒有圖片
-gov-moaedu-02 馬鈴薯煎餅｜沒有圖片
-gov-moaedu-03 烤地瓜球｜沒有圖片
+gov-moaedu-02 馬鈴薯煎餅｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-moaedu-03 烤地瓜球｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
 gov-moaedu-04 香菇肉絲鹹湯圓｜沒有圖片
-gov-moaedu-05 地瓜飯｜沒有圖片
-gov-moaedu-06 香煎虱目魚肚｜沒有圖片
+gov-moaedu-05 地瓜飯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-moaedu-06 香煎虱目魚肚｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg

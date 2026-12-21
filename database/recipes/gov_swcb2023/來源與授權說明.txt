@@ -12,20 +12,20 @@ FreshChef 官方教材食譜：行政院農業委員會水土保持局《島嶼�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-swcb2023-01 金沙南瓜｜沒有圖片
-gov-swcb2023-02 南瓜咖哩雞｜沒有圖片
-gov-swcb2023-03 芋泥球｜沒有圖片
-gov-swcb2023-04 白雪地瓜｜沒有圖片
+gov-swcb2023-01 金沙南瓜｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-swcb2023-02 南瓜咖哩雞｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-swcb2023-03 芋泥球｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-swcb2023-04 白雪地瓜｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
 gov-swcb2023-05 薑絲炒大腸｜沒有圖片
 gov-swcb2023-06 薑爆麻油松阪豬｜沒有圖片
-gov-swcb2023-07 蘿蔔香菇雞湯｜沒有圖片
-gov-swcb2023-08 香菇鑲肉｜沒有圖片
-gov-swcb2023-09 茭白筍炒米粉｜沒有圖片
-gov-swcb2023-10 茭白筍滷肉｜沒有圖片
-gov-swcb2023-11 金針竹筍排骨湯｜沒有圖片
-gov-swcb2023-12 蔥爆胡椒蝦｜沒有圖片
-gov-swcb2023-13 鮮蝦烘蛋｜沒有圖片
-gov-swcb2023-14 絲瓜蒸蛤蜊｜沒有圖片
+gov-swcb2023-07 蘿蔔香菇雞湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-swcb2023-08 香菇鑲肉｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-swcb2023-09 茭白筍炒米粉｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-swcb2023-10 茭白筍滷肉｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-swcb2023-11 金針竹筍排骨湯｜代替圖（金針花照片）｜作者：Citron｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hemerocallis_citrina_hémérocalle.jpg
+gov-swcb2023-12 蔥爆胡椒蝦｜代替圖（白蝦照片）｜作者：Herman Gunawan｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei_specimen.jpg
+gov-swcb2023-13 鮮蝦烘蛋｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-swcb2023-14 絲瓜蒸蛤蜊｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
 gov-swcb2023-15 塔香蛤蜊｜沒有圖片
 gov-swcb2023-16 苦茶油雞｜沒有圖片
 gov-swcb2023-17 可可咖哩雞｜沒有圖片

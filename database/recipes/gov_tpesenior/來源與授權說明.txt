@@ -12,13 +12,13 @@ FreshChef 官方教材食譜：臺北市《讓銀髮族飲食更多元》銀髮�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-tpesenior-01 味噌西芹拌鮑魚菇｜沒有圖片
-gov-tpesenior-02 枸杞蛤蜊絲瓜｜沒有圖片
-gov-tpesenior-03 肉醬焗馬鈴薯｜沒有圖片
+gov-tpesenior-01 味噌西芹拌鮑魚菇｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-tpesenior-02 枸杞蛤蜊絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-tpesenior-03 肉醬焗馬鈴薯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
 gov-tpesenior-04 九層塔煎雞胸｜沒有圖片
 gov-tpesenior-05 醬油烏醋蒸雞腿｜沒有圖片
-gov-tpesenior-06 醬燒軟骨秋刀魚｜沒有圖片
-gov-tpesenior-07 薑味涼拌大白菜｜沒有圖片
-gov-tpesenior-08 豆瓣醬淋青江菜｜沒有圖片
+gov-tpesenior-06 醬燒軟骨秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg
+gov-tpesenior-07 薑味涼拌大白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-tpesenior-08 豆瓣醬淋青江菜｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
 gov-tpesenior-09 薑汁凍豆腐｜沒有圖片
 gov-tpesenior-10 凍豆腐漢堡排｜沒有圖片

@@ -62,8 +62,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40355"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_match": "代替圖（紅蘿蔔照片）"
  },
  {
   "id": "gov-moa2024-02",
@@ -140,8 +144,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40391"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
  },
  {
   "id": "gov-moa2024-03",
@@ -211,8 +219,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40392"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
  },
  {
   "id": "gov-moa2024-04",
@@ -379,8 +391,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40376"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/N_Ipoa_D1600.JPG",
+  "image_author": "Eric Guinther",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG",
+  "image_match": "代替圖（空心菜照片）"
  },
  {
   "id": "gov-moa2024-06",
@@ -463,8 +479,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40381"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Litopenaeus_vannamei_specimen.jpg",
+  "image_author": "Herman Gunawan",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei_specimen.jpg",
+  "image_match": "代替圖（白蝦照片）"
  },
  {
   "id": "gov-moa2024-07",
@@ -555,8 +575,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5026/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
  },
  {
   "id": "gov-moa2024-08",
@@ -765,8 +789,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/990/A02_2.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
  },
  {
   "id": "gov-moa2024-11",
@@ -842,8 +870,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/990/A02_2.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
  },
  {
   "id": "gov-moa2024-12",
@@ -932,8 +964,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40375"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
  },
  {
   "id": "gov-moa2024-13",
@@ -1015,8 +1051,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40352"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/CSA-Striped-Zucchini.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
+  "image_match": "代替圖（櫛瓜照片）"
  },
  {
   "id": "gov-moa2024-14",
@@ -1161,8 +1201,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5020/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Crassostrea_gigas_p1040848.jpg",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg",
+  "image_match": "代替圖（牡蠣照片）"
  },
  {
   "id": "gov-moa2024-16",
@@ -1214,8 +1258,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5019/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
  },
  {
   "id": "gov-moa2024-17",
@@ -1298,8 +1346,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5014/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Wood_ear_mushroom_farm.jpg",
+  "image_author": "트리오구",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg",
+  "image_match": "代替圖（黑木耳照片）"
  },
  {
   "id": "gov-moa2024-18",
@@ -1391,8 +1443,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=119975"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lates_calcarifer%2C_2014-09-19a.jpg",
+  "image_author": "Mitch Ames",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg",
+  "image_match": "代替圖（鱸魚照片）"
  },
  {
   "id": "gov-moa2024-19",
@@ -1526,8 +1582,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=17954"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
  },
  {
   "id": "gov-moa2024-21",
@@ -1685,8 +1745,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=17972"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
  },
  {
   "id": "gov-moa2024-23",
@@ -1754,8 +1818,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5035/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
  },
  {
   "id": "gov-moa2024-24",
@@ -1840,8 +1908,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5027/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
  },
  {
   "id": "gov-moa2024-25",
@@ -2183,8 +2255,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5011/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lates_calcarifer%2C_2014-09-19a.jpg",
+  "image_author": "Mitch Ames",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg",
+  "image_match": "代替圖（鱸魚照片）"
  },
  {
   "id": "gov-moa2024-28",
@@ -2383,8 +2459,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5012/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Benincasa_hispida_compose.jpg",
+  "image_author": "Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg",
+  "image_match": "代替圖（冬瓜照片）"
  },
  {
   "id": "gov-moa2024-30",
@@ -2449,8 +2529,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/3038/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gailan.jpg",
+  "image_author": "Kowloonese",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Gailan.jpg",
+  "image_match": "代替圖（芥蘭菜照片）"
  },
  {
   "id": "gov-moa2024-31",
@@ -2533,8 +2617,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/3038/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gailan.jpg",
+  "image_author": "Kowloonese",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Gailan.jpg",
+  "image_match": "代替圖（芥蘭菜照片）"
  },
  {
   "id": "gov-moa2024-32",
@@ -2678,8 +2766,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40357"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Kropsla_herfst.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Kropsla_herfst.jpg",
+  "image_match": "代替圖（萵苣照片）"
  },
  {
   "id": "gov-moa2024-34",
@@ -2762,8 +2854,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=40382"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Cromileptes_altivelis_-_Paddelbarsch_-_Panther_grouper.jpg",
+  "image_author": "Raimond Spekking",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cromileptes_altivelis_-_Paddelbarsch_-_Panther_grouper.jpg",
+  "image_match": "代替圖（石斑魚照片）"
  },
  {
   "id": "gov-moa2024-35",
@@ -3006,8 +3102,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5023/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
  },
  {
   "id": "gov-moa2024-38",
@@ -3060,8 +3160,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5028/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Xiphias_gladius_Linnaeus%2C_1758_2599925021.jpg",
+  "image_author": "Naturalis Biodiversity Center",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg",
+  "image_match": "代替圖（旗魚照片）"
  },
  {
   "id": "gov-moa2024-39",
@@ -3132,8 +3236,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5032/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
  },
  {
   "id": "gov-moa2024-40",
@@ -3235,8 +3343,12 @@
     "url": "https://fae.moa.gov.tw/files/topics/5033/A02_1.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
  },
  {
   "id": "gov-moa2024-41",
@@ -3541,8 +3653,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=17955"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Atlantic_mackerel_fish.jpg",
+  "image_author": "Titus Tscharntke",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg",
+  "image_match": "代替圖（鯖魚照片）"
  },
  {
   "id": "gov-moa2024-45",
@@ -3631,7 +3747,11 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=18021"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Sanma_by_beemartins_in_Matsushima%2C_Miyagi.jpg",
+  "image_author": "beemartins",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg",
+  "image_match": "代替圖（秋刀魚照片）"
  }
 ]

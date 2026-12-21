@@ -12,6 +12,6 @@ FreshChef 官方教材食譜：台灣養殖漁業發展基金會《烏金饗宴�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-famullet-01 烏仔魚煮豆醬｜沒有圖片
-gov-famullet-02 花椒烏魚鍋｜沒有圖片
-gov-famullet-03 野菇烏魚捲佐奶油醬｜沒有圖片
+gov-famullet-01 烏仔魚煮豆醬｜代替圖（烏魚照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg
+gov-famullet-02 花椒烏魚鍋｜代替圖（烏魚照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg
+gov-famullet-03 野菇烏魚捲佐奶油醬｜代替圖（烏魚照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg

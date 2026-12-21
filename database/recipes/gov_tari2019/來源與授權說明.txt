@@ -12,8 +12,8 @@ FreshChef 官方教材食譜：行政院農業委員會農業試驗所《尋味�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-tari2019-01 白菜滷｜沒有圖片
-gov-tari2019-02 麻油芝麻漬菇｜沒有圖片
+gov-tari2019-01 白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-tari2019-02 麻油芝麻漬菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
 gov-tari2019-03 薑黃雞粒炒飯｜沒有圖片
-gov-tari2019-04 三絲蛋皮捲｜沒有圖片
-gov-tari2019-05 炭燒味噌茭白筍｜沒有圖片
+gov-tari2019-04 三絲蛋皮捲｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-tari2019-05 炭燒味噌茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg

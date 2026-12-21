@@ -13,41 +13,41 @@ FreshChef 官方教材食譜：衛生福利部國民健康署《愛地球・護�
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
 gov-hpaplant-01 炒干絲｜沒有圖片
-gov-hpaplant-02 皇帝豆冬瓜湯｜沒有圖片
-gov-hpaplant-03 清炒芥蘭｜沒有圖片
-gov-hpaplant-04 豆皮烏龍湯麵｜沒有圖片
+gov-hpaplant-02 皇帝豆冬瓜湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-hpaplant-03 清炒芥蘭｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
+gov-hpaplant-04 豆皮烏龍湯麵｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
 gov-hpaplant-05 烤竹筴魚｜沒有圖片
 gov-hpaplant-06 茄汁鷹嘴豆烤蛋｜沒有圖片
-gov-hpaplant-07 金瓜蔬菜燉飯｜沒有圖片
-gov-hpaplant-08 豆芽豆腐味噌湯｜沒有圖片
-gov-hpaplant-09 鯛魚毛豆炊飯｜沒有圖片
-gov-hpaplant-10 青江炒鮮菇｜沒有圖片
+gov-hpaplant-07 金瓜蔬菜燉飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-hpaplant-08 豆芽豆腐味噌湯｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-hpaplant-09 鯛魚毛豆炊飯｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-hpaplant-10 青江炒鮮菇｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
 gov-hpaplant-11 涼拌素雞｜沒有圖片
-gov-hpaplant-12 鮮菇炒蛋｜沒有圖片
+gov-hpaplant-12 鮮菇炒蛋｜代替圖（鴻喜菇照片）｜作者：Akira.Sasaki｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
 gov-hpaplant-13 豆包蔬菜麵線｜沒有圖片
-gov-hpaplant-14 烤豆腐｜沒有圖片
-gov-hpaplant-15 南瓜海帶湯｜沒有圖片
-gov-hpaplant-16 辣炒黃豆｜沒有圖片
-gov-hpaplant-17 鮮蚵芋頭糙米粥｜沒有圖片
+gov-hpaplant-14 烤豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-hpaplant-15 南瓜海帶湯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-hpaplant-16 辣炒黃豆｜代替圖（黃豆照片）｜作者：USDA（說明頁沒列個人作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Soybean.USDA.jpg
+gov-hpaplant-17 鮮蚵芋頭糙米粥｜代替圖（牡蠣照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg
 gov-hpaplant-18 薑黃紅藜飯捲｜沒有圖片
-gov-hpaplant-19 毛豆水餃｜沒有圖片
-gov-hpaplant-20 鳳梨苦瓜雞湯｜沒有圖片
-gov-hpaplant-21 豆皮蔬菜捲｜沒有圖片
+gov-hpaplant-19 毛豆水餃｜代替圖（毛豆照片）｜作者：Tammy Green (aka Zesmerelda)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg
+gov-hpaplant-20 鳳梨苦瓜雞湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-hpaplant-21 豆皮蔬菜捲｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
 gov-hpaplant-22 蕎麥沾麵｜沒有圖片
-gov-hpaplant-23 竹筍炒黃豆｜沒有圖片
-gov-hpaplant-24 千張地瓜捲｜沒有圖片
-gov-hpaplant-25 皇帝豆炒肉末｜沒有圖片
-gov-hpaplant-26 涼拌木耳蓮藕｜沒有圖片
-gov-hpaplant-27 黃瓜天貝捲｜沒有圖片
-gov-hpaplant-28 地瓜葉炒肉絲｜沒有圖片
-gov-hpaplant-29 毛豆地瓜堅果碗｜沒有圖片
-gov-hpaplant-30 番茄豆腸咖哩飯｜沒有圖片
-gov-hpaplant-31 蒜味四季豆佐鷹嘴豆｜沒有圖片
+gov-hpaplant-23 竹筍炒黃豆｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-hpaplant-24 千張地瓜捲｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-hpaplant-25 皇帝豆炒肉末｜代替圖（皇帝豆照片）｜作者：Howard F. Schwartz, Colorado State University, Bugwood.org｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Phaseoulus_lunatus.jpg
+gov-hpaplant-26 涼拌木耳蓮藕｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-hpaplant-27 黃瓜天貝捲｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-hpaplant-28 地瓜葉炒肉絲｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-hpaplant-29 毛豆地瓜堅果碗｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-hpaplant-30 番茄豆腸咖哩飯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-hpaplant-31 蒜味四季豆佐鷹嘴豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
 gov-hpaplant-32 玉米排骨湯｜沒有圖片
-gov-hpaplant-33 蔬菜豆腐煎餅｜沒有圖片
+gov-hpaplant-33 蔬菜豆腐煎餅｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-hpaplant-34 水炒紅莧菜｜沒有圖片
-gov-hpaplant-35 泡菜豆干鮮蔬拌飯｜沒有圖片
-gov-hpaplant-36 薑絲炒小白菜｜沒有圖片
-gov-hpaplant-37 百香果涼拌蓮藕｜沒有圖片
+gov-hpaplant-35 泡菜豆干鮮蔬拌飯｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-hpaplant-36 薑絲炒小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-hpaplant-37 百香果涼拌蓮藕｜代替圖（蓮藕照片）｜作者：FotoosRobin｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Lotus_root.jpg
 gov-hpaplant-38 海鮮豆腐煲｜沒有圖片
-gov-hpaplant-39 蕈菇櫛瓜百頁結｜沒有圖片
+gov-hpaplant-39 蕈菇櫛瓜百頁結｜代替圖（櫛瓜照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg

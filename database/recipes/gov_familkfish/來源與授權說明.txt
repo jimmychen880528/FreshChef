@@ -9,6 +9,6 @@ FreshChef 官方教材食譜：《虱目魚食譜》（農業部漁業署網站�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-familkfish-01 梅子虱目魚沙拉｜沒有圖片
-gov-familkfish-02 虱目魚粥｜沒有圖片
-gov-familkfish-03 當歸枸杞虱目魚湯｜沒有圖片
+gov-familkfish-01 梅子虱目魚沙拉｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg
+gov-familkfish-02 虱目魚粥｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg
+gov-familkfish-03 當歸枸杞虱目魚湯｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg

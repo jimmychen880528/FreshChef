@@ -85,8 +85,12 @@
     "url": "https://www-ws.gov.taipei/001/Upload/451/relfile/22166/3446571/56413465171.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Celery_1.jpg",
+  "image_author": "Lombroso",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Celery_1.jpg",
+  "image_match": "代替圖（西洋芹照片）"
  },
  {
   "id": "gov-tpesenior-02",
@@ -163,8 +167,12 @@
     "url": "https://www-ws.gov.taipei/001/Upload/451/relfile/22166/3446571/56413465171.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
  },
  {
   "id": "gov-tpesenior-03",
@@ -261,8 +269,12 @@
     "url": "https://www-ws.gov.taipei/001/Upload/451/relfile/22166/3446571/56413465171.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
  },
  {
   "id": "gov-tpesenior-04",
@@ -525,8 +537,12 @@
     "url": "https://www-ws.gov.taipei/001/Upload/451/relfile/22166/3446571/56413465171.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Sanma_by_beemartins_in_Matsushima%2C_Miyagi.jpg",
+  "image_author": "beemartins",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg",
+  "image_match": "代替圖（秋刀魚照片）"
  },
  {
   "id": "gov-tpesenior-07",
@@ -590,8 +606,12 @@
     "url": "https://www-ws.gov.taipei/001/Upload/451/relfile/22166/3446571/56413465171.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
  },
  {
   "id": "gov-tpesenior-08",
@@ -692,8 +712,12 @@
     "url": "https://www-ws.gov.taipei/001/Upload/451/relfile/22166/3446571/56413465171.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Bok_Choy_%2849553125456%29.jpg",
+  "image_author": "spurekar",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg",
+  "image_match": "代替圖（青江菜照片）"
  },
  {
   "id": "gov-tpesenior-09",
