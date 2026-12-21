@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（237 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（241 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -134,6 +134,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 時蔬燒豆腐（第91頁）：和第63頁同名同主料，算同一道
 - 野菇燉飯（第91頁）：和第15頁同名同主料，算同一道
 - 椪柑（第91頁）：水果，不是料理
+- 燙大陸妹（第92頁）：和第65頁同名同主料，算同一道
+- 豆豉排骨（第92頁）：和第16頁同名同主料，算同一道
+- 香滷大黃瓜（第92頁）：和第28頁同名同主料，算同一道
+- 蓮子木耳湯（第92頁）：甜湯；白木耳不在主檔
+- 排骨粥（第93頁）：和第26頁高麗菜排骨粥是同一道菜
+- 雙菇豆腐（第93頁）：和第17頁同名同主料，算同一道
+- 蓮霧（第93頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -374,3 +381,7 @@ gov-ntpcfiber-234 彩椒佐杏鮑菇｜代替圖（杏鮑菇照片）｜作者�
 gov-ntpcfiber-235 糖醋排骨｜沒有圖片
 gov-ntpcfiber-236 香芥雞湯｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-ntpcfiber-237 沙茶芥蘭菜｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
+gov-ntpcfiber-238 山藥黃豆粥｜沒有圖片
+gov-ntpcfiber-239 五花肉燉蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcfiber-240 花椰奶油香｜沒有圖片
+gov-ntpcfiber-241 芥菜炒金針菇｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
