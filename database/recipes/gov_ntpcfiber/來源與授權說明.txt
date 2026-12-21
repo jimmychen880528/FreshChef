@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（93 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（102 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -30,6 +30,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 草莓（第32頁）：水果，不是料理
 - 蘋果（第33頁）：水果，不是料理
 - 莓果甜酒凍（第34頁）：甜點
+- 葡萄（第38頁）：水果，不是料理
+- 燕麥糙米飯（第39頁）：主食
+- 蛋花鮮菇紫菜湯（第39頁）：柳松菇、紫菜不在主檔，香菇只是配角，暫不收
+- 麻婆豆腐（第39頁）：和第21頁同名同主料，算同一道
+- 清蒸鱈魚（第39頁）：和第18頁同名同主料，算同一道
+- 火龍果（第39頁）：水果，不是料理
+- 地瓜飯（第40頁）：和第27頁同名同主料，算同一道
+- 小紫蘇（第40頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -126,3 +134,12 @@ gov-ntpcfiber-090 清蒸鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Am
 gov-ntpcfiber-091 焗烤牛番茄｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
 gov-ntpcfiber-092 蘆筍炒壽喜菇｜沒有圖片
 gov-ntpcfiber-093 雙椒炒杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcfiber-094 芋頭黃豆粥｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcfiber-095 涼拌豆腐｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcfiber-096 豆豉苦瓜蒸排骨｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcfiber-097 鳳梨炒木耳｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-ntpcfiber-098 香烤絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcfiber-099 四神湯｜沒有圖片
+gov-ntpcfiber-100 金針菇炒黃瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcfiber-101 糖醋魚片｜沒有圖片
+gov-ntpcfiber-102 涼拌高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
