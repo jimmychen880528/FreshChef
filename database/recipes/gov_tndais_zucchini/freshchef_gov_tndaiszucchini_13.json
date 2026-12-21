@@ -2,7 +2,7 @@
  {
   "id": "gov-tndaiszucchini-01",
   "name_zh": "醋漬櫛瓜",
-  "name_original": "醋漬櫛瓜",
+  "name_original": "醋漬夏南瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -78,7 +78,7 @@
  {
   "id": "gov-tndaiszucchini-02",
   "name_zh": "櫛瓜雞肉串燒",
-  "name_original": "櫛瓜雞肉串燒",
+  "name_original": "串烤夏南瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -177,7 +177,7 @@
  {
   "id": "gov-tndaiszucchini-03",
   "name_zh": "櫛瓜海鮮煎餅",
-  "name_original": "櫛瓜海鮮煎餅",
+  "name_original": "夏南瓜海鮮煎餅",
   "cuisine": "韓式",
   "cuisine_w2": "韓式",
   "cookware": [
@@ -289,7 +289,7 @@
  {
   "id": "gov-tndaiszucchini-04",
   "name_zh": "櫛瓜炒雞絲",
-  "name_original": "櫛瓜炒雞絲",
+  "name_original": "夏南瓜炒雞絲",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -371,7 +371,7 @@
  {
   "id": "gov-tndaiszucchini-05",
   "name_zh": "鮮蝦香蕉櫛瓜",
-  "name_original": "鮮蝦香蕉櫛瓜",
+  "name_original": "鮮蝦香蕉撞夏南瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -458,7 +458,7 @@
  {
   "id": "gov-tndaiszucchini-06",
   "name_zh": "鹹蛋炒櫛瓜",
-  "name_original": "鹹蛋炒櫛瓜",
+  "name_original": "鹹蛋夏南瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -528,7 +528,7 @@
  {
   "id": "gov-tndaiszucchini-07",
   "name_zh": "九層塔炒櫛瓜",
-  "name_original": "九層塔炒櫛瓜",
+  "name_original": "九層塔佐夏南瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -615,7 +615,7 @@
  {
   "id": "gov-tndaiszucchini-08",
   "name_zh": "豆干涼拌櫛瓜絲",
-  "name_original": "豆干涼拌櫛瓜絲",
+  "name_original": "豆干香拌夏南瓜絲",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [],
@@ -699,7 +699,7 @@
  {
   "id": "gov-tndaiszucchini-09",
   "name_zh": "蒜香櫛瓜",
-  "name_original": "蒜香櫛瓜",
+  "name_original": "蒜香夏南瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -768,7 +768,7 @@
  {
   "id": "gov-tndaiszucchini-10",
   "name_zh": "鳳梨櫛瓜炒肉片",
-  "name_original": "鳳梨櫛瓜炒肉片",
+  "name_original": "夏南瓜炒肉片",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -862,7 +862,7 @@
  {
   "id": "gov-tndaiszucchini-11",
   "name_zh": "櫛瓜咖哩飯",
-  "name_original": "櫛瓜咖哩飯",
+  "name_original": "夏南瓜咖哩飯",
   "cuisine": "日式",
   "cuisine_w2": "日式",
   "cookware": [
@@ -986,7 +986,7 @@
  {
   "id": "gov-tndaiszucchini-12",
   "name_zh": "櫛瓜番茄肉片湯",
-  "name_original": "櫛瓜番茄肉片湯",
+  "name_original": "夏南瓜番茄肉片湯",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -1079,7 +1079,7 @@
  {
   "id": "gov-tndaiszucchini-13",
   "name_zh": "味噌烤櫛瓜",
-  "name_original": "味噌烤櫛瓜",
+  "name_original": "香烤味噌夏南瓜",
   "cuisine": "日式",
   "cuisine_w2": "日式",
   "cookware": [

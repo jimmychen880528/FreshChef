@@ -618,7 +618,7 @@
  {
   "id": "gov-ntpc2022-09",
   "name_zh": "茶香豆腐蒸鱸魚",
-  "name_original": "茶香豆腐蒸鱸魚",
+  "name_original": "龍壽茶蒸魚",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -682,7 +682,7 @@
   "source": "新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）",
   "source_url": "https://fae.moa.gov.tw/files/topics/4604/A02_1.pdf",
   "original_source_url": "https://fae.moa.gov.tw/files/topics/4604/A02_1.pdf",
-  "notes": "【單一官方來源】份量照原書：新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「龍壽茶蒸魚」；沒寫用什麼蒸，廚具先標電鍋；豆腐沒寫種類。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「龍壽茶蒸魚」；沒寫用什麼蒸，廚具先標電鍋；豆腐沒寫種類。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -700,7 +700,7 @@
  {
   "id": "gov-ntpc2022-10",
   "name_zh": "電鍋南瓜燒肉",
-  "name_original": "電鍋南瓜燒肉",
+  "name_original": "南瓜燒肉",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -765,7 +765,7 @@
   "source": "新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）",
   "source_url": "https://fae.moa.gov.tw/files/topics/4604/A02_1.pdf",
   "original_source_url": "https://fae.moa.gov.tw/files/topics/4604/A02_1.pdf",
-  "notes": "【單一官方來源】份量照原書：新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「南瓜燒肉」。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「南瓜燒肉」。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {

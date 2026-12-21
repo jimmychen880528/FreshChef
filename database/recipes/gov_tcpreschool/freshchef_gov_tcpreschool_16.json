@@ -201,7 +201,7 @@
  {
   "id": "gov-tcpreschool-04",
   "name_zh": "鮪魚高麗菜煎餅",
-  "name_original": "鮪魚高麗菜煎餅",
+  "name_original": "鮪魚蔬菜餅",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -267,7 +267,7 @@
  {
   "id": "gov-tcpreschool-05",
   "name_zh": "玉米雞丁",
-  "name_original": "玉米雞丁",
+  "name_original": "玉米雞茸",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -462,7 +462,7 @@
  {
   "id": "gov-tcpreschool-08",
   "name_zh": "番茄蘑菇燉飯",
-  "name_original": "番茄蘑菇燉飯",
+  "name_original": "蕃茄燉飯",
   "cuisine": "西式",
   "cuisine_w2": "西式",
   "cookware": [
@@ -634,7 +634,7 @@
  {
   "id": "gov-tcpreschool-10",
   "name_zh": "高麗菜鯛魚粥",
-  "name_original": "高麗菜鯛魚粥",
+  "name_original": "魚片粥",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -780,7 +780,7 @@
  {
   "id": "gov-tcpreschool-12",
   "name_zh": "五味冬瓜丁",
-  "name_original": "五味冬瓜丁",
+  "name_original": "五味冬瓜茸",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -924,7 +924,7 @@
  {
   "id": "gov-tcpreschool-14",
   "name_zh": "豆豉蒸鱈魚",
-  "name_original": "豆豉蒸鱈魚",
+  "name_original": "豆豉鱈魚",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [

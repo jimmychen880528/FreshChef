@@ -2,7 +2,7 @@
  {
   "id": "gov-moenv2025-01",
   "name_zh": "番茄苦瓜燒雞",
-  "name_original": "番茄苦瓜燒雞",
+  "name_original": "府味番茄苦瓜燒雞腿",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -173,7 +173,7 @@
  {
   "id": "gov-moenv2025-02",
   "name_zh": "苦瓜鑲雞肉",
-  "name_original": "苦瓜鑲雞肉",
+  "name_original": "苦盡甘來‧白玉鑲香雞",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -289,7 +289,7 @@
  {
   "id": "gov-moenv2025-03",
   "name_zh": "客家高麗菜肉封",
-  "name_original": "客家高麗菜肉封",
+  "name_original": "阿嬤的儉食（客家高麗菜肉封）",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -416,7 +416,7 @@
  {
   "id": "gov-moenv2025-04",
   "name_zh": "五花肉蔬菜結湯",
-  "name_original": "五花肉蔬菜結湯",
+  "name_original": "上湯五花結",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -548,7 +548,7 @@
  {
   "id": "gov-moenv2025-05",
   "name_zh": "芋頭焦糖燒五花",
-  "name_original": "芋頭焦糖燒五花",
+  "name_original": "家滋．豚食",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [

@@ -241,7 +241,7 @@
  {
   "id": "gov-ntuhep-04",
   "name_zh": "橄欖油拌A菜",
-  "name_original": "橄欖油拌A菜",
+  "name_original": "油拌時蔬",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -291,7 +291,7 @@
   "source": "臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）",
   "source_url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
   "original_source_url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「油拌時蔬」，青菜用的是A菜，2人份。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「油拌時蔬」，青菜用的是A菜，2人份。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -638,7 +638,7 @@
  {
   "id": "gov-ntuhep-09",
   "name_zh": "香煎嫩雞溫沙拉",
-  "name_original": "香煎嫩雞溫沙拉",
+  "name_original": "香煎嫩雞溫沙拉 佐酒醋芥末籽醬",
   "cuisine": "西式",
   "cuisine_w2": "西式",
   "cookware": [

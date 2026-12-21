@@ -2,7 +2,7 @@
  {
   "id": "gov-moaedu-01",
   "name_zh": "和風豆腐漢堡排",
-  "name_original": "和風豆腐漢堡排",
+  "name_original": "日式漢堡排",
   "cuisine": "日式",
   "cuisine_w2": "日式",
   "cookware": [
@@ -99,7 +99,7 @@
   "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
   "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
   "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
-  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「日式漢堡排」（臺南市立永康國中教案），7到8人份。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「日式漢堡排」（臺南市立永康國中教案），7到8人份。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -208,7 +208,7 @@
  {
   "id": "gov-moaedu-03",
   "name_zh": "烤地瓜球",
-  "name_original": "烤地瓜球",
+  "name_original": "地瓜球",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -255,7 +255,7 @@
   "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
   "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
   "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
-  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「地瓜球」（桃園市內壢國中教案），6人份。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「地瓜球」（桃園市內壢國中教案），6人份。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -273,7 +273,7 @@
  {
   "id": "gov-moaedu-04",
   "name_zh": "香菇肉絲鹹湯圓",
-  "name_original": "香菇肉絲鹹湯圓",
+  "name_original": "鹹湯圓",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -343,7 +343,7 @@
   "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
   "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
   "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
-  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「鹹湯圓」（新北市板橋國中教案），6人份；原書沒寫調味料份量，肉絲沒寫部位。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「鹹湯圓」（新北市板橋國中教案），6人份；原書沒寫調味料份量，肉絲沒寫部位。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {

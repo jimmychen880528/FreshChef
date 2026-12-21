@@ -248,7 +248,7 @@
  {
   "id": "gov-vghtpe-03",
   "name_zh": "好彩頭炊粿",
-  "name_original": "好彩頭炊粿",
+  "name_original": "好彩頭炊果",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -351,7 +351,7 @@
  {
   "id": "gov-vghtpe-04",
   "name_zh": "蒜香菠菜",
-  "name_original": "蒜香菠菜",
+  "name_original": "蒜香飛龍菜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -633,7 +633,7 @@
  {
   "id": "gov-vghtpe-07",
   "name_zh": "南瓜蟹肉蒸蛋",
-  "name_original": "南瓜蟹肉蒸蛋",
+  "name_original": "雲漾蟹舞蒸蛋",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -704,7 +704,7 @@
   "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
   "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
   "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
-  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。這是榮總營養部給高齡長輩的軟質年菜，原書菜名是「雲漾蟹舞蒸蛋」，15 人份，這裡改成看得懂的菜名；樹薯粉應是調芡汁用，原書寫法不清楚；蟹肉不在主檔。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這是榮總營養部給高齡長輩的軟質年菜，原書菜名是「雲漾蟹舞蒸蛋」，15 人份，這裡改成看得懂的菜名；樹薯粉應是調芡汁用，原書寫法不清楚；蟹肉不在主檔。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {

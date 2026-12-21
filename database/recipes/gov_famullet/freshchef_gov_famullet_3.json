@@ -115,7 +115,7 @@
  {
   "id": "gov-famullet-02",
   "name_zh": "花椒烏魚鍋",
-  "name_original": "花椒烏魚鍋",
+  "name_original": "鮮花椒烏魚鍋",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -229,7 +229,7 @@
   "source": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
   "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
   "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
-  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「鮮花椒烏魚鍋」，十人份；米酒原書列在調味料，作法沒寫何時加。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「鮮花椒烏魚鍋」，十人份；米酒原書列在調味料，作法沒寫何時加。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -247,7 +247,7 @@
  {
   "id": "gov-famullet-03",
   "name_zh": "野菇烏魚捲佐奶油醬",
-  "name_original": "野菇烏魚捲佐奶油醬",
+  "name_original": "野菇烏魚捲佐奶油醬汁",
   "cuisine": "西式",
   "cuisine_w2": "西式",
   "cookware": [
@@ -349,7 +349,7 @@
   "source": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
   "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
   "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
-  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「野菇烏魚捲佐奶油醬汁」；原書寫勾芡但沒列太白粉。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「野菇烏魚捲佐奶油醬汁」；原書寫勾芡但沒列太白粉。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {

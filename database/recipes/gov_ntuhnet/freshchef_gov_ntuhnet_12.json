@@ -123,7 +123,7 @@
  {
   "id": "gov-ntuhnet-02",
   "name_zh": "鮮蔬蝦泥佐南瓜醬",
-  "name_original": "鮮蔬蝦泥佐南瓜醬",
+  "name_original": "鮮蔬蝦仁佐南瓜醬",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -202,7 +202,7 @@
   "source": "臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「鮮蔬蝦仁佐南瓜醬」，4人份；蔥薑汁和米酒原書沒寫用在哪一步。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「鮮蔬蝦仁佐南瓜醬」，4人份；蔥薑汁和米酒原書沒寫用在哪一步。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -292,7 +292,7 @@
  {
   "id": "gov-ntuhnet-04",
   "name_zh": "梅香山藥豬肉塊",
-  "name_original": "梅香山藥豬肉塊",
+  "name_original": "冬梅骰子豕",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -352,7 +352,7 @@
   "source": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「冬梅骰子豕」，2人份，是給吞嚥困難者的軟質餐。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「冬梅骰子豕」，2人份，是給吞嚥困難者的軟質餐。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -366,7 +366,7 @@
  {
   "id": "gov-ntuhnet-05",
   "name_zh": "大黃瓜海鮮盅",
-  "name_original": "大黃瓜海鮮盅",
+  "name_original": "秋菊海上盅",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -456,7 +456,7 @@
   "source": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「秋菊海上盅」，4人份；豆腐原書沒寫是哪一種。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「秋菊海上盅」，4人份；豆腐原書沒寫是哪一種。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -474,7 +474,7 @@
  {
   "id": "gov-ntuhnet-06",
   "name_zh": "三色玉子燒",
-  "name_original": "三色玉子燒",
+  "name_original": "四季燒玉子",
   "cuisine": "日式",
   "cuisine_w2": "日式",
   "cookware": [
@@ -527,7 +527,7 @@
   "source": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「四季燒玉子」，4人份。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「四季燒玉子」，4人份。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -545,7 +545,7 @@
  {
   "id": "gov-ntuhnet-07",
   "name_zh": "烤雞胸地瓜沙拉罐",
-  "name_original": "烤雞胸地瓜沙拉罐",
+  "name_original": "玻璃罐料理",
   "cuisine": "西式",
   "cuisine_w2": "西式",
   "cookware": [
@@ -628,7 +628,7 @@
   "source": "臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「玻璃罐料理」，2罐4人份。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「玻璃罐料理」，2罐4人份。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -646,7 +646,7 @@
  {
   "id": "gov-ntuhnet-08",
   "name_zh": "蘆筍肉捲蔬菜串",
-  "name_original": "蘆筍肉捲蔬菜串",
+  "name_original": "烤肉串",
   "cuisine": "西式",
   "cuisine_w2": "西式",
   "cookware": [
@@ -711,7 +711,7 @@
   "source": "臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「烤肉串」，8串4人份；烤箱溫度原書沒寫。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「烤肉串」，8串4人份；烤箱溫度原書沒寫。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -810,7 +810,7 @@
  {
   "id": "gov-ntuhnet-10",
   "name_zh": "鮭魚夾豆腐蒸",
-  "name_original": "鮭魚夾豆腐蒸",
+  "name_original": "蒸鮭魚豆腐",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -861,7 +861,7 @@
   "source": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「蒸鮭魚豆腐」，1人份；蠔油原書沒寫何時加，這裡寫在蒸之前；豆腐原書沒寫是哪一種。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「蒸鮭魚豆腐」，1人份；蠔油原書沒寫何時加，這裡寫在蒸之前；豆腐原書沒寫是哪一種。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -879,7 +879,7 @@
  {
   "id": "gov-ntuhnet-11",
   "name_zh": "蛤蜊蒸絲瓜",
-  "name_original": "蛤蜊蒸絲瓜",
+  "name_original": "蛤蜊燜絲瓜",
   "cuisine": "台式",
   "cuisine_w2": "台式",
   "cookware": [
@@ -918,7 +918,7 @@
   "source": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
   "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
   "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
-  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「蛤蜊燜絲瓜」，1人份；作法其實是蒸。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「蛤蜊燜絲瓜」，1人份；作法其實是蒸。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
