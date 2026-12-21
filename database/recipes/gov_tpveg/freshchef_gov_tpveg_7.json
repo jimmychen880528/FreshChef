@@ -1,0 +1,691 @@
+[
+ {
+  "id": "gov-tpveg-01",
+  "name_zh": "南瓜醬金黃豆腐",
+  "name_original": "金黃豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "蒸籠"
+  ],
+  "category": "炸・豆腐",
+  "description": "豆腐切塊炸到金黃，南瓜蒸熟搗泥後和蒜末、水炒成醬，和豆腐拌勻，撒腰果碎、辣椒和蔥花。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "200公克（切3公分塊）",
+    "name_original": "板豆腐",
+    "amount_original": "200公克（切3公分塊）"
+   },
+   {
+    "name": "南瓜",
+    "amount": "80公克（去皮去籽）",
+    "name_original": "南瓜",
+    "amount_original": "80公克（去皮去籽）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "5公克（蒜末）"
+   },
+   {
+    "name": "腰果",
+    "amount": "6公克（熟，壓碎）",
+    "name_original": "腰果",
+    "amount_original": "6公克（熟，壓碎）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "5公克（紅辣椒末）",
+    "name_original": "辣椒",
+    "amount_original": "5公克（紅辣椒末）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "3公克（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "3公克（蔥花）"
+   },
+   {
+    "name": "水",
+    "amount": "40公克",
+    "name_original": "水",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "8公克（另備炸油）",
+    "name_original": "沙拉油",
+    "amount_original": "8公克（另備炸油）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1公克",
+    "name_original": "鹽",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "糖",
+    "amount": "1公克",
+    "name_original": "糖",
+    "amount_original": "1公克"
+   }
+  ],
+  "steps": [
+   "板豆腐切3公分塊，下油鍋炸到金黃，撈起瀝油。",
+   "南瓜蒸熟，搗成泥。",
+   "炒鍋放油炒香蒜末，加南瓜泥和水拌炒，用鹽和糖調味。",
+   "放入炸好的豆腐拌勻，撒上腰果碎、辣椒末和蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書每道是3人份，材料都標公克（處理後的重量）。原書菜名是「金黃豆腐」；原書最後一步沒寫豆腐和南瓜醬怎麼合在一起，也沒寫腰果、辣椒、蔥花怎麼用，這裡寫成拌勻後撒上。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-tpveg-02",
+  "name_zh": "蛋酥炒三筍",
+  "name_original": "春暖花開",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "麻竹筍、茭白筍、蘆筍切條燙過，蒜末爆香後拌炒調味，起鍋前加枸杞和蛋酥。",
+  "main_ingredient": "麻竹筍",
+  "ingredients": [
+   {
+    "name": "麻竹筍",
+    "amount": "60公克（切4公分條）",
+    "name_original": "麻竹筍",
+    "amount_original": "60公克（切4公分條）"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "60公克（切4公分條）",
+    "name_original": "茭白筍",
+    "amount_original": "60公克（切4公分條）"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "60公克（綠蘆筍，切4公分段）",
+    "name_original": "蘆筍",
+    "amount_original": "60公克（綠蘆筍，切4公分段）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10公克（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "10公克（蒜末）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "2公克",
+    "name_original": "枸杞",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "蛋酥",
+    "amount": "100公克（1顆蛋炸成）",
+    "name_original": "蛋酥",
+    "amount_original": "100公克（1顆蛋炸成）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "20公克",
+    "name_original": "沙拉油",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1公克",
+    "name_original": "鹽",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "糖",
+    "amount": "1公克",
+    "name_original": "糖",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "0.5公克（粒）",
+    "name_original": "黑胡椒",
+    "amount_original": "0.5公克（粒）"
+   }
+  ],
+  "steps": [
+   "先把1顆蛋炸成蛋酥備用。",
+   "枸杞洗淨；麻竹筍、茭白筍切條，綠蘆筍切小段。",
+   "三種筍分別燙過。",
+   "炒鍋放油煸香蒜末，放麻竹筍和茭白筍拌炒，加鹽、糖、黑胡椒調味。",
+   "加入蘆筍炒勻，起鍋前放枸杞和蛋酥。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書每道是3人份，材料都標公克（處理後的重量）。原書菜名是「春暖花開」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tpveg-03",
+  "name_zh": "豆皮燜白菜",
+  "name_original": "豆皮燜白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "紅蘿蔔絲炒香，加香菇絲、薑絲、大白菜和豆皮，分次加少量水翻炒燜軟，用素蠔油調味。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "180公克（切4×4公分）",
+    "name_original": "大白菜",
+    "amount_original": "180公克（切4×4公分）"
+   },
+   {
+    "name": "豆皮",
+    "amount": "40公克（一張切八塊）",
+    "name_original": "豆皮",
+    "amount_original": "40公克（一張切八塊）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "15公克（切絲）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "15公克（切絲）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "2公克（泡軟切絲）",
+    "name_original": "乾香菇",
+    "amount_original": "2公克（泡軟切絲）"
+   },
+   {
+    "name": "嫩薑",
+    "amount": "2公克（切絲）",
+    "name_original": "嫩薑",
+    "amount_original": "2公克（切絲）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "水",
+    "amount": "180公克",
+    "name_original": "水",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "10公克",
+    "name_original": "素蠔油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1公克",
+    "name_original": "鹽",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "糖",
+    "amount": "1公克",
+    "name_original": "糖",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "0.2公克",
+    "name_original": "白胡椒粉",
+    "amount_original": "0.2公克"
+   },
+   {
+    "name": "麻油",
+    "amount": "2公克",
+    "name_original": "麻油",
+    "amount_original": "2公克"
+   }
+  ],
+  "steps": [
+   "香菇泡軟切絲；大白菜切塊；紅蘿蔔切絲；豆皮切塊。",
+   "炒鍋熱油先炒紅蘿蔔絲，再放香菇絲、薑絲、大白菜和豆皮。",
+   "分幾次加少量水翻炒，讓白菜慢慢燜軟，不要一次加太多水。",
+   "加素蠔油、鹽、糖、白胡椒和麻油炒勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書每道是3人份，材料都標公克（處理後的重量）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-tpveg-04",
+  "name_zh": "照燒芝麻馬鈴薯",
+  "name_original": "照燒芝麻馬鈴薯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "蒸籠",
+   "炒鍋"
+  ],
+  "category": "炸・蔬菜",
+  "description": "帶皮馬鈴薯蒸到八分熟再炸到酥脆，和黃豆、照燒醬、水拌勻收汁，撒白芝麻。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "240公克（帶皮，切3公分滾刀塊）",
+    "name_original": "馬鈴薯",
+    "amount_original": "240公克（帶皮，切3公分滾刀塊）"
+   },
+   {
+    "name": "黃豆",
+    "amount": "30公克（熟）",
+    "name_original": "黃豆",
+    "amount_original": "30公克（熟）"
+   },
+   {
+    "name": "照燒醬",
+    "amount": "5公克",
+    "name_original": "照燒醬",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "水",
+    "amount": "50公克",
+    "name_original": "水",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "1公克（熟）",
+    "name_original": "白芝麻",
+    "amount_original": "1公克（熟）"
+   }
+  ],
+  "steps": [
+   "帶皮馬鈴薯切滾刀塊，蒸到八分熟。",
+   "用中火炸到金黃酥脆、熟透。",
+   "炸好的馬鈴薯和黃豆、水、照燒醬拌勻，收汁。",
+   "撒上白芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書每道是3人份，材料都標公克（處理後的重量）。黃豆原書沒寫生熟，照作法應是已煮熟的黃豆。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-tpveg-05",
+  "name_zh": "雙色花椰菜",
+  "name_original": "雙色花椰菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "青花菜、白花菜、紅蘿蔔燙過，和薑片、辣椒片一起炒，調味後勾薄芡。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "120公克",
+    "name_original": "青花菜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "120公克（白花菜）",
+    "name_original": "白花椰菜",
+    "amount_original": "120公克（白花菜）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克（菱形片）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克（菱形片）"
+   },
+   {
+    "name": "嫩薑",
+    "amount": "3公克（菱形片）",
+    "name_original": "嫩薑",
+    "amount_original": "3公克（菱形片）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "3公克（紅辣椒，去籽切片）",
+    "name_original": "辣椒",
+    "amount_original": "3公克（紅辣椒，去籽切片）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "10公克",
+    "name_original": "沙拉油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "60公克",
+    "name_original": "水",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1.5公克",
+    "name_original": "鹽",
+    "amount_original": "1.5公克"
+   },
+   {
+    "name": "糖",
+    "amount": "1公克",
+    "name_original": "糖",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "15公克（太白粉水）",
+    "name_original": "太白粉",
+    "amount_original": "15公克（太白粉水）"
+   }
+  ],
+  "steps": [
+   "青花菜和白花菜切小朵，紅蘿蔔切菱形片，全部燙過備用。",
+   "辣椒去籽切片，薑切片。",
+   "炒鍋熱油先炒紅蘿蔔，再依序放薑片、青花菜、白花菜和辣椒拌炒。",
+   "加水、鹽和糖調味，用太白粉水勾薄芡。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書每道是3人份，材料都標公克（處理後的重量）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-tpveg-06",
+  "name_zh": "蟹黃蒸蛋",
+  "name_original": "蟹黃蒸蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "炒鍋"
+  ],
+  "category": "蒸・蛋",
+  "description": "紅蘿蔔末用油煸香加咖哩粉炒成像蟹黃的泥，淋在蒸好的蛋上，撒燙過的青豆仁。",
+  "main_ingredient": "紅蘿蔔",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "150公克",
+    "name_original": "雞蛋",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克（切末）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克（切末）"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "15公克",
+    "name_original": "青豆仁",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "水",
+    "amount": "220公克（50公克炒料用，170公克加進蛋液）",
+    "name_original": "水",
+    "amount_original": "220公克（50公克炒料用，170公克加進蛋液）"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "2公克",
+    "name_original": "咖哩粉",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "3公克",
+    "name_original": "太白粉",
+    "amount_original": "3公克"
+   }
+  ],
+  "steps": [
+   "青豆仁燙過備用。",
+   "紅蘿蔔切細末，用油慢慢煸到出色，加咖哩粉和50公克水炒成像蟹黃的泥狀。",
+   "蛋打勻，加170公克水過篩，用鹽調味，放進蒸籠或電鍋蒸15分鐘。",
+   "把紅蘿蔔「蟹黃」和青豆仁鋪在蒸蛋上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書每道是3人份，材料都標公克（處理後的重量）。太白粉原書材料有列，作法沒寫用在哪。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_match": "代替圖（紅蘿蔔照片）"
+ },
+ {
+  "id": "gov-tpveg-07",
+  "name_zh": "芙蓉玉米濃湯",
+  "name_original": "芙蓉玉米濃湯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・蔬菜",
+  "description": "奶油炒麵粉打成糊，水煮馬鈴薯、紅蘿蔔、玉米粒和玉米醬，加麵糊煮稠，再加鮮奶和嫩豆腐丁。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "50公克（切丁）",
+    "name_original": "馬鈴薯",
+    "amount_original": "50公克（切丁）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克（切小丁）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克（切小丁）"
+   },
+   {
+    "name": "玉米",
+    "amount": "30公克（冷凍玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "30公克（冷凍玉米粒）"
+   },
+   {
+    "name": "玉米醬",
+    "amount": "70公克",
+    "name_original": "玉米醬",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "嫩豆腐",
+    "amount": "50公克（切丁）",
+    "name_original": "嫩豆腐",
+    "amount_original": "50公克（切丁）"
+   },
+   {
+    "name": "鮮奶",
+    "amount": "50公克",
+    "name_original": "鮮奶",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "巴西里",
+    "amount": "0.5公克（洋香菜）",
+    "name_original": "巴西里",
+    "amount_original": "0.5公克（洋香菜）"
+   },
+   {
+    "name": "水",
+    "amount": "350公克",
+    "name_original": "水",
+    "amount_original": "350公克"
+   },
+   {
+    "name": "麵粉",
+    "amount": "30公克",
+    "name_original": "麵粉",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "奶油",
+    "amount": "15公克",
+    "name_original": "奶油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "3公克",
+    "name_original": "鹽",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "2公克",
+    "name_original": "細砂糖",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "0.5公克（粒）",
+    "name_original": "黑胡椒",
+    "amount_original": "0.5公克（粒）"
+   }
+  ],
+  "steps": [
+   "鍋裡用奶油把麵粉炒香，用果汁機或調理棒打成糊備用。",
+   "水煮開，依序放馬鈴薯丁、紅蘿蔔丁、玉米粒和玉米醬，再倒進麵糊一起煮。",
+   "加鮮奶、調味料和嫩豆腐丁，煮滾後撒洋香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+  "source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "original_source_url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf",
+  "notes": "【單一官方來源】份量照原書：《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書每道是3人份，材料都標公克（處理後的重量）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）",
+    "url": "https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ }
+]
