@@ -29,7 +29,7 @@ def safe_env(password, avatar_directory):
                 JWT_SECRET_KEY=secrets.token_hex(32), AI_ENABLED="0", AI_BASE_URL="", AI_API_KEY="",
                 AI_TEXT_MODEL="", AI_VISION_MODEL="", AI_TIMEOUT_SECONDS="30", AI_MAX_OUTPUT_TOKENS="4096",
                 AI_TOKEN_LIMIT_FIELD="max_tokens", AI_JSON_MODE="0",
-                OLLAMA_BASE_URL="", OLLAMA_MODEL="", MEALDB_ENABLED="0",
+                OLLAMA_BASE_URL="", OLLAMA_MODEL="", MEALDB_ENABLED="0", WEB_RECIPES_ENABLED="0",
                 SMTP_HOST="", SMTP_FROM="", SMTP_PORT="587", SMTP_SECURITY="starttls", SMTP_USER="", SMTP_PASSWORD="",
                 AVATAR_DIRECTORY=str(avatar_directory), AVATAR_PUBLIC_BASE_URL="http://127.0.0.1:8000",
                 FRESHCHEF_PG_TEST="0", PYTHON_DOTENV_DISABLED="1")
@@ -57,7 +57,6 @@ def serve_postgres(dist, username, password, tag):
         from backend.models import Admin,FoodNutrition,RecipeCatalog
         from backend.llm_client import get_llm_client
         from backend.recipe_sources import get_recipe_source
-        from backend.web_recipes import get_web_recipe_source
         from werkzeug.security import generate_password_hash
         from backend import ai_provider,nutrition
         from backend.main import create_app
@@ -95,7 +94,6 @@ def serve_postgres(dist, username, password, tag):
         # 不連 Ollama、不連 TheMealDB：推薦用規則排序，結果可重現。
         app.dependency_overrides[get_llm_client]=lambda:None
         app.dependency_overrides[get_recipe_source]=lambda:None
-        app.dependency_overrides[get_web_recipe_source]=lambda:None
         app.mount("/",StaticFiles(directory=str(dist),html=True),name="test-built-web")
         sock=socket.socket()
         sock.bind(("127.0.0.1",0))
