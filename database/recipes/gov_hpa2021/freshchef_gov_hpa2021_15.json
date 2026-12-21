@@ -1264,5 +1264,229 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-14",
+  "name_zh": "雞肉豆腐排",
+  "name_original": "雞肉豆腐排",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・雞肉",
+  "description": "雞胸肉剁碎和豆腐搗勻，加蛋、鹽、胡椒攪到有黏性，拌熟毛豆和紅蘿蔔丁，捏成3片圓餅煎到兩面金黃。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "60公克",
+    "name_original": "雞胸肉",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "30公克",
+    "name_original": "板豆腐",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "毛豆",
+    "amount": "15公克（熟）",
+    "name_original": "毛豆",
+    "amount_original": "15公克（熟）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "15公克（熟，切丁）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "15公克（熟，切丁）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆",
+    "name_original": "雞蛋",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞胸肉剁碎放進碗裡，加豆腐一起略為搗碎。",
+   "加蛋、鹽和胡椒粉，用筷子順同一方向攪到有黏性，再拌入熟毛豆和熟紅蘿蔔丁。",
+   "分成3等份，整成圓餅。",
+   "平底鍋熱油，把雞肉豆腐排煎到兩面金黃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈你/妳有多久沒跟爸媽一起吃飯了？一張「晚餐兌換卷」從均衡飲食做起〉新聞稿附件1「愛媽咪一日三餐食譜」（2020年5月8日）",
+  "source_url": "https://mohw.gov.tw/dl-61152-15ccb728-b18d-420c-b908-0ab2e8c49843.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61152-15ccb728-b18d-420c-b908-0ab2e8c49843.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈你/妳有多久沒跟爸媽一起吃飯了？一張「晚餐兌換卷」從均衡飲食做起〉新聞稿附件1「愛媽咪一日三餐食譜」（2020年5月8日）。步驟由 Claude 改寫。國健署 2020 年 5 月新聞稿附件「愛媽咪一日三餐」午餐套餐裡的主菜，1人份（3小片）；鹽、胡椒、油原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈你/妳有多久沒跟爸媽一起吃飯了？一張「晚餐兌換卷」從均衡飲食做起〉新聞稿附件1「愛媽咪一日三餐食譜」（2020年5月8日）",
+    "url": "https://mohw.gov.tw/dl-61152-15ccb728-b18d-420c-b908-0ab2e8c49843.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-15",
+  "name_zh": "雞肉螺旋麵沙拉罐",
+  "name_original": "雞肉螺旋麵沙拉罐",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "沙拉・雞肉",
+  "description": "螺旋麵煮熟放涼，雞胸肉醃過燜熟撕絲，青花菜甜椒燙過冰鎮，從醬汁、麵、番茄、蔬菜、雞肉到起司堅果一層層裝罐。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "60公克（去皮）",
+    "name_original": "雞胸肉",
+    "amount_original": "60公克（去皮）"
+   },
+   {
+    "name": "全麥螺旋麵",
+    "amount": "160公克（熟重）",
+    "name_original": "全麥螺旋麵",
+    "amount_original": "160公克（熟重）"
+   },
+   {
+    "name": "青花菜",
+    "amount": "80公克（綠花椰）",
+    "name_original": "青花菜",
+    "amount_original": "80公克（綠花椰）"
+   },
+   {
+    "name": "小番茄",
+    "amount": "80公克",
+    "name_original": "小番茄",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "40公克（紅、黃）",
+    "name_original": "甜椒",
+    "amount_original": "40公克（紅、黃）"
+   },
+   {
+    "name": "美生菜",
+    "amount": "30公克",
+    "name_original": "美生菜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "起司片",
+    "amount": "2片（45公克）",
+    "name_original": "起司片",
+    "amount_original": "2片（45公克）"
+   },
+   {
+    "name": "葡萄乾",
+    "amount": "15公克（無加糖）",
+    "name_original": "葡萄乾",
+    "amount_original": "15公克（無加糖）"
+   },
+   {
+    "name": "綜合堅果",
+    "amount": "5公克（無調味）",
+    "name_original": "綜合堅果",
+    "amount_original": "5公克（無調味）"
+   },
+   {
+    "name": "紅酒醋",
+    "amount": "40毫升",
+    "name_original": "紅酒醋",
+    "amount_original": "40毫升"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙（初榨）",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙（初榨）"
+   },
+   {
+    "name": "柑橘汁",
+    "amount": "2茶匙",
+    "name_original": "柑橘汁",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "大蒜",
+    "amount": "1茶匙（蒜泥）",
+    "name_original": "大蒜",
+    "amount_original": "1茶匙（蒜泥）"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量（粉）",
+    "name_original": "黑胡椒",
+    "amount_original": "適量（粉）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/5茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/5茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "義式綜合香料",
+    "amount": "少許",
+    "name_original": "義式綜合香料",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "螺旋麵放進滾水煮8到10分鐘，拌少許橄欖油放涼。",
+   "雞胸肉用鹽和義式香料醃15到20分鐘，薄裹太白粉，放進滾水後關火燜8分鐘，確認最厚的地方熟了，撕成粗絲。",
+   "小番茄對切，起司片切丁；青花菜和甜椒切塊燙1分鐘，泡冰開水降溫；生菜切約1公分寬的條。",
+   "醬汁材料拌勻。",
+   "從罐底往上依序放醬汁、螺旋麵、番茄、青花菜、甜椒、雞肉、生菜、起司、堅果和葡萄乾。",
+   "吃之前上下搖一搖，讓醬汁分布均勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「我的餐盤」該怎麼擺？國健署闖關遊戲，帶您一探怎麼吃最健康！〉新聞稿附件「沙拉罐食譜及營養成分分析」（2018年8月3日）",
+  "source_url": "https://mohw.gov.tw/dl-47145-cb9d7ae4-bfe3-4de9-8aec-2bec30535143.html",
+  "original_source_url": "https://mohw.gov.tw/dl-47145-cb9d7ae4-bfe3-4de9-8aec-2bec30535143.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「我的餐盤」該怎麼擺？國健署闖關遊戲，帶您一探怎麼吃最健康！〉新聞稿附件「沙拉罐食譜及營養成分分析」（2018年8月3日）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。1人份；原書只叫「沙拉罐」，菜名是我照內容取的；醃雞用的鹽、香料、太白粉原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「我的餐盤」該怎麼擺？國健署闖關遊戲，帶您一探怎麼吃最健康！〉新聞稿附件「沙拉罐食譜及營養成分分析」（2018年8月3日）",
+    "url": "https://mohw.gov.tw/dl-47145-cb9d7ae4-bfe3-4de9-8aec-2bec30535143.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
