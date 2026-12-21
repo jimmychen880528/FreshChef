@@ -1,0 +1,52 @@
+FreshChef 台式高麗菜食譜（29 道）來源與授權說明
+整理日期：2026-12-18
+
+一、食譜文字（tw-cabbage-01 ~ tw-cabbage-29）
+全部由 Claude 用自己的話原創撰寫，沒有轉載任何網站的文字或照片。
+撰寫前在網路上查過台灣常見的高麗菜家常做法（菜色、搭配食材、火候），只當作參考。
+份量、火候和時間是撰寫時估計的，未經實際試做，正式使用或展示前請組員試做確認。
+
+二、參考過的網頁（只供報告引用，內容版權屬原網站，未轉載）：
+- 風傳媒：炒高麗菜別只會加蒜頭蝦米（炒法技巧）：https://www.storm.mg/article/11153324（參考於 tw-cabbage-01）
+- NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）：https://www.nownews.com/news/6774611（參考於 tw-cabbage-07, tw-cabbage-08, tw-cabbage-10, tw-cabbage-11, tw-cabbage-14, tw-cabbage-18）
+- TVBS 健康2.0：高麗菜飯電鍋煮法：https://health.tvbs.com.tw/strong/344336（參考於 tw-cabbage-08）
+- 世界日報：高麗菜包肉：https://www.worldjournal.com/wj/story/124505/8769533（參考於 tw-cabbage-09）
+- 早安健康：台式泡菜做法：https://edh.tw/articles/Uv2HPzt（參考於 tw-cabbage-11）
+- NOWnews：客家高麗菜封介紹：https://www.nownews.com/news/5316721（參考於 tw-cabbage-12）
+其餘菜色依台灣家常常見做法撰寫，沒有對應特定網頁。
+
+三、圖片（各自授權，使用時必須顯名）
+圖片都來自 Wikimedia Commons，只選用 CC0、公有領域、CC BY、CC BY-SA 授權。
+CC BY / CC BY-SA 的圖片，展示時要寫出作者、授權名稱和授權連結，並註明是否有修改；CC BY-SA 的圖若修改後再分享，要用相同授權。
+相符程度：相符 3 道、相近 9 道（照片不是本食譜成品，例如用大白菜包的菜捲）、代替圖 17 道（同一張整顆高麗菜照片）。
+圖片連結是依 Commons 的檔名規則組出的原圖網址，整理時這個環境連不到 upload.wikimedia.org，請先打開幾張確認。
+
+tw-cabbage-01 蒜炒高麗菜｜相近（非本食譜成品）｜作者：Tianmu peter (Panoramio)｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:%E7%82%92%E9%AB%98%E9%BA%97%E8%8F%9C_-_panoramio.jpg
+tw-cabbage-02 蝦米高麗菜（開陽高麗菜）｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-03 高麗菜炒肉絲｜相近（非本食譜成品）｜作者：naotakem (Flickr)｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Pork_and_cabbage_stir_fry_with_daikon_miso_soup_and_brown_rice_%E5%9B%9E%E9%8D%8B%E8%82%89%E3%82%82%E3%81%A9%E3%81%8D%E3%81%A8%E5%A4%A7%E6%A0%B9%E3%81%AE%E5%91%B3%E5%99%8C%E6%B1%81%E3%80%81%E7%8E%84%E7%B1%B3.jpg
+tw-cabbage-04 培根炒高麗菜｜相符｜作者：Christopher (Flickr)｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Stir_Fried_Cabbage_and_Bacon_%E5%9F%B9%E6%A0%B9%E9%AB%98%E4%B8%BD%E8%8F%9C.jpg
+tw-cabbage-05 醋溜手撕高麗菜｜相近（非本食譜成品）｜作者：bryan... from Taipei, Taiwan (Flickr)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Food_%E9%9B%B2%E9%86%AC%E7%82%92%E9%AB%98%E9%BA%97%E8%8F%9C,_%E6%B3%B0%E9%84%89%E9%9B%B2%E9%A4%90%E5%BB%B3,_%E5%8F%B0%E5%8C%97_(17328715576).jpg
+tw-cabbage-06 高麗菜炒蛋｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-07 台式高麗菜飯（炒鍋版）｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-08 電鍋高麗菜飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-09 中式蒸高麗菜捲｜相近（非本食譜成品）｜作者：Somu 28｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chinese_cabbage_rolls_with_chicken_mince.jpg
+tw-cabbage-10 高麗菜排骨湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-11 台式泡菜｜相近（非本食譜成品）｜作者：陳虹樺｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Stinky_tofu_in_Hualien.jpg
+tw-cabbage-12 高麗菜封｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-13 高麗菜豬肉水餃｜相近（非本食譜成品）｜作者：NeoBatfreak｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Dumplings_(jiaozhi)_(Pork_and_napa_cabbage).jpg
+tw-cabbage-14 高麗菜煎餅｜相近（非本食譜成品）｜作者：Taisyo｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E7%84%BC%E3%81%8D01.JPG
+tw-cabbage-15 高麗菜炒花枝｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-16 高麗菜炒豆皮｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-17 高麗菜炒冬粉｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-18 米酒蒜香蛤蜊高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-19 台式高麗菜炒麵｜相符｜作者：bryan... from Taipei, Taiwan (Flickr)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Food_%E6%96%B0%E6%9D%B1%E8%A1%97%E5%BB%96%E5%AE%B6%E8%9A%B5%E4%BB%94%E7%85%8E,_%E7%82%92%E9%A3%AF,_%E7%82%92%E9%BA%B5,_%E7%82%92%E7%B2%84%E6%A2%9D,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(30045127837).jpg
+tw-cabbage-20 高麗菜鹹粥｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-21 高麗菜蛋花湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-22 涼拌高麗菜絲｜相近（非本食譜成品）｜作者：Ralff Nestor Nacor｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Shredded_Cabbage_(Side_Dish)_in_Taiwan.jpg
+tw-cabbage-23 高麗菜炒香腸｜相近（非本食譜成品）｜作者：Uthman salma｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Stir-Fried_Cabbage_and_Mixed_Vegetables_with_Sliced_Sausages.jpg
+tw-cabbage-24 香菇蛋酥滷高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-25 高麗菜水煎包｜相符｜作者：(WT-en) SuperMidget at English Wikivoyage｜授權：公有領域（Public domain） ｜來源頁面：https://commons.wikimedia.org/wiki/File:Taipei_shilin_shuijianbao.jpg
+tw-cabbage-26 油蔥燙高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-27 麻油薑炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-28 沙茶牛肉炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+tw-cabbage-29 鹹蛋炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg

@@ -1,0 +1,184 @@
+[
+ {
+  "id": "tw-scallion-01",
+  "name_zh": "蔥爆牛肉",
+  "name_original": "蔥爆牛肉",
+  "cuisine": "台式",
+  "category": "熱炒・牛肉",
+  "description": "大把青蔥和牛肉絲大火快炒，蔥香濃、牛肉嫩，是台灣熱炒店和家裡都常見的下飯菜。",
+  "main_ingredient": "蔥",
+  "ingredients": [
+   {
+    "name": "牛肉絲",
+    "amount": "200公克",
+    "name_original": "牛肉絲",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1把（約4支）",
+    "name_original": "青蔥",
+    "amount_original": "1把（約4支）"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "1根",
+    "name_original": "紅辣椒",
+    "amount_original": "1根"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "蠔油（醃肉）",
+    "amount": "1大匙",
+    "name_original": "蠔油（醃肉）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1大匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "適量（可省略）",
+    "name_original": "沙茶醬",
+    "amount_original": "適量（可省略）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "牛肉絲加蠔油、米酒、胡椒粉（喜歡的話加沙茶醬）抓勻，再拌入太白粉，醃10到20分鐘。",
+   "青蔥切段，蔥白和蔥綠分開；蒜頭切末，辣椒切斜片。",
+   "鍋子燒熱加油，大火下牛肉絲快炒到表面變色、大約七分熟就先盛起。",
+   "原鍋留少許油，下蔥白、蒜末和辣椒炒香。",
+   "倒回牛肉絲，加蔥綠和少許鹽，大火快速拌炒均勻就起鍋，牛肉不要炒太久以免變老。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/%E4%B8%89%E6%98%9F%E8%94%A5%E7%94%B0_20170702.jpg",
+  "notes": "【份量部分未確定】牛肉200到250公克、蔥1把或4支、蠔油1大匙、米酒1大匙對過花蓮改良場和新唐人；醃10到20分鐘對過花蓮改良場和元氣網。兩個來源都沒有可比對的炒牛肉時間（改良場寫快炒5分鐘，另一來源沒寫），所以改用七分熟的狀態描述。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用蔥的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Outlookxp",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:三星蔥田_20170702.jpg",
+  "image_match": "代替圖（蔥照片）",
+  "reference_pages": [
+   {
+    "title": "農業部花蓮區農業改良場（2024）國產農漁畜產品教材：青蔥（附蔥爆牛肉作法）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=119978"
+   },
+   {
+    "title": "新唐人電視台：蔥爆牛肉（2019-06-21）",
+    "url": "https://www.ntdtv.com/b5/2019/06/21/a102605754.html"
+   },
+   {
+    "title": "元氣網今日主廚：牛肉料理（京醬牛肉醃法與炒法）",
+    "url": "https://health.udn.com/health/story/6036/3394552"
+   }
+  ]
+ },
+ {
+  "id": "tw-scallion-02",
+  "name_zh": "蔥花蛋（蔥蛋）",
+  "name_original": "蔥花蛋（蔥蛋）",
+  "cuisine": "台式",
+  "category": "煎蛋・雞蛋",
+  "description": "台灣便當和家常菜最常見的煎蛋，蔥花多一點更香，兩面煎到金黃。",
+  "main_ingredient": "蔥",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "4顆",
+    "name_original": "雞蛋",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2到3支",
+    "name_original": "青蔥",
+    "amount_original": "2到3支"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許（可省略）",
+    "name_original": "胡椒粉",
+    "amount_original": "少許（可省略）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "青蔥切蔥花，不用切太細，稍寬一點比較香。",
+   "雞蛋打進碗裡，加蔥花、鹽和胡椒粉，用筷子攪散，盡量不要打出太多泡泡。",
+   "鍋子燒熱加油，等油熱到微微冒煙再倒入蛋液。",
+   "外圍冒泡時輕輕晃動鍋子，中間起泡就用筷子戳破，接著轉小火慢煎，用鍋鏟把蛋整成圓形。",
+   "底部金黃、蛋邊凝固後翻面，把另一面也煎到金黃，最後轉大火一下就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/%E4%B8%89%E6%98%9F%E8%94%A5%E7%94%B0_20170702.jpg",
+  "notes": "【份量已核對】蛋4顆配蔥2支、2顆蛋約1大匙油對過TVBS；蛋3顆配蔥3支、中小火、邊凝固就翻面對過元氣網；兩個來源都沒有寫分鐘數，所以用狀態描述火候。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用蔥的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Outlookxp",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:三星蔥田_20170702.jpg",
+  "image_match": "代替圖（蔥照片）",
+  "reference_pages": [
+   {
+    "title": "TVBS健康2.0：鮪魚蔥蛋（吳秉承主廚）",
+    "url": "https://health.tvbs.com.tw/nutrition/327876"
+   },
+   {
+    "title": "元氣網今日主廚：蛋料理（菜脯蛋）",
+    "url": "https://health.udn.com/health/story/6036/3215000"
+   }
+  ]
+ }
+]

@@ -1,0 +1,27 @@
+FreshChef 台式小白菜食譜（2 道）來源與授權說明
+整理日期：2026-12-18
+
+一、食譜文字（tw-xiao-bai-cai-01 ~ tw-xiao-bai-cai-02）
+全部由 Claude 用自己的話原創撰寫，沒有轉載任何網站的文字或照片。
+撰寫前在網路上搜尋過台灣常見的家常做法，只當作參考。
+份量、火候和時間已和下面列出的網頁核對（2026-12-18 讀過內文），每道的核對結果寫在備註欄：【份量已核對】表示和至少兩個來源的常見範圍相符；【份量部分未確定】表示只對到一個來源、來源是別種青菜的做法，或有份量是估計的。
+全部未經實際試做，正式使用或展示前請組員試做確認。
+
+核對結果：已核對 1 道、部分未確定 1 道。
+
+二、核對用的參考網頁（內容版權屬原網站，只用來比對份量和火候，沒有轉載文字或照片）：
+- 農業部臺南區農業改良場（2024）國產農漁畜產品教材：不結球白菜（食譜小白菜用量300公克）：https://fae.moa.gov.tw/redirect_files.php?id=40390
+- Bowtie：小白菜功效與蒜蓉小白菜食譜：https://www.bowtie.com.hk/learn/%E5%B0%8F%E7%99%BD%E8%8F%9C/
+- 元氣網（uho優活健康網授權）：薑絲小白菜：https://health.udn.com/health/story/6036/9445125
+- 香港01：炒小白菜3步驟：https://www.hk01.com/%E6%95%99%E7%85%AE/953069/
+- Cookpad：蒜炒小白菜（恐龍媽媽下廚記）：https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13933029-%E8%92%9C%E7%82%92%E5%B0%8F%E7%99%BD%E8%8F%9C
+- Cookpad：古早味炒小白菜：https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13551079
+
+三、圖片（各自授權，使用時必須顯名）
+圖片都來自 Wikimedia Commons（網址由 Commons API 取得），只選用 CC0、公有領域、CC BY、CC BY-SA 授權。
+CC BY / CC BY-SA 的圖片，展示時要寫出作者、授權名稱和授權連結，並註明是否有修改；CC BY-SA 的圖若修改後再分享，要用相同授權。
+相符程度：相符 0 道、相近 0 道（照片不是本食譜成品）、代替圖 2 道。
+整理時這個環境連不到 upload.wikimedia.org，請先打開幾張確認能顯示。
+
+tw-xiao-bai-cai-01 蒜炒小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+tw-xiao-bai-cai-02 薑絲小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:小白菜01.jpg

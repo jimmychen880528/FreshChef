@@ -1,0 +1,37 @@
+FreshChef 台式地瓜葉食譜（8 道）來源與授權說明
+整理日期：2026-12-18
+
+一、食譜文字（tw-sweet-potato-leaves-01 ~ tw-sweet-potato-leaves-08）
+全部由 Claude 用自己的話原創撰寫，沒有轉載任何網站的文字或照片。
+撰寫前在網路上搜尋過台灣常見的家常做法，只當作參考。
+份量、火候和時間已和下面列出的網頁核對（2026-12-18 讀過內文），每道的核對結果寫在備註欄：【份量已核對】表示和至少兩個來源的常見範圍相符；【份量部分未確定】表示只對到一個來源、來源是別種青菜的做法，或有份量是估計的。
+全部未經實際試做，正式使用或展示前請組員試做確認。
+
+核對結果：已核對 1 道、部分未確定 7 道。
+找不到任何寫出主要份量的來源，暫時移出資料庫的：地瓜葉肉片湯（肉片湯份量沒有來源）、芝麻醬涼拌地瓜葉（芝麻醬涼拌份量沒有來源）、地瓜葉炒蛋（地瓜葉炒蛋份量沒有來源）、破布子炒地瓜葉（破布子份量沒有來源）。
+
+二、核對用的參考網頁（內容版權屬原網站，只用來比對份量和火候，沒有轉載文字或照片）：
+- 康健雜誌：地瓜葉三種做法（含黑麻油老薑）：https://www.commonhealth.com.tw/article/87923
+- TVBS健康2.0：地瓜葉水煮、油炒、蒸的比較：https://health.tvbs.com.tw/nutrition/362116
+- 楊桃美食網：燙青菜好吃撇步（香蔥地瓜葉）：https://www.ytower.com.tw/movie/play.asp?id=M-1484
+- 香港01：金銀蛋莧菜（份量參考）：https://www.hk01.com/article/201983
+- 自由電子報 食譜自由配：腐乳空心菜：https://food.ltn.com.tw/article/12370
+- UpToGo：空心菜不發黑與翠綠的料理祕訣：https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/
+- UpToGo：空心菜怎麼炒才會清脆綠亮：https://uptogo.com.tw/?p=1775238
+- 康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）：https://www.commonhealth.com.tw/article/87586
+- Thermomix Cookidoo：紅莧菜炒小魚乾（份量參考）：https://cookidoo.thermomix.com/recipes/recipe/en-US/r62672
+
+三、圖片（各自授權，使用時必須顯名）
+圖片都來自 Wikimedia Commons（網址由 Commons API 取得），只選用 CC0、公有領域、CC BY、CC BY-SA 授權。
+CC BY / CC BY-SA 的圖片，展示時要寫出作者、授權名稱和授權連結，並註明是否有修改；CC BY-SA 的圖若修改後再分享，要用相同授權。
+相符程度：相符 1 道、相近 0 道（照片不是本食譜成品）、代替圖 7 道。
+整理時這個環境連不到 upload.wikimedia.org，請先打開幾張確認能顯示。
+
+tw-sweet-potato-leaves-01 蒜炒地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+tw-sweet-potato-leaves-02 燙地瓜葉淋醬油膏｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+tw-sweet-potato-leaves-03 金銀蛋地瓜葉｜相符｜作者：bryan... from Taipei, Taiwan (Flickr)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Food_%E9%87%91%E9%8A%80%E8%9B%8B%E5%9C%B0%E7%93%9C%E8%91%89,_%E5%8F%81%E5%92%8C%E9%99%A2,_%E5%8F%83%E5%92%8C%E9%99%A2,_%E5%8F%B0%E7%81%A3%E9%A2%A8%E6%A0%BC%E9%A3%B2%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(14832497785).jpg
+tw-sweet-potato-leaves-04 腐乳炒地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+tw-sweet-potato-leaves-05 小魚乾炒地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+tw-sweet-potato-leaves-06 麻油薑絲地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+tw-sweet-potato-leaves-08 地瓜葉炒肉絲｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+tw-sweet-potato-leaves-12 沙茶地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
