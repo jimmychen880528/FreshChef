@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（173 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（182 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -80,6 +80,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 彩椒蘆筍佐杏鮑菇（第62頁）：和第14頁同名同主料，算同一道
 - 文旦（第62頁）：水果，不是料理
 - 火龍果（第63頁）：水果，不是料理
+- 蔬菜飯（第64頁）：和第18頁同名同主料，算同一道
+- 雙菇豆腐（第64頁）：和第17頁同名同主料，算同一道
+- 水果醋（第65頁）：飲料
+- 蘋果（第66頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -256,3 +260,12 @@ gov-ntpcfiber-170 山藥燉雞湯｜沒有圖片
 gov-ntpcfiber-171 茭白筍炒三絲｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
 gov-ntpcfiber-172 時蔬燒豆腐｜沒有圖片
 gov-ntpcfiber-173 蒜香茼蒿｜沒有圖片
+gov-ntpcfiber-174 乾煎鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpcfiber-175 涼拌茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcfiber-176 燙大陸妹｜沒有圖片
+gov-ntpcfiber-177 芋頭排骨粥｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcfiber-178 腐乳空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcfiber-179 黑木耳杏鮑菇炒雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-180 原燒豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcfiber-181 鮮蔬炊飯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcfiber-182 金針排骨湯｜代替圖（金針花照片）｜作者：Citron｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hemerocallis_citrina_hémérocalle.jpg
