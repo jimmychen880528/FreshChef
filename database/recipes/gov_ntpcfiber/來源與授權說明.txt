@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（228 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（232 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -126,6 +126,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 火紅香芒果汁（第83頁）：飲料
 - 白酒蒸淡菜（第84頁）：淡菜不在主檔
 - 蘋果（第84頁）：水果，不是料理
+- 和風豆腐（第86頁）：和第67頁同名、作法相同，只差份量
+- 日式羊羹（第86頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -357,3 +359,7 @@ gov-ntpcfiber-225 鮮蔬吐司｜沒有圖片
 gov-ntpcfiber-226 南瓜濃湯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-ntpcfiber-227 牛肉沙拉｜沒有圖片
 gov-ntpcfiber-228 涼拌山藥｜沒有圖片
+gov-ntpcfiber-229 高麗菜煎餅｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-230 番茄鯷魚烤比目魚｜沒有圖片
+gov-ntpcfiber-231 日式雞煮｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-232 奶香娃娃菜｜沒有圖片
