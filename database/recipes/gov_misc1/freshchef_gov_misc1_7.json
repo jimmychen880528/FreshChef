@@ -1,0 +1,644 @@
+[
+ {
+  "id": "gov-misc1-01",
+  "name_zh": "三杯雞",
+  "name_original": "三杯雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・雞肉",
+  "description": "黑麻油爆香薑片，下雞塊和杏鮑菇炒到八分熟，加醬油、米酒、蒜粒、辣椒和冰糖收汁，最後拌九層塔。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "2支（剁塊，或用雞半隻）",
+    "name_original": "雞腿",
+    "amount_original": "2支（剁塊，或用雞半隻）"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "3支",
+    "name_original": "杏鮑菇",
+    "amount_original": "3支"
+   },
+   {
+    "name": "老薑",
+    "amount": "1塊",
+    "name_original": "老薑",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10粒",
+    "name_original": "大蒜",
+    "amount_original": "10粒"
+   },
+   {
+    "name": "辣椒",
+    "amount": "2條（紅辣椒）",
+    "name_original": "辣椒",
+    "amount_original": "2條（紅辣椒）"
+   },
+   {
+    "name": "九層塔",
+    "amount": "1把",
+    "name_original": "九層塔",
+    "amount_original": "1把"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/4杯",
+    "name_original": "醬油",
+    "amount_original": "1/4杯"
+   },
+   {
+    "name": "米酒",
+    "amount": "1/4杯",
+    "name_original": "米酒",
+    "amount_original": "1/4杯"
+   },
+   {
+    "name": "黑麻油",
+    "amount": "1/4杯",
+    "name_original": "黑麻油",
+    "amount_original": "1/4杯"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1大匙",
+    "name_original": "冰糖",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "薑連皮切片，蒜去膜，辣椒切段，杏鮑菇切滾刀塊。",
+   "炒鍋加熱倒黑麻油，放薑片爆香到捲起。",
+   "下雞塊和杏鮑菇翻炒，雞肉約八分熟時加醬油、米酒、蒜粒、辣椒和冰糖，邊炒邊收汁到濃稠、雞肉熟透。",
+   "放九層塔快速拌炒後起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師。步驟由 Claude 改寫。高中家政課的烹飪實習講義，一組幾個人一起做，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-02",
+  "name_zh": "麻婆豆腐",
+  "name_original": "麻婆豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "花椒粒爆香取出，用花椒油炒蒜、辣椒、蔥白和絞肉，加豆瓣醬和辣椒醬，拌入豆腐加高湯煮滾，加糖勾薄芡撒蔥綠。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "嫩豆腐",
+    "amount": "2盒（盒裝）",
+    "name_original": "嫩豆腐",
+    "amount_original": "2盒（盒裝）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "200公克",
+    "name_original": "豬絞肉",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "6粒",
+    "name_original": "大蒜",
+    "amount_original": "6粒"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "辣椒",
+    "amount": "適量（切丁）",
+    "name_original": "辣椒",
+    "amount_original": "適量（切丁）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "辣豆瓣醬",
+    "amount": "3大匙",
+    "name_original": "辣豆瓣醬",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "辣椒醬",
+    "amount": "1大匙",
+    "name_original": "辣椒醬",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "高湯",
+    "amount": "1杯（雞高湯）",
+    "name_original": "高湯",
+    "amount_original": "1杯（雞高湯）"
+   },
+   {
+    "name": "糖",
+    "amount": "2小匙",
+    "name_original": "糖",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "花椒粒",
+    "amount": "2小匙",
+    "name_original": "花椒粒",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1大匙（加3大匙水調勻）",
+    "name_original": "太白粉",
+    "amount_original": "1大匙（加3大匙水調勻）"
+   }
+  ],
+  "steps": [
+   "豆腐切稍大的方塊，蒜切末，蔥切蔥花，蔥白蔥綠分開。",
+   "鍋裡倒油，小火爆香花椒粒後撈掉。",
+   "用花椒油炒蒜末、辣椒丁和蔥白，放絞肉炒散，加豆瓣醬和辣椒醬炒香，不要炒焦，再輕輕拌入豆腐。",
+   "倒高湯轉大火煮滾，加糖調味，用太白粉水勾薄芡，撒蔥綠拌一下起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師。步驟由 Claude 改寫。高中家政課的烹飪實習講義，一組幾個人一起做，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-03",
+  "name_zh": "番茄炒蛋",
+  "name_original": "番茄炒蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "炒・蛋",
+  "description": "爆香蔥白，番茄加半杯水炒軟，加鹽、糖和番茄醬調味，淋蛋液等稍凝固再翻炒，勾芡撒蔥綠。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "3顆（約600公克，大番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "3顆（約600公克，大番茄）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "6顆",
+    "name_original": "雞蛋",
+    "amount_original": "6顆"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "約1大匙",
+    "name_original": "糖",
+    "amount_original": "約1大匙"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "3大匙（可不加）",
+    "name_original": "番茄醬",
+    "amount_original": "3大匙（可不加）"
+   },
+   {
+    "name": "水",
+    "amount": "半杯",
+    "name_original": "水",
+    "amount_original": "半杯"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1大匙（加3大匙水，適量）",
+    "name_original": "太白粉",
+    "amount_original": "1大匙（加3大匙水，適量）"
+   }
+  ],
+  "steps": [
+   "番茄去蒂切塊，蔥切1公分小段，蛋打散。",
+   "平底鍋倒油，爆香蔥白，放番茄拌炒，加半杯水煮軟。",
+   "加鹽、糖和番茄醬調味，淋入蛋液先不要翻動。",
+   "蛋液稍微凝固後慢慢翻炒到喜歡的熟度，勾芡，撒蔥綠起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師。步驟由 Claude 改寫。高中家政課的烹飪實習講義，一組幾個人一起做，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
+ },
+ {
+  "id": "gov-misc1-04",
+  "name_zh": "冬瓜蛤蜊湯",
+  "name_original": "冬瓜蛤蜊湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・海鮮",
+  "description": "冬瓜切小塊加約10碗水煮到透明，加蛤蜊和薑絲煮到開口，加鹽。",
+  "main_ingredient": "冬瓜",
+  "ingredients": [
+   {
+    "name": "冬瓜",
+    "amount": "1片（約1斤）",
+    "name_original": "冬瓜",
+    "amount_original": "1片（約1斤）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "1斤",
+    "name_original": "蛤蜊",
+    "amount_original": "1斤"
+   },
+   {
+    "name": "嫩薑",
+    "amount": "少許（切絲）",
+    "name_original": "嫩薑",
+    "amount_original": "少許（切絲）"
+   },
+   {
+    "name": "水",
+    "amount": "約10碗",
+    "name_original": "水",
+    "amount_original": "約10碗"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蛤蜊吐沙洗淨；冬瓜去皮去瓤，切小塊。",
+   "湯鍋放約10碗水，放冬瓜煮到透明。",
+   "加入蛤蜊和薑絲，煮到蛤蜊打開，加鹽起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師。步驟由 Claude 改寫。高中家政課的烹飪實習講義，一組幾個人一起做，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Benincasa_hispida_compose.jpg",
+  "image_author": "Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg",
+  "image_match": "代替圖（冬瓜照片）"
+ },
+ {
+  "id": "gov-misc1-05",
+  "name_zh": "培根鮮蝦捲佐鹹蛋黃醬",
+  "name_original": "培根鮮蝦捲佐鹹蛋黃醬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "捲・海鮮",
+  "description": "培根蒸過、蝦和茭白筍燙過，培根鋪上苜蓿芽、小黃瓜、茭白筍和蝦捲起，淋鹹蛋黃桔醬，撒橘子丁。",
+  "main_ingredient": "培根",
+  "ingredients": [
+   {
+    "name": "培根",
+    "amount": "6條",
+    "name_original": "培根",
+    "amount_original": "6條"
+   },
+   {
+    "name": "蝦子",
+    "amount": "6尾",
+    "name_original": "蝦子",
+    "amount_original": "6尾"
+   },
+   {
+    "name": "苜蓿芽",
+    "amount": "少許",
+    "name_original": "苜蓿芽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "1條",
+    "name_original": "茭白筍",
+    "amount_original": "1條"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "半條",
+    "name_original": "小黃瓜",
+    "amount_original": "半條"
+   },
+   {
+    "name": "橘子",
+    "amount": "3片（新鮮）",
+    "name_original": "橘子",
+    "amount_original": "3片（新鮮）"
+   },
+   {
+    "name": "鹹鴨蛋",
+    "amount": "2顆（取蛋黃）",
+    "name_original": "鹹鴨蛋",
+    "amount_original": "2顆（取蛋黃）"
+   },
+   {
+    "name": "桔醬",
+    "amount": "少許",
+    "name_original": "桔醬",
+    "amount_original": "少許"
+   },
+   {
+    "name": "蜂蜜",
+    "amount": "少許",
+    "name_original": "蜂蜜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "培根蒸過；蝦去殼燙熟；茭白筍切條燙過；小黃瓜切條，橘子切丁。",
+   "熱油炒鹹蛋黃，加桔醬、鹽、蜂蜜和水，小火煮5到6分鐘，放涼成醬汁。",
+   "培根壓平，依序放苜蓿芽、小黃瓜、茭白筍和蝦，捲起盛盤，淋醬汁撒橘子丁。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）",
+  "source_url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html",
+  "original_source_url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。衛福部 2019 年春節記者會的大廚示範菜，原文沒印菜名，菜名是照內容取的。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）",
+    "url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-06",
+  "name_zh": "酸菜青木瓜雞湯",
+  "name_original": "酸菜青木瓜雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・雞肉",
+  "description": "雞肉燙過，和酸湯高麗菜、青木瓜、紅棗、荔枝乾加1500到1800毫升水燉30分鐘，加蛤蜊再煮10分鐘，加鹽和米酒。",
+  "main_ingredient": "雞肉",
+  "ingredients": [
+   {
+    "name": "雞肉",
+    "amount": "600公克",
+    "name_original": "雞肉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "150到200公克（酸湯高麗菜，醃過的）",
+    "name_original": "高麗菜",
+    "amount_original": "150到200公克（酸湯高麗菜，醃過的）"
+   },
+   {
+    "name": "青木瓜",
+    "amount": "半條",
+    "name_original": "青木瓜",
+    "amount_original": "半條"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "10顆",
+    "name_original": "蛤蜊",
+    "amount_original": "10顆"
+   },
+   {
+    "name": "紅棗",
+    "amount": "5到6顆",
+    "name_original": "紅棗",
+    "amount_original": "5到6顆"
+   },
+   {
+    "name": "荔枝乾",
+    "amount": "6到7顆",
+    "name_original": "荔枝乾",
+    "amount_original": "6到7顆"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "1500到1800毫升",
+    "name_original": "水",
+    "amount_original": "1500到1800毫升"
+   }
+  ],
+  "steps": [
+   "雞肉燙過；青木瓜去皮切塊；蛤蜊洗淨；酸湯高麗菜切小塊。",
+   "鍋裡加1500到1800毫升水，放雞肉、酸高麗菜、青木瓜、紅棗和荔枝乾燉30分鐘。",
+   "加蛤蜊再煮10分鐘，加鹽和米酒調味。",
+   "撒香菜上桌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）",
+  "source_url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html",
+  "original_source_url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。衛福部 2019 年春節記者會的大廚示範菜，原文沒印菜名，菜名是照內容取的。4到6人份；雞肉原書沒寫部位；酸湯高麗菜是醃漬過的高麗菜，這裡算高麗菜。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）",
+    "url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-07",
+  "name_zh": "糖粒地瓜",
+  "name_original": "糖粒地瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炸・地瓜",
+  "description": "地瓜切塊炸熟，鍋裡把糖炒融，放地瓜拌勻沾糖，離火撥開，撒芝麻和紅梅粉放涼。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "600公克",
+    "name_original": "地瓜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "糖",
+    "amount": "300到350公克",
+    "name_original": "糖",
+    "amount_original": "300到350公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1000毫升（油炸）",
+    "name_original": "沙拉油",
+    "amount_original": "1000毫升（油炸）"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "少許",
+    "name_original": "白芝麻",
+    "amount_original": "少許"
+   },
+   {
+    "name": "紅梅粉",
+    "amount": "少許",
+    "name_original": "紅梅粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "地瓜去皮切塊。",
+   "熱油把地瓜炸熟，撈起瀝油。",
+   "另起鍋放糖炒到融化，放地瓜翻拌沾滿糖。",
+   "離火把地瓜撥開，撒芝麻和紅梅粉放涼。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）",
+  "source_url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html",
+  "original_source_url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。衛福部 2019 年春節記者會的大廚示範菜，原文沒印菜名，菜名是照內容取的。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）",
+    "url": "https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ }
+]
