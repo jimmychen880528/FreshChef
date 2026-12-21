@@ -12543,5 +12543,716 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
   "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-153",
+  "name_zh": "日式蕎麥麵",
+  "name_original": "日式蕎麥麵",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋",
+   "平底鍋"
+  ],
+  "category": "麵・蔬菜",
+  "description": "蛋液煎成蛋餅切絲，蕎麥麵煮熟過冷水，淋芝麻醬、醬油、干貝汁和麻油調的醬拌勻，放小黃瓜絲、蛋絲和海苔絲，撒熟白芝麻。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "蕎麥麵",
+    "amount": "480公克",
+    "name_original": "蕎麥麵",
+    "amount_original": "480公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "80公克",
+    "name_original": "小黃瓜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "90公克",
+    "name_original": "雞蛋",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "海苔",
+    "amount": "20公克（海苔絲）",
+    "name_original": "海苔",
+    "amount_original": "20公克（海苔絲）"
+   },
+   {
+    "name": "干貝汁",
+    "amount": "3湯匙",
+    "name_original": "干貝汁",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "15公克（熟白芝麻）",
+    "name_original": "白芝麻",
+    "amount_original": "15公克（熟白芝麻）"
+   },
+   {
+    "name": "鹽",
+    "amount": "2湯匙（煮麵水用）",
+    "name_original": "鹽",
+    "amount_original": "2湯匙（煮麵水用）"
+   },
+   {
+    "name": "芝麻醬",
+    "amount": "3湯匙",
+    "name_original": "芝麻醬",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "2茶匙（原書寫麻油）",
+    "name_original": "香油",
+    "amount_original": "2茶匙（原書寫麻油）"
+   },
+   {
+    "name": "水",
+    "amount": "半碗開水＋煮麵水",
+    "name_original": "水",
+    "amount_original": "半碗開水＋煮麵水"
+   }
+  ],
+  "steps": [
+   "小黃瓜刨絲備用。",
+   "雞蛋打散成蛋液。",
+   "熱鍋後倒入蛋液攤平，熄火等蛋液凝固成蛋餅，盛起切絲。",
+   "起水鍋，水滾後加鹽，再加蕎麥麵用大火煮滾後，再加1碗冷水煮到沸騰，撈起麵條過冷水後瀝乾備用。",
+   "半碗開水加芝麻醬、醬油、干貝汁和麻油調勻，倒在蕎麥麵上。",
+   "用筷子把蕎麥麵和醬汁充分拌勻入味。",
+   "蕎麥麵放進空碗，依序放黃瓜絲、蛋絲和海苔絲，撒上少許熟白芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第55頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-154",
+  "name_zh": "香菇雞腿湯",
+  "name_original": "香菇雞腿湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・雞肉",
+  "description": "雞腿汆燙，和香菇、薑片放進滾水大火煮20分鐘，轉小火煮3小時，加鹽。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "70公克",
+    "name_original": "雞腿",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "120公克",
+    "name_original": "乾香菇",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "薑",
+    "amount": "40公克",
+    "name_original": "薑",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "雞腿汆燙一下，香菇洗淨，薑切片備用。",
+   "起水鍋，水煮滾後放所有材料，大火煮20分鐘後轉小火煮3小時，起鍋前加適量鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第55頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-155",
+  "name_zh": "清炒豆苗",
+  "name_original": "清炒豆苗",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "薑片爆香後放豆苗炒熟。",
+  "main_ingredient": "豆苗",
+  "ingredients": [
+   {
+    "name": "豆苗",
+    "amount": "200公克",
+    "name_original": "豆苗",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑片）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑片）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "豆苗洗淨，瀝乾水分。",
+   "起油鍋，爆香薑片，放豆苗炒到熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第55頁。原書沒加鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcfiber-156",
+  "name_zh": "沙茶白菜滷",
+  "name_original": "沙茶白菜滷",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "滷・蔬菜",
+  "description": "香菇、蝦米、薑和蒜中火爆香，加大白菜塊和魚皮翻炒，再加沙茶醬和高湯小火煮約10分鐘。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "80公克",
+    "name_original": "大白菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "魚皮",
+    "amount": "30公克",
+    "name_original": "魚皮",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "40公克",
+    "name_original": "乾香菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "20公克",
+    "name_original": "蝦米",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克",
+    "name_original": "薑",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克",
+    "name_original": "大蒜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "200cc",
+    "name_original": "高湯",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "2茶匙",
+    "name_original": "沙茶醬",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "大白菜洗淨後切成小塊；乾香菇泡冷水後切片，蝦米泡冷水。",
+   "起油鍋，把白菜和魚皮以外的食材用中火爆香，再加大白菜塊和魚皮一起翻炒，最後加沙茶醬拌勻，以小火煮約10分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第55頁。高湯原書列在材料，作法沒寫何時加，這裡照常理在最後加。炒鍋的油原書材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-157",
+  "name_zh": "鮪魚全麥三明治",
+  "name_original": "全麥三明治",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [],
+  "category": "三明治・魚",
+  "description": "全麥吐司塗薄薄的美乃滋，鋪小黃瓜絲和番茄撒黑胡椒，再疊吐司夾鮪魚，對角切成三角形。",
+  "main_ingredient": "鮪魚",
+  "ingredients": [
+   {
+    "name": "全麥吐司",
+    "amount": "300公克",
+    "name_original": "全麥吐司",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "120公克",
+    "name_original": "小黃瓜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "鮪魚",
+    "amount": "120公克",
+    "name_original": "鮪魚",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "番茄",
+    "amount": "80公克",
+    "name_original": "番茄",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "美乃滋",
+    "amount": "1茶匙",
+    "name_original": "美乃滋",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "小黃瓜洗淨，刨成細絲。",
+   "取2片吐司，一面塗上一層薄薄的美乃滋，把小黃瓜絲和番茄平鋪在吐司上，撒一些黑胡椒，再把另一片吐司疊起來，讓小黃瓜夾在2片吐司中間。",
+   "再拿1片吐司，一面塗上薄薄的美乃滋，把鮪魚夾在第2和第3片吐司中間。",
+   "包好的三明治平放，用刀子沿對角線切開，變成兩組三角形的三明治。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。原書菜名是「全麥三明治」，加上主料鮪魚。原書沒寫鮪魚是罐頭或熟的。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcfiber-158",
+  "name_zh": "涼拌核桃黑木耳",
+  "name_original": "涼拌核桃黑木耳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "黑木耳和紅綠辣椒絲汆燙，核桃碎小火炒香，全部加薑蒜末和鹽、糖、醋、香油、紅油拌勻。",
+  "main_ingredient": "黑木耳",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "200公克",
+    "name_original": "黑木耳",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "核桃",
+    "amount": "10公克（核桃碎）",
+    "name_original": "核桃",
+    "amount_original": "10公克（核桃碎）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "5公克（紅綠辣椒）",
+    "name_original": "辣椒",
+    "amount_original": "5公克（紅綠辣椒）"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克",
+    "name_original": "薑",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克",
+    "name_original": "大蒜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醋",
+    "amount": "2茶匙",
+    "name_original": "醋",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "紅油",
+    "amount": "少許",
+    "name_original": "紅油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "黑木耳洗淨撕小塊，紅綠辣椒切絲，薑和蒜切末。",
+   "黑木耳和紅綠辣椒絲汆燙撈起，核桃碎用小火炒香。",
+   "碗中放黑木耳、紅綠辣椒絲、核桃碎、薑和蒜末，加調味料拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Wood_ear_mushroom_farm.jpg",
+  "image_author": "트리오구",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg",
+  "image_match": "代替圖（黑木耳照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-159",
+  "name_zh": "涼拌秋葵",
+  "name_original": "涼拌秋葵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "秋葵在加鹽的滾水汆燙後泡冷水，拌蒜末、辣椒末、蠔油和香油。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "秋葵",
+    "amount": "400公克",
+    "name_original": "秋葵",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克",
+    "name_original": "大蒜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "5公克",
+    "name_original": "辣椒",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "蠔油",
+    "amount": "2茶匙",
+    "name_original": "蠔油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許（燙菜水用）",
+    "name_original": "鹽",
+    "amount_original": "少許（燙菜水用）"
+   }
+  ],
+  "steps": [
+   "起水鍋，水滾加少許鹽，汆燙秋葵後泡入冷水，口感更好。",
+   "蒜頭拍碎切末，辣椒切末，加蠔油、香油和秋葵拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-160",
+  "name_zh": "潤餅捲",
+  "name_original": "潤餅捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "平底鍋"
+  ],
+  "category": "捲・蔬菜",
+  "description": "綠豆芽、紅蘿蔔、高麗菜和豬里肌絲分別炒到軟香，蛋皮切絲、豆包煎黃切絲，潤餅皮攤開撒花生糖粉，包入所有餡料捲起。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "綠豆芽",
+    "amount": "40公克",
+    "name_original": "綠豆芽",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "40公克",
+    "name_original": "高麗菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "豬里肌",
+    "amount": "60公克（豬里肌肉）",
+    "name_original": "豬里肌",
+    "amount_original": "60公克（豬里肌肉）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "150公克（蛋皮）",
+    "name_original": "雞蛋",
+    "amount_original": "150公克（蛋皮）"
+   },
+   {
+    "name": "豆包",
+    "amount": "25公克",
+    "name_original": "豆包",
+    "amount_original": "25公克"
+   },
+   {
+    "name": "潤餅皮",
+    "amount": "8張",
+    "name_original": "潤餅皮",
+    "amount_original": "8張"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "花生糖粉",
+    "amount": "4湯匙",
+    "name_original": "花生糖粉",
+    "amount_original": "4湯匙"
+   }
+  ],
+  "steps": [
+   "生鮮材料分別洗淨並瀝乾水分。",
+   "綠豆芽去根部，紅蘿蔔、高麗菜和豬里肌肉都切絲，分別炒到軟香；蛋皮切絲；豆包煎到金黃色後切絲備用。",
+   "潤餅皮攤開，放適量花生糖粉調味，最後把各項食材混合包入捲起。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。原書沒寫蛋皮怎麼煎。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-161",
+  "name_zh": "冷筍沙拉",
+  "name_original": "冷筍沙拉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "綠竹筍加水蓋過煮滾後蓋鍋續煮30分鐘，撈出泡冷水，放冰箱冷藏，吃時切塊擠上沙拉醬。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "400公克（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "400公克（綠竹筍）"
+   },
+   {
+    "name": "沙拉醬",
+    "amount": "1湯匙",
+    "name_original": "沙拉醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "蓋過竹筍的量",
+    "name_original": "水",
+    "amount_original": "蓋過竹筍的量"
+   }
+  ],
+  "steps": [
+   "起水鍋，加水蓋過綠竹筍，煮滾後蓋上鍋蓋續煮30分鐘到熟。",
+   "立刻撈出泡冷水，冷卻後放冰箱冷藏。",
+   "食用時再切塊，擠上沙拉醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
  }
 ]

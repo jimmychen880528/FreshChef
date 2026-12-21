@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（152 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（161 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -67,6 +67,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 火龍果（第53頁）：水果，不是料理
 - 滷豆干海帶（第54頁）：海帶不在主檔
 - 蜂蜜檸檬（第54頁）：飲料
+- 炒丁香魚（第55頁）：丁香魚不在主檔
+- 冬瓜山粉圓（第55頁）：甜點
+- 豆漿（第56頁）：飲料
+- 芒果（第56頁）：水果，不是料理
+- 涼拌海帶絲（第57頁）：海帶絲不在主檔
+- 雙菇味噌湯（第57頁）：海帶芽不在主檔
+- 紅燒鮭魚（第57頁）：和第24頁同名同主料，算同一道
+- 西瓜（第57頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -222,3 +230,12 @@ gov-ntpcfiber-149 蔥花蛋｜沒有圖片
 gov-ntpcfiber-150 咖哩海鮮麵｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
 gov-ntpcfiber-151 炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpcfiber-152 蒜香什錦鮮菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcfiber-153 日式蕎麥麵｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcfiber-154 香菇雞腿湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-155 清炒豆苗｜沒有圖片
+gov-ntpcfiber-156 沙茶白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcfiber-157 鮪魚全麥三明治｜沒有圖片
+gov-ntpcfiber-158 涼拌核桃黑木耳｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-ntpcfiber-159 涼拌秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcfiber-160 潤餅捲｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-161 冷筍沙拉｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
