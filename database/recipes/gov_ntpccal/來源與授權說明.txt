@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（13 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（21 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -19,6 +19,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 涼拌蓮藕（第18頁）：高纖食譜已收同名同主料的涼拌蓮藕
 - 芝麻飯（第18頁）：主食
 - 鳳梨（第18頁）：水果，不是料理
+- 荷包蛋（第19頁）：只有蛋
+- 香煎干貝（第19頁）：主料干貝不在主檔，配的番茄和奇異果只是配料
+- 紅茶拿鐵（第19頁）：飲料
+- 芝麻飯（第20頁）：主食
+- 低脂牛奶（第20頁）：飲料
+- 香蕉（第21頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -35,3 +41,11 @@ gov-ntpccal-010 蝦醬拌黃瓜｜代替圖（小黃瓜照片）｜作者：Step
 gov-ntpccal-011 豆皮油菜｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
 gov-ntpccal-012 養身梅乾菇湯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
 gov-ntpccal-013 燙菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpccal-014 芹香蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpccal-015 蔬菜蛋堡｜沒有圖片
+gov-ntpccal-016 洋蔥鮪魚｜沒有圖片
+gov-ntpccal-017 櫻花紅莧菜｜沒有圖片
+gov-ntpccal-018 滷蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpccal-019 焗烤蘑菇飯｜沒有圖片
+gov-ntpccal-020 蒜香四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpccal-021 黑糖木耳湯｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
