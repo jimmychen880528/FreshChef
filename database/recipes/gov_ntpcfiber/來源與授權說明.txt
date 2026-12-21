@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（251 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（256 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -169,6 +169,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 木瓜（第102頁）：水果，不是料理
 - 芋頭燒雞、沙茶豆腐、豬肉味噌湯（第103頁）：都和前面同名同主料，算同一道
 - 葡萄（第103頁）：水果，不是料理
+- 菜豆飯、三杯鮮菇（第104頁）：都和前面同名同主料，算同一道
+- 黑巧克力（第104頁）：市售點心
+- 香菇白花椰菜（第105頁）：和第20頁香菇白花椰是同一道菜
+- 蒸鑲豆腐（第105頁）：和第29頁同名同主料，算同一道
+- 蔓越莓牛奶（第105頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -423,3 +428,8 @@ gov-ntpcfiber-248 香煎百頁豆腐｜沒有圖片
 gov-ntpcfiber-249 白蘿蔔玉米粥｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpcfiber-250 麻油鮮蔬炊飯｜沒有圖片
 gov-ntpcfiber-251 清炒芥菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpcfiber-252 泡菜豬里肌｜沒有圖片
+gov-ntpcfiber-253 炒大陸妹｜沒有圖片
+gov-ntpcfiber-254 涼拌舞彩椒｜代替圖（甜椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcfiber-255 醋香蔬炒麵｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcfiber-256 炒壽喜菇｜代替圖（鴻喜菇照片）｜作者：Akira.Sasaki｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
