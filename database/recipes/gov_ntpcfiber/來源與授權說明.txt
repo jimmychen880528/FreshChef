@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（135 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（145 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -57,6 +57,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 黑豆飯（第49頁）：主食；黑豆不在主檔
 - 蝦醬空心菜（第49頁）：和第22頁同名同主料，算同一道
 - 洋菜凍（第49頁）：甜點
+- 麻婆豆腐（第50頁）：和第21頁同名同主料，算同一道
+- 香瓜（第50頁）：水果，不是料理
+- 海帶豆腐湯（第51頁）：海帶不在主檔
+- 蜂蜜火龍果汁（第51頁）：飲料
+- 海帶結燉排骨（第52頁）：海帶結不在主檔
+- 紫米飯（第52頁）：主食；紫米、桂圓不在主檔
+- 愛玉（第52頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -195,3 +202,13 @@ gov-ntpcfiber-132 脆炒荷蘭豆｜沒有圖片
 gov-ntpcfiber-133 香菇竹筍雞湯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
 gov-ntpcfiber-134 彩椒鴻喜菇｜代替圖（鴻喜菇照片）｜作者：Akira.Sasaki｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
 gov-ntpcfiber-135 糖醋蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpcfiber-136 海藻小魚粥｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-137 沙茶金針肉絲｜沒有圖片
+gov-ntpcfiber-138 燙空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcfiber-139 南瓜飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcfiber-140 薑絲炒羊肉｜沒有圖片
+gov-ntpcfiber-141 鰹魚秀珍菇｜沒有圖片
+gov-ntpcfiber-142 和風蘆筍｜沒有圖片
+gov-ntpcfiber-143 山藥枸杞絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcfiber-144 酸辣湯｜沒有圖片
+gov-ntpcfiber-145 香菇蒸蛋｜沒有圖片
