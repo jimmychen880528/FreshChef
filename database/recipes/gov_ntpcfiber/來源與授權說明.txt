@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（68 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（80 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -21,6 +21,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 葡萄（第27頁）：水果，不是料理
 - 海菜煎蛋捲（第28頁）：主料海帶芽不在主檔
 - 水果醋（第28頁）：飲料
+- 聖女番茄（第29頁）：水果，不是料理
+- 涼拌青木瓜（第30頁）：青木瓜不在主檔
+- 和風燕餃涼麵（第30頁）：燕餃和烏龍麵都不是主檔食材
+- 香蕉（第30頁）：水果，不是料理
+- 奶酪奇異果（第31頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -92,3 +97,15 @@ gov-ntpcfiber-065 菜豆飯｜沒有圖片
 gov-ntpcfiber-066 香滷大黃瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpcfiber-067 蜂蜜苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpcfiber-068 蘆筍炒中卷｜沒有圖片
+gov-ntpcfiber-069 菠菜飯糰｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpcfiber-070 筍香爆肉絲｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcfiber-071 雙菇炒花枝｜代替圖（花枝照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg
+gov-ntpcfiber-072 蒸鑲豆腐｜沒有圖片
+gov-ntpcfiber-073 照燒百菇豆腐｜沒有圖片
+gov-ntpcfiber-074 甜椒炒雞柳｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcfiber-075 味噌湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcfiber-076 鮮菇佐高麗菜炒飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-077 紅燒牛腩｜沒有圖片
+gov-ntpcfiber-078 大火炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpcfiber-079 金沙蘿蔔小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcfiber-080 青椒炒雪白菇｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
