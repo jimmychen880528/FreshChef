@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（51 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（68 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -15,6 +15,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 蜂蜜山粉圓（第22頁）：甜點
 - 草莓果茶（第23頁）：飲料
 - 奇異果（第24頁）：水果，不是料理
+- 炒莧菜（第25頁）：資料庫已有同名、同主料的炒莧菜
+- 蘋果（第25頁）：水果，不是料理
+- 芭樂（第26頁）：水果，不是料理
+- 葡萄（第27頁）：水果，不是料理
+- 海菜煎蛋捲（第28頁）：主料海帶芽不在主檔
+- 水果醋（第28頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -69,3 +75,20 @@ gov-ntpcfiber-048 紅燒鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, T
 gov-ntpcfiber-049 雙色花椰菜淋菇湯｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
 gov-ntpcfiber-050 牛肉茄汁炒飯｜沒有圖片
 gov-ntpcfiber-051 養生杏鮑菇湯｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcfiber-052 泰式鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
+gov-ntpcfiber-053 海鮮炒飯｜沒有圖片
+gov-ntpcfiber-054 三杯鮮菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcfiber-055 肉末高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-056 豆腐豆瓣魚｜沒有圖片
+gov-ntpcfiber-057 高麗菜排骨粥｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-058 法式炒雙菇｜沒有圖片
+gov-ntpcfiber-059 照燒洋蔥牛柳｜沒有圖片
+gov-ntpcfiber-060 地瓜飯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpcfiber-061 日式馬鈴薯燉肉｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcfiber-062 莧菜香炒魩仔魚｜沒有圖片
+gov-ntpcfiber-063 沙茶豆腐｜沒有圖片
+gov-ntpcfiber-064 香菇玉米雞湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-065 菜豆飯｜沒有圖片
+gov-ntpcfiber-066 香滷大黃瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcfiber-067 蜂蜜苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcfiber-068 蘆筍炒中卷｜沒有圖片
