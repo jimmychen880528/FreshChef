@@ -24,7 +24,7 @@ SOURCES = {
                    license_url="https://www.themealdb.com/api.php", url="https://www.themealdb.com",
                    attribution="食譜資料來源：TheMealDB（https://www.themealdb.com），中文為 Claude 翻譯，未經人工校對。"),
     "gov": dict(name="政府機關出版的食譜教材（單一官方來源）", license="各出版機關所有；份量與做法依原書，文字由 Claude 改寫", license_url="", url="",
-                attribution="食材份量依政府機關（農業部所屬改良場等）出版的食譜教材，步驟文字由 Claude 改寫，未經實際試做。出處見 reference_pages。"),
+                attribution="食材份量依政府機關（農業部所屬改良場、衛福部等）和公立醫院營養部門出版的食譜教材，步驟文字由 Claude 改寫，未經實際試做。出處見 reference_pages。"),
     "tw": dict(name="Claude 原創撰寫", license="原創（供課堂專題使用）", license_url="", url="",
                attribution="食譜文字由 Claude 參考台灣家常做法原創撰寫，未經實際試做。圖片各自授權，見 images 表。"),
 }

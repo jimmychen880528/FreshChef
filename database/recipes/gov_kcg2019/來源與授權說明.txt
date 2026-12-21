@@ -1,0 +1,34 @@
+FreshChef 官方教材食譜：高雄市政府社會局長青綜合服務中心《美味不設限～社區照顧關懷據點美味食記》（2019）（13 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）：https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf
+- 高雄市政府衛生局社區營養推廣中心 食譜卡〈桂竹筍炒雞絲〉（未標年份）：https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/463/RelFile/77737/531547/e5975512-5ec0-4d52-aea7-ffac21bac83a.pdf
+
+二、讀過但沒收的食譜
+- 桂心頂月、雞棲鳳巢：用到桂花優格醬、杜松子等，主食材大多不在主檔
+- 玫瑰養顏雞湯：藥膳
+- 糖醋魚：黃魚不在主檔
+- 海南雞飯：雞肉沒寫部位、香蘭草等材料不清楚
+- 翡翠海鮮羹：高湯等份量沒寫
+- 豆腐旺牛奶：步驟不完整
+- 初戀、涼拌芭樂、芭樂養生盎、火鑽石、旗山香蕉湯：水果為主或沒有加熱
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-kcg2019-01 咖哩雙色花椰海鮮｜沒有圖片
+gov-kcg2019-02 五彩鮮蔬菇炒肉絲｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-kcg2019-03 蔬菜玉子燒｜沒有圖片
+gov-kcg2019-04 翡翠香蒜雞｜沒有圖片
+gov-kcg2019-05 彩椒牛肉炒飯盅｜沒有圖片
+gov-kcg2019-06 蒜香莧菜吻仔魚｜沒有圖片
+gov-kcg2019-07 香菇腰內肉片｜沒有圖片
+gov-kcg2019-08 燙五色蔬菜｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-kcg2019-09 泰式涼拌龍鬚菜｜沒有圖片
+gov-kcg2019-10 梅子焢肉｜沒有圖片
+gov-kcg2019-11 芋頭鮮蝦香菇盒｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-kcg2019-12 肉絲炒絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-kcg2019-13 桂竹筍炒雞絲｜沒有圖片
