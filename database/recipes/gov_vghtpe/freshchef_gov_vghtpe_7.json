@@ -503,8 +503,12 @@
     "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Chickens_in_market.jpg",
+  "image_author": "Tomás Castelazo",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg",
+  "image_match": "代替圖（全雞照片）"
  },
  {
   "id": "gov-vghtpe-06",

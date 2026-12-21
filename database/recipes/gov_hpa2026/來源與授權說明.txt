@@ -15,8 +15,8 @@ FreshChef 官方教材食譜：國民健康署「植」感創意年菜食譜（2
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-hpa2026-01 時蔬胡椒蒸雞｜沒有圖片
-gov-hpa2026-02 蔬菜芙蓉蛋羹｜沒有圖片
+gov-hpa2026-01 時蔬胡椒蒸雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-hpa2026-02 蔬菜芙蓉蛋羹｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-hpa2026-03 海鮮番茄盅｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
 gov-hpa2026-04 豆漿燉肉白菜鍋｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
 gov-hpa2026-05 豆腐蔬菜蒸鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg

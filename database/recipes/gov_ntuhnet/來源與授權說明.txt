@@ -21,13 +21,13 @@ FreshChef 官方教材食譜：臺大醫院《台大醫網》健康營養補給�
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
 gov-ntuhnet-01 高麗菜飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntuhnet-02 鮮蔬蝦泥佐南瓜醬｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
-gov-ntuhnet-03 鮭魚舒芙蕾佐山藥醬｜沒有圖片
+gov-ntuhnet-03 鮭魚舒芙蕾佐山藥醬｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
 gov-ntuhnet-04 梅香山藥豬肉塊｜沒有圖片
-gov-ntuhnet-05 大黃瓜海鮮盅｜沒有圖片
-gov-ntuhnet-06 三色玉子燒｜沒有圖片
+gov-ntuhnet-05 大黃瓜海鮮盅｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntuhnet-06 三色玉子燒｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
 gov-ntuhnet-07 烤雞胸地瓜沙拉罐｜沒有圖片
 gov-ntuhnet-08 蘆筍肉捲蔬菜串｜沒有圖片
 gov-ntuhnet-09 錦繡肉捲｜沒有圖片
-gov-ntuhnet-10 鮭魚夾豆腐蒸｜沒有圖片
+gov-ntuhnet-10 鮭魚夾豆腐蒸｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
 gov-ntuhnet-11 蛤蜊蒸絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
 gov-ntuhnet-12 炒珍菇｜沒有圖片

@@ -15,7 +15,7 @@ FreshChef 官方教材食譜：臺北市政府衛生局 健康年菜食譜（202
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-fdanian-01 花菇燉雞｜沒有圖片
+gov-fdanian-01 花菇燉雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
 gov-fdanian-02 紅燒獅子頭｜沒有圖片
 gov-fdanian-03 香煎鱸魚燴三色｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
 gov-fdanian-04 五彩時蔬｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg

@@ -354,8 +354,12 @@
     "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cucumis_sativus1.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
+  "image_match": "代替圖（大黃瓜照片）"
  },
  {
   "id": "gov-tpedu-06",
@@ -714,8 +718,12 @@
     "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
  },
  {
   "id": "gov-tpedu-11",

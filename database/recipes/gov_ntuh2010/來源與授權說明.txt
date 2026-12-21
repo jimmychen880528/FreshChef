@@ -12,8 +12,8 @@ FreshChef 官方教材食譜：臺大醫院營養室《健康99年菜》（2010�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-ntuh2010-01 百菇青蔬魚頭火鍋｜沒有圖片
+gov-ntuh2010-01 百菇青蔬魚頭火鍋｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
 gov-ntuh2010-02 南瓜燉嫩雞｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
-gov-ntuh2010-03 白果芥菜心｜沒有圖片
-gov-ntuh2010-04 翡翠豆腐羹｜沒有圖片
+gov-ntuh2010-03 白果芥菜心｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntuh2010-04 翡翠豆腐羹｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-ntuh2010-05 豬腱嫩筍凍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg

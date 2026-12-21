@@ -49,5 +49,5 @@ gov-hpaplant-34 水炒紅莧菜｜沒有圖片
 gov-hpaplant-35 泡菜豆干鮮蔬拌飯｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-hpaplant-36 薑絲炒小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
 gov-hpaplant-37 百香果涼拌蓮藕｜代替圖（蓮藕照片）｜作者：FotoosRobin｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Lotus_root.jpg
-gov-hpaplant-38 海鮮豆腐煲｜沒有圖片
+gov-hpaplant-38 海鮮豆腐煲｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
 gov-hpaplant-39 蕈菇櫛瓜百頁結｜代替圖（櫛瓜照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg

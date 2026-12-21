@@ -18,6 +18,6 @@ gov-vghtpe-01 彩繪野菇魚丁｜代替圖（鱸魚照片）｜作者：Mitch 
 gov-vghtpe-02 芋香大蹄膀｜沒有圖片
 gov-vghtpe-03 好彩頭炊粿｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-vghtpe-04 蒜香菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
-gov-vghtpe-05 長年菜蒜頭雞湯｜沒有圖片
+gov-vghtpe-05 長年菜蒜頭雞湯｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
 gov-vghtpe-06 紫蘇梅蒸肉餅｜沒有圖片
 gov-vghtpe-07 南瓜蟹肉蒸蛋｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg

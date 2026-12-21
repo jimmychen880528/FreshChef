@@ -32,20 +32,20 @@ gov-fdachef-10 冰鎮白菜絲涼拌｜代替圖（大白菜照片）｜作者�
 gov-fdachef-11 南瓜醬杏鮑菇冬菇｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-fdachef-12 破布子茭白筍蒸魚｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
 gov-fdachef-13 蒜香排骨｜沒有圖片
-gov-fdachef-14 山藥當歸燉雞｜沒有圖片
-gov-fdachef-15 山藥枸杞燉蛤蜊｜沒有圖片
+gov-fdachef-14 山藥當歸燉雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-fdachef-15 山藥枸杞燉蛤蜊｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
 gov-fdachef-16 筍乾蹄膀｜沒有圖片
-gov-fdachef-17 干貝扒長年菜｜沒有圖片
+gov-fdachef-17 干貝扒長年菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-fdachef-18 松鼠鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
 gov-fdachef-19 干貝蘿蔔糕｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-fdachef-20 當歸醉蝦｜沒有圖片
 gov-fdachef-21 石斑魚火腿捲｜代替圖（石斑魚照片）｜作者：Raimond Spekking｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Cromileptes_altivelis_-_Paddelbarsch_-_Panther_grouper.jpg
-gov-fdachef-22 干貝燴芥菜｜沒有圖片
+gov-fdachef-22 干貝燴芥菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-fdachef-23 白菜獅子頭｜沒有圖片
-gov-fdachef-24 蝦仁芥菜心｜沒有圖片
+gov-fdachef-24 蝦仁芥菜心｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-fdachef-25 十香如意菜｜沒有圖片
 gov-fdachef-26 冰糖肘子｜沒有圖片
-gov-fdachef-27 砂鍋白菜燉雞｜沒有圖片
+gov-fdachef-27 砂鍋白菜燉雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
 gov-fdachef-28 香草煎明蝦｜沒有圖片
 gov-fdachef-29 客家大三封｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-fdachef-30 鹹蛋梅干菜燴山藥｜沒有圖片

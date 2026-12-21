@@ -282,8 +282,12 @@
     "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
  },
  {
   "id": "gov-ntuhnet-04",
@@ -460,8 +464,12 @@
     "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cucumis_sativus1.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
+  "image_match": "代替圖（大黃瓜照片）"
  },
  {
   "id": "gov-ntuhnet-06",
@@ -527,8 +535,12 @@
     "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
  },
  {
   "id": "gov-ntuhnet-07",
@@ -853,8 +865,12 @@
     "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
  },
  {
   "id": "gov-ntuhnet-11",

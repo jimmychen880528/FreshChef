@@ -119,8 +119,12 @@
     "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Eleutheronema_tetradactylum%28Shaw%2C_1804%29.jpg",
+  "image_author": "BEDO (Thailand)",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg",
+  "image_match": "代替圖（午仔魚照片）"
  },
  {
   "id": "gov-hpa2021-02",
@@ -432,8 +436,12 @@
     "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ruditapes_philippinarum.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg",
+  "image_match": "代替圖（蛤蜊照片）"
  },
  {
   "id": "gov-hpa2021-05",
@@ -624,8 +632,12 @@
     "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Brassica_juncea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-168.jpg",
+  "image_author": "Walther Otto Müller",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
+  "image_match": "代替圖（芥菜照片）"
  },
  {
   "id": "gov-hpa2021-07",

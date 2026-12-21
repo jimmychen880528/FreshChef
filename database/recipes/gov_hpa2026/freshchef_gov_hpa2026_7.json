@@ -86,8 +86,12 @@
     "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Chickens_in_market.jpg",
+  "image_author": "Tomás Castelazo",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg",
+  "image_match": "代替圖（全雞照片）"
  },
  {
   "id": "gov-hpa2026-02",
@@ -177,8 +181,12 @@
     "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
  },
  {
   "id": "gov-hpa2026-03",

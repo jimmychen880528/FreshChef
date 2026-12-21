@@ -18,12 +18,12 @@ FreshChef 官方教材食譜：臺大醫院健康電子報「健康營養補給�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-ntuhep-01 檸檬烤鮭魚｜沒有圖片
+gov-ntuhep-01 檸檬烤鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
 gov-ntuhep-02 黑胡椒烤時蔬｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
-gov-ntuhep-03 鮭魚味噌湯｜沒有圖片
+gov-ntuhep-03 鮭魚味噌湯｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
 gov-ntuhep-04 橄欖油拌A菜｜沒有圖片
-gov-ntuhep-05 起司彩椒烘蛋｜沒有圖片
+gov-ntuhep-05 起司彩椒烘蛋｜代替圖（甜椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
 gov-ntuhep-06 烤肉丸子｜沒有圖片
-gov-ntuhep-07 燙什錦蔬菜｜沒有圖片
+gov-ntuhep-07 燙什錦蔬菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
 gov-ntuhep-08 南瓜雞肉蔬菜咖哩麵｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-ntuhep-09 香煎嫩雞溫沙拉｜沒有圖片

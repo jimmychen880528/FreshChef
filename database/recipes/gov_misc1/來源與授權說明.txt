@@ -15,7 +15,7 @@ FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2014）
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
 gov-misc1-01 三杯雞｜沒有圖片
-gov-misc1-02 麻婆豆腐｜沒有圖片
+gov-misc1-02 麻婆豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-misc1-03 番茄炒蛋｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
 gov-misc1-04 冬瓜蛤蜊湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
 gov-misc1-05 培根鮮蝦捲佐鹹蛋黃醬｜沒有圖片

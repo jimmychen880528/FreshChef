@@ -14,12 +14,12 @@ FreshChef 官方教材食譜：國民健康署新聞稿附件食譜（2020 夏�
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
-gov-hpa2021-01 午仔魚蛤蜊水餃｜沒有圖片
+gov-hpa2021-01 午仔魚蛤蜊水餃｜代替圖（午仔魚照片）｜作者：BEDO (Thailand)｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg
 gov-hpa2021-02 毛豆高麗菜水餃｜代替圖（毛豆照片）｜作者：Tammy Green (aka Zesmerelda)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg
 gov-hpa2021-03 紅燒金鯧｜沒有圖片
-gov-hpa2021-04 檸檬酒燒蛤蜊｜沒有圖片
+gov-hpa2021-04 檸檬酒燒蛤蜊｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
 gov-hpa2021-05 鮮蔬豆皮捲｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
-gov-hpa2021-06 清炒長年菜｜沒有圖片
+gov-hpa2021-06 清炒長年菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-hpa2021-07 白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
 gov-hpa2021-08 山藥排骨湯｜沒有圖片
 gov-hpa2021-09 芋頭南瓜珍穀飯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg

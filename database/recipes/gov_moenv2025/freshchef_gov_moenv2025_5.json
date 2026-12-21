@@ -163,8 +163,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=64233"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Chickens_in_market.jpg",
+  "image_author": "Tomás Castelazo",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg",
+  "image_match": "代替圖（全雞照片）"
  },
  {
   "id": "gov-moenv2025-02",
@@ -534,8 +538,12 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=64233"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Schweinebauch-2.jpg",
+  "image_author": "Rainer Zenz",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg",
+  "image_match": "代替圖（豬五花照片）"
  },
  {
   "id": "gov-moenv2025-05",
@@ -666,7 +674,11 @@
     "url": "https://fae.moa.gov.tw/redirect_files.php?id=64233"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Schweinebauch-2.jpg",
+  "image_author": "Rainer Zenz",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg",
+  "image_match": "代替圖（豬五花照片）"
  }
 ]

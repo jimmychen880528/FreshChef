@@ -99,8 +99,12 @@
     "url": "https://epaper.ntuh.gov.tw/health/201002/PDF/%E5%8F%B0%E5%A4%A7%E5%81%A5%E5%BA%B799%E5%B9%B4%E8%8F%9C%E9%A3%9F%E8%AD%9C.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
  },
  {
   "id": "gov-ntuh2010-02",
@@ -294,8 +298,12 @@
     "url": "https://epaper.ntuh.gov.tw/health/201002/PDF/%E5%8F%B0%E5%A4%A7%E5%81%A5%E5%BA%B799%E5%B9%B4%E8%8F%9C%E9%A3%9F%E8%AD%9C.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Brassica_juncea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-168.jpg",
+  "image_author": "Walther Otto Müller",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
+  "image_match": "代替圖（芥菜照片）"
  },
  {
   "id": "gov-ntuh2010-04",
@@ -371,8 +379,12 @@
     "url": "https://epaper.ntuh.gov.tw/health/201002/PDF/%E5%8F%B0%E5%A4%A7%E5%81%A5%E5%BA%B799%E5%B9%B4%E8%8F%9C%E9%A3%9F%E8%AD%9C.pdf"
    }
   ],
-  "image_url": "",
-  "image_match": "沒有圖片"
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
  },
  {
   "id": "gov-ntuh2010-05",
