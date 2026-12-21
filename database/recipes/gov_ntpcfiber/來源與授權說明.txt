@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（23 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（51 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -9,6 +9,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 
 二、讀過但沒收的食譜
 - 楊桃（第18頁）：水果，不是料理
+- 草莓奶酪（第19頁）：甜點
+- 奇異果（第20頁）：水果，不是料理
+- 芭樂（第21頁）：水果，不是料理
+- 蜂蜜山粉圓（第22頁）：甜點
+- 草莓果茶（第23頁）：飲料
+- 奇異果（第24頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -35,3 +41,31 @@ gov-ntpcfiber-020 清蒸鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Pet
 gov-ntpcfiber-021 蛤蜊湯｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
 gov-ntpcfiber-022 家常豆腐｜沒有圖片
 gov-ntpcfiber-023 蔬菜飯｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpcfiber-024 青江菜炒飯｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
+gov-ntpcfiber-025 法式番茄｜沒有圖片
+gov-ntpcfiber-026 黑木耳炒雞肉｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcfiber-027 清蒸小卷｜沒有圖片
+gov-ntpcfiber-028 蒜香高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-029 鮮蔬五穀粥｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcfiber-030 珍菇煎蛋｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcfiber-031 香菇白花椰｜沒有圖片
+gov-ntpcfiber-032 糖醋豆皮｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcfiber-033 竹筍炊飯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcfiber-034 韭黃炒豆芽菜｜沒有圖片
+gov-ntpcfiber-035 麻婆豆腐｜沒有圖片
+gov-ntpcfiber-036 紅燜牛筋｜沒有圖片
+gov-ntpcfiber-037 雙色蘿蔔玉米湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcfiber-038 蝦醬空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcfiber-039 竹筍味噌燒肉｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcfiber-040 養生飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-041 甜椒金針菇｜沒有圖片
+gov-ntpcfiber-042 燙地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpcfiber-043 肉末燒豆腐｜沒有圖片
+gov-ntpcfiber-044 鹹蛋山苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcfiber-045 雞柳鮮魚粥｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-ntpcfiber-046 油蔥空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcfiber-047 素炒百頁｜沒有圖片
+gov-ntpcfiber-048 紅燒鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpcfiber-049 雙色花椰菜淋菇湯｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpcfiber-050 牛肉茄汁炒飯｜沒有圖片
+gov-ntpcfiber-051 養生杏鮑菇湯｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
