@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（243 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（245 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -153,6 +153,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 酒釀芝麻湯圓（第95頁）：甜點
 - 雞柳鮮魚粥、糖醋豆皮、開陽白菜、滑蛋鮮菇（第96頁）：都和前面同名同主料，算同一道
 - 藍莓牛奶（第96頁）：飲料
+- 紅燒鮭魚、韭黃炒豆芽菜、麻婆豆腐（第97頁）：都和前面同名同主料，算同一道
+- 雙色玉米排骨湯（第97頁）：和第21頁雙色蘿蔔玉米湯材料作法相同，只差份量
+- 芭樂（第97頁）：水果，不是料理
+- 養生高麗菜飯（第98頁）：和第22頁養生飯是同一道菜
+- 蝦醬空心菜、香菇鑲肉塔、青椒炒雪白菇（第98頁）：都和前面同名同主料，算同一道
+- 水果醋（第98頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -399,3 +405,5 @@ gov-ntpcfiber-240 花椰奶油香｜沒有圖片
 gov-ntpcfiber-241 芥菜炒金針菇｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-ntpcfiber-242 孜然松阪肉｜沒有圖片
 gov-ntpcfiber-243 炒蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcfiber-244 南瓜炊飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcfiber-245 滷牛腱｜沒有圖片
