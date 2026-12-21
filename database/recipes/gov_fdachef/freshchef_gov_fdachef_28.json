@@ -1,0 +1,2906 @@
+[
+ {
+  "id": "gov-fdachef-01",
+  "name_zh": "南瓜芋泥蔬菜火鍋",
+  "name_original": "南瓜芋泥蔬菜火鍋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "火鍋・蔬菜",
+  "description": "一半南瓜和芋頭蒸熟打成泥，炒香洋蔥、鋪高麗菜，排上蝦和各種蔬菜，加高湯、南瓜芋泥和鮮奶煮滾。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "200公克",
+    "name_original": "南瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "芋頭",
+    "amount": "100公克",
+    "name_original": "芋頭",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "600公克",
+    "name_original": "高麗菜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "草蝦",
+    "amount": "4隻（大草蝦）",
+    "name_original": "草蝦",
+    "amount_original": "4隻（大草蝦）"
+   },
+   {
+    "name": "蓮藕",
+    "amount": "50公克",
+    "name_original": "蓮藕",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "50公克",
+    "name_original": "白花椰菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "50公克",
+    "name_original": "青花菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "50公克",
+    "name_original": "茭白筍",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "30公克",
+    "name_original": "洋蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "1顆",
+    "name_original": "牛番茄",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "菱角",
+    "amount": "30公克",
+    "name_original": "菱角",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "蒟蒻",
+    "amount": "30公克，另芝麻蒟蒻1塊",
+    "name_original": "蒟蒻",
+    "amount_original": "30公克，另芝麻蒟蒻1塊"
+   },
+   {
+    "name": "豆腐",
+    "amount": "適量",
+    "name_original": "豆腐",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鮮奶",
+    "amount": "50公克",
+    "name_original": "鮮奶",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量",
+    "name_original": "高湯",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "5公克",
+    "name_original": "鹽",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "糖",
+    "amount": "3公克",
+    "name_original": "糖",
+    "amount_original": "3公克"
+   }
+  ],
+  "steps": [
+   "一半的南瓜和芋頭蒸熟，打成泥。",
+   "菇類、蔬菜和蒟蒻洗淨切好。",
+   "炒香洋蔥，鋪上高麗菜當底，依序排入其他材料。",
+   "加入高湯、南瓜芋泥和鮮奶，煮滾就可以吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，105年優良主廚張克勤。原書菜名是「南芋蔬果養生火鍋」，6到8人份；豆腐和高湯原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-fdachef-02",
+  "name_zh": "番茄肉醬螃蟹火鍋",
+  "name_original": "番茄肉醬螃蟹火鍋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "火鍋・海鮮",
+  "description": "大白菜燙過鋪砂鍋，用肉醬的油炒洋蔥，加番茄醬、豆瓣醬和番茄菇丁，倒高湯調味，倒進砂鍋放蟹塊煮開，撒芹菜。",
+  "main_ingredient": "螃蟹",
+  "ingredients": [
+   {
+    "name": "螃蟹",
+    "amount": "2隻（約600公克，石蟳）",
+    "name_original": "螃蟹",
+    "amount_original": "2隻（約600公克，石蟳）"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "1顆",
+    "name_original": "牛番茄",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "香菇",
+    "amount": "150公克（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "150公克（鮮香菇）"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "200公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "150公克",
+    "name_original": "洋蔥",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "50公克",
+    "name_original": "芹菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "大白菜",
+    "amount": "500公克",
+    "name_original": "大白菜",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "肉醬罐頭",
+    "amount": "1罐",
+    "name_original": "肉醬罐頭",
+    "amount_original": "1罐"
+   },
+   {
+    "name": "高湯",
+    "amount": "800公克",
+    "name_original": "高湯",
+    "amount_original": "800公克"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "150公克",
+    "name_original": "番茄醬",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "辣豆瓣醬",
+    "amount": "60公克",
+    "name_original": "辣豆瓣醬",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "60公克",
+    "name_original": "醬油",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "蠔油",
+    "amount": "80公克",
+    "name_original": "蠔油",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "20公克",
+    "name_original": "細砂糖",
+    "amount_original": "20公克"
+   }
+  ],
+  "steps": [
+   "大白菜用滾水燙過，鋪在砂鍋裡。",
+   "取肉醬罐頭的油入鍋，炒香洋蔥丁。",
+   "加番茄醬和豆瓣醬，再炒番茄丁、香菇丁和杏鮑菇丁。",
+   "倒入高湯煮開，加醬油、蠔油和糖調味。",
+   "湯汁倒進砂鍋，放入石蟳塊煮開，撒上芹菜段煮熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，105年優良主廚陳金民。原書菜名是「台式番茄肉醬石蟳火鍋」，6到8人份；石蟳是一種螃蟹。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-03",
+  "name_zh": "白蘿蔔杏鮑菇木耳羹",
+  "name_original": "白蘿蔔杏鮑菇木耳羹",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "平底鍋",
+   "蒸籠"
+  ],
+  "category": "羹湯・蔬菜",
+  "description": "川耳加高湯打碎煮成羹，白蘿蔔挖空燙過，填入煎香的杏鮑菇蒸6分鐘，羹加枸杞、甜豆和甜椒淋上。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "1條",
+    "name_original": "白蘿蔔",
+    "amount_original": "1條"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "200公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "100公克（川耳）",
+    "name_original": "黑木耳",
+    "amount_original": "100公克（川耳）"
+   },
+   {
+    "name": "甜豆",
+    "amount": "50公克",
+    "name_original": "甜豆",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "30公克（黃甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "30公克（黃甜椒）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "20公克",
+    "name_original": "枸杞",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "1500毫升",
+    "name_original": "高湯",
+    "amount_original": "1500毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "川耳加高湯用果汁機打碎，小火煮成濃稠的羹。",
+   "白蘿蔔去皮切段挖空，放進滾水燙過。",
+   "杏鮑菇切圓段刻十字，煎到金黃，填進白蘿蔔，蒸6分鐘後擺盤。",
+   "羹湯加枸杞、甜豆和黃甜椒，加鹽和香油調味，淋在蘿蔔上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，104年優良主廚施建瑋。原書菜名是「白玉川耳養生羹」，2到4人份；川耳是黑木耳的一種。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-fdachef-04",
+  "name_zh": "古早味紅燒豬腳",
+  "name_original": "古早味紅燒豬腳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燒・豬肉",
+  "description": "豬前蹄燙過剁塊，爆香蔥蒜加水和醬油、冰糖、米酒，用壓力鍋煮約25分鐘，配燙過的生菜和青花菜。",
+  "main_ingredient": "豬腳",
+  "ingredients": [
+   {
+    "name": "豬腳",
+    "amount": "10塊（豬前蹄）",
+    "name_original": "豬腳",
+    "amount_original": "10塊（豬前蹄）"
+   },
+   {
+    "name": "美生菜",
+    "amount": "375公克",
+    "name_original": "美生菜",
+    "amount_original": "375公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "1大朵",
+    "name_original": "青花菜",
+    "amount_original": "1大朵"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2支",
+    "name_original": "青蔥",
+    "amount_original": "2支"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5粒",
+    "name_original": "大蒜",
+    "amount_original": "5粒"
+   },
+   {
+    "name": "辣椒",
+    "amount": "少許（乾辣椒絲）",
+    "name_original": "辣椒",
+    "amount_original": "少許（乾辣椒絲）"
+   },
+   {
+    "name": "醬油",
+    "amount": "3大匙",
+    "name_original": "醬油",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1大匙",
+    "name_original": "冰糖",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許（燙菜用）",
+    "name_original": "鹽",
+    "amount_original": "少許（燙菜用）"
+   }
+  ],
+  "steps": [
+   "豬前蹄燙過洗淨，對半剁開。",
+   "熱油爆香蔥和蒜，加水和調味料。",
+   "全部放進壓力鍋煮約25分鐘，讓它自然洩壓。",
+   "美生菜和青花菜用加鹽的滾水燙過。",
+   "豬腳和蔬菜一起擺盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚蕭冠之。原書菜名是「古早味紅燒蹄花」，2到4人份；原書用壓力鍋，沒有壓力鍋可用湯鍋燉久一點（時間原書沒寫）；乾辣椒絲原書材料有、作法沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-05",
+  "name_zh": "番茄青江三菇",
+  "name_original": "番茄青江三菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燴・菇類",
+  "description": "番茄燙過去皮切成葉片狀，青江菜和玉米筍燙熟排盤，三種菇用醬油燒入味放中間，高湯加鹽和香油煮滾淋上。",
+  "main_ingredient": "青江菜",
+  "ingredients": [
+   {
+    "name": "青江菜",
+    "amount": "12支",
+    "name_original": "青江菜",
+    "amount_original": "12支"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "2大顆",
+    "name_original": "牛番茄",
+    "amount_original": "2大顆"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "300公克",
+    "name_original": "玉米筍",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "150公克（美白菇）",
+    "name_original": "鴻喜菇",
+    "amount_original": "150公克（美白菇）"
+   },
+   {
+    "name": "草菇",
+    "amount": "112公克",
+    "name_original": "草菇",
+    "amount_original": "112公克"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "112公克（洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "112公克（洋菇）"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "高湯",
+    "amount": "2杯",
+    "name_original": "高湯",
+    "amount_original": "2杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "番茄燙過去皮去籽，切成葉片狀。",
+   "青江菜和玉米筍放進滾水煮軟，排盤。",
+   "三種菇加醬油燒到入味，放在盤中央。",
+   "2杯高湯加鹽和香油煮滾，淋在菜上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚蕭冠之。原書菜名是「花開富貴蕊三菇」，2到4人份；醬油和高湯原書材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Bok_Choy_%2849553125456%29.jpg",
+  "image_author": "spurekar",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg",
+  "image_match": "代替圖（青江菜照片）"
+ },
+ {
+  "id": "gov-fdachef-06",
+  "name_zh": "福菜蒸鱸魚",
+  "name_original": "福菜蒸鱸魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "海鱸魚燙過放盤，淋調好的醬汁，鋪福菜末和薑蒜辣椒，大火蒸8分鐘，起鍋前3分鐘放葛切，最後撒蔥、香菜淋香油。",
+  "main_ingredient": "鱸魚",
+  "ingredients": [
+   {
+    "name": "鱸魚",
+    "amount": "1尾（約800公克，海鱸魚）",
+    "name_original": "鱸魚",
+    "amount_original": "1尾（約800公克，海鱸魚）"
+   },
+   {
+    "name": "福菜",
+    "amount": "20公克（客家福菜）",
+    "name_original": "福菜",
+    "amount_original": "20公克（客家福菜）"
+   },
+   {
+    "name": "冬粉",
+    "amount": "200公克（葛切）",
+    "name_original": "冬粉",
+    "amount_original": "200公克（葛切）"
+   },
+   {
+    "name": "香菜",
+    "amount": "5公克",
+    "name_original": "香菜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白砂糖",
+    "amount": "1小匙",
+    "name_original": "白砂糖",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "魚露",
+    "amount": "1茶匙",
+    "name_original": "魚露",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "老薑",
+    "amount": "1大匙（切末）",
+    "name_original": "老薑",
+    "amount_original": "1大匙（切末）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "1大匙（切末）",
+    "name_original": "大蒜",
+    "amount_original": "1大匙（切末）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1大匙（切末）",
+    "name_original": "辣椒",
+    "amount_original": "1大匙（切末）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1大匙（切末）",
+    "name_original": "青蔥",
+    "amount_original": "1大匙（切末）"
+   }
+  ],
+  "steps": [
+   "海鱸魚燙過，放在盤子上。",
+   "調味料拌勻，淋在魚上。",
+   "福菜切碎，和薑末、蒜末、辣椒末一起鋪在魚上。",
+   "大火蒸8分鐘，起鍋前3分鐘放入葛切一起蒸。",
+   "撒上蔥花和香菜，淋香油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚曾志昌。原書菜名是「福菜蒸海鱸魚」，2到4人份；葛切是日式粉條。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lates_calcarifer%2C_2014-09-19a.jpg",
+  "image_author": "Mitch Ames",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg",
+  "image_match": "代替圖（鱸魚照片）"
+ },
+ {
+  "id": "gov-fdachef-07",
+  "name_zh": "果醋涼拌雙耳",
+  "name_original": "果醋涼拌雙耳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "川耳和白木耳燙軟泡冰水，和小黃瓜片、辣椒絲拌水果醋糖汁，淋香油。",
+  "main_ingredient": "黑木耳",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "300公克（川耳）",
+    "name_original": "黑木耳",
+    "amount_original": "300公克（川耳）"
+   },
+   {
+    "name": "白木耳",
+    "amount": "300公克",
+    "name_original": "白木耳",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "1條",
+    "name_original": "小黃瓜",
+    "amount_original": "1條"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1條（大辣椒）",
+    "name_original": "辣椒",
+    "amount_original": "1條（大辣椒）"
+   },
+   {
+    "name": "水果醋",
+    "amount": "150毫升",
+    "name_original": "水果醋",
+    "amount_original": "150毫升"
+   },
+   {
+    "name": "白砂糖",
+    "amount": "50公克",
+    "name_original": "白砂糖",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "香油",
+    "amount": "1大匙",
+    "name_original": "香油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "川耳和白木耳燙軟，泡冰水。",
+   "小黃瓜切片，辣椒去籽切絲。",
+   "糖加進水果醋攪到溶化。",
+   "雙耳、小黃瓜和辣椒拌入醬汁，淋香油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚曾志昌。原書菜名是「涼拌果醋雙耳」，2到4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Wood_ear_mushroom_farm.jpg",
+  "image_author": "트리오구",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg",
+  "image_match": "代替圖（黑木耳照片）"
+ },
+ {
+  "id": "gov-fdachef-08",
+  "name_zh": "豉汁蒸排骨",
+  "name_original": "豉汁蒸排骨",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "蒸・豬肉",
+  "description": "里肌子排沖洗後拌調味料和太白粉，加紫蘇梅、紅蔥頭、蒜和豆豉拌勻，大火蒸15分鐘，放在燙好的青花菜上撒香菜。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "600公克（里肌子排）",
+    "name_original": "排骨",
+    "amount_original": "600公克（里肌子排）"
+   },
+   {
+    "name": "紫蘇梅",
+    "amount": "10公克（梅肉）",
+    "name_original": "紫蘇梅",
+    "amount_original": "10公克（梅肉）"
+   },
+   {
+    "name": "香菜",
+    "amount": "10公克",
+    "name_original": "香菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "12朵",
+    "name_original": "青花菜",
+    "amount_original": "12朵"
+   },
+   {
+    "name": "太白粉",
+    "amount": "20公克",
+    "name_original": "太白粉",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白砂糖",
+    "amount": "1茶匙",
+    "name_original": "白砂糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "1大匙（切碎）",
+    "name_original": "紅蔥頭",
+    "amount_original": "1大匙（切碎）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "1大匙（切末）",
+    "name_original": "大蒜",
+    "amount_original": "1大匙（切末）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1大匙（切末）",
+    "name_original": "辣椒",
+    "amount_original": "1大匙（切末）"
+   },
+   {
+    "name": "豆豉",
+    "amount": "30公克",
+    "name_original": "豆豉",
+    "amount_original": "30公克"
+   }
+  ],
+  "steps": [
+   "子排沖洗乾淨，拌入調味料和太白粉。",
+   "紫蘇梅肉切碎，和紅蔥頭、蒜末、豆豉拌勻，再和子排拌在一起。",
+   "放進鐵碗，大火蒸15分鐘。",
+   "青花菜燙熟排盤，放上排骨，用香菜裝飾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚曾志昌。原書菜名是「豉汁粉蒸子排」，2到4人份；辣椒末原書材料有、作法沒寫，這裡和其他辛香料一起拌。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-09",
+  "name_zh": "干貝香菇扒青花筍",
+  "name_original": "干貝香菇扒青花筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "扒・蔬菜",
+  "description": "乾干貝、蘑菇和香菇先蒸軟，青花筍燙過排盤，菇和干貝放鐵碗再蒸5分鐘倒扣在盤上，淋勾薄芡的醬汁。",
+  "main_ingredient": "青花筍",
+  "ingredients": [
+   {
+    "name": "青花筍",
+    "amount": "200公克",
+    "name_original": "青花筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "12朵（北菇）",
+    "name_original": "乾香菇",
+    "amount_original": "12朵（北菇）"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "100公克",
+    "name_original": "蘑菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "干貝",
+    "amount": "100公克（乾干貝）",
+    "name_original": "干貝",
+    "amount_original": "100公克（乾干貝）"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1大匙",
+    "name_original": "蠔油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "白砂糖",
+    "amount": "1茶匙",
+    "name_original": "白砂糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許（勾芡）",
+    "name_original": "太白粉",
+    "amount_original": "少許（勾芡）"
+   }
+  ],
+  "steps": [
+   "乾干貝、蘑菇和香菇蒸軟。",
+   "青花筍燙過排盤。",
+   "菇和干貝排進鐵碗，蒸5分鐘後倒扣在盤上。",
+   "調味料加熱，勾薄芡淋在上面。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚曾志昌。原書菜名是「瑤柱北菇扒時蔬」，2到4人份；勾芡用的太白粉原書沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-10",
+  "name_zh": "冰鎮白菜絲涼拌",
+  "name_original": "冰鎮白菜絲涼拌",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "大白菜、紅蘿蔔、香菜切絲冰鎮，豆干和醬油、八角滷過切絲，拌醬汁鋪在冰塊上，撒綜合堅果。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "225公克",
+    "name_original": "大白菜",
+    "amount_original": "225公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "37.5公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "37.5公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "37.5公克",
+    "name_original": "香菜",
+    "amount_original": "37.5公克"
+   },
+   {
+    "name": "豆干",
+    "amount": "37.5公克（黃豆乾）",
+    "name_original": "豆干",
+    "amount_original": "37.5公克（黃豆乾）"
+   },
+   {
+    "name": "綜合堅果",
+    "amount": "37.5公克",
+    "name_original": "綜合堅果",
+    "amount_original": "37.5公克"
+   },
+   {
+    "name": "八角",
+    "amount": "1顆",
+    "name_original": "八角",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "冰塊",
+    "amount": "150公克",
+    "name_original": "冰塊",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "烏醋",
+    "amount": "40毫升（鎮江醋）",
+    "name_original": "烏醋",
+    "amount_original": "40毫升（鎮江醋）"
+   },
+   {
+    "name": "水",
+    "amount": "40毫升",
+    "name_original": "水",
+    "amount_original": "40毫升"
+   },
+   {
+    "name": "醬油",
+    "amount": "20毫升",
+    "name_original": "醬油",
+    "amount_original": "20毫升"
+   },
+   {
+    "name": "香油",
+    "amount": "10毫升",
+    "name_original": "香油",
+    "amount_original": "10毫升"
+   }
+  ],
+  "steps": [
+   "蔬菜都切絲，冰鎮。",
+   "豆干和醬油、八角滷到入味，放涼切絲。",
+   "醋、水、醬油和香油拌成醬汁。",
+   "蔬菜絲和豆干絲拌勻，鋪在放了冰塊的深盤上，淋醬汁，撒堅果。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，102年優良主廚潘岱儒。原書菜名是「饗饌私房開胃菜」，10人份；滷豆干的醬油份量原書沒分開寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-fdachef-11",
+  "name_zh": "南瓜醬杏鮑菇冬菇",
+  "name_original": "南瓜醬杏鮑菇冬菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "燴・菇類",
+  "description": "南瓜和洋蔥蒸熟打泥，冬菇加水和蠔油蒸入味，杏鮑菇片、生菜和甜豆燙熟擺盤，南瓜泥加高湯和蛋白煮熱淋上。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "300公克",
+    "name_original": "南瓜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "80公克",
+    "name_original": "洋蔥",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "40公克（冬菇）",
+    "name_original": "乾香菇",
+    "amount_original": "40公克（冬菇）"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "80公克（切片）",
+    "name_original": "杏鮑菇",
+    "amount_original": "80公克（切片）"
+   },
+   {
+    "name": "美生菜",
+    "amount": "225公克（西生菜）",
+    "name_original": "美生菜",
+    "amount_original": "225公克（西生菜）"
+   },
+   {
+    "name": "甜豆",
+    "amount": "40公克",
+    "name_original": "甜豆",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆（取蛋白）",
+    "name_original": "雞蛋",
+    "amount_original": "2顆（取蛋白）"
+   },
+   {
+    "name": "鹽",
+    "amount": "2.5公克",
+    "name_original": "鹽",
+    "amount_original": "2.5公克"
+   },
+   {
+    "name": "蠔油",
+    "amount": "適量",
+    "name_original": "蠔油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量",
+    "name_original": "高湯",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "南瓜和洋蔥去皮蒸熟，打成泥。",
+   "冬菇洗淨，加水和蠔油蒸到入味。",
+   "杏鮑菇片、生菜和甜豆燙熟，依序擺盤。",
+   "南瓜泥加高湯加熱，拌入蛋白和鹽，淋在菜上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，102年優良主廚潘岱儒。原書菜名是「黃金冬菇杏鮑片」，10人份；原書還有一項15公克的佐料沒印名字，這裡沒列；蠔油和高湯原書材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-fdachef-12",
+  "name_zh": "破布子茭白筍蒸魚",
+  "name_original": "破布子茭白筍蒸魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "蒸・魚",
+  "description": "魚和茭白筍排盤，淋上拌了薑末的破布子蒸12分鐘，鋪蔥花淋熱油，再淋煮滾的蒸魚醬油。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "150公克",
+    "name_original": "茭白筍",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "紅條斑",
+    "amount": "750公克（可用其他魚代替）",
+    "name_original": "紅條斑",
+    "amount_original": "750公克（可用其他魚代替）"
+   },
+   {
+    "name": "破布子",
+    "amount": "30公克（樹子）",
+    "name_original": "破布子",
+    "amount_original": "30公克（樹子）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "30公克",
+    "name_original": "青蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "15公克",
+    "name_original": "老薑",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "50公克",
+    "name_original": "甜椒",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "蒸魚醬油",
+    "amount": "120公克",
+    "name_original": "蒸魚醬油",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "香油",
+    "amount": "5公克",
+    "name_original": "香油",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許（淋熱油）",
+    "name_original": "沙拉油",
+    "amount_original": "少許（淋熱油）"
+   }
+  ],
+  "steps": [
+   "魚和茭白筍整齊排在盤裡。",
+   "破布子和薑末拌勻，淋在魚上，蒸12分鐘。",
+   "取出鋪蔥花，淋上熱油。",
+   "蒸魚醬油煮滾後淋上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，102年優良主廚潘岱儒。原書菜名是「樹子筊白蒸鮮魚」，10人份；甜椒和香油原書材料有、作法沒寫，可當配色。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-fdachef-13",
+  "name_zh": "蒜香排骨",
+  "name_original": "蒜香排骨",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "炒鍋"
+  ],
+  "category": "炸・豬肉",
+  "description": "豬腩排用大量蒜頭醃過冷藏，先蒸熟再高溫炸上色，撒胡椒鹽，鋪在冰鎮生菜絲上，撒蒜酥片。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "600公克（醃好的蒜味豬腩排）",
+    "name_original": "排骨",
+    "amount_original": "600公克（醃好的蒜味豬腩排）"
+   },
+   {
+    "name": "美生菜",
+    "amount": "80公克（西生菜）",
+    "name_original": "美生菜",
+    "amount_original": "80公克（西生菜）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "30公克（切片，另取大量醃肉）",
+    "name_original": "大蒜",
+    "amount_original": "30公克（切片，另取大量醃肉）"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "5公克",
+    "name_original": "胡椒鹽",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量（油炸）",
+    "name_original": "沙拉油",
+    "amount_original": "適量（油炸）"
+   }
+  ],
+  "steps": [
+   "豬腩排用大量蒜頭醃過，放冰箱冷藏。",
+   "醃好的排骨先蒸熟，再用高溫油炸到上色，撒胡椒鹽。",
+   "生菜切絲冰鎮，瀝乾鋪在盤裡。",
+   "排骨放在生菜上，撒上炸過的蒜片。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，102年優良主廚潘岱儒。原書菜名是「珍饌蒜香嫩子排」，10人份；醃肉的蒜和其他醃料份量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-14",
+  "name_zh": "山藥當歸燉雞",
+  "name_original": "山藥當歸燉雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "燉・雞肉",
+  "description": "全雞燙過，和山當歸、山藥放進燉鍋，加高湯放蒸籠燉1.5小時，加枸杞和米酒。",
+  "main_ingredient": "全雞",
+  "ingredients": [
+   {
+    "name": "全雞",
+    "amount": "1000公克",
+    "name_original": "全雞",
+    "amount_original": "1000公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "225公克（新鮮山藥）",
+    "name_original": "山藥",
+    "amount_original": "225公克（新鮮山藥）"
+   },
+   {
+    "name": "山當歸",
+    "amount": "80公克",
+    "name_original": "山當歸",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "5公克",
+    "name_original": "枸杞",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2.5公克",
+    "name_original": "鹽",
+    "amount_original": "2.5公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "15公克",
+    "name_original": "米酒",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量",
+    "name_original": "高湯",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "全雞燙過洗淨。",
+   "山當歸和山藥放進燉鍋，再放全雞。",
+   "加高湯，移到蒸籠燉1.5小時。",
+   "取出加枸杞、米酒和鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，102年優良主廚潘岱儒。原書菜名是「養生山藥當歸雞」，10人份；高湯原書材料表沒列；鹽原書沒寫何時加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-15",
+  "name_zh": "山藥枸杞燉蛤蜊",
+  "name_original": "山藥枸杞燉蛤蜊",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・海鮮",
+  "description": "紅棗和薑片加600公克水燉1.5小時，放山藥、枸杞和吐好沙的蛤蜊再燉10分鐘。",
+  "main_ingredient": "蛤蜊",
+  "ingredients": [
+   {
+    "name": "蛤蜊",
+    "amount": "200公克",
+    "name_original": "蛤蜊",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "20公克",
+    "name_original": "山藥",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "10公克",
+    "name_original": "枸杞",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "紅棗",
+    "amount": "15公克",
+    "name_original": "紅棗",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "8公克",
+    "name_original": "老薑",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "水",
+    "amount": "600公克",
+    "name_original": "水",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "15公克（大多用來讓蛤蜊吐沙）",
+    "name_original": "鹽",
+    "amount_original": "15公克（大多用來讓蛤蜊吐沙）"
+   },
+   {
+    "name": "糖",
+    "amount": "5公克",
+    "name_original": "糖",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "5公克",
+    "name_original": "米酒",
+    "amount_original": "5公克"
+   }
+  ],
+  "steps": [
+   "山藥和薑切成菱形，枸杞和紅棗泡水。",
+   "蛤蜊加水和少許鹽靜置約3小時吐沙。",
+   "燉鍋放紅棗、薑片和600公克水燉1.5小時。",
+   "放入山藥、枸杞和蛤蜊再燉10分鐘，用糖和米酒調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，101年優良主廚郭宏徹。原書菜名是「蛇吐寶珠辭舊歲 山藥燉蛤蜊」，6到8人份；原書作法沒寫山藥何時放、糖和米酒怎麼用，這裡跟枸杞一起放。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-16",
+  "name_zh": "筍乾蹄膀",
+  "name_original": "筍乾蹄膀",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "滷・豬肉",
+  "description": "筍乾泡水去酸燙過，蹄膀抹醬油油炸上色，辛香料炸香後加紹興酒、醬油、冰糖、水和滷包煮滾，放蹄膀和筍乾小火燉1.5小時。",
+  "main_ingredient": "豬蹄膀",
+  "ingredients": [
+   {
+    "name": "豬蹄膀",
+    "amount": "500公克",
+    "name_original": "豬蹄膀",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "筍乾",
+    "amount": "150公克",
+    "name_original": "筍乾",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "30公克（切片）",
+    "name_original": "老薑",
+    "amount_original": "30公克（切片）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "20公克",
+    "name_original": "大蒜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "25公克（乾蔥）",
+    "name_original": "紅蔥頭",
+    "amount_original": "25公克（乾蔥）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "30公克",
+    "name_original": "青蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "15公克",
+    "name_original": "辣椒",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "160公克",
+    "name_original": "醬油",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "紹興酒",
+    "amount": "50公克",
+    "name_original": "紹興酒",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "冰糖",
+    "amount": "65公克",
+    "name_original": "冰糖",
+    "amount_original": "65公克"
+   },
+   {
+    "name": "水",
+    "amount": "1250公克",
+    "name_original": "水",
+    "amount_original": "1250公克"
+   },
+   {
+    "name": "滷包",
+    "amount": "1個",
+    "name_original": "滷包",
+    "amount_original": "1個"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "20公克，另備油炸用",
+    "name_original": "沙拉油",
+    "amount_original": "20公克，另備油炸用"
+   }
+  ],
+  "steps": [
+   "筍乾用流動的水泡約1小時去酸味，燙過備用。",
+   "生蹄膀抹醬油，用約180度油炸到表面咖啡色。",
+   "薑、蒜、乾蔥、蔥、辣椒炸香瀝油，加紹興酒、醬油、冰糖、水和滷包煮滾。",
+   "放入蹄膀和筍乾，小火燉1.5小時。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。食藥署年菜記者會示範菜，101年優良主廚郭宏徹。原書菜名是「招財元寶滾滾來 筍乾蹄膀」，6到8人份；抹蹄膀的深色醬油原書沒另外列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-17",
+  "name_zh": "干貝扒長年菜",
+  "name_original": "干貝扒長年菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠",
+   "炒鍋"
+  ],
+  "category": "扒・蔬菜",
+  "description": "長年菜、洋菇、玉米筍和雕花的紅白蘿蔔燙過，干貝蒸1小時剝絲，菜擺盤再蒸5分鐘，醬汁加干貝絲勾芡淋上。",
+  "main_ingredient": "芥菜",
+  "ingredients": [
+   {
+    "name": "芥菜",
+    "amount": "500公克（長年菜、大芥菜）",
+    "name_original": "芥菜",
+    "amount_original": "500公克（長年菜、大芥菜）"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "30公克",
+    "name_original": "玉米筍",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "30公克（洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "30公克（洋菇）"
+   },
+   {
+    "name": "香菇",
+    "amount": "50公克（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "50公克（鮮香菇）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "50公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "干貝",
+    "amount": "20公克（瑤柱）",
+    "name_original": "干貝",
+    "amount_original": "20公克（瑤柱）"
+   },
+   {
+    "name": "米酒",
+    "amount": "5公克",
+    "name_original": "米酒",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "50公克",
+    "name_original": "高湯",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "5公克",
+    "name_original": "鹽",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "糖",
+    "amount": "2公克",
+    "name_original": "糖",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "5公克",
+    "name_original": "太白粉",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "水",
+    "amount": "約200公克（蒸干貝）",
+    "name_original": "水",
+    "amount_original": "約200公克（蒸干貝）"
+   }
+  ],
+  "steps": [
+   "長年菜和洋菇對切，燙過。",
+   "玉米筍燙過；鮮香菇去蒂泡水。",
+   "紅白蘿蔔雕花後燙過。",
+   "干貝加水蒸1小時，放涼剝絲。",
+   "所有材料擺盤，放進蒸籠再蒸約5分鐘。",
+   "鍋裡加高湯和調味料，放干貝絲，用太白粉水勾芡，淋在菜上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，101年優良主廚郭宏徹。原書菜名是「財源廣進達三江 瑤柱扒時蔬」，6到8人份；蒸干貝的水原書作法寫200公克、材料表寫50公克。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-18",
+  "name_zh": "松鼠鱸魚",
+  "name_original": "松鼠鱸魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炸・魚",
+  "description": "鱸魚去骨留頭尾、劃花刀醃15分鐘，沾粉炸到金黃，再炒椒片洋蔥加番茄醬、糖、醋勾芡淋上，撒堅果。",
+  "main_ingredient": "鱸魚",
+  "ingredients": [
+   {
+    "name": "鱸魚",
+    "amount": "600公克",
+    "name_original": "鱸魚",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "青椒",
+    "amount": "10公克",
+    "name_original": "青椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "10公克（紅椒）",
+    "name_original": "甜椒",
+    "amount_original": "10公克（紅椒）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "10公克",
+    "name_original": "洋蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "綜合堅果",
+    "amount": "15公克",
+    "name_original": "綜合堅果",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "糖",
+    "amount": "20公克",
+    "name_original": "糖",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "白醋",
+    "amount": "20公克",
+    "name_original": "白醋",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "20公克",
+    "name_original": "番茄醬",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "3公克",
+    "name_original": "鹽",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "50公克，另備油炸用",
+    "name_original": "沙拉油",
+    "amount_original": "50公克，另備油炸用"
+   },
+   {
+    "name": "麵粉",
+    "amount": "適量",
+    "name_original": "麵粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "太白粉",
+    "amount": "適量（勾芡）",
+    "name_original": "太白粉",
+    "amount_original": "適量（勾芡）"
+   }
+  ],
+  "steps": [
+   "青椒和紅椒去籽切小菱形，洋蔥去皮切塊。",
+   "鱸魚清乾淨，保留頭尾，去鱗去內臟，魚身劃刀但不切斷，用鹽醃15分鐘。",
+   "沾麵粉，用160度油炸到金黃，盛盤。",
+   "熱鍋炒椒片和洋蔥，加番茄醬、糖和白醋，用太白粉水勾芡，淋在魚上。",
+   "撒上綜合堅果。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。食藥署年菜記者會示範菜，101年優良主廚郭宏徹。原書菜名是「年年有餘食糧存 松鼠鱸魚」，6到8人份；麵粉和太白粉原書材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lates_calcarifer%2C_2014-09-19a.jpg",
+  "image_author": "Mitch Ames",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg",
+  "image_match": "代替圖（鱸魚照片）"
+ },
+ {
+  "id": "gov-fdachef-19",
+  "name_zh": "干貝蘿蔔糕",
+  "name_original": "干貝蘿蔔糕",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "蒸籠"
+  ],
+  "category": "蒸・蘿蔔糕",
+  "description": "蝦米香菇炒香加白蘿蔔絲，粉漿加調味料小火煮到糊化，拌入炒料倒進模具，大火蒸40分鐘。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "600公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "黏米漿",
+    "amount": "400公克",
+    "name_original": "黏米漿",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "50公克",
+    "name_original": "蝦米",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "25公克",
+    "name_original": "乾香菇",
+    "amount_original": "25公克"
+   },
+   {
+    "name": "干貝",
+    "amount": "50公克（干貝絲）",
+    "name_original": "干貝",
+    "amount_original": "50公克（干貝絲）"
+   },
+   {
+    "name": "馬蹄粉",
+    "amount": "38公克",
+    "name_original": "馬蹄粉",
+    "amount_original": "38公克"
+   },
+   {
+    "name": "澄粉",
+    "amount": "50公克",
+    "name_original": "澄粉",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "13公克",
+    "name_original": "太白粉",
+    "amount_original": "13公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "白糖",
+    "amount": "13公克",
+    "name_original": "白糖",
+    "amount_original": "13公克"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "13公克",
+    "name_original": "胡椒粉",
+    "amount_original": "13公克"
+   },
+   {
+    "name": "水",
+    "amount": "冷水400公克、熱水600公克",
+    "name_original": "水",
+    "amount_original": "冷水400公克、熱水600公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "香菇泡軟切絲；起油鍋炒香蝦米和香菇，加白蘿蔔絲炒勻。",
+   "粉漿和調味料拌勻，小火煮到糊化變濃稠，拌入炒料。",
+   "倒進方形容器抹平，大火蒸40分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，101年優良主廚郭宏徹。原書菜名是「步步高升好彩頭 至尊蘿蔔糕」，6到8人份；干貝絲原書材料有、作法沒寫，可和蝦米一起炒；原書另寫裝進鋁箔盒再蒸40分鐘，看起來是另一種做法，這裡沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-fdachef-20",
+  "name_zh": "當歸醉蝦",
+  "name_original": "當歸醉蝦",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "醉・海鮮",
+  "description": "藥材加米酒煮開再加水煮15分鐘，蝦加薑片和鹽煮2分鐘撈起，泡進藥材酒汁入味，擺盤配蔥薑和青花菜。",
+  "main_ingredient": "蝦子",
+  "ingredients": [
+   {
+    "name": "蝦子",
+    "amount": "300公克（白刺蝦）",
+    "name_original": "蝦子",
+    "amount_original": "300公克（白刺蝦）"
+   },
+   {
+    "name": "老薑",
+    "amount": "5公克（切片）",
+    "name_original": "老薑",
+    "amount_original": "5公克（切片）"
+   },
+   {
+    "name": "當歸",
+    "amount": "10公克",
+    "name_original": "當歸",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "參鬚",
+    "amount": "10公克",
+    "name_original": "參鬚",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "3公克",
+    "name_original": "枸杞",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "紅棗",
+    "amount": "5公克",
+    "name_original": "紅棗",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "10公克（西蘭花）",
+    "name_original": "青花菜",
+    "amount_original": "10公克（西蘭花）"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "糖",
+    "amount": "3公克",
+    "name_original": "糖",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "紹興酒",
+    "amount": "30公克",
+    "name_original": "紹興酒",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "100公克",
+    "name_original": "米酒",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "藥材洗淨，加米酒煮開，再加水煮15分鐘。",
+   "蝦洗淨，和薑片、鹽一起放進滾水煮2分鐘到熟，撈起瀝乾。",
+   "把蝦泡進藥材酒汁裡入味。",
+   "蔥、薑和青花菜燙過；蝦排成兩圈，上面放薑和蔥，中間放青花菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，100年優良主廚施建發。原書菜名是「鴻運大展醉鮮蝦」，8到10人份；糖和紹興酒原書沒寫何時加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-21",
+  "name_zh": "石斑魚火腿捲",
+  "name_original": "石斑魚火腿捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "石斑魚片成長條，和香菇、竹筍一起用火腿片捲起放在豆腐上蒸熟，淋蠔油芡汁，用青江菜、白果和枸杞裝飾。",
+  "main_ingredient": "石斑魚",
+  "ingredients": [
+   {
+    "name": "石斑魚",
+    "amount": "1200公克",
+    "name_original": "石斑魚",
+    "amount_original": "1200公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "10朵",
+    "name_original": "香菇",
+    "amount_original": "10朵"
+   },
+   {
+    "name": "火腿",
+    "amount": "15公克（金華火腿）",
+    "name_original": "火腿",
+    "amount_original": "15公克（金華火腿）"
+   },
+   {
+    "name": "青江菜",
+    "amount": "20公克",
+    "name_original": "青江菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "竹筍",
+    "amount": "15公克（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "15公克（綠竹筍）"
+   },
+   {
+    "name": "白果",
+    "amount": "10公克",
+    "name_original": "白果",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "5公克",
+    "name_original": "枸杞",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "30公克",
+    "name_original": "板豆腐",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "糖",
+    "amount": "10公克",
+    "name_original": "糖",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蠔油",
+    "amount": "15公克",
+    "name_original": "蠔油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "10公克",
+    "name_original": "太白粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "石斑魚兩側取下魚肉，去皮切成長條。",
+   "火腿切薄片，香菇燙過切好，青江菜心燙過，白果對半切，豆腐切小塊，枸杞燙過。",
+   "水加蠔油煮開，用太白粉水勾芡做成醬汁。",
+   "魚條、香菇和竹筍用火腿片捲起，放在豆腐上蒸熟。",
+   "擺盤淋醬汁，用青江菜、白果和枸杞裝飾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，100年優良主廚施建發。原書菜名是「萬家慶典麒麟魚」，8到10人份；蒸多久原書沒寫；鹽和糖原書沒寫怎麼用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Cromileptes_altivelis_-_Paddelbarsch_-_Panther_grouper.jpg",
+  "image_author": "Raimond Spekking",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cromileptes_altivelis_-_Paddelbarsch_-_Panther_grouper.jpg",
+  "image_match": "代替圖（石斑魚照片）"
+ },
+ {
+  "id": "gov-fdachef-22",
+  "name_zh": "干貝燴芥菜",
+  "name_original": "干貝燴芥菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燴・蔬菜",
+  "description": "芥菜和番茄切葉片狀，玉米筍切段，和黑豆、干貝一起燙熟，淋蠔油芡汁。",
+  "main_ingredient": "芥菜",
+  "ingredients": [
+   {
+    "name": "芥菜",
+    "amount": "100公克",
+    "name_original": "芥菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "30公克",
+    "name_original": "牛番茄",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "秀珍菇",
+    "amount": "20公克（袖珍菇）",
+    "name_original": "秀珍菇",
+    "amount_original": "20公克（袖珍菇）"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "10公克",
+    "name_original": "玉米筍",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "黑豆",
+    "amount": "30公克（10粒）",
+    "name_original": "黑豆",
+    "amount_original": "30公克（10粒）"
+   },
+   {
+    "name": "干貝",
+    "amount": "150公克",
+    "name_original": "干貝",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "糖",
+    "amount": "10公克",
+    "name_original": "糖",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "5公克",
+    "name_original": "白胡椒粉",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "蠔油",
+    "amount": "15公克",
+    "name_original": "蠔油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "10公克",
+    "name_original": "太白粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "約1/3鍋",
+    "name_original": "水",
+    "amount_original": "約1/3鍋"
+   }
+  ],
+  "steps": [
+   "芥菜和牛番茄切成葉片狀，玉米筍切三段，黑豆和干貝去蒂。",
+   "所有材料燙熟。",
+   "三分之一鍋的水加蠔油和調味料，用太白粉水勾芡。",
+   "醬汁淋在燙好的材料上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，100年優良主廚施建發。原書菜名是「吉祥如意五行蔬」，8到10人份；袖珍菇原書材料有、作法沒寫，這裡一起燙。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-23",
+  "name_zh": "白菜獅子頭",
+  "name_original": "白菜獅子頭",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豬肉",
+  "description": "絞肉拌荸薺、蔥薑和調味料捏成丸子炸到金黃，大白菜略炒，放肉丸、調味料和水蓋鍋燜12分鐘。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "400公克",
+    "name_original": "豬絞肉",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "大白菜",
+    "amount": "500公克",
+    "name_original": "大白菜",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "荸薺",
+    "amount": "40公克",
+    "name_original": "荸薺",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10公克（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "10公克（蒜末）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克（蔥末）",
+    "name_original": "青蔥",
+    "amount_original": "10公克（蔥末）"
+   },
+   {
+    "name": "蔥薑水",
+    "amount": "10公克",
+    "name_original": "蔥薑水",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "黑橄欖",
+    "amount": "10公克",
+    "name_original": "黑橄欖",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "糖",
+    "amount": "10公克",
+    "name_original": "糖",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "15公克",
+    "name_original": "醬油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "10公克",
+    "name_original": "米酒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "10公克",
+    "name_original": "太白粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "800公克",
+    "name_original": "水",
+    "amount_original": "800公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量（油炸）",
+    "name_original": "沙拉油",
+    "amount_original": "適量（油炸）"
+   }
+  ],
+  "steps": [
+   "大白菜切片，荸薺去皮拍碎，蔥薑切末。",
+   "絞肉加荸薺、蔥、調味料和蔥薑水拌勻，捏成丸子，小火油炸到金黃撈起。",
+   "大白菜略炒，放入肉丸、調味料和水，蓋鍋小火燜12分鐘。",
+   "白菜和肉丸盛盤，淋湯汁，用黑橄欖裝飾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，100年優良主廚施建發。原書菜名是「福祿壽喜獅子頭」，8到10人份；蒜末和太白粉原書材料有、作法沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-24",
+  "name_zh": "蝦仁芥菜心",
+  "name_original": "蝦仁芥菜心",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燴・海鮮",
+  "description": "芥菜心斜切，加小蘇打燙1分鐘泡冷水；高湯和調味料煮滾燴芥菜盛盤，再放蝦仁和枸杞稍燴，勾芡淋上。",
+  "main_ingredient": "芥菜",
+  "ingredients": [
+   {
+    "name": "芥菜",
+    "amount": "1顆（芥菜心）",
+    "name_original": "芥菜",
+    "amount_original": "1顆（芥菜心）"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "4兩（約150公克，草蝦仁）",
+    "name_original": "蝦仁",
+    "amount_original": "4兩（約150公克，草蝦仁）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "1小匙",
+    "name_original": "枸杞",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "小蘇打",
+    "amount": "1小匙",
+    "name_original": "小蘇打",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/4小匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "高湯",
+    "amount": "2杯",
+    "name_original": "高湯",
+    "amount_original": "2杯"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1大匙",
+    "name_original": "太白粉",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "芥菜心剝開洗淨，斜切成片。",
+   "蝦仁背部劃開去腸泥，洗淨擦乾。",
+   "鍋裡水滾加小蘇打，放芥菜燙1分鐘，泡冷水瀝乾。",
+   "另一鍋放高湯和調味料煮滾，放芥菜燴一下盛盤；再放蝦仁和枸杞稍燴，用太白粉勾芡淋在芥菜上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。食藥署年菜記者會示範菜，98年優良廚師許燕斌。原書菜名是「錦繡大地春 蝦仁芥菜心」，8到10人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-25",
+  "name_zh": "十香如意菜",
+  "name_original": "十香如意菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "黃豆芽、香菇、金針、榨菜、豆干、筍絲、紅蘿蔔、芹菜、木耳和金針菇分別炒過，再合在一起調味。",
+  "main_ingredient": "黃豆芽",
+  "ingredients": [
+   {
+    "name": "黃豆芽",
+    "amount": "半斤（約300公克）",
+    "name_original": "黃豆芽",
+    "amount_original": "半斤（約300公克）"
+   },
+   {
+    "name": "香菇",
+    "amount": "4朵",
+    "name_original": "香菇",
+    "amount_original": "4朵"
+   },
+   {
+    "name": "金針花",
+    "amount": "半碗（金針）",
+    "name_original": "金針花",
+    "amount_original": "半碗（金針）"
+   },
+   {
+    "name": "榨菜",
+    "amount": "半碗（切絲）",
+    "name_original": "榨菜",
+    "amount_original": "半碗（切絲）"
+   },
+   {
+    "name": "豆干",
+    "amount": "半碗",
+    "name_original": "豆干",
+    "amount_original": "半碗"
+   },
+   {
+    "name": "竹筍",
+    "amount": "半碗（熟筍絲）",
+    "name_original": "竹筍",
+    "amount_original": "半碗（熟筍絲）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "半碗（切絲）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "半碗（切絲）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "半碗（切段）",
+    "name_original": "芹菜",
+    "amount_original": "半碗（切段）"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "半碗（切絲）",
+    "name_original": "黑木耳",
+    "amount_original": "半碗（切絲）"
+   },
+   {
+    "name": "金針菇",
+    "amount": "半碗",
+    "name_original": "金針菇",
+    "amount_original": "半碗"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/3小匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/3小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1大匙",
+    "name_original": "香油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4大匙",
+    "name_original": "沙拉油",
+    "amount_original": "4大匙"
+   }
+  ],
+  "steps": [
+   "香菇泡軟擠乾切絲，豆干切絲。",
+   "炒鍋放4大匙油，每樣材料分別炒過。",
+   "全部合在一起，加鹽、胡椒和香油調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。食藥署年菜記者會示範菜，98年優良廚師許燕斌。原書菜名是「十全皆如意 十香如意菜」，8到10人份；油原書材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-26",
+  "name_zh": "冰糖肘子",
+  "name_original": "冰糖肘子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "滷・豬肉",
+  "description": "蹄膀燙過，調味料煮滾後放蹄膀小火燉1.5小時，青江菜加鹽和油燙2分鐘圍在旁邊。",
+  "main_ingredient": "豬蹄膀",
+  "ingredients": [
+   {
+    "name": "豬蹄膀",
+    "amount": "1個",
+    "name_original": "豬蹄膀",
+    "amount_original": "1個"
+   },
+   {
+    "name": "青江菜",
+    "amount": "375公克",
+    "name_original": "青江菜",
+    "amount_original": "375公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "4大匙",
+    "name_original": "米酒",
+    "amount_original": "4大匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1杯",
+    "name_original": "醬油",
+    "amount_original": "1杯"
+   },
+   {
+    "name": "水",
+    "amount": "5杯",
+    "name_original": "水",
+    "amount_original": "5杯"
+   },
+   {
+    "name": "冰糖",
+    "amount": "2大匙",
+    "name_original": "冰糖",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "八角",
+    "amount": "2粒",
+    "name_original": "八角",
+    "amount_original": "2粒"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙（燙菜）",
+    "name_original": "鹽",
+    "amount_original": "1小匙（燙菜）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙（燙菜）",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙（燙菜）"
+   }
+  ],
+  "steps": [
+   "蹄膀放進滾水燙過洗淨。",
+   "酒、醬油、水、冰糖和八角煮滾，放入蹄膀小火燉1.5小時，取出盛盤。",
+   "整棵青江菜洗淨，放進加了鹽和油的滾水燙2分鐘，擠乾圍在盤邊。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。食藥署年菜記者會示範菜，98年優良廚師許燕斌。原書菜名是「富貴慶及第 冰糖肘子」，8到10人份；燙菜的鹽和油原書材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-27",
+  "name_zh": "砂鍋白菜燉雞",
+  "name_original": "砂鍋白菜燉雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燉・雞肉",
+  "description": "全雞燙過放鍋底，加干貝、扁尖筍、火腿和五花肉丁，倒高湯小火燉3小時，上桌前放白菜煮熟。",
+  "main_ingredient": "全雞",
+  "ingredients": [
+   {
+    "name": "全雞",
+    "amount": "1隻（1200公克）",
+    "name_original": "全雞",
+    "amount_original": "1隻（1200公克）"
+   },
+   {
+    "name": "大白菜",
+    "amount": "200公克（山東白菜）",
+    "name_original": "大白菜",
+    "amount_original": "200公克（山東白菜）"
+   },
+   {
+    "name": "豬五花",
+    "amount": "100公克",
+    "name_original": "豬五花",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "火腿",
+    "amount": "60公克（家鄉肉火腿）",
+    "name_original": "火腿",
+    "amount_original": "60公克（家鄉肉火腿）"
+   },
+   {
+    "name": "干貝",
+    "amount": "30公克（瑤柱）",
+    "name_original": "干貝",
+    "amount_original": "30公克（瑤柱）"
+   },
+   {
+    "name": "筍乾",
+    "amount": "20公克（扁尖筍）",
+    "name_original": "筍乾",
+    "amount_original": "20公克（扁尖筍）"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量",
+    "name_original": "高湯",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "全雞放進滾水燙過洗淨，放在鍋底。",
+   "干貝、扁尖筍和五花肉洗淨，白菜切段，火腿和五花肉切丁。",
+   "放入其他材料，倒高湯小火燉3小時。",
+   "上桌前放白菜煮熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，105年優良主廚張立峯。原書菜名是「砂鍋津白醃鮮雞火鍋」，6到8人份；原書沒列調味料和高湯份量，火腿和扁尖筍本身有鹹味。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-28",
+  "name_zh": "香草煎明蝦",
+  "name_original": "香草煎明蝦",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・海鮮",
+  "description": "大明蝦去腸泥抹鹽和胡椒煎上色，加橄欖油炒香蒜、洋蔥、辣椒、九層塔和巴西里。",
+  "main_ingredient": "蝦子",
+  "ingredients": [
+   {
+    "name": "蝦子",
+    "amount": "12隻（大明蝦）",
+    "name_original": "蝦子",
+    "amount_original": "12隻（大明蝦）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "100公克（切碎）",
+    "name_original": "洋蔥",
+    "amount_original": "100公克（切碎）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "50公克（切碎）",
+    "name_original": "大蒜",
+    "amount_original": "50公克（切碎）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "10公克（切碎）",
+    "name_original": "辣椒",
+    "amount_original": "10公克（切碎）"
+   },
+   {
+    "name": "九層塔",
+    "amount": "10公克（切碎）",
+    "name_original": "九層塔",
+    "amount_original": "10公克（切碎）"
+   },
+   {
+    "name": "巴西里",
+    "amount": "5公克（切碎）",
+    "name_original": "巴西里",
+    "amount_original": "5公克（切碎）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "100毫升",
+    "name_original": "橄欖油",
+    "amount_original": "100毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "胡椒",
+    "amount": "適量",
+    "name_original": "胡椒",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蝦沖洗去腸泥，抹鹽和胡椒；香草切碎。",
+   "平底鍋把蝦煎到上色，加橄欖油炒香蒜、洋蔥、辣椒和香草。",
+   "香料炒熟出香味後盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，103年優良主廚彭志強。原書菜名是「新鮮香草煎大明蝦」，2到4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
