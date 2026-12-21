@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（114 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（125 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -43,6 +43,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 芝麻海帶芽（第42頁）：海帶芽不在主檔
 - 蘋果（第42頁）：水果，不是料理
 - 仙草（第43頁）：甜點
+- 奇異果（第44頁）：水果，不是料理
+- 紅豆糙米飯（第45頁）：主食，紅豆不在主檔
+- 酸梅湯（第45頁）：飲料
+- 香蕉（第45頁）：水果，不是料理
+- 紫菜湯（第46頁）：紫菜不在主檔
+- 銀耳豆漿（第46頁）：甜湯；白木耳不在主檔
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -160,3 +166,14 @@ gov-ntpcfiber-111 紅蘿蔔燴洋菇｜沒有圖片
 gov-ntpcfiber-112 涼拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpcfiber-113 洋蔥番茄炒雞肉｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpcfiber-114 蛤蜊絲瓜湯｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcfiber-115 香芋燕麥粥｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcfiber-116 香煎虱目魚｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg
+gov-ntpcfiber-117 三杯杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcfiber-118 韭黃豆芽炒豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcfiber-119 紅燒茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcfiber-120 涼拌黑木耳｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-ntpcfiber-121 青椒炒牛肉絲｜沒有圖片
+gov-ntpcfiber-122 山藥蝦仁菜飯｜沒有圖片
+gov-ntpcfiber-123 苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcfiber-124 炒地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpcfiber-125 蔥爆羊肉｜沒有圖片
