@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（193 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（199 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -98,6 +98,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 野菇燉飯（第71頁）：和第15頁同名同主料，算同一道
 - 紅燒牛腩（第71頁）：和第31頁同名同主料，算同一道
 - 蓮子木耳湯（第71頁）：甜湯；白木耳不在主檔
+- 鹹蛋苦瓜（第72頁）：和第23頁同名同主料，算同一道
+- 雙菇炒花枝（第72頁）：和第29頁同名同主料，算同一道
+- 香菇炊飯（第73頁）：和第68頁同名同主料，算同一道
+- 百香果（第73頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -294,3 +298,9 @@ gov-ntpcfiber-190 豬肉味噌湯｜代替圖（白蘿蔔照片）｜作者：Ki
 gov-ntpcfiber-191 涼拌龍鬚菜｜沒有圖片
 gov-ntpcfiber-192 蘆筍炒鮮菇｜沒有圖片
 gov-ntpcfiber-193 茄汁豆腐｜沒有圖片
+gov-ntpcfiber-194 開陽白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcfiber-195 山藥南瓜粥｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcfiber-196 蘿蔔關東煮｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcfiber-197 涼拌豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcfiber-198 芋頭燒雞｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcfiber-199 秋葵滑湯｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
