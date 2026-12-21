@@ -1,10 +1,11 @@
-FreshChef 官方教材食譜：衛福部食藥署《FDA優良廚師年菜食譜》（2016年版，收98–105年記者會示範菜）（28 道）來源與授權說明
+FreshChef 官方教材食譜：衛福部食藥署《FDA優良廚師年菜食譜》（2016年版，收98–105年記者會示範菜）（31 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
 每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
 步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
 
+- 衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）：https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4
 - 衛生福利部食品藥物管理署《105年「幸福年菜煮藝讚」FDA優良廚師年菜食譜》（收錄98到105年優良廚師的年菜示範食譜，食藥署年菜食譜專區）：https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638024020075162335&type=4
 
 二、讀過但沒收的食譜
@@ -12,6 +13,8 @@ FreshChef 官方教材食譜：衛福部食藥署《FDA優良廚師年菜食譜�
 - 黃金如意燴鮮蔬、花開富貴全家福、荷葉粉蒸：用到珊瑚菇、藜麥、猴頭菇等，不在主檔
 - 佛跳牆兩道、烏參、八珍雞、阿爾薩斯燉肉、丹蔘雞、水梨雞湯：材料特殊或藥膳
 - 紅棗蒸魚：魚沒寫品種、作法太簡略
+- 106年蔬菜鍋、翡翠福袋、南瓜腰果醬竹笙：OCR 數字和食材對不齊
+- 108到112年各道：原書數字讀不出來
 - 甜點、米糕、筒仔飯、寧波年糕、青蔬火鍋：甜點、主食或份量沒寫
 
 三、圖片
@@ -44,3 +47,6 @@ gov-fdachef-25 十香如意菜｜沒有圖片
 gov-fdachef-26 冰糖肘子｜沒有圖片
 gov-fdachef-27 砂鍋白菜燉雞｜沒有圖片
 gov-fdachef-28 香草煎明蝦｜沒有圖片
+gov-fdachef-29 客家大三封｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-fdachef-30 鹹蛋梅干菜燴山藥｜沒有圖片
+gov-fdachef-31 紫蘇梅蒸鯛魚｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG

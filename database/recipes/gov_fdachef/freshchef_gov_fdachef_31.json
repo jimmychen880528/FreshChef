@@ -2902,5 +2902,326 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-29",
+  "name_zh": "客家大三封",
+  "name_original": "客家大三封",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燉・豬肉",
+  "description": "甘蔗和蔥段鋪鍋底，依序放三層肉、高麗菜、冬瓜，淋蒜香醬油汁，加水煮滾後小火燜2.5小時，再泡20分鐘。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "400公克",
+    "name_original": "高麗菜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "冬瓜",
+    "amount": "400公克",
+    "name_original": "冬瓜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "豬五花",
+    "amount": "230公克（三層肉）",
+    "name_original": "豬五花",
+    "amount_original": "230公克（三層肉）"
+   },
+   {
+    "name": "甘蔗",
+    "amount": "150公克",
+    "name_original": "甘蔗",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "100公克",
+    "name_original": "青蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "50公克",
+    "name_original": "大蒜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "3公克",
+    "name_original": "香菜",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "60公克",
+    "name_original": "醬油",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "30公克",
+    "name_original": "米酒",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "4公克",
+    "name_original": "鹽",
+    "amount_original": "4公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "水",
+    "amount": "1500到1800公克",
+    "name_original": "水",
+    "amount_original": "1500到1800公克"
+   }
+  ],
+  "steps": [
+   "冬瓜和高麗菜切塊，甘蔗切段，蔥切段，蒜剁末。",
+   "燒一鍋1500到1800公克的水。",
+   "熱油爆香蒜末到金黃，加蔥段和醬油煮滾。",
+   "甘蔗和蔥段鋪在鍋底，依序放三層肉、高麗菜、冬瓜，倒入醬油汁和熱水，蓋鍋煮滾。",
+   "加鹽和米酒，大火煮滾後轉小火燜2.5小時，關火再泡20分鐘。",
+   "盛盤，用香菜點綴。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）。步驟由 Claude 改寫。食藥署年菜記者會示範菜，106年優良廚師郭敏昌。約6人份；水原書材料表沒列，作法有寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-fdachef-30",
+  "name_zh": "鹹蛋梅干菜燴山藥",
+  "name_original": "鹹蛋梅干菜燴山藥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燴・蔬菜",
+  "description": "山藥燙2分鐘留湯，熱油炒鹹蛋到起泡，加梅干菜、干貝、黃豆醬和山藥，淋高湯小火煨2分鐘收汁。",
+  "main_ingredient": "山藥",
+  "ingredients": [
+   {
+    "name": "山藥",
+    "amount": "450公克",
+    "name_original": "山藥",
+    "amount_original": "450公克"
+   },
+   {
+    "name": "鹹鴨蛋",
+    "amount": "64公克（鹹蛋）",
+    "name_original": "鹹鴨蛋",
+    "amount_original": "64公克（鹹蛋）"
+   },
+   {
+    "name": "梅干菜",
+    "amount": "8公克",
+    "name_original": "梅干菜",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "干貝",
+    "amount": "10公克",
+    "name_original": "干貝",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "黃豆醬",
+    "amount": "10公克",
+    "name_original": "黃豆醬",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "2大匙（燙山藥的湯）",
+    "name_original": "高湯",
+    "amount_original": "2大匙（燙山藥的湯）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "4公克",
+    "name_original": "辣椒",
+    "amount_original": "4公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "5公克",
+    "name_original": "枸杞",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "3公克",
+    "name_original": "香菜",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "3公克（切絲）",
+    "name_original": "青蔥",
+    "amount_original": "3公克（切絲）"
+   }
+  ],
+  "steps": [
+   "梅干菜泡水約5分鐘撈起剁碎。",
+   "山藥切條，干貝剁碎，鹹蛋壓碎；辣椒去籽剁碎，枸杞用溫水泡開。",
+   "山藥放進熱水燙約2分鐘，燙山藥的湯留著。",
+   "熱油爆炒鹹蛋到起泡，加梅干菜、干貝、黃豆醬和山藥，淋2大匙高湯，小火煨約2分鐘收汁。",
+   "盛盤，用辣椒、枸杞、香菜和蔥絲裝飾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，106年優良廚師郭敏昌。原書菜名是「山梅佐扇貝」，約6人份；辣椒、枸杞、香菜和蔥絲原書作法沒寫怎麼用，這裡當裝飾。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-fdachef-31",
+  "name_zh": "紫蘇梅蒸鯛魚",
+  "name_original": "紫蘇梅蒸鯛魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "鯛魚片用鹽和米酒醃5分鐘，鋪上番茄、香菇、薑、蔥和芹菜大火蒸3到5分鐘，配紫蘇梅泥。",
+  "main_ingredient": "鯛魚",
+  "ingredients": [
+   {
+    "name": "鯛魚",
+    "amount": "300公克（鯛魚片）",
+    "name_original": "鯛魚",
+    "amount_original": "300公克（鯛魚片）"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "100公克",
+    "name_original": "牛番茄",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "20公克",
+    "name_original": "芹菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "30公克",
+    "name_original": "青蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2公克",
+    "name_original": "香菇",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "15公克（中薑）",
+    "name_original": "老薑",
+    "amount_original": "15公克（中薑）"
+   },
+   {
+    "name": "紫蘇梅",
+    "amount": "鹹、甜各10公克",
+    "name_original": "紫蘇梅",
+    "amount_original": "鹹、甜各10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "10公克",
+    "name_original": "米酒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "少許（調梅泥）",
+    "name_original": "水",
+    "amount_original": "少許（調梅泥）"
+   }
+  ],
+  "steps": [
+   "鯛魚片用鹽和米酒醃約5分鐘。",
+   "番茄去皮去籽。",
+   "芹菜和青蔥切段，香菇斜切片，薑切片。",
+   "鹹、甜紫蘇梅去核磨成泥，加一點開水調勻，各留兩顆擺盤。",
+   "蒸鍋預熱，番茄、香菇、薑、蔥和芹菜鋪在魚片上，大火蒸3到5分鐘。",
+   "取出放上紫蘇梅泥，再蒸約30秒上桌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）",
+  "source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4",
+  "original_source_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4",
+  "notes": "【單一官方來源】份量照原書：衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。食藥署年菜記者會示範菜，106年優良廚師林文科。原書菜名是「紫蘇梅鮮魚」，約6人份；香菇2公克原書照印，應是乾香菇。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部食品藥物管理署《112年「金帽烹惜食 團圓享年味」FDA優良廚師年菜食譜》（收錄98到112年，這裡只取106年三道）",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638497495648053456&type=4"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Oreochromis-niloticus-Nairobi.JPG",
+  "image_author": "Bjørn Christian Tørrissen",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
+  "image_match": "代替圖（鯛魚照片）"
  }
 ]
