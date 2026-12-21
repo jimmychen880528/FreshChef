@@ -99,9 +99,9 @@ def run(browser, base, tag, password, admin_name, report):
             a.locator("#recognize-form [name=file]").set_input_files({"name":"test.png","mimeType":"image/png","buffer":synthetic_png()})
             a.locator("#recognize-form [name=consent]").check()
             action(a,"POST","/ingredients/recognize",200,lambda:submit(a,"#recognize-form"))
-            expect(a.locator("#candidate-0-0")).to_have_text("雞蛋")
+            expect(a.locator("#recognized article").first).to_contain_text("食材名稱：雞蛋")
             assert direct(a,"GET","/ingredients",200) == []
-            a.locator("#candidate-0-0").click()
+            a.locator("#recognized article").first.get_by_role("button",name="核對後入庫").click()
             expect(a.locator("#ingredient-form [name=name]")).to_have_value("雞蛋")
         step("E2E-02 圖片候選與確認前不入庫（AI替身）",recognize)
 
@@ -146,8 +146,12 @@ def run(browser, base, tag, password, admin_name, report):
         def recommendation():
             goto(a,"8")
             expect(a.locator("#recipe-form [name=servings]")).to_have_value("2")
-            expect(a.locator(f"#recipe-form [name=ingredient_ids][value='{ingredient_id}']")).to_be_checked()
+            food = a.locator(f"#recipe-form [name=ingredient_ids][value='{ingredient_id}']")
+            expect(food).not_to_be_checked()
             a.locator("#recipe-form [name=consent]").check()
+            submit(a,"#recipe-form")
+            expect(a.locator("#recipe-form [data-error]")).to_have_text("請至少勾選一樣食材")
+            food.check()
             rows = action(a,"POST","/recipes/recommendations",200,lambda:submit(a,"#recipe-form"))
             rid = rows[0]["id"]
             assert rows[0]["title"]==RECIPE_NAME and any(not i["available"] for i in rows[0]["ingredients"])
@@ -156,7 +160,7 @@ def run(browser, base, tag, password, admin_name, report):
             expect(a.locator("#recipe-shopping")).to_be_visible()
             assert direct(a,"GET",f"/ingredients/{ingredient_id}",200)["stock_status"]=="remaining"
             return rid
-        recipe_id = step("E2E-06 AI推薦、缺料與未扣庫存（AI替身）",recommendation)
+        recipe_id = step("E2E-06 今日推薦（食譜資料庫）、缺料與未扣庫存",recommendation)
 
         def shopping():
             action(a,"POST","/shopping/from-recipe",200,lambda:submit(a,"#recipe-shopping"))

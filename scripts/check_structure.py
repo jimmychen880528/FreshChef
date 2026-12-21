@@ -9,6 +9,20 @@ EXPECTED={
     "database/mysql_seed_reference.sql":"3376a4a37dc03b3520c7c5448855f26ab86792794154707eff948fb53459d727",
     "docs/FreshChef_API_V1.3.5.yaml":"0581096cd8ea843d510e7d530bdadab0418170589b7680e3804b2b34e63a8cb8",
 }
+# 原 60 項契約以外、已登記的擴充端點（與 Batch 14 營運端點同樣不列入 60 項）；每項須記載於 docs/api_extensions.md。
+EXTENSION_ROUTES={
+    ("/recipe-catalog","get"):"get_recipe_catalog",
+    ("/recipes/chat","post"):"post_recipes_chat",
+}
+# 原 60 項中只新增「選填欄位」的端點：路由與 operationId 不變（仍算原 60 項），擴充內容須記載於 docs/api_extensions.md。
+FIELD_EXTENSIONS={
+    ("/recipes/recommendations","post"),("/recipes/{id}","get"),("/recipes/history","get"),
+}
+EXTENSIONS_DOC="docs/api_extensions.md"
+
+def documented(doc,path,method):
+    return f"{method.upper()} /api/v1{path}" in doc or f"{method.upper()} {path}" in doc
+
 def source(path):
     return (ROOT/path).read_text(encoding="utf-8")
 
@@ -52,9 +66,17 @@ def main():
                         if not any(k.arg=="operation_id" for k in d.keywords): continue
                         p=ast.literal_eval(d.args[0]).removeprefix("/api/v1")
                         routes[(p,d.func.attr)]=next(ast.literal_eval(k.value) for k in d.keywords if k.arg=="operation_id")
-    assert len(spec)==60 and len(routes)==60
-    assert spec==routes
-    print("PASS 60/60 FastAPI 路由與原 operationId 對應（靜態）")
+    assert len(spec)==60
+    original={k:v for k,v in routes.items() if k in spec}
+    extra={k:v for k,v in routes.items() if k not in spec}
+    assert original==spec,f"原 60 項路由或 operationId 不符：缺少 {sorted(spec.keys()-original.keys())}"
+    assert extra==EXTENSION_ROUTES,f"未登記的擴充端點：{sorted(extra.keys()-EXTENSION_ROUTES.keys())}；已登記但不存在：{sorted(EXTENSION_ROUTES.keys()-extra.keys())}"
+    assert not set(EXTENSION_ROUTES.values())&set(spec.values()),"擴充端點不可沿用原契約 operationId"
+    assert FIELD_EXTENSIONS<=spec.keys(),"欄位擴充只能用於原契約端點"
+    doc=source(EXTENSIONS_DOC)
+    undocumented=sorted(k for k in [*EXTENSION_ROUTES,*FIELD_EXTENSIONS] if not documented(doc,*k))
+    assert not undocumented,f"{EXTENSIONS_DOC} 未記載：{undocumented}"
+    print(f"PASS 60/60 FastAPI 路由與原 operationId 對應，另有 {len(EXTENSION_ROUTES)} 項已登記擴充端點、{len(FIELD_EXTENSIONS)} 項選填欄位擴充（靜態）")
     assert not list((ROOT/"frontend").glob("src/**/*.js"))
     assert "strict" in json.loads(source("frontend/tsconfig.json"))["compilerOptions"]
     assert "tsc --noEmit" in json.loads(source("frontend/package.json"))["scripts"]["build"]

@@ -1,0 +1,129 @@
+operation:
+  tags:
+  - Ingredients
+  summary: 辨識食材或收據
+  description: food 回傳 M2 六欄，首選加備選最多三個。receipt 保留既有收據契約。由使用者核對後另送入庫。
+  operationId: post_ingredients_recognize
+  x-priority: P1
+  x-implementation-status: planned
+  responses:
+    '200':
+      description: 成功
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                enum:
+                - true
+              data:
+                anyOf:
+                - $ref: '#/components/schemas/FoodRecognition'
+                - $ref: '#/components/schemas/Recognition'
+            required:
+            - success
+            - data
+          example:
+            success: true
+            data:
+              items:
+              - name: 雞蛋
+                category: 蛋類
+                storage_method: 冷藏
+                shelf_life: null
+                alternatives:
+                - 鴨蛋
+                expiry_date: '2026-12-10'
+    '400':
+      $ref: '#/components/responses/E400'
+    '401':
+      $ref: '#/components/responses/E401'
+    '403':
+      $ref: '#/components/responses/E403'
+    '413':
+      $ref: '#/components/responses/E413'
+    '415':
+      $ref: '#/components/responses/E415'
+    '429':
+      description: Gemini 額度或本機帳本暫停
+    '504':
+      description: Gemini 等候逾時
+    '500':
+      $ref: '#/components/responses/E500'
+    '503':
+      $ref: '#/components/responses/E503'
+  parameters:
+  - name: mode
+    in: query
+    required: false
+    description: 辨識模式
+    schema:
+      type: string
+      enum:
+      - food
+      - receipt
+  requestBody:
+    required: true
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          properties:
+            file:
+              type: string
+              format: binary
+              description: 靜態 JPEG／PNG，最多 5 MiB。
+            consent:
+              type: string
+              enum:
+              - '1'
+              description: food 模式啟用時須確認這張圖可外送，receipt 沿用原流程。
+          required:
+          - file
+  x-api-id: API-021
+  x-week: W4
+  x-module: Ingredients
+  x-status-label: 待開發
+schemas:
+  FoodRecognition:
+    type: object
+    required:
+    - items
+    properties:
+      items:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required:
+          - name
+          - alternatives
+          - category
+          - expiry_date
+          - storage_method
+          - shelf_life
+          properties:
+            name:
+              type: string
+              nullable: true
+            alternatives:
+              type: array
+              maxItems: 2
+              items:
+                type: string
+                nullable: true
+            category:
+              type: string
+              nullable: true
+            expiry_date:
+              type: string
+              format: date
+              nullable: true
+            storage_method:
+              type: string
+              nullable: true
+            shelf_life:
+              type: string
+              nullable: true

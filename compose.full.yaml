@@ -43,6 +43,8 @@ services:
       SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      M2_USAGE_PATH: /var/lib/freshchef-m2/usage.sqlite3
       AI_ENABLED: ${AI_ENABLED:-0}
       AI_BASE_URL: ${AI_BASE_URL:-}
       AI_API_KEY: ${AI_API_KEY:-}
@@ -55,6 +57,7 @@ services:
       AVATAR_DIRECTORY: /app/instance/avatars
       AVATAR_PUBLIC_BASE_URL: ${AVATAR_PUBLIC_BASE_URL:-http://127.0.0.1:8000}
     volumes:
+      - m2_usage:/var/lib/freshchef-m2
       - type: bind
         source: ${DOCKER_AVATAR_HOST_DIRECTORY:-./instance/avatars}
         target: /app/instance/avatars
@@ -96,3 +99,6 @@ services:
       timeout: 5s
       retries: 12
     restart: unless-stopped
+
+volumes:
+  m2_usage:

@@ -1,0 +1,5 @@
+services:
+  api:
+    command: ["python", "-m", "uvicorn", "w2_fixture:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    volumes:
+      - ./tests/w2_m2_mock.py:/app/w2_fixture.py:ro
