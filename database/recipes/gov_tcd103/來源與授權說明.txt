@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：臺中區農業改良場特刊第103號《經典美饌烹藝競賽古早味料理食譜》（5 道）來源與授權說明
+FreshChef 官方教材食譜：臺中區農業改良場特刊第103號《經典美饌烹藝競賽古早味料理食譜》（6 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -7,6 +7,7 @@ FreshChef 官方教材食譜：臺中區農業改良場特刊第103號《經典�
 
 - 臺中區農業改良場特刊第103號《經典美饌烹藝競賽古早味料理食譜》（2010年競賽，各農會家政班作品）：https://fae.moa.gov.tw/redirect_files.php?id=20608
 - 臺中區農業改良場特刊第103號：糖醋雞（單頁）：https://fae.moa.gov.tw/files/topics/3544/A02_1.pdf
+- 臺中區農業改良場特刊第103號：香菇鳳腿（單頁）：https://fae.moa.gov.tw/files/topics/3538/A02_1.pdf
 - 臺中區農業改良場特刊第103號：傳統家鄉封雙寶（單頁）：https://fae.moa.gov.tw/files/topics/3498/A02_1.pdf
 
 二、讀過但沒收的食譜
@@ -19,3 +20,4 @@ gov-tcd103-02 紫黃雙味蛋捲｜代替圖（地瓜照片）｜作者：Llez�
 gov-tcd103-03 茭白筍蒸鹹豬肉｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
 gov-tcd103-04 糖醋雞｜沒有圖片
 gov-tcd103-05 傳統家鄉封雙寶｜代替圖（梅干菜照片）｜作者：Flatladle｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Meidancai.jpg
+gov-tcd103-06 香菇雞腿捲｜沒有圖片

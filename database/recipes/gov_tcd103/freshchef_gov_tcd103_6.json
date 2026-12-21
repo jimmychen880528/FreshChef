@@ -509,5 +509,88 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Meidancai.jpg",
   "image_match": "代替圖（梅干菜照片）"
+ },
+ {
+  "id": "gov-tcd103-06",
+  "name_zh": "香菇雞腿捲",
+  "name_original": "香菇雞腿捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・雞肉",
+  "description": "去骨雞腿用醬油、米酒、糖醃2小時，包入香菇捲起，用耐熱保鮮膜包緊蒸40分鐘，放涼切片，配地瓜、梅子和青花菜。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "3隻（去骨雞腿）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "3隻（去骨雞腿）"
+   },
+   {
+    "name": "香菇",
+    "amount": "100公克",
+    "name_original": "香菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "1朵",
+    "name_original": "青花菜",
+    "amount_original": "1朵"
+   },
+   {
+    "name": "地瓜",
+    "amount": "150公克（蜜地瓜）",
+    "name_original": "地瓜",
+    "amount_original": "150公克（蜜地瓜）"
+   },
+   {
+    "name": "梅子",
+    "amount": "6顆",
+    "name_original": "梅子",
+    "amount_original": "6顆"
+   },
+   {
+    "name": "醬油",
+    "amount": "6大匙",
+    "name_original": "醬油",
+    "amount_original": "6大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "6大匙",
+    "name_original": "米酒",
+    "amount_original": "6大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2大匙",
+    "name_original": "糖",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "香菇泡軟；雞腿洗淨，用醬油、米酒和糖醃2小時。",
+   "香菇疊好包進雞腿裡捲起，用耐熱保鮮膜包成長條，蒸40分鐘。",
+   "放涼後切片，和地瓜、梅子、青花菜一起擺盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺中區農業改良場特刊第103號：香菇鳳腿（單頁）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/3538/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/3538/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：臺中區農業改良場特刊第103號：香菇鳳腿（單頁）。步驟由 Claude 改寫。原書菜名是「香菇鳳腿」（比賽亞軍作品）；沒寫用什麼蒸，廚具先標電鍋；地瓜原書寫蜜地瓜，青花菜沒寫怎麼煮。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺中區農業改良場特刊第103號：香菇鳳腿（單頁）",
+    "url": "https://fae.moa.gov.tw/files/topics/3538/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]

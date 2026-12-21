@@ -1,0 +1,332 @@
+[
+ {
+  "id": "gov-chicken2021-01",
+  "name_zh": "芥菜蛤蜊雞湯",
+  "name_original": "芥菜蛤蜊雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・雞肉",
+  "description": "土雞塊和芥菜先燙過，雞加薑片和米酒煮10分鐘，加地瓜煮5分鐘，再加芥菜和蛤蜊，蛤蜊開口就好。",
+  "main_ingredient": "全雞",
+  "ingredients": [
+   {
+    "name": "全雞",
+    "amount": "半隻（土雞）",
+    "name_original": "全雞",
+    "amount_original": "半隻（土雞）"
+   },
+   {
+    "name": "芥菜",
+    "amount": "半顆（刈菜）",
+    "name_original": "芥菜",
+    "amount_original": "半顆（刈菜）"
+   },
+   {
+    "name": "地瓜",
+    "amount": "1顆",
+    "name_original": "地瓜",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "半斤",
+    "name_original": "蛤蜊",
+    "amount_original": "半斤"
+   },
+   {
+    "name": "薑片",
+    "amount": "5片",
+    "name_original": "薑片",
+    "amount_original": "5片"
+   },
+   {
+    "name": "米酒",
+    "amount": "3/4碗",
+    "name_original": "米酒",
+    "amount_original": "3/4碗"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "土雞切塊；芥菜洗淨切滾刀塊；地瓜去皮切塊。",
+   "芥菜燙過去掉苦味，撈起瀝乾。",
+   "雞塊稍微燙過撈起。",
+   "另煮一鍋水，放雞塊、薑片和3/4碗米酒煮10分鐘，再加地瓜煮5分鐘。",
+   "加芥菜和蛤蜊，用1小匙鹽和少許胡椒粉調味，蛤蜊開口就完成。燉的時候少翻動，地瓜才不會散。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）。步驟由 Claude 改寫。取自手冊的「愛家料理」單元，原書沒寫幾人份。原書菜名是「刈菜蛤蜊雞湯」，作者陳莉娟。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）",
+    "url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-chicken2021-02",
+  "name_zh": "黑胡椒起司雞腿蓋飯",
+  "name_original": "黑胡椒起司雞腿蓋飯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋",
+   "烤箱",
+   "炒鍋"
+  ],
+  "category": "蓋飯・雞肉",
+  "description": "雞腿排皮朝下煎到酥再烤5分鐘，用雞油炒蔬菜做黑胡椒醬，雞腿放起司烤化，配荷包蛋和白飯。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "1塊（土雞腿排）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "1塊（土雞腿排）"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "30g（洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "30g（洋菇）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "適量（原書沒寫份量）",
+    "name_original": "洋蔥",
+    "amount_original": "適量（原書沒寫份量）"
+   },
+   {
+    "name": "紫洋蔥",
+    "amount": "30g",
+    "name_original": "紫洋蔥",
+    "amount_original": "30g"
+   },
+   {
+    "name": "蒜末",
+    "amount": "30g",
+    "name_original": "蒜末",
+    "amount_original": "30g"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "20g",
+    "name_original": "玉米筍",
+    "amount_original": "20g"
+   },
+   {
+    "name": "青花菜",
+    "amount": "4小朵",
+    "name_original": "青花菜",
+    "amount_original": "4小朵"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1把",
+    "name_original": "青蔥",
+    "amount_original": "1把"
+   },
+   {
+    "name": "起司片",
+    "amount": "1片",
+    "name_original": "起司片",
+    "amount_original": "1片"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆",
+    "name_original": "雞蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "白飯",
+    "amount": "1碗",
+    "name_original": "白飯",
+    "amount_original": "1碗"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "15c.c.（香菇素蠔油）",
+    "name_original": "素蠔油",
+    "amount_original": "15c.c.（香菇素蠔油）"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "15g（粗粒）",
+    "name_original": "黑胡椒",
+    "amount_original": "15g（粗粒）"
+   },
+   {
+    "name": "伍斯特醬",
+    "amount": "適量（原書寫梅林醬）",
+    "name_original": "伍斯特醬",
+    "amount_original": "適量（原書寫梅林醬）"
+   },
+   {
+    "name": "米酒",
+    "amount": "適量",
+    "name_original": "米酒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "150c.c.",
+    "name_original": "水",
+    "amount_original": "150c.c."
+   }
+  ],
+  "steps": [
+   "蘑菇切薄片；洋蔥、紫洋蔥切丁；玉米筍切薄片；青花菜切小朵；蔥切蔥花。",
+   "雞腿排皮朝下煎到金黃酥脆，翻面再煎約1分鐘，放進烤箱250度烤5分鐘（也可用氣炸鍋）。",
+   "用鍋裡剩下的雞油炒香蘑菇、洋蔥、紫洋蔥、玉米筍、青花菜和蒜末，加素蠔油和黑胡椒，用米酒嗆鍋，加伍斯特醬和150c.c.水煮到濃稠。",
+   "雞腿排放上起司片再烤30秒到融化；另外煎一顆半熟荷包蛋。",
+   "依序盛白飯、起司雞腿排和荷包蛋，淋醬汁，撒蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）。步驟由 Claude 改寫。取自手冊的「愛家料理」單元，原書沒寫幾人份。原書菜名是「男子漢黑胡椒起司土雞腿蓋飯」，作者許俊龍；原書寫的是品牌名，這裡改寫成一般名稱。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）",
+    "url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-chicken2021-03",
+  "name_zh": "香菇麻油雞電鍋飯",
+  "name_original": "香菇麻油雞電鍋飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "電鍋"
+  ],
+  "category": "炊飯・雞肉",
+  "description": "薑絲爆香，炒香菇和雞塊，和米、水一起放電鍋，上面鋪高麗菜煮熟悶5分鐘。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "2支（去骨土雞腿）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "2支（去骨土雞腿）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "5朵",
+    "name_original": "乾香菇",
+    "amount_original": "5朵"
+   },
+   {
+    "name": "香菇",
+    "amount": "3朵（大的鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "3朵（大的鮮香菇）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "適量",
+    "name_original": "薑絲",
+    "amount_original": "適量"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "白米",
+    "amount": "1杯",
+    "name_original": "白米",
+    "amount_original": "1杯"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "約1/4顆",
+    "name_original": "高麗菜",
+    "amount_original": "約1/4顆"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1小匙",
+    "name_original": "沙拉油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "麻油",
+    "amount": "3小匙（原書另註約1/3杯，兩個數字對不上）",
+    "name_original": "麻油",
+    "amount_original": "3小匙（原書另註約1/3杯，兩個數字對不上）"
+   },
+   {
+    "name": "米酒",
+    "amount": "2小匙",
+    "name_original": "米酒",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2小匙",
+    "name_original": "醬油",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "適量",
+    "name_original": "胡椒鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "乾香菇沖洗後泡開，和鮮香菇一起切絲。",
+   "雞腿切成一口大小；薑切絲；蔥切花；高麗菜洗淨切粗絲。",
+   "用沙拉油爆香薑絲，加香菇炒香，鮮香菇出水後放雞塊炒到上色。",
+   "米洗好，加約0.8杯水（喜歡軟一點加1杯），放入炒好的雞塊和薑油，上面鋪滿高麗菜，放進電鍋煮，跳起後悶5分鐘再拌開。",
+   "盛盤撒蔥花，依口味加胡椒鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）。步驟由 Claude 改寫。取自手冊的「愛家料理」單元，原書沒寫幾人份。原書菜名是「菇味麻油雞佐鮮蔬燉飯」，作者詹雅涵；麻油、米酒、醬油何時加原書沒寫清楚，作法照原書順序。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "社團法人中華民國養雞協會《110年明日廚神土雞料理競賽》食譜冊（2021年6月初版，行政院農業委員會指導；放在農業部食農教育資訊整合平臺）",
+    "url": "https://fae.moa.gov.tw/files/topics/3161/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
