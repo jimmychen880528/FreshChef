@@ -1026,5 +1026,243 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
   "image_match": "代替圖（櫛瓜照片）"
+ },
+ {
+  "id": "gov-hpa2021-11",
+  "name_zh": "焗烤鮪魚番茄盅",
+  "name_original": "焗烤鮪魚番茄盅",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋",
+   "烤箱"
+  ],
+  "category": "焗烤・魚",
+  "description": "番茄挖空，果肉和水煮鮪魚、一半乳酪絲炒熱填回番茄盅，鋪剩下的乳酪絲炙燒上色，放九層塔。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "4個",
+    "name_original": "牛番茄",
+    "amount_original": "4個"
+   },
+   {
+    "name": "鮪魚",
+    "amount": "80公克（水煮鮪魚）",
+    "name_original": "鮪魚",
+    "amount_original": "80公克（水煮鮪魚）"
+   },
+   {
+    "name": "乳酪絲",
+    "amount": "88公克",
+    "name_original": "乳酪絲",
+    "amount_original": "88公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "九層塔",
+    "amount": "適量",
+    "name_original": "九層塔",
+    "amount_original": "適量"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量（粗粒）",
+    "name_original": "黑胡椒",
+    "amount_original": "適量（粗粒）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "牛番茄切頂挖空，果肉留著。",
+   "平底鍋放少許橄欖油，加番茄果肉、水煮鮪魚、一半乳酪絲和少許鹽炒熱。",
+   "把料填回番茄盅，撒上剩下的乳酪絲，用噴槍炙燒到表面上色（沒有噴槍可放烤箱烤到上色），擺上九層塔。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+  "source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）。步驟由 Claude 改寫。國健署 2020 世界牛奶日新聞稿附件的示範菜，4人份。原書用噴槍炙燒，烤箱是我加的替代做法；鹽在步驟裡有、材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+    "url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
+ },
+ {
+  "id": "gov-hpa2021-12",
+  "name_zh": "鮮果蝦仁沙拉佐優格醬",
+  "name_original": "鮮果蝦仁沙拉佐優格醬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋",
+   "湯鍋"
+  ],
+  "category": "沙拉・海鮮",
+  "description": "燙熟的草蝦、煎過的櫛瓜片、黃甜椒、美生菜和小番茄擺盤，撒腰果，淋柑橘果醬拌的優格。",
+  "main_ingredient": "草蝦",
+  "ingredients": [
+   {
+    "name": "草蝦",
+    "amount": "24尾",
+    "name_original": "草蝦",
+    "amount_original": "24尾"
+   },
+   {
+    "name": "櫛瓜",
+    "amount": "120公克（綠櫛瓜圓片）",
+    "name_original": "櫛瓜",
+    "amount_original": "120公克（綠櫛瓜圓片）"
+   },
+   {
+    "name": "小番茄",
+    "amount": "200公克",
+    "name_original": "小番茄",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "美生菜",
+    "amount": "40公克",
+    "name_original": "美生菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（黃甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（黃甜椒）"
+   },
+   {
+    "name": "腰果",
+    "amount": "8個",
+    "name_original": "腰果",
+    "amount_original": "8個"
+   },
+   {
+    "name": "優格",
+    "amount": "200公克（無加糖）",
+    "name_original": "優格",
+    "amount_original": "200公克（無加糖）"
+   },
+   {
+    "name": "柑橘果醬",
+    "amount": "2茶匙",
+    "name_original": "柑橘果醬",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "草蝦洗淨剝殼去腸泥，燙熟。",
+   "櫛瓜圓片用平底鍋稍微煎到上色；黃甜椒、美生菜洗淨切塊；小番茄對半切。",
+   "柑橘果醬和優格拌勻。",
+   "蝦和蔬菜擺盤，撒腰果，淋上優格醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+  "source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）。步驟由 Claude 改寫。國健署 2020 世界牛奶日新聞稿附件的示範菜，4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+    "url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-13",
+  "name_zh": "涼拌彩蔬干絲",
+  "name_original": "涼拌彩蔬干絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・豆製品",
+  "description": "豆干絲燙過瀝乾，和紅黃甜椒絲加香油、醬油、白胡椒拌勻，撒香菜。",
+  "main_ingredient": "豆干絲",
+  "ingredients": [
+   {
+    "name": "豆干絲",
+    "amount": "200公克",
+    "name_original": "豆干絲",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（紅、黃甜椒各40公克）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（紅、黃甜椒各40公克）"
+   },
+   {
+    "name": "香油",
+    "amount": "2茶匙",
+    "name_original": "香油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "紅、黃甜椒洗淨切絲，香菜洗淨。",
+   "豆干絲切段，用滾水燙過後瀝乾。",
+   "豆干絲和甜椒絲加香油、醬油和白胡椒粉拌勻，撒上香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+  "source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）。步驟由 Claude 改寫。國健署 2020 世界牛奶日新聞稿附件的示範菜，4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+    "url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]

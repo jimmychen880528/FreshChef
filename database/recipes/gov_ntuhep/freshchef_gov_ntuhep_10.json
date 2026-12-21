@@ -786,5 +786,131 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-10",
+  "name_zh": "低油高纖豆漿拌麵",
+  "name_original": "低油高纖豆漿拌麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "拌麵・雞肉",
+  "description": "燕麥麵煮好沖涼，淋上洋蔥、山藥、豆漿、蒜頭、黑芝麻打成的醬，擺上燙熟的秋葵、玉米筍、香菇、雞胸肉絲和水煮蛋。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "燕麥麵",
+    "amount": "60公克",
+    "name_original": "燕麥麵",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "秋葵",
+    "amount": "40公克",
+    "name_original": "秋葵",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "30公克",
+    "name_original": "玉米筍",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "5公克",
+    "name_original": "乾香菇",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "小番茄",
+    "amount": "20公克",
+    "name_original": "小番茄",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "雞胸肉",
+    "amount": "30公克",
+    "name_original": "雞胸肉",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆",
+    "name_original": "雞蛋",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "30公克（拌醬用）",
+    "name_original": "洋蔥",
+    "amount_original": "30公克（拌醬用）"
+   },
+   {
+    "name": "山藥",
+    "amount": "20公克（拌醬用）",
+    "name_original": "山藥",
+    "amount_original": "20公克（拌醬用）"
+   },
+   {
+    "name": "豆漿",
+    "amount": "50毫升（無糖）",
+    "name_original": "豆漿",
+    "amount_original": "50毫升（無糖）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "2瓣",
+    "name_original": "大蒜",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "黑芝麻",
+    "amount": "5公克",
+    "name_original": "黑芝麻",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "半茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "食材洗淨；洋蔥去皮，乾香菇泡軟切片，玉米筍和小番茄對半切。",
+   "蛋從冷水開始煮10分鐘，泡冷水5分鐘，剝殼對切。",
+   "秋葵、玉米筍、香菇、洋蔥和山藥燙熟撈起；雞胸肉燙熟後撕成細絲。",
+   "洋蔥、山藥、豆漿、蒜頭、黑芝麻、橄欖油和鹽用調理棒打成拌醬。",
+   "燕麥麵放進滾水煮5分鐘，撈起用冷開水沖到不黏。",
+   "麵盛盤淋上拌醬，擺上蔬菜、雞絲、小番茄和水煮蛋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2020年9月（第154期）健康營養補給站〈低油高纖輕食豆漿拌麵〉",
+  "source_url": "https://epaper.ntuh.gov.tw/health/202009/pdf/%E4%BD%8E%E6%B2%B9%E9%AB%98%E7%BA%96%E8%BC%95%E9%A3%9F%E8%B1%86%E6%BC%BF%E6%8B%8C%E9%BA%B5.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/202009/pdf/%E4%BD%8E%E6%B2%B9%E9%AB%98%E7%BA%96%E8%BC%95%E9%A3%9F%E8%B1%86%E6%BC%BF%E6%8B%8C%E9%BA%B5.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2020年9月（第154期）健康營養補給站〈低油高纖輕食豆漿拌麵〉。步驟由 Claude 改寫。1人份；原菜名「低油高纖輕食豆漿拌麵」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2020年9月（第154期）健康營養補給站〈低油高纖輕食豆漿拌麵〉",
+    "url": "https://epaper.ntuh.gov.tw/health/202009/pdf/%E4%BD%8E%E6%B2%B9%E9%AB%98%E7%BA%96%E8%BC%95%E9%A3%9F%E8%B1%86%E6%BC%BF%E6%8B%8C%E9%BA%B5.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
  }
 ]

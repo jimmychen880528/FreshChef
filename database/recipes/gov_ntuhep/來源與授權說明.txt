@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：臺大醫院健康電子報「健康營養補給站」食譜（2016–2022，營養室）（9 道）來源與授權說明
+FreshChef 官方教材食譜：臺大醫院健康電子報「健康營養補給站」食譜（2016–2022，營養室）（10 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -9,6 +9,7 @@ FreshChef 官方教材食譜：臺大醫院健康電子報「健康營養補給�
 - 臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）：https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf
 - 臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）：https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf
 - 臺大醫院健康電子報 2018年10月 健康營養補給站，營養師蔡書玫〈萬聖節低鈉料理〉：https://epaper.ntuh.gov.tw/health/201810/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf
+- 臺大醫院健康電子報 2020年9月（第154期）健康營養補給站〈低油高纖輕食豆漿拌麵〉：https://epaper.ntuh.gov.tw/health/202009/pdf/%E4%BD%8E%E6%B2%B9%E9%AB%98%E7%BA%96%E8%BC%95%E9%A3%9F%E8%B1%86%E6%BC%BF%E6%8B%8C%E9%BA%B5.pdf
 - 臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉：https://epaper.ntuh.gov.tw/health/202201/health_1.html
 
 二、讀過但沒收的食譜
@@ -27,3 +28,4 @@ gov-ntuhep-06 烤肉丸子｜沒有圖片
 gov-ntuhep-07 燙什錦蔬菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
 gov-ntuhep-08 南瓜雞肉蔬菜咖哩麵｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-ntuhep-09 香煎嫩雞溫沙拉｜沒有圖片
+gov-ntuhep-10 低油高纖豆漿拌麵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
