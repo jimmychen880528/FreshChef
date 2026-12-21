@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（102 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（114 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -38,6 +38,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 火龍果（第39頁）：水果，不是料理
 - 地瓜飯（第40頁）：和第27頁同名同主料，算同一道
 - 小紫蘇（第40頁）：飲料
+- 炒山蘇（第41頁）：山蘇不在主檔
+- 荔枝（第41頁）：水果，不是料理
+- 芝麻海帶芽（第42頁）：海帶芽不在主檔
+- 蘋果（第42頁）：水果，不是料理
+- 仙草（第43頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -143,3 +148,15 @@ gov-ntpcfiber-099 四神湯｜沒有圖片
 gov-ntpcfiber-100 金針菇炒黃瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpcfiber-101 糖醋魚片｜沒有圖片
 gov-ntpcfiber-102 涼拌高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-103 三色鹹粥｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpcfiber-104 味噌鮭魚湯｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpcfiber-105 烤洋菇｜沒有圖片
+gov-ntpcfiber-106 芋頭筍丁飯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcfiber-107 番茄排骨湯｜沒有圖片
+gov-ntpcfiber-108 鮮蔬豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcfiber-109 四色筍絲｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcfiber-110 小米玉米粥｜沒有圖片
+gov-ntpcfiber-111 紅蘿蔔燴洋菇｜沒有圖片
+gov-ntpcfiber-112 涼拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcfiber-113 洋蔥番茄炒雞肉｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-114 蛤蜊絲瓜湯｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
