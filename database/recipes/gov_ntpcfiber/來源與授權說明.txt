@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（182 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（188 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -84,6 +84,15 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 雙菇豆腐（第64頁）：和第17頁同名同主料，算同一道
 - 水果醋（第65頁）：飲料
 - 蘋果（第66頁）：水果，不是料理
+- 泰式鱈魚（第67頁）：和第25頁同名同主料，算同一道
+- 芭樂（第67頁）：水果，不是料理
+- 香滷大黃瓜（第68頁）：和第28頁同名同主料，算同一道
+- 甜椒金針菇（第68頁）：和第22頁同名同主料，算同一道
+- 檸檬蜂蜜飲（第68頁）：飲料
+- 滑蛋鮮菇（第69頁）：和第17頁同名同主料，算同一道
+- 沙茶豆腐（第69頁）：和第27頁同名同主料，算同一道
+- 紅燒鮭魚（第69頁）：和第24頁同名同主料，算同一道
+- 木瓜香蕉牛奶（第69頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -269,3 +278,9 @@ gov-ntpcfiber-179 黑木耳杏鮑菇炒雞腿｜代替圖（雞腿照片）｜�
 gov-ntpcfiber-180 原燒豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-ntpcfiber-181 鮮蔬炊飯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
 gov-ntpcfiber-182 金針排骨湯｜代替圖（金針花照片）｜作者：Citron｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hemerocallis_citrina_hémérocalle.jpg
+gov-ntpcfiber-183 和風豆腐｜沒有圖片
+gov-ntpcfiber-184 魚丸炒三蔬｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcfiber-185 香菇炊飯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcfiber-186 芹菜炒透抽｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-ntpcfiber-187 紅燒鮮肉丸｜沒有圖片
+gov-ntpcfiber-188 山藥玉米粥｜沒有圖片
