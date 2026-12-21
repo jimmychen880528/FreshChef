@@ -1,0 +1,37 @@
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（13 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）：https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf
+
+二、讀過但沒收的食譜
+- 芝麻飯（第14頁）：主食
+- 木瓜牛奶（第14頁）：飲料
+- 芝麻飯（第15頁）：主食
+- 水梨（第15頁）：水果，不是料理
+- 芝麻湯圓（第16頁）：市售甜點
+- 小米粥、芝麻飯（第17頁）：主食
+- 小魚乾花生（第17頁）：原書寫買現成
+- 起司咖哩豬（第17頁）：作法只寫煮咖哩醬汁、炸豬排，沒寫水量和豬肉怎麼處理，資訊不足
+- 涼拌蓮藕（第18頁）：高纖食譜已收同名同主料的涼拌蓮藕
+- 芝麻飯（第18頁）：主食
+- 鳳梨（第18頁）：水果，不是料理
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-ntpccal-001 起司蔬菜三明治｜沒有圖片
+gov-ntpccal-002 蝦皮空心炒牛柳｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpccal-003 燙花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpccal-004 豆苗炒蝦仁｜沒有圖片
+gov-ntpccal-005 玉米蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpccal-006 滷豆包｜沒有圖片
+gov-ntpccal-007 牛蒡海帶湯｜沒有圖片
+gov-ntpccal-008 起司南瓜｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpccal-009 枸杞高麗｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpccal-010 蝦醬拌黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpccal-011 豆皮油菜｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpccal-012 養身梅乾菇湯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpccal-013 燙菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
