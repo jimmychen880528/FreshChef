@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（80 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（93 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -26,6 +26,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 和風燕餃涼麵（第30頁）：燕餃和烏龍麵都不是主檔食材
 - 香蕉（第30頁）：水果，不是料理
 - 奶酪奇異果（第31頁）：甜點
+- 涼拌海帶芽（第32頁）：海帶芽不在主檔
+- 草莓（第32頁）：水果，不是料理
+- 蘋果（第33頁）：水果，不是料理
+- 莓果甜酒凍（第34頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -109,3 +113,16 @@ gov-ntpcfiber-077 紅燒牛腩｜沒有圖片
 gov-ntpcfiber-078 大火炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
 gov-ntpcfiber-079 金沙蘿蔔小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpcfiber-080 青椒炒雪白菇｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcfiber-081 西班牙馬鈴薯蛋餅｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcfiber-082 紅燒凍豆腐｜沒有圖片
+gov-ntpcfiber-083 芽菜炒豆皮｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcfiber-084 焗烤馬鈴薯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcfiber-085 山藥秋葵冷豆腐｜沒有圖片
+gov-ntpcfiber-086 蒜炒豌豆｜沒有圖片
+gov-ntpcfiber-087 七味菇香烤雞腿排｜沒有圖片
+gov-ntpcfiber-088 洋蔥湯｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
+gov-ntpcfiber-089 港式翡翠煎餅｜代替圖（韭菜照片）｜作者：Krzysztof Ziarnek, Kenraiz｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg
+gov-ntpcfiber-090 清蒸鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-ntpcfiber-091 焗烤牛番茄｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpcfiber-092 蘆筍炒壽喜菇｜沒有圖片
+gov-ntpcfiber-093 雙椒炒杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
