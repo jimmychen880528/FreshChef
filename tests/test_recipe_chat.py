@@ -17,7 +17,7 @@ class Parse(unittest.TestCase):
         w=parse(llm,"想喝清淡的湯",["昨天吃太油"])
         self.assertEqual((w.keywords_zh,w.keywords_en,w.max_minutes,w.avoid),(["湯","清淡"],["soup"],15,["辣"]))
         self.assertEqual(llm.calls,[{"history":["昨天吃太油"],"message":"想喝清淡的湯"}])
-        self.assertEqual(CHAT_PROMPT_VERSION,"chat-v1");self.assertIn("keywords_en",SYSTEM)
+        self.assertEqual(CHAT_PROMPT_VERSION,"chat-v2");self.assertIn("keywords_en",SYSTEM)
 
     def test_bad_answers_return_none(self):
         for reply in ({"keywords_zh":["湯"],"reply":"好的！"},               # 自由文字欄位

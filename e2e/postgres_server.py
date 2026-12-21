@@ -57,6 +57,7 @@ def serve_postgres(dist, username, password, tag):
         from backend.models import Admin,FoodNutrition,RecipeCatalog
         from backend.llm_client import get_llm_client
         from backend.recipe_sources import get_recipe_source
+        from backend.web_recipes import get_web_recipe_source
         from werkzeug.security import generate_password_hash
         from backend import ai_provider,nutrition
         from backend.main import create_app
@@ -94,6 +95,7 @@ def serve_postgres(dist, username, password, tag):
         # 不連 Ollama、不連 TheMealDB：推薦用規則排序，結果可重現。
         app.dependency_overrides[get_llm_client]=lambda:None
         app.dependency_overrides[get_recipe_source]=lambda:None
+        app.dependency_overrides[get_web_recipe_source]=lambda:None
         app.mount("/",StaticFiles(directory=str(dist),html=True),name="test-built-web")
         sock=socket.socket()
         sock.bind(("127.0.0.1",0))

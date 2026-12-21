@@ -83,25 +83,27 @@ def test_recipe_chat(monkeypatch):
         out,titles=ask("想吃蛋",{"keywords_zh":[tag]},history=["昨天吃麵"])
         assert sorted(titles)==["炒蛋","蒸蛋","蛋花湯"] and out["ranked_by"]=="ai"
         assert out["note"]=="從你的食譜庫找到 3 道" and out["understood"]==tag
-        assert llm[0].parsed==[{"history":["昨天吃麵"],"message":"想吃蛋"}]
+        sent=llm[0].parsed[0]   # 只送描述、先前描述與目前勾選的設定，沒有使用者資料
+        assert len(llm[0].parsed)==1 and set(sent)=={"history","message","settings"}
+        assert (sent["history"],sent["message"],sent["settings"]["推薦道數"])==(["昨天吃麵"],"想吃蛋",3)
         r=out["recipes"][0]
         assert r["id"] and r["ranked_by"]=="ai" and r["source"]=="recipe-catalog"
         assert r["reason"].startswith("用掉明天到期的雞蛋；食材齊全") and r["reason"].endswith("；符合："+tag)
         assert call("GET",f"/recipes/{r['id']}",token=u)["title"]==r["title"]   # 可走既有詳細／完成流程
-        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v1
+        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v2
             uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":email})
             rec=s.scalars(select(Recommendation).where(Recommendation.user_id==uid).order_by(Recommendation.id.desc())).first()
             assert "message" not in rec.request_json and "history" not in rec.request_json
-            assert rec.prompt_version=="chat-v1"
+            assert rec.prompt_version=="chat-v2"
 
         # 1b. 實測：豆腐過期（沒有庫存）時，指名的豆腐菜仍要列出並標缺料，不能因「至少一項有庫存」被濾掉
         out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"styles":["清淡"]})
-        assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道"
+        assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道；符合的只有 1 道，少於你選的 3 道"
         assert out["recipes"][0]["reason"]==f"還缺 1 樣：豆腐；符合：豆腐煲-{tag[::-1]}"
         assert out["understood"]==f"豆腐煲-{tag[::-1]}、清淡"
         # 沒標時間算符合時間上限，note 提醒
         out,titles=ask("豆腐，15 分鐘內",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"max_minutes":15})
-        assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道；部分食譜未標示時間"
+        assert titles==["豆腐煲"] and out["note"]=="從你的食譜庫找到 1 道；符合的只有 1 道，少於你選的 3 道；部分食譜未標示時間"
 
         # 2. 時間上限：30 分鐘的蒸蛋不算；understood 由程式組成
         out,titles=ask("15 分鐘內",{"keywords_zh":[tag],"max_minutes":15})
@@ -123,7 +125,7 @@ def test_recipe_chat(monkeypatch):
         # 5. 有任何飲食限制（這裡是過敏）：不查外部，note 說明
         member=call("POST","/family/members",201,{"name":"家人","allergens":["花生"]},u)["id"]
         out,titles=ask("湯",{"keywords_zh":["蛋花湯-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
-        assert meal[0].names==[] and titles==["蛋花湯"] and out["note"]=="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜"
+        assert meal[0].names==[] and titles==["蛋花湯"] and out["note"]=="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜；符合的只有 1 道，少於你選的 3 道"
         out,_=ask("湯",{"keywords_zh":["不存在-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
         assert meal[0].names==[] and meal[0].searched==0   # 一般推薦也不查外部
         assert out["note"]==f"家中有過敏／忌口設定，為了安全沒有搜尋外部食譜；找不到符合「不存在-{tag}」的食譜，以下是一般推薦"

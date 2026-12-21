@@ -27,11 +27,11 @@ def test_saved_recipe_uses_inventory_after_llm_wait(monkeypatch):
     assert (url.host,url.port,url.database,url.username)==("127.0.0.1",5434,"freshchef_test","freshchef_test")
     monkeypatch.setenv("JWT_SECRET_KEY",secrets.token_hex(32));monkeypatch.setenv("AI_ENABLED","0")
     tag=secrets.token_hex(8);email=f"refresh-{tag}@example.invalid";pw=secrets.token_urlsafe(18)
-    app=create_app();client=TestClient(app);today=today_tw();source=f"test-{tag}";dish=f"番茄炒蛋-{tag}"
+    app=create_app();client=TestClient(app);today=today_tw();source=f"test-{tag}";dish=f"番茄豆腐-{tag}"
     with transaction() as s:
         s.execute(insert(RecipeCatalog),[dict(source=source,external_id="1",source_url="https://example.org/"+tag,
             source_license="test",title=dish,cuisine_tag="台式",tags=[],steps=["炒熟"],required_kitchenware=[],
-            ingredients=[{"name":"雞蛋","quantity":2,"unit":"顆"},{"name":"番茄","quantity":1,"unit":"顆"}],
+            ingredients=[{"name":"板豆腐","quantity":2,"unit":"塊"},{"name":"番茄","quantity":1,"unit":"顆"}],
             servings=2,minutes=10,difficulty="easy")])
     def call(method,path,status=200,data=None,token=None):
         r=client.request(method,"/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
@@ -39,27 +39,27 @@ def test_saved_recipe_uses_inventory_after_llm_wait(monkeypatch):
         return r.json().get("data")
     egg=[None]
     class ConsumingLLM:
-        """挑菜時順便把雞蛋標成用完，模擬使用者在等待期間更新庫存。"""
+        """挑菜時順便把板豆腐標成用完，模擬使用者在等待期間更新庫存。"""
         name="fake-qwen"
         def chat_json(self,system,user):
             with transaction() as s:
                 s.execute(text("UPDATE ingredients SET stock_status='depleted' WHERE id=:i"),{"i":egg[0]})
             titles=[c["title"] for c in user["candidates"]]
-            return {"picks":[{"index":titles.index(dish),"reason":"用掉雞蛋"}]}
+            return {"picks":[{"index":titles.index(dish),"reason":"用掉板豆腐"}]}
     app.dependency_overrides[get_clock]=lambda:FixedClock(today)
     app.dependency_overrides[get_llm_client]=lambda:ConsumingLLM()
     app.dependency_overrides[get_recipe_source]=lambda:None
     try:
         call("POST","/auth/register",201,{"email":email,"password":pw,"display_name":"驗收"})
         token=call("POST","/auth/login",data={"email":email,"password":pw})["access_token"]
-        for name,days in (("雞蛋",1),("番茄",3)):
+        for name,days in (("板豆腐",1),("番茄",3)):
             ident=call("POST","/ingredients",201,{"name":name,"storage":"refrigerated","expiry_source":"label",
                        "expiry_date":(today+timedelta(days=days)).isoformat()},token)["id"]
-            if name=="雞蛋": egg[0]=ident
+            if name=="板豆腐": egg[0]=ident
         out=call("POST","/recipes/recommendations",data={"servings":2,"count":1,"difficulty":"easy"},token=token)
-        # 理由用等待後的最新庫存產生（不是 LLM 回的「用掉雞蛋」）
-        assert [r["title"] for r in out]==[dish] and out[0]["reason"]=="用掉 3 天後到期的番茄；還缺 1 樣：雞蛋"
-        eggs=[i for i in out[0]["ingredients"] if i["name"]=="雞蛋"]
+        # 理由用等待後的最新庫存產生（不是 LLM 回的「用掉板豆腐」）
+        assert [r["title"] for r in out]==[dish] and out[0]["reason"]=="用掉 3 天後到期的番茄；還缺 1 樣：板豆腐"
+        eggs=[i for i in out[0]["ingredients"] if i["name"]=="板豆腐"]
         assert eggs==[{**eggs[0],"ingredient_id":None,"available":False}]
     finally:
         with transaction() as s:

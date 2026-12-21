@@ -1,11 +1,13 @@
 """可獨立測試的推薦規則；保守過敏字串比對，不是完整過敏原資料庫。"""
 import hashlib,json,unicodedata
+from functools import lru_cache
 from decimal import Decimal,ROUND_HALF_UP
 from fractions import Fraction
 from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
-from .synonyms import same_food,group
+from .synonyms import same_food,group,canonical
+from . import allergen_supplement
 from .health_rules import is_low_oil_low_salt
 from .master_lists import ALLERGEN_CATEGORIES
 DIFFICULTIES=('easy','medium','hard')
@@ -13,7 +15,15 @@ PROMPT_VERSION='recipe-v2'
 WARNING='食材存在不代表份量足夠或可安全食用；過敏原比對有限，請人工核對成分、調味料與交叉接觸。'
 # 常備調味料：唯一的清單。視為家中都有，不算缺料，也不計入「已有食材比例」。
 STAPLES={"水","冷開水","清水","鹽","食鹽","醬油","生抽","老抽","食用油","油","沙拉油","橄欖油","香油","麻油",
-         "白醋","醋","米酒","料酒","砂糖","白糖","糖","胡椒粉","黑胡椒","白胡椒","黑胡椒粉","白胡椒粉","葵花油"}
+         "白醋","醋","米酒","料酒","砂糖","白糖","糖","胡椒粉","黑胡椒","白胡椒","黑胡椒粉","白胡椒粉","葵花油",
+         # W2 食譜庫用到的調味料：食材主檔 200 樣不含調味料，使用者無法入庫，所以不算缺料。
+         "黑麻油","奶油","烏醋","米醋","冰糖","紅糖","黑糖","蜂蜜","味醂","清酒","紹興酒","白酒","紅酒",
+         "蠔油","醬油膏","魚露","番茄醬","番茄糊","豆瓣醬","辣豆瓣醬","甜麵醬","沙茶醬","豆豉","豆腐乳","味噌","韓式辣椒醬",
+         "韓式大醬","辣椒醬","是拉差辣椒醬","辣油","美乃滋","芥末籽醬","伍斯特醬","泡打粉","太白粉","玉米粉","地瓜粉","麵包粉","高湯","雞高湯",
+         "柴魚高湯","椰漿","檸檬汁","咖哩粉","咖哩塊","五香粉","孜然粉","紅椒粉","辣椒粉","韓式辣椒粉","薑黃粉","花椒粒","八角",
+         "滷包","月桂葉","乾辣椒","義式香料","迷迭香","百里香","羅勒","油蔥酥","白芝麻","黑芝麻"}
+# 蛋不在食材主檔 200 樣內：比照調味料，不算齊全、不列缺料（W2 任務表 D-1 的附註）。
+EGGS=frozenset(("雞蛋","蛋","鴨蛋","皮蛋","鹹蛋","鹹鴨蛋","鵪鶉蛋","蛋黃","蛋白"))
 # 沿用 V1.3.5 原型別名，並保守擴充常見名稱。不是完整過敏原資料庫。
 # 不放單字別名「雞」「油」「米」：包含比對下會讓蛋過敏排除雞肉、奶／花生／芝麻過敏排除所有食用油、蝦過敏排除白米。
 ALIASES={
@@ -31,25 +41,38 @@ GENERIC_OILS={"食用油","油","沙拉油","植物油","調和油","蔬菜油"}
 def norm(s):
     return unicodedata.normalize('NFKC',s).strip().casefold()
 
-STAPLE_KEYS=frozenset(norm(x) for x in STAPLES)
+STAPLE_KEYS=frozenset(norm(x) for x in STAPLES|EGGS)
 def is_staple(name):
     return norm(name) in STAPLE_KEYS
 
+@lru_cache(maxsize=8192)   # 食譜庫上千道時同一批食材名稱會重複比對
 def terms(s):
     """過敏／忌口比對用：先展開同義詞整組（synonyms），再展開衍生品別名（ALIASES）。"""
     result=set(group(s))
     for name,aliases in ALIASES.items():
         keys={norm(name),*(norm(x) for x in aliases)}
         if result&keys: result|=keys
-    return result
+    return frozenset(result)
+
+@lru_cache(maxsize=1024)
+def blocked(name):
+    """一筆忌口要擋的詞：(雙向包含比對的詞, 只看「文字裡有沒有出現」的補充品項)。
+
+    選整類（例：甲殼類）時連類別底下的品種（固定清單 v2 §3.1）一起擋。補充品項（allergen_supplement）只做單向比對，
+    否則補充的「豬油」會讓名稱是「油」的食用油被豬肉忌口誤擋。"""
+    names=(name,*ALLERGEN_CATEGORIES.get(name,()))
+    keys=frozenset(t for n in names for t in terms(n) if t)
+    extra=frozenset(norm(x) for n in names for x in allergen_supplement.extra(n) or allergen_supplement.extra(canonical(n)))
+    return keys,extra-keys
 
 def conflict(texts,restrictions,kind=None):
     """保守字串比對；不能識別全部隱藏成分，永遠附人工核對提示。"""
     for r in restrictions:
         if kind is not None and r['kind'] not in kind: continue
-        values=terms(r['name'])
-        if any(a and b and (a in b or b in a) for t in texts for a in terms(t) for b in values):
-            return True
+        keys,extra=blocked(r['name'])
+        for t in texts:
+            if any(a and any(a in b or b in a for b in keys) for a in terms(t)): return True
+            if extra and any(b in norm(t) for b in extra): return True
     return False
 
 SYSTEM='''你是繁體中文食譜生成服務。只輸出 JSON 物件 {"recipes":[...]}，不要 Markdown。
@@ -131,6 +154,7 @@ def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
         recipe['source']=row.get('source') or CATALOG_MODEL
         recipe['source_url']=row.get('source_url')
         recipe['needs_translation']=bool(row.get('needs_translation'))
+        recipe['cuisine']=row.get('cuisine_tag')   # 套用偏好（喜歡的菜系）用
         # 外部食譜（有 source）沒有可信的份量：base_servings 為 null，不換算。
         base=None if row.get('source') else row.get('servings')
         out.append(scale_recipe(recipe,base if isinstance(base,int) and base>0 else None,data['servings']))
@@ -199,8 +223,8 @@ def rank_recipes(recipes,data,foods,today,usable=None):
     """四組，食材優先於廚具：1) 食材齊全且廚具齊全 2) 食材齊全但缺廚具 3) 部分食材且廚具齊全 4) 部分食材且缺廚具。
 
     「食材齊全」＝除常備調味料外都有庫存；「廚具齊全」＝需要的廚具都在 usable（可用廚具，見 usable_tools）。
-    usable 為 None 時不判斷廚具。組內依序：非調味料的已有食材比例（高→低）→ 勾選 prioritize_expiring 時的
-    即期食材數 → 非調味料的已有食材數 → 難度。同分維持原順序（穩定排序）。
+    usable 為 None 時不判斷廚具。組內依序：非調味料（也不含蛋，見 EGGS）的已有食材比例（高→低）→ 勾選 prioritize_expiring 時的
+    即期食材數 → 非調味料的已有食材數 → 用到的庫存數（含蛋）→ 難度。同分維持原順序（穩定排序）。
     """
     urgent={r["id"] for r in foods if r["expiry_date"]<=today+timedelta(days=3)}
     difficulty_order={"easy":0,"medium":1,"hard":2}
@@ -209,7 +233,8 @@ def rank_recipes(recipes,data,foods,today,usable=None):
         have=sum(1 for i in main if i["available"])
         ratio=Fraction(have,len(main)) if main else Fraction(1)
         expiring=sum(i["ingredient_id"] in urgent for i in r["ingredients"]) if data["prioritize_expiring"] else 0
-        return (*rank_group(r,usable),-ratio,-expiring,-have,difficulty_order[r["difficulty"]])
+        stocked=sum(i["ingredient_id"] is not None for i in r["ingredients"])   # 含蛋：蛋不計入齊全，但用得到庫存的蛋仍較好
+        return (*rank_group(r,usable),-ratio,-expiring,-have,-stocked,difficulty_order[r["difficulty"]])
     recipes.sort(key=key)
     return recipes[:data["count"]]
 
