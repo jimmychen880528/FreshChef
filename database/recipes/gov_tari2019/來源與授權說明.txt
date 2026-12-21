@@ -1,13 +1,15 @@
-FreshChef 官方教材食譜：行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（7 道）來源與授權說明
+FreshChef 官方教材食譜：行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019）與《尋味臺灣．四季養生》（2016）（8 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
 每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
 步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
 
+- 行政院農業委員會農業試驗所《尋味臺灣．四季養生》（2016年10月，玄奘大學執行）：https://fae.moa.gov.tw/redirect_files.php?id=65934
 - 行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）：https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf
 
 二、讀過但沒收的食譜
+- 尋味臺灣．四季養生其他 11 道：主食材是紅藜、香瓜、鳳梨、紅龍果、草莓等不在主檔，或是甜點
 - 尋味臺灣其他道：主要食材不在主檔（例：餘甘子、木鱉果、洛神、菱角、紅藜、雪白菇、蕎麥）或內容被截斷
 
 三、圖片
@@ -19,3 +21,4 @@ gov-tari2019-04 三絲蛋皮捲｜代替圖（高麗菜照片）｜作者：Coya
 gov-tari2019-05 炭燒味噌茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
 gov-tari2019-06 杭菊蛤蜊蒸蛋｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
 gov-tari2019-07 五彩山藥乳酪烘蛋｜沒有圖片
+gov-tari2019-08 杭菊枸杞燉雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg

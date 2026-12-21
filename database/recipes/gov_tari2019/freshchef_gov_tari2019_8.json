@@ -828,5 +828,94 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tari2019-08",
+  "name_zh": "杭菊枸杞燉雞腿",
+  "name_original": "杭菊枸杞燉雞腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "燉・雞肉",
+  "description": "雞腿塊燙過，和紅棗、參鬚加水和米酒略煮撈浮沫，蒸約2小時，最後放枸杞和杭菊燜10分鐘。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "300公克（土雞腿）",
+    "name_original": "雞腿",
+    "amount_original": "300公克（土雞腿）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "20公克",
+    "name_original": "枸杞",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅棗",
+    "amount": "20公克",
+    "name_original": "紅棗",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "參鬚",
+    "amount": "10公克（原書寫蔘鬚）",
+    "name_original": "參鬚",
+    "amount_original": "10公克（原書寫蔘鬚）"
+   },
+   {
+    "name": "菊花",
+    "amount": "5公克（白杭菊）",
+    "name_original": "菊花",
+    "amount_original": "5公克（白杭菊）"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫水量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫水量）"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "土雞腿洗淨切塊，用開水略燙過。",
+   "紅棗去核，參鬚洗淨。",
+   "雞塊、紅棗和參鬚放進水裡，加米酒稍微煮一下，撈掉浮沫。",
+   "整鍋湯移到蒸籠（或電鍋）蒸約2小時，加鹽調味，再放枸杞和杭菊燜約10分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會農業試驗所《尋味臺灣．四季養生》（2016年10月，玄奘大學執行）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=65934",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=65934",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會農業試驗所《尋味臺灣．四季養生》（2016年10月，玄奘大學執行）。步驟由 Claude 改寫。5人份。原書沒寫水量，也沒寫鹽在哪一步加，這裡寫在最後調味。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會農業試驗所《尋味臺灣．四季養生》（2016年10月，玄奘大學執行）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=65934"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
  }
 ]
