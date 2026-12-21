@@ -1,0 +1,667 @@
+[
+ {
+  "id": "gov-hpa2026-01",
+  "name_zh": "時蔬胡椒蒸雞",
+  "name_original": "時蔬胡椒蒸雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・雞肉",
+  "description": "全雞抹米酒和胡椒香料、肚裡塞洋蔥醃30分鐘，用電鍋蒸1小時，再圍上娃娃菜、紅蘿蔔和鈕扣菇蒸1小時。",
+  "main_ingredient": "全雞",
+  "ingredients": [
+   {
+    "name": "全雞",
+    "amount": "1隻（1000公克）",
+    "name_original": "全雞",
+    "amount_original": "1隻（1000公克）"
+   },
+   {
+    "name": "娃娃菜",
+    "amount": "180公克（娃娃白菜）",
+    "name_original": "娃娃菜",
+    "amount_original": "180公克（娃娃白菜）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "60公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "100公克（切塊）",
+    "name_original": "洋蔥",
+    "amount_original": "100公克（切塊）"
+   },
+   {
+    "name": "鈕扣菇",
+    "amount": "15公克（乾）",
+    "name_original": "鈕扣菇",
+    "amount_original": "15公克（乾）"
+   },
+   {
+    "name": "老薑",
+    "amount": "8公克（切片）",
+    "name_original": "老薑",
+    "amount_original": "8公克（切片）"
+   },
+   {
+    "name": "米酒",
+    "amount": "30公克",
+    "name_original": "米酒",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "胡椒香料",
+    "amount": "30公克",
+    "name_original": "胡椒香料",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   }
+  ],
+  "steps": [
+   "全雞洗淨瀝乾，抹米酒和胡椒香料，雞肚塞洋蔥塊醃30分鐘。",
+   "乾鈕扣菇泡水發開；娃娃菜對半切，紅蘿蔔切塊，薑切片。",
+   "雞放進電鍋內鍋蒸1小時。",
+   "蔬菜鋪在雞的外圈，再蒸1小時，取出排盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+  "source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）。步驟由 Claude 改寫。國健署 2026 年植物為主的年菜示範；原書熱量以1人份標示，材料是整道菜的量。原書菜名是「一馬當先胡椒蒸雞」；鹽和薑原書沒寫何時加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+    "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2026-02",
+  "name_zh": "蔬菜芙蓉蛋羹",
+  "name_original": "蔬菜芙蓉蛋羹",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "蒸・蛋",
+  "description": "蛋液加鹽和高湯打散、放豆腐丁蒸9分鐘，菠菜和毛豆燙過打成泥煮滾勾芡，倒入蛋白成芙蓉狀淋上。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "400公克（傳統豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "400公克（傳統豆腐）"
+   },
+   {
+    "name": "菠菜",
+    "amount": "200公克",
+    "name_original": "菠菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "毛豆",
+    "amount": "200公克（毛豆仁）",
+    "name_original": "毛豆",
+    "amount_original": "200公克（毛豆仁）"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "160公克（鴻喜菇、美白菇各80公克）",
+    "name_original": "鴻喜菇",
+    "amount_original": "160公克（鴻喜菇、美白菇各80公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "全蛋液200公克、蛋白液100公克",
+    "name_original": "雞蛋",
+    "amount_original": "全蛋液200公克、蛋白液100公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "300公克（草本湯）",
+    "name_original": "高湯",
+    "amount_original": "300公克（草本湯）"
+   },
+   {
+    "name": "鹽",
+    "amount": "5公克",
+    "name_original": "鹽",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "10公克",
+    "name_original": "太白粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "紫晶藻",
+    "amount": "2公克（裝飾）",
+    "name_original": "紫晶藻",
+    "amount_original": "2公克（裝飾）"
+   }
+  ],
+  "steps": [
+   "蛋液、鹽和高湯打散，加豆腐丁倒進盤子；菇類放進另一盤，一起放蒸籠蒸9分鐘。",
+   "菠菜和毛豆仁燙過冰鎮瀝乾，用果汁機打成泥。",
+   "菜泥倒進鍋裡煮滾調味，勾芡，倒入打散的蛋白煮成芙蓉狀，淋在蒸蛋上。",
+   "紫晶藻泡水後點綴在上面。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+  "source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）。步驟由 Claude 改寫。國健署 2026 年植物為主的年菜示範；原書熱量以1人份標示，材料是整道菜的量。原書菜名是「草馬綠地芙蓉菜羹」，是蛋奶素；太白粉原書只寫10沒寫單位，這裡當公克。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+    "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2026-03",
+  "name_zh": "海鮮番茄盅",
+  "name_original": "海鮮番茄盅",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "牛番茄挖空成盅，番茄邊角和洋蔥、毛豆、蓮藕、羅勒炒過填進去，放上燙過的蝦、中卷和干貝，配生菜淋油醋青醬。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "8顆（480公克）",
+    "name_original": "牛番茄",
+    "amount_original": "8顆（480公克）"
+   },
+   {
+    "name": "白蝦",
+    "amount": "8隻（400公克）",
+    "name_original": "白蝦",
+    "amount_original": "8隻（400公克）"
+   },
+   {
+    "name": "透抽",
+    "amount": "150公克（中卷）",
+    "name_original": "透抽",
+    "amount_original": "150公克（中卷）"
+   },
+   {
+    "name": "干貝",
+    "amount": "150公克",
+    "name_original": "干貝",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "180公克（切丁）",
+    "name_original": "洋蔥",
+    "amount_original": "180公克（切丁）"
+   },
+   {
+    "name": "毛豆",
+    "amount": "180公克（毛豆仁）",
+    "name_original": "毛豆",
+    "amount_original": "180公克（毛豆仁）"
+   },
+   {
+    "name": "蓮藕",
+    "amount": "80公克",
+    "name_original": "蓮藕",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "200公克",
+    "name_original": "青花菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "綠捲生菜",
+    "amount": "40公克",
+    "name_original": "綠捲生菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "羅勒",
+    "amount": "20公克",
+    "name_original": "羅勒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "油醋青醬",
+    "amount": "120公克",
+    "name_original": "油醋青醬",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許（醃蝦）",
+    "name_original": "鹽",
+    "amount_original": "少許（醃蝦）"
+   }
+  ],
+  "steps": [
+   "牛番茄切掉頂端挖空成盅；番茄邊角、洋蔥丁、毛豆仁、蓮藕丁和羅勒下鍋清炒。",
+   "青花菜燙過，生菜洗淨瀝乾。",
+   "白蝦去殼開背用鹽醃一下，中卷切圈，和干貝一起燙熟。",
+   "番茄盅填入炒料，擺上海鮮，配生菜，淋油醋青醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+  "source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）。步驟由 Claude 改寫。國健署 2026 年植物為主的年菜示範；原書熱量以1人份標示，材料是整道菜的量。原書菜名是「紅馬奔騰海鮮番茄」；燙海鮮原書只寫干貝，這裡寫成三樣一起燙。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+    "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
+ },
+ {
+  "id": "gov-hpa2026-04",
+  "name_zh": "豆漿燉肉白菜鍋",
+  "name_original": "豆漿燉肉白菜鍋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・豬肉",
+  "description": "白蘿蔔用豆包和瘦肉片捲起，大白菜切塊，砂鍋放蛤蜊、菇、枸杞、豆漿、鹽和肉捲，蒸熟。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "400公克（山東大白菜）",
+    "name_original": "大白菜",
+    "amount_original": "400公克（山東大白菜）"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "200公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豬肉片",
+    "amount": "240公克（瘦肉片）",
+    "name_original": "豬肉片",
+    "amount_original": "240公克（瘦肉片）"
+   },
+   {
+    "name": "豆包",
+    "amount": "300公克（生豆包）",
+    "name_original": "豆包",
+    "amount_original": "300公克（生豆包）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "100公克",
+    "name_original": "蛤蜊",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "120公克（鴻喜菇、雪白菇各60公克）",
+    "name_original": "鴻喜菇",
+    "amount_original": "120公克（鴻喜菇、雪白菇各60公克）"
+   },
+   {
+    "name": "豆漿",
+    "amount": "400公克（無糖）",
+    "name_original": "豆漿",
+    "amount_original": "400公克（無糖）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "3公克",
+    "name_original": "枸杞",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1公克",
+    "name_original": "鹽",
+    "amount_original": "1公克"
+   }
+  ],
+  "steps": [
+   "白蘿蔔切塊，用生豆包和瘦肉片捲起來。",
+   "大白菜洗淨切塊。",
+   "砂鍋依序放大白菜、蛤蜊、菇類、枸杞、豆漿、鹽和肉捲，放進蒸籠蒸熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+  "source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。國健署 2026 年植物為主的年菜示範；原書熱量以1人份標示，材料是整道菜的量。原書菜名是「彩馬花開豚肉燉蔬」；大白菜原書沒寫放哪一步，這裡鋪在鍋底；蒸多久原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+    "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-hpa2026-05",
+  "name_zh": "豆腐蔬菜蒸鱸魚",
+  "name_original": "豆腐蔬菜蒸鱸魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "豆腐切塊放盤上，擺鱸魚肉淋魚露醬油黑胡椒醬汁蒸12分鐘，鋪上洋蔥、薑、甜椒、香菇、冬筍、蔥絲，淋熱油。",
+  "main_ingredient": "鱸魚",
+  "ingredients": [
+   {
+    "name": "鱸魚",
+    "amount": "180公克（清肉）",
+    "name_original": "鱸魚",
+    "amount_original": "180公克（清肉）"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "400公克（傳統豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "400公克（傳統豆腐）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "40公克（切絲）",
+    "name_original": "洋蔥",
+    "amount_original": "40公克（切絲）"
+   },
+   {
+    "name": "老薑",
+    "amount": "12公克（切絲）",
+    "name_original": "老薑",
+    "amount_original": "12公克（切絲）"
+   },
+   {
+    "name": "甜椒",
+    "amount": "紅、黃各20公克（切絲）",
+    "name_original": "甜椒",
+    "amount_original": "紅、黃各20公克（切絲）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "5公克（切絲）",
+    "name_original": "乾香菇",
+    "amount_original": "5公克（切絲）"
+   },
+   {
+    "name": "竹筍",
+    "amount": "30公克（冬筍絲）",
+    "name_original": "竹筍",
+    "amount_original": "30公克（冬筍絲）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "20公克（切絲）",
+    "name_original": "青蔥",
+    "amount_original": "20公克（切絲）"
+   },
+   {
+    "name": "青花菜",
+    "amount": "120公克",
+    "name_original": "青花菜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "魚露",
+    "amount": "15公克",
+    "name_original": "魚露",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "10公克",
+    "name_original": "醬油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "黑胡椒粉",
+    "amount": "2公克（粗粒）",
+    "name_original": "黑胡椒粉",
+    "amount_original": "2公克（粗粒）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "30公克",
+    "name_original": "橄欖油",
+    "amount_original": "30公克"
+   }
+  ],
+  "steps": [
+   "洋蔥、薑、甜椒、香菇、冬筍和蔥切絲，洗淨瀝乾。",
+   "青花菜燙過調味；魚露、醬油、黑胡椒和橄欖油調成醬汁。",
+   "豆腐切塊鋪在盤上，放鱸魚肉，淋醬汁，放蒸籠蒸12分鐘。",
+   "絲料鋪在魚上，淋熱油激出香味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+  "source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。國健署 2026 年植物為主的年菜示範；原書熱量以1人份標示，材料是整道菜的量。原書菜名是「金馬奔騰年年有餘」；淋熱油用的油原書沒另外寫，應是醬汁以外另取。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+    "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lates_calcarifer%2C_2014-09-19a.jpg",
+  "image_author": "Mitch Ames",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg",
+  "image_match": "代替圖（鱸魚照片）"
+ },
+ {
+  "id": "gov-hpa2026-06",
+  "name_zh": "芝麻醬拌龍鬚菜",
+  "name_original": "芝麻醬拌龍鬚菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "龍鬚菜燙過泡冰水，切段擺盤，淋堅果黑芝麻醬，撒柴魚片和白芝麻。",
+  "main_ingredient": "龍鬚菜",
+  "ingredients": [
+   {
+    "name": "龍鬚菜",
+    "amount": "400公克",
+    "name_original": "龍鬚菜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "芝麻醬",
+    "amount": "80公克（堅果黑芝麻醬，含鹽）",
+    "name_original": "芝麻醬",
+    "amount_original": "80公克（堅果黑芝麻醬，含鹽）"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "5公克",
+    "name_original": "柴魚片",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "2公克",
+    "name_original": "白芝麻",
+    "amount_original": "2公克"
+   }
+  ],
+  "steps": [
+   "龍鬚菜洗淨，放進熱水燙過，泡冰水瀝乾。",
+   "切段擺盤，淋堅果黑芝麻醬，撒柴魚片和白芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+  "source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。國健署 2026 年植物為主的年菜示範；原書熱量以1人份標示，材料是整道菜的量。原書菜名是「龍馬精神芝麻香鬚」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）",
+    "url": "https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2026-07",
+  "name_zh": "古早味虱目魚白菜滷",
+  "name_original": "古早味虱目魚白菜滷",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "滷・魚",
+  "description": "虱目魚柳抹胡椒煎上色取出，薑蔥炒香，下白菜、紅蘿蔔、木耳加水和醬油煮軟，放回魚小火燜5分鐘。",
+  "main_ingredient": "虱目魚",
+  "ingredients": [
+   {
+    "name": "虱目魚",
+    "amount": "70公克（魚柳）",
+    "name_original": "虱目魚",
+    "amount_original": "70公克（魚柳）"
+   },
+   {
+    "name": "大白菜",
+    "amount": "80公克",
+    "name_original": "大白菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "15公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "10公克",
+    "name_original": "黑木耳",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "5公克（切段）",
+    "name_original": "青蔥",
+    "amount_original": "5公克（切段）"
+   },
+   {
+    "name": "老薑",
+    "amount": "3公克（切片）",
+    "name_original": "老薑",
+    "amount_original": "3公克（切片）"
+   },
+   {
+    "name": "醬油",
+    "amount": "5毫升",
+    "name_original": "醬油",
+    "amount_original": "5毫升"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "5毫升",
+    "name_original": "沙拉油",
+    "amount_original": "5毫升"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "虱目魚柳洗淨，用白胡椒粉稍微醃一下。",
+   "材料洗淨，大白菜切粗塊，紅蘿蔔和木耳切絲。",
+   "熱油把虱目魚煎到上色，取出。",
+   "原鍋炒香薑和蔥，加大白菜、紅蘿蔔和木耳，加水和少許醬油，煮到蔬菜變軟。",
+   "放回虱目魚，小火燜5分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺南市政府衛生局 115 年度社區營養推廣中心「古早味料理－越嚼越健康」徵稿計畫書 附件範例食譜",
+  "source_url": "https://health.tainan.gov.tw/warehouse/16B01908-CBE7-4D0E-ACA3-1F5CBA07DE71/F_1769157383483e.pdf",
+  "original_source_url": "https://health.tainan.gov.tw/warehouse/16B01908-CBE7-4D0E-ACA3-1F5CBA07DE71/F_1769157383483e.pdf",
+  "notes": "【單一官方來源】份量照原書：臺南市政府衛生局 115 年度社區營養推廣中心「古早味料理－越嚼越健康」徵稿計畫書 附件範例食譜。步驟由 Claude 改寫。臺南市衛生局徵稿計畫書裡附的範例食譜，1人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺南市政府衛生局 115 年度社區營養推廣中心「古早味料理－越嚼越健康」徵稿計畫書 附件範例食譜",
+    "url": "https://health.tainan.gov.tw/warehouse/16B01908-CBE7-4D0E-ACA3-1F5CBA07DE71/F_1769157383483e.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
+ }
+]
