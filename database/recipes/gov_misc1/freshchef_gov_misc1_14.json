@@ -975,5 +975,285 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
   "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-misc1-12",
+  "name_zh": "蛋黃鑲透抽",
+  "name_original": "蛋黃鑲透抽",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "透抽去皮用蔥薑酒抓過，依序塞青豆仁、紅蘿蔔丁、鹹蛋黃，再灌蛋液到八分滿，牙籤封口直立蒸12分鐘，切片。",
+  "main_ingredient": "透抽",
+  "ingredients": [
+   {
+    "name": "透抽",
+    "amount": "2條",
+    "name_original": "透抽",
+    "amount_original": "2條"
+   },
+   {
+    "name": "鹹鴨蛋",
+    "amount": "8個（取生的鹹蛋黃）",
+    "name_original": "鹹鴨蛋",
+    "amount_original": "8個（取生的鹹蛋黃）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "3個",
+    "name_original": "雞蛋",
+    "amount_original": "3個"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "1大匙",
+    "name_original": "青豆仁",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1大匙（切丁）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1大匙（切丁）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "老薑",
+    "amount": "1塊",
+    "name_original": "老薑",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "米酒",
+    "amount": "4大匙",
+    "name_original": "米酒",
+    "amount_original": "4大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "滾水加鹽，放青豆仁和紅蘿蔔丁煮熟，撈起沖冷水。",
+   "鹹蛋黃用米酒醃一下；雞蛋打成蛋液。",
+   "透抽頭用蔥、薑和水燙熟，撈起擺盤。",
+   "透抽身體去皮，加蔥、薑、酒抓勻，依序塞入青豆仁、紅蘿蔔丁和蛋黃，到八分滿時灌入蛋液，用牙籤封口。",
+   "直立放進鍋裡，蓋上鍋蓋，中火蒸12分鐘。",
+   "取出切片擺盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）。步驟由 Claude 改寫。高中家政課的食物製備實習講義，原書沒寫幾人份。原書材料寫「鹹蛋黃（生的）」、作法寫「鴨蛋黃」，應是同一樣東西。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Reef_squid.jpg",
+  "image_author": "Dan Hershman",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Reef_squid.jpg",
+  "image_match": "代替圖（透抽照片）"
+ },
+ {
+  "id": "gov-misc1-13",
+  "name_zh": "櫻花蝦炒絲瓜",
+  "name_original": "櫻花蝦炒絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "微波爐"
+  ],
+  "category": "微波・蔬菜",
+  "description": "用微波爐做：油加蒜片、櫻花蝦、鹽微波1分鐘，加絲瓜和水分兩次各微波3分鐘，拌芡水再微波2分鐘。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "1條（也可用瓠瓜或佛手瓜）",
+    "name_original": "絲瓜",
+    "amount_original": "1條（也可用瓠瓜或佛手瓜）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "2瓣（切片）",
+    "name_original": "大蒜",
+    "amount_original": "2瓣（切片）"
+   },
+   {
+    "name": "櫻花蝦",
+    "amount": "2大匙（乾）",
+    "name_original": "櫻花蝦",
+    "amount_original": "2大匙（乾）"
+   },
+   {
+    "name": "水",
+    "amount": "1/2杯",
+    "name_original": "水",
+    "amount_original": "1/2杯"
+   },
+   {
+    "name": "太白粉",
+    "amount": "3大匙（芡水）",
+    "name_original": "太白粉",
+    "amount_original": "3大匙（芡水）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "絲瓜去皮，切1公分厚的半圓或四分之一圓塊；蒜去皮切片。",
+   "深的耐熱容器放1大匙油，微波40秒。",
+   "加蒜片、櫻花蝦和鹽，微波1分鐘。",
+   "加絲瓜和清水，稍微拌一下，微波3分鐘，取出翻攪後再微波3分鐘。",
+   "拌入芡水，再微波2分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）。步驟由 Claude 改寫。高中家政課的食物製備實習講義，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-misc1-14",
+  "name_zh": "冬瓜丸子湯",
+  "name_original": "冬瓜丸子湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "絞肉加蔥花和調味料摔打成小丸子，冬瓜塊先煮20分鐘，放丸子煮滾加鹽再煮10分鐘，撒蔥花。",
+  "main_ingredient": "冬瓜",
+  "ingredients": [
+   {
+    "name": "冬瓜",
+    "amount": "450公克",
+    "name_original": "冬瓜",
+    "amount_original": "450公克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "150公克",
+    "name_original": "豬絞肉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "3根",
+    "name_original": "青蔥",
+    "amount_original": "3根"
+   },
+   {
+    "name": "水",
+    "amount": "8杯",
+    "name_original": "水",
+    "amount_original": "8杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙（湯）＋1/4茶匙（丸子）",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙（湯）＋1/4茶匙（丸子）"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1茶匙",
+    "name_original": "米酒",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "麻油",
+    "amount": "1/2茶匙",
+    "name_original": "麻油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1/2茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/4茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "蔥切蔥花。絞肉加四分之三的蔥花和醬油、米酒、麻油、太白粉、鹽、白胡椒拌勻，摔打幾次後捏成小丸子。",
+   "清水煮開；冬瓜去皮去籽，切約1.5公分方塊。",
+   "水滾後放冬瓜煮20分鐘，再放丸子。",
+   "再次滾了加鹽，續煮10分鐘，上桌前撒剩下的蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）。步驟由 Claude 改寫。高中家政課的食物製備實習講義，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Benincasa_hispida_compose.jpg",
+  "image_author": "Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg",
+  "image_match": "代替圖（冬瓜照片）"
  }
 ]

@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2014、2015）與衛福部 108 年春節記者會食譜（11 道）來源與授權說明
+FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2013–2015）與衛福部 108 年春節記者會食譜（14 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -7,9 +7,12 @@ FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2014、
 
 - 臺北市立成功高中 102 學年度一年級家政科烹飪實習講義（二）中式料理，李靜慧老師：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理.pdf
 - 臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf
+- 臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf
 - 衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）：https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html
 
 二、讀過但沒收的食譜
+- 南瓜粉蒸排骨（2013 講義版）：醃排骨的酒量原書缺數字，且已收 2015 講義版
+- 五穀雜糧飯：主食
 - 牛蒡腰果湯：步驟用到排骨但材料沒列，牛蒡長度有錯字
 - 十穀米飯：主食
 - 素炒青菜：原書寫任一種綠色蔬菜
@@ -28,3 +31,6 @@ gov-misc1-08 南瓜粉蒸排骨｜沒有圖片
 gov-misc1-09 甜豆蝦仁｜沒有圖片
 gov-misc1-10 蔥花烘蛋｜沒有圖片
 gov-misc1-11 素炒絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-misc1-12 蛋黃鑲透抽｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-misc1-13 櫻花蝦炒絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-misc1-14 冬瓜丸子湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
