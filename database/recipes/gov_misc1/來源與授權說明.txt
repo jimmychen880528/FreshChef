@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2013–2015）與衛福部 108 年春節記者會食譜（18 道）來源與授權說明
+FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2013–2015）與衛福部 108 年春節記者會食譜（22 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -10,6 +10,8 @@ FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2013–
 - 臺北市立成功高中家政科《食物製備實習講義》（未署名作者，檔名日期 2013-09-22）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第一次食物製備實習講義20130922.pdf
 - 臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（二）西式料理》（未署名作者）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/西式料理食譜.pdf
 - 臺北市立成功高中一年級家政科《食物製備實習（二）簡易日式料理》（未署名作者，檔名日期 2015-10-19）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/食物製備實習講義-簡易日式料理20151019.pdf
+- 臺北市立成功高中家政科《食物製備實習講義（三）台灣小吃》（未署名作者，檔名日期 2015-11-15）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/食物製備實習講義三 -台灣小吃20151115修給1042用.pdf
+- 臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）：https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf
 - 衛生福利部 108 年春節食安守護記者會「大廚上菜 過好年」食譜附件（2019）：https://mohw.gov.tw/dl-50825-5657481a-ccdf-489e-b57f-82d2fd5b70a7.html
 
 二、讀過但沒收的食譜
@@ -17,7 +19,11 @@ FreshChef 官方教材食譜：臺北市立成功高中家政科講義（2013–
 - 茶碗蒸、咖啡凍、白飯：只有蛋、甜點或主食
 - 南瓜粉蒸排骨（2013 講義版）：醃排骨的酒量原書缺數字，且已收 2015 講義版
 - 五穀雜糧飯：主食
-- 牛蒡腰果湯：步驟用到排骨但材料沒列，牛蒡長度有錯字
+- 牛蒡腰果湯（2015 版）：步驟用到排骨但材料沒列；改收 2013 版
+- 西班牙海鮮燉飯：作法缺好幾處（淡菜何時加、檸檬和香料怎麼用）
+- 海帶芽貢丸湯、滷味拼盤：海帶芽、海帶不在主檔
+- 香菇雞湯麵：高麗菜和水份量材料表沒列
+- 蚵仔煎、奶茶、甜點：粉漿類或點心
 - 十穀米飯：主食
 - 素炒青菜：原書寫任一種綠色蔬菜
 - 白飯：主食
@@ -42,3 +48,7 @@ gov-misc1-15 焗烤培根白醬義大利麵｜沒有圖片
 gov-misc1-16 義式番茄蔬菜湯｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
 gov-misc1-17 親子丼｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-misc1-18 芝麻醬菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-misc1-19 滷肉飯｜沒有圖片
+gov-misc1-20 七味粉燒杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-misc1-21 燙秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-misc1-22 牛蒡腰果湯｜沒有圖片

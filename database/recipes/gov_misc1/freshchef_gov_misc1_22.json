@@ -1706,5 +1706,337 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
   "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-misc1-19",
+  "name_zh": "滷肉飯",
+  "name_original": "滷肉飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "炒鍋"
+  ],
+  "category": "滷・豬肉",
+  "description": "五花粗絞肉煎炒到出油，加醬油、醬油膏、黑糖、油蔥酥和米酒炒勻，加3杯水和五香粉小火滷20分鐘，淋在飯上配小黃瓜片。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "450公克（豬五花粗絞肉，可帶皮）",
+    "name_original": "豬絞肉",
+    "amount_original": "450公克（豬五花粗絞肉，可帶皮）"
+   },
+   {
+    "name": "白米",
+    "amount": "2杯",
+    "name_original": "白米",
+    "amount_original": "2杯"
+   },
+   {
+    "name": "糙米",
+    "amount": "2杯",
+    "name_original": "糙米",
+    "amount_original": "2杯"
+   },
+   {
+    "name": "油蔥酥",
+    "amount": "4大匙（或油蔥酥醬2大匙）",
+    "name_original": "油蔥酥",
+    "amount_original": "4大匙（或油蔥酥醬2大匙）"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "1條",
+    "name_original": "小黃瓜",
+    "amount_original": "1條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "水",
+    "amount": "3杯（滷肉）",
+    "name_original": "水",
+    "amount_original": "3杯（滷肉）"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/3杯",
+    "name_original": "醬油",
+    "amount_original": "1/3杯"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "2大匙",
+    "name_original": "醬油膏",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "黑糖",
+    "amount": "2大匙",
+    "name_original": "黑糖",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "2大匙",
+    "name_original": "米酒",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "五香粉",
+    "amount": "1/4茶匙",
+    "name_original": "五香粉",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/2茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "米洗淨加1.1倍的水，電鍋外鍋1杯水煮熟；小黃瓜切0.2公分薄片。",
+   "炒鍋燒熱加2大匙油，放絞肉半煎半炒到水分收乾、出油。",
+   "加醬油和醬油膏炒到滾，加黑糖再炒，放油蔥酥拌勻，再加米酒。",
+   "倒入3杯水煮滾，加五香粉，蓋鍋蓋轉小火煮20分鐘，加白胡椒粉，試味道後繼續小火燜著。",
+   "飯盛八分滿，淋1大匙肉燥，放2到3片小黃瓜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《食物製備實習講義（三）台灣小吃》（未署名作者，檔名日期 2015-11-15）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/食物製備實習講義三 -台灣小吃20151115修給1042用.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/食物製備實習講義三 -台灣小吃20151115修給1042用.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《食物製備實習講義（三）台灣小吃》（未署名作者，檔名日期 2015-11-15）。步驟由 Claude 改寫。高中家政課的食物製備實習講義。原書寫2到3人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《食物製備實習講義（三）台灣小吃》（未署名作者，檔名日期 2015-11-15）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/食物製備實習講義三 -台灣小吃20151115修給1042用.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-20",
+  "name_zh": "七味粉燒杏鮑菇",
+  "name_original": "七味粉燒杏鮑菇",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・菇類",
+  "description": "杏鮑菇切片、木耳撕片，熱油加鹽翻炒30秒，加七味粉和半杯水燜2分鐘。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "400公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "100公克（原書寫木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "100公克（原書寫木耳）"
+   },
+   {
+    "name": "水",
+    "amount": "1/2杯",
+    "name_original": "水",
+    "amount_original": "1/2杯"
+   },
+   {
+    "name": "七味粉",
+    "amount": "1/4茶匙（七味唐辛子）",
+    "name_original": "七味粉",
+    "amount_original": "1/4茶匙（七味唐辛子）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1大匙（或沙拉油）",
+    "name_original": "橄欖油",
+    "amount_original": "1大匙（或沙拉油）"
+   }
+  ],
+  "steps": [
+   "杏鮑菇切0.5公分厚片；木耳去蒂頭，撕成片。",
+   "炒鍋燒乾燒熱，加油，加鹽，放杏鮑菇和木耳翻炒30秒。",
+   "加七味粉和清水，水滾後燜煮2分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）。步驟由 Claude 改寫。高中家政課的食物製備實習講義。原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-misc1-21",
+  "name_zh": "燙秋葵",
+  "name_original": "川燙秋葵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "一杯水加鹽煮滾，放秋葵燜煮2到3分鐘，撈起排盤淋蠔油。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "秋葵",
+    "amount": "300公克",
+    "name_original": "秋葵",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "水",
+    "amount": "1杯",
+    "name_original": "水",
+    "amount_original": "1杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1/2大匙（或醬油膏）",
+    "name_original": "蠔油",
+    "amount_original": "1/2大匙（或醬油膏）"
+   }
+  ],
+  "steps": [
+   "秋葵洗淨，切掉蒂頭前端。",
+   "平底鍋放1杯水加鹽煮滾，放秋葵煮到再滾，轉中火燜2到3分鐘。",
+   "撈出排盤，吃之前淋蠔油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）。步驟由 Claude 改寫。高中家政課的食物製備實習講義。原書沒寫幾人份；原書菜名是「川燙秋葵」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
+ },
+ {
+  "id": "gov-misc1-22",
+  "name_zh": "牛蒡腰果湯",
+  "name_original": "牛蒡腰果湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・蔬菜",
+  "description": "腰果和清水一起煮滾轉小火，加牛蒡片、香菇片、薑片燉30分鐘，用酒和鹽調味再煮到腰果軟。",
+  "main_ingredient": "牛蒡",
+  "ingredients": [
+   {
+    "name": "牛蒡",
+    "amount": "1根（約25公分）",
+    "name_original": "牛蒡",
+    "amount_original": "1根（約25公分）"
+   },
+   {
+    "name": "腰果",
+    "amount": "60公克（生）",
+    "name_original": "腰果",
+    "amount_original": "60公克（生）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "5朵",
+    "name_original": "乾香菇",
+    "amount_original": "5朵"
+   },
+   {
+    "name": "老薑",
+    "amount": "1小塊",
+    "name_original": "老薑",
+    "amount_original": "1小塊"
+   },
+   {
+    "name": "水",
+    "amount": "12杯",
+    "name_original": "水",
+    "amount_original": "12杯"
+   },
+   {
+    "name": "米酒",
+    "amount": "1茶匙",
+    "name_original": "米酒",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "清水煮開；腰果洗淨放進水裡一起煮到滾，轉小火蓋鍋蓋燉。",
+   "香菇泡熱水；牛蒡、薑洗淨切片；泡軟的香菇切片。",
+   "把香菇、牛蒡和薑片放進湯裡，滾後轉小火蓋著燉約30分鐘。",
+   "加米酒和鹽調味，蓋回鍋蓋再煮15到20分鐘，到腰果熟軟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）。步驟由 Claude 改寫。高中家政課的食物製備實習講義。原書沒寫幾人份；鹽可依水量和口味調整。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中家政科《第二次食物製備實習講義》（未署名作者，檔名日期 2013-10-15）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/第二次食物製備實習講義20131015.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
