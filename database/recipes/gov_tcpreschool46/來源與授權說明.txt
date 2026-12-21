@@ -1,0 +1,35 @@
+FreshChef 官方教材食譜：《幼兒園菜單食譜範例（一）4～6歲》（臺中市政府教育局網站）（20 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）：https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf
+
+二、讀過但沒收的食譜
+- 炒綠色蔬菜、海帶芽味噌湯、鮪魚飯糰：青菜沒寫是哪種；海帶芽、海苔不在主檔
+- 飯類、甜湯、牛奶、水果、饅頭夾蛋：不是菜，或主要食材不在主檔
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-tcpreschool46-01 香菇雞肉粥｜沒有圖片
+gov-tcpreschool46-02 豆腐鑲肉｜沒有圖片
+gov-tcpreschool46-03 滷白菜｜沒有圖片
+gov-tcpreschool46-04 清炒菠菜｜沒有圖片
+gov-tcpreschool46-05 番茄蛋花湯｜沒有圖片
+gov-tcpreschool46-06 高麗菜玉米肉餅｜沒有圖片
+gov-tcpreschool46-07 馬鈴薯燉雞腿｜沒有圖片
+gov-tcpreschool46-08 肉絲炒雙菇｜沒有圖片
+gov-tcpreschool46-09 蒜炒莧菜｜沒有圖片
+gov-tcpreschool46-10 蘿蔔排骨湯｜沒有圖片
+gov-tcpreschool46-11 海鮮湯麵｜沒有圖片
+gov-tcpreschool46-12 金瓜炒米粉｜沒有圖片
+gov-tcpreschool46-13 香菇蒸蛋｜沒有圖片
+gov-tcpreschool46-14 芋頭蒸肉｜沒有圖片
+gov-tcpreschool46-15 番茄炒豆腐｜沒有圖片
+gov-tcpreschool46-16 冬瓜蛤蜊湯｜沒有圖片
+gov-tcpreschool46-17 破布子蒸鯛魚｜沒有圖片
+gov-tcpreschool46-18 銀芽炒肉片｜沒有圖片
+gov-tcpreschool46-19 小白菜豆腐湯｜沒有圖片
+gov-tcpreschool46-20 吻仔魚海菜粥｜沒有圖片

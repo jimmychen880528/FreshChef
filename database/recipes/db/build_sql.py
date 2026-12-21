@@ -218,7 +218,7 @@ def main():
         m = name if name in w2_rules.LIST200 else w2_rules.MAP.get(name)
         if m and name not in w2_rules.EXCL:
             out.append(ins("ingredient_master", ["ingredient_id", "master_name"], [ing_id[name], m]))
-    PRI = {"gov": 0, "tw": 1, "hakka": 2, "mealdb": 3}
+    PRI = {"tw": 0, "hakka": 1, "gov": 2, "mealdb": 3}  # 兩個來源核對過、有圖的 tw 優先
     keyed = {}
     w2rows = []
     for r, np in w2rec:

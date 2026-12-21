@@ -1,0 +1,1311 @@
+[
+ {
+  "id": "gov-tcpreschool46-01",
+  "name_zh": "香菇雞肉粥",
+  "name_original": "香菇雞肉粥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "粥・雞肉",
+  "description": "米泡水蒸軟；香菇爆香加雞肉丁炒香，放熟米熬煮，最後加鹽和蔥煮2分鐘。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "750公克（濕香菇）",
+    "name_original": "香菇",
+    "amount_original": "750公克（濕香菇）"
+   },
+   {
+    "name": "雞肉",
+    "amount": "450公克",
+    "name_original": "雞肉",
+    "amount_original": "450公克"
+   },
+   {
+    "name": "白米",
+    "amount": "450公克",
+    "name_original": "白米",
+    "amount_original": "450公克"
+   },
+   {
+    "name": "糙米",
+    "amount": "150公克",
+    "name_original": "糙米",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "油",
+    "amount": "適量",
+    "name_original": "油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "香菇切條；雞肉切丁；米泡水後蒸軟。",
+   "油爆香香菇，加雞肉炒香。",
+   "放入蒸好的米，加水熬煮。",
+   "最後加鹽和蔥，再煮約2分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。雞肉沒寫部位；加多少水原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-02",
+  "name_zh": "豆腐鑲肉",
+  "name_original": "豆腐鑲肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・豬肉",
+  "description": "豆腐挖空，絞肉醃過拌豆薯丁、挖出的豆腐和蔥末，填回豆腐蒸15分鐘。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "600公克（傳統豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "600公克（傳統豆腐）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "450公克（豬瘦絞肉）",
+    "name_original": "豬絞肉",
+    "amount_original": "450公克（豬瘦絞肉）"
+   },
+   {
+    "name": "豆薯",
+    "amount": "150公克",
+    "name_original": "豆薯",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許（原書沒寫份量）",
+    "name_original": "醬油",
+    "amount_original": "少許（原書沒寫份量）"
+   }
+  ],
+  "steps": [
+   "豆薯切丁；豆腐挖空；蔥切末。",
+   "絞肉用少許醬油醃過，和豆薯丁、挖出來的豆腐和蔥末拌勻。",
+   "填回豆腐裡，蒸約15分鐘，可以再淋醬油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-03",
+  "name_zh": "滷白菜",
+  "name_original": "滷白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "蒜末蔥白爆香，加大白菜、木耳絲和紅蘿蔔絲拌炒，加水小火燜20分鐘到軟，加鹽。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "1200公克",
+    "name_original": "大白菜",
+    "amount_original": "1200公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "150公克",
+    "name_original": "黑木耳",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "150公克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "150公克（胡蘿蔔）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "適量",
+    "name_original": "蒜頭",
+    "amount_original": "適量"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "油",
+    "amount": "適量（原書沒列份量）",
+    "name_original": "油",
+    "amount_original": "適量（原書沒列份量）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（原書沒列份量）",
+    "name_original": "鹽",
+    "amount_original": "適量（原書沒列份量）"
+   }
+  ],
+  "steps": [
+   "白菜葉撕片、梗切小塊；黑木耳和紅蘿蔔切絲。",
+   "爆香蒜末和蔥白，加蔬菜拌炒。",
+   "加水，小火燜煮約20分鐘到軟爛，用鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-04",
+  "name_zh": "清炒菠菜",
+  "name_original": "清炒菠菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "熱油下菠菜快炒，加鹽。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "1500公克",
+    "name_original": "菠菜",
+    "amount_original": "1500公克"
+   },
+   {
+    "name": "油",
+    "amount": "150公克",
+    "name_original": "油",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "菠菜洗淨切段。",
+   "熱油後放菠菜快炒，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-05",
+  "name_zh": "番茄蛋花湯",
+  "name_original": "番茄蛋花湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・蛋",
+  "description": "水滾放番茄丁和鹽，再滾時淋蛋液，加蔥花和香油。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "450公克",
+    "name_original": "牛番茄",
+    "amount_original": "450公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "525公克",
+    "name_original": "雞蛋",
+    "amount_original": "525公克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "適量",
+    "name_original": "蔥花",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香油",
+    "amount": "適量",
+    "name_original": "香油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "番茄切丁；蛋打散。",
+   "水滾後放番茄和鹽。",
+   "再滾時淋入蛋液，加蔥花，滴香油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-06",
+  "name_zh": "高麗菜玉米肉餅",
+  "name_original": "高麗菜玉米肉餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豬肉",
+  "description": "高麗菜絲瀝乾，絞肉用醬油醃過，和麵粉、玉米粒拌勻，整成餅煎熟。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "300公克（切絲）",
+    "name_original": "高麗菜",
+    "amount_original": "300公克（切絲）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "300公克（豬瘦絞肉）",
+    "name_original": "豬絞肉",
+    "amount_original": "300公克（豬瘦絞肉）"
+   },
+   {
+    "name": "玉米",
+    "amount": "300公克（玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "300公克（玉米粒）"
+   },
+   {
+    "name": "麵粉",
+    "amount": "600公克",
+    "name_original": "麵粉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "油",
+    "amount": "適量",
+    "name_original": "油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "高麗菜切絲瀝乾；絞肉用醬油醃過。",
+   "麵粉和高麗菜拌勻，再加絞肉和玉米粒。",
+   "整成餅狀，用油煎熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。原書菜名是「蔬菜肉餅」；作法摘要沒寫絞肉何時加，這裡寫成和玉米一起拌入。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-07",
+  "name_zh": "馬鈴薯燉雞腿",
+  "name_original": "馬鈴薯燉雞腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燉・雞肉",
+  "description": "洋蔥炒軟加雞腿肉炒熟，放燙過的馬鈴薯和紅蘿蔔，加醬油、糖和水小火燉20分鐘。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "1200公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "1200公克"
+   },
+   {
+    "name": "去骨雞腿肉",
+    "amount": "600公克",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "300公克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "300公克（胡蘿蔔）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "300公克",
+    "name_original": "洋蔥",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "糖",
+    "amount": "適量",
+    "name_original": "糖",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "紅蘿蔔和馬鈴薯切塊燙熟；洋蔥切絲。",
+   "洋蔥炒軟，加雞腿肉炒熟。",
+   "放入馬鈴薯和紅蘿蔔，加醬油、糖和水，小火燉約20分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-08",
+  "name_zh": "肉絲炒雙菇",
+  "name_original": "肉絲炒雙菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "肉絲醬油醃過先炒香，加杏鮑菇絲和香菇絲拌炒，用蠔油調味。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "900公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "900公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "300公克（濕香菇）",
+    "name_original": "香菇",
+    "amount_original": "300公克（濕香菇）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "300公克（肉絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "300公克（肉絲）"
+   },
+   {
+    "name": "油",
+    "amount": "150公克",
+    "name_original": "油",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "蠔油",
+    "amount": "適量",
+    "name_original": "蠔油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "菇類切絲；肉絲用醬油醃過。",
+   "先炒香肉絲，再加菇類拌炒。",
+   "加少許蠔油調味炒熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-09",
+  "name_zh": "蒜炒莧菜",
+  "name_original": "蒜炒莧菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜末爆香，下莧菜炒熟加鹽。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "1500公克",
+    "name_original": "莧菜",
+    "amount_original": "1500公克"
+   },
+   {
+    "name": "油",
+    "amount": "150公克",
+    "name_original": "油",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "適量",
+    "name_original": "蒜頭",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "莧菜切段；蒜頭切末。",
+   "爆香蒜末，放莧菜炒熟，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-10",
+  "name_zh": "蘿蔔排骨湯",
+  "name_original": "蘿蔔排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "白蘿蔔切塊，和排骨加大量水中火燉到軟爛，加鹽。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "600公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "300公克（建議用小排骨）",
+    "name_original": "排骨",
+    "amount_original": "300公克（建議用小排骨）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "白蘿蔔切塊；排骨洗淨。",
+   "排骨和蘿蔔加大量水，中火燉到軟爛。",
+   "加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-11",
+  "name_zh": "海鮮湯麵",
+  "name_original": "海鮮湯麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "麵・海鮮",
+  "description": "蔥段爆香，炒豆皮、花枝、蛤蜊加醬油；麵煮熟和料、小白菜放進高湯煮到菜熟。",
+  "main_ingredient": "花枝",
+  "ingredients": [
+   {
+    "name": "麵條",
+    "amount": "1500公克",
+    "name_original": "麵條",
+    "amount_original": "1500公克"
+   },
+   {
+    "name": "花枝",
+    "amount": "300公克",
+    "name_original": "花枝",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "300公克",
+    "name_original": "蛤蜊",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "豆皮",
+    "amount": "150公克（濕豆皮）",
+    "name_original": "豆皮",
+    "amount_original": "150公克（濕豆皮）"
+   },
+   {
+    "name": "小白菜",
+    "amount": "300公克",
+    "name_original": "小白菜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "大骨湯",
+    "amount": "適量（原書沒寫份量）",
+    "name_original": "大骨湯",
+    "amount_original": "適量（原書沒寫份量）"
+   }
+  ],
+  "steps": [
+   "蛤蜊吐沙瀝乾；花枝和豆皮切條；小白菜和蔥切段。",
+   "蔥段爆香，加豆皮、花枝和蛤蜊，加醬油炒熟。",
+   "麵條煮熟撈起。",
+   "麵、炒好的料和小白菜放進高湯加熱，小白菜熟了就好。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-12",
+  "name_zh": "金瓜炒米粉",
+  "name_original": "金瓜炒米粉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・米粉",
+  "description": "米粉泡軟剪短；肉絲炒過，加南瓜絲、高麗菜絲、紅蘿蔔絲，再加米粉炒熟，滴烏醋。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "米粉",
+    "amount": "1800公克（乾米粉）",
+    "name_original": "米粉",
+    "amount_original": "1800公克（乾米粉）"
+   },
+   {
+    "name": "南瓜",
+    "amount": "1500公克",
+    "name_original": "南瓜",
+    "amount_original": "1500公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1500公克",
+    "name_original": "高麗菜",
+    "amount_original": "1500公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "900公克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "900公克（胡蘿蔔）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "450公克（肉絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "450公克（肉絲）"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "烏醋",
+    "amount": "適量",
+    "name_original": "烏醋",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "南瓜刨絲；高麗菜和紅蘿蔔切絲；肉絲用醬油醃過。",
+   "米粉泡水10分鐘，剪短瀝乾。",
+   "先炒肉絲，再加南瓜絲、高麗菜絲和紅蘿蔔絲拌炒。",
+   "加米粉炒熟，最後加烏醋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-13",
+  "name_zh": "香菇蒸蛋",
+  "name_original": "香菇蒸蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・蛋",
+  "description": "蛋液打勻加香菇片、溫水和鹽，中火蒸20到30分鐘。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "1050公克",
+    "name_original": "雞蛋",
+    "amount_original": "1050公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "300公克（濕香菇）",
+    "name_original": "香菇",
+    "amount_original": "300公克（濕香菇）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "香菇切片。",
+   "蛋打勻，加香菇、溫水和鹽。",
+   "中火蒸約20到30分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。原書菜名是「蒸蛋」；溫水份量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-14",
+  "name_zh": "芋頭蒸肉",
+  "name_original": "芋頭蒸肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・豬肉",
+  "description": "絞肉加醬油和鹽，拌芋頭絲、紅蘿蔔絲和少許油，裝盤壓緊蒸熟。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭",
+    "amount": "900公克",
+    "name_original": "芋頭",
+    "amount_original": "900公克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "750公克（絞瘦肉）",
+    "name_original": "豬絞肉",
+    "amount_original": "750公克（絞瘦肉）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "300公克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "300公克（胡蘿蔔）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "少許",
+    "name_original": "蒜頭",
+    "amount_original": "少許"
+   },
+   {
+    "name": "油",
+    "amount": "適量",
+    "name_original": "油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "芋頭和紅蘿蔔切絲。",
+   "絞肉加醬油和鹽拌勻，再加紅蘿蔔絲、芋頭絲和少許油拌勻。",
+   "裝盤壓緊，放進蒸籠蒸熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。蒜列在材料裡，作法沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-15",
+  "name_zh": "番茄炒豆腐",
+  "name_original": "番茄炒豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆製品",
+  "description": "豆腐和番茄切塊，加油拌炒。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "600公克（傳統豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "600公克（傳統豆腐）"
+   },
+   {
+    "name": "番茄",
+    "amount": "900公克",
+    "name_original": "番茄",
+    "amount_original": "900公克"
+   },
+   {
+    "name": "油",
+    "amount": "適量",
+    "name_original": "油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "豆腐和番茄切塊。",
+   "放進鍋裡加油拌炒到熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。原書菜名是「番茄豆腐」；沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-16",
+  "name_zh": "冬瓜蛤蜊湯",
+  "name_original": "冬瓜蛤蜊湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・海鮮",
+  "description": "水滾放冬瓜煮到透明，加蛤蜊和薑絲，蛤蜊開口後加鹽。",
+  "main_ingredient": "冬瓜",
+  "ingredients": [
+   {
+    "name": "冬瓜",
+    "amount": "1500公克",
+    "name_original": "冬瓜",
+    "amount_original": "1500公克"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "300公克",
+    "name_original": "蛤蜊",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "少許",
+    "name_original": "薑絲",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "冬瓜去皮切塊；蛤蜊泡鹽水吐沙。",
+   "水滾後放冬瓜煮到透明。",
+   "加蛤蜊和薑絲，蛤蜊開口後加鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-17",
+  "name_zh": "破布子蒸鯛魚",
+  "name_original": "破布子蒸鯛魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・海鮮",
+  "description": "鯛魚用米酒和鹽醃過擦乾，加破布子蒸熟，放薑絲蔥花燜10分鐘。",
+  "main_ingredient": "鯛魚",
+  "ingredients": [
+   {
+    "name": "鯛魚",
+    "amount": "900公克",
+    "name_original": "鯛魚",
+    "amount_original": "900公克"
+   },
+   {
+    "name": "破布子",
+    "amount": "適量",
+    "name_original": "破布子",
+    "amount_original": "適量"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "薑",
+    "amount": "適量",
+    "name_original": "薑",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "魚洗淨，用米酒和鹽醃一下，擦乾。",
+   "放進蒸籠蒸熟。",
+   "放上薑絲和蔥花，燜10分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。原書菜名是「破布子蒸魚」；作法沒寫破布子何時放，一般是蒸之前鋪在魚上。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-18",
+  "name_zh": "銀芽炒肉片",
+  "name_original": "銀芽炒肉片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "肉片下油鍋炒，再加豆芽菜和紅蘿蔔絲炒熟。",
+  "main_ingredient": "綠豆芽",
+  "ingredients": [
+   {
+    "name": "綠豆芽",
+    "amount": "1200公克（豆芽菜）",
+    "name_original": "綠豆芽",
+    "amount_original": "1200公克（豆芽菜）"
+   },
+   {
+    "name": "豬肉",
+    "amount": "300公克（肉片）",
+    "name_original": "豬肉",
+    "amount_original": "300公克（肉片）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "300公克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "300公克（胡蘿蔔）"
+   },
+   {
+    "name": "油",
+    "amount": "適量",
+    "name_original": "油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "豆芽菜洗淨；紅蘿蔔切絲。",
+   "鍋裡加油，放肉片拌炒。",
+   "加豆芽菜和紅蘿蔔炒到熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。肉片沒寫是什麼肉；原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-19",
+  "name_zh": "小白菜豆腐湯",
+  "name_original": "小白菜豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豆製品",
+  "description": "小白菜切段、豆腐切塊，一起煮熟加鹽。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "小白菜",
+    "amount": "1200公克",
+    "name_original": "小白菜",
+    "amount_original": "1200公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "300公克（傳統豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "300公克（傳統豆腐）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "小白菜洗淨切段；豆腐切塊。",
+   "一起放進鍋裡加水煮熟，加少許鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。原書菜名是「青菜豆腐湯」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tcpreschool46-20",
+  "name_zh": "吻仔魚海菜粥",
+  "name_original": "吻仔魚海菜粥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "粥・海鮮",
+  "description": "白米加兩倍水煮軟，放吻仔魚和海菜煮熟，加蔥段。",
+  "main_ingredient": "吻仔魚",
+  "ingredients": [
+   {
+    "name": "吻仔魚",
+    "amount": "300公克",
+    "name_original": "吻仔魚",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "海菜",
+    "amount": "300公克",
+    "name_original": "海菜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "白米",
+    "amount": "750公克",
+    "name_original": "白米",
+    "amount_original": "750公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "少許",
+    "name_original": "青蔥",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "白米加2倍體積的水煮軟。",
+   "海菜和蔥切段。",
+   "吻仔魚洗淨，和海菜一起放進粥裡煮熟，加蔥段。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+  "source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "original_source_url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf",
+  "notes": "【單一官方來源】份量照原書：《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書份量是30人份（幼兒園團膳），家裡煮可以照比例減少。原書菜名是「吻仔魚粥」；沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）",
+    "url": "https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
