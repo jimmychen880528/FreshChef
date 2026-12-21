@@ -21560,5 +21560,552 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei_specimen.jpg",
   "image_match": "代替圖（白蝦照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-262",
+  "name_zh": "義式蛋餅",
+  "name_original": "義式蛋餅",
+  "cuisine": "義式",
+  "cuisine_w2": "義式",
+  "cookware": [
+   "炒鍋",
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "花椰菜、黃紅甜椒和紅蘿蔔切小丁快炒後加蛋液炒熟，蛋餅皮用熄火後的餘溫兩面略煎，半邊鋪起司片和餡料，再鋪起司片撒義大利香料粉，對折。",
+  "main_ingredient": "甜椒",
+  "ingredients": [
+   {
+    "name": "花椰菜",
+    "amount": "50公克",
+    "name_original": "花椰菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（黃椒、紅椒各40公克）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（黃椒、紅椒各40公克）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆（約140公克）",
+    "name_original": "雞蛋",
+    "amount_original": "2顆（約140公克）"
+   },
+   {
+    "name": "起司片",
+    "amount": "20公克",
+    "name_original": "起司片",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蛋餅皮",
+    "amount": "4片（約300公克）",
+    "name_original": "蛋餅皮",
+    "amount_original": "4片（約300公克）"
+   },
+   {
+    "name": "義大利香料粉",
+    "amount": "適量",
+    "name_original": "義大利香料粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "所有青菜洗淨後切成小丁狀，蛋打散成蛋液備用。",
+   "起油鍋，把青菜加入鍋快炒後加入蛋液炒熟。",
+   "另起一鍋，以大火熱鍋後熄火，用餘溫來煎餅皮，兩面都略煎後盛起。",
+   "餅皮一半處鋪上一張起司片，然後鋪上煎好的餡料。",
+   "再鋪上一張起司片，並撒上義大利香料粉後餅皮對折即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第108頁。原書只寫花椰菜；起油鍋的油原書材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg",
+  "image_author": "Kham Tran",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg",
+  "image_match": "代替圖（甜椒照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-263",
+  "name_zh": "菠菜沙拉",
+  "name_original": "菠菜沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋",
+   "烤箱"
+  ],
+  "category": "沙拉・魚",
+  "description": "水煮蛋切片，嫩菠菜葉拌橄欖油、鹽、黑胡椒和義大利黑醋；白麵包烤酥切丁鋪底，放燻鮭魚片、菠菜葉、酪梨片和蛋，撒鹽、黑胡椒和起司乾酪。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "100公克（嫩菠菜葉）",
+    "name_original": "菠菜",
+    "amount_original": "100公克（嫩菠菜葉）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆（約70公克）",
+    "name_original": "雞蛋",
+    "amount_original": "1顆（約70公克）"
+   },
+   {
+    "name": "鮭魚",
+    "amount": "100公克（燻鮭魚）",
+    "name_original": "鮭魚",
+    "amount_original": "100公克（燻鮭魚）"
+   },
+   {
+    "name": "白麵包",
+    "amount": "100公克",
+    "name_original": "白麵包",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "酪梨",
+    "amount": "100公克",
+    "name_original": "酪梨",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "起司",
+    "amount": "50公克（乾酪起司）",
+    "name_original": "起司",
+    "amount_original": "50公克（乾酪起司）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "義大利黑醋",
+    "amount": "1茶匙",
+    "name_original": "義大利黑醋",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "把蛋水煮到半熟切片，菠菜葉洗淨，酪梨去皮切片。",
+   "把白麵包烤酥後切丁備用。",
+   "菠菜葉拌上橄欖油、鹽、黑胡椒粉和義大利黑醋。",
+   "放上麵包，並把燻鮭魚片鋪上，再放上拌好的菠菜葉，與酪梨和水煮蛋放最上面。",
+   "最後撒些鹽巴和黑胡椒、起司乾酪即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第108頁。原書沒寫用什麼烤麵包，這裡標烤箱。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-264",
+  "name_zh": "山藥冷豆腐",
+  "name_original": "山藥冷豆腐",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [],
+  "category": "涼拌・豆腐",
+  "description": "山藥在塑膠袋中壓成泥，依序放豆腐和山藥泥，撒海苔絲和七味粉，淋柴魚醬油。",
+  "main_ingredient": "山藥",
+  "ingredients": [
+   {
+    "name": "豆腐",
+    "amount": "50公克",
+    "name_original": "豆腐",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "100公克",
+    "name_original": "山藥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "海苔",
+    "amount": "少許（海苔絲）",
+    "name_original": "海苔",
+    "amount_original": "少許（海苔絲）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "15公克（蔥末）",
+    "name_original": "青蔥",
+    "amount_original": "15公克（蔥末）"
+   },
+   {
+    "name": "柴魚醬油",
+    "amount": "1湯匙",
+    "name_original": "柴魚醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "七味粉",
+    "amount": "少許",
+    "name_original": "七味粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "把山藥放入塑膠袋中壓成泥。",
+   "取一盤，依序放入豆腐、山藥泥，再撒上海苔絲和七味粉，最後淋上醬汁即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第109頁。蔥末原書有列，作法沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcfiber-265",
+  "name_zh": "南瓜煎餅",
+  "name_original": "南瓜煎餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "平底鍋"
+  ],
+  "category": "煎・餅",
+  "description": "南瓜用電鍋蒸熟，和麵粉、糖、鹽揉成光滑麵糰醒40分鐘，分等份擀圓撒鹽、胡椒、麻油、白芝麻和蔥花，捲成長條再捲成車輪狀，擀成圓片煎熟。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "300公克（熟南瓜泥）",
+    "name_original": "南瓜",
+    "amount_original": "300公克（熟南瓜泥）"
+   },
+   {
+    "name": "中筋麵粉",
+    "amount": "150公克",
+    "name_original": "中筋麵粉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "20公克（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "20公克（蔥花）"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "5公克（熟白芝麻）",
+    "name_original": "白芝麻",
+    "amount_original": "5公克（熟白芝麻）"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "黑麻油",
+    "amount": "1茶匙（原書寫麻油）",
+    "name_original": "黑麻油",
+    "amount_original": "1茶匙（原書寫麻油）"
+   }
+  ],
+  "steps": [
+   "南瓜以電鍋蒸熟，把麵粉、糖和鹽放入鍋中，與煮熟的南瓜拌勻，並揉成光滑的麵糰，再蓋上保鮮膜醒麵40分鐘。",
+   "分成需要的等份，擀成圓形撒上少許鹽、胡椒粉、麻油、白芝麻和蔥花。",
+   "捲成長條的麵團捲成車輪狀，擀成圓片煎熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第109頁。煎餅的油原書材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-266",
+  "name_zh": "番茄羅宋湯",
+  "name_original": "番茄羅宋湯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "湯・牛肉",
+  "description": "番茄、紅蘿蔔、馬鈴薯、洋蔥、高麗菜和牛肉切小塊下鍋炒到半熟、洋蔥炒出甜味，放水鍋加番茄罐頭和糖，小火熬煮半小時到1小時，撒黑胡椒。",
+  "main_ingredient": "番茄",
+  "ingredients": [
+   {
+    "name": "番茄",
+    "amount": "100公克",
+    "name_original": "番茄",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "20公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "100公克",
+    "name_original": "洋蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "100公克",
+    "name_original": "高麗菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "牛肉",
+    "amount": "100公克",
+    "name_original": "牛肉",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "番茄罐頭",
+    "amount": "1罐",
+    "name_original": "番茄罐頭",
+    "amount_original": "1罐"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量",
+    "name_original": "黑胡椒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "糖",
+    "amount": "1湯匙",
+    "name_original": "糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "把食材都切成小塊狀，下鍋拌炒到半熟，洋蔥炒出甜味。",
+   "放到水鍋中，加入番茄罐頭和糖，開小火熬煮半小時到1小時。",
+   "完成後撒入黑胡椒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第109頁。原書只寫牛肉，沒寫部位；炒料的油原書材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcfiber-267",
+  "name_zh": "茼蒿醬烤雞腿排",
+  "name_original": "野茼蒿釀烤雞腿排",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "烤箱"
+  ],
+  "category": "烤・雞肉",
+  "description": "茼蒿、橄欖油、水、蒜和薑打成泥，加醬油、味醂、米酒、烏醋和糖拌成醃料，雞腿肉醃3小時，帶皮面朝下煎上色後翻面封住肉汁，放進200°C烤箱烤10分鐘再翻面烤5分鐘，剩餘醃料和肉汁收乾淋上。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "150公克",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "茼蒿",
+    "amount": "100公克",
+    "name_original": "茼蒿",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克",
+    "name_original": "大蒜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克",
+    "name_original": "薑",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "味醂",
+    "amount": "1茶匙",
+    "name_original": "味醂",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1湯匙",
+    "name_original": "烏醋",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "烤箱預熱200°C。",
+   "把茼蒿、橄欖油、水、蒜頭和薑用果汁機或食物調理機打成泥狀，再加入醬油、味醂、米酒、烏醋和糖混合均勻。",
+   "去骨雞腿肉洗過擦乾，放入醃料醃3小時待入味。",
+   "平底鍋熱鍋，把雞腿肉帶皮面朝下以中火微煎上色後，翻面快煎封住肉汁後起鍋。",
+   "把雞腿肉放入烤箱烤10分鐘，翻面再烤5分鐘，取出待降溫後切片。",
+   "平底鍋內倒入剩餘的醃料和烤盤上的油脂與肉汁，用小火收乾水分，淋雞腿肉上即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第109頁。原書菜名是「野茼蒿釀烤雞腿排」，作法是把茼蒿打成醬醃雞肉，所以改寫成茼蒿醬。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
  }
 ]
