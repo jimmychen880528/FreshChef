@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（125 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（135 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -49,6 +49,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 香蕉（第45頁）：水果，不是料理
 - 紫菜湯（第46頁）：紫菜不在主檔
 - 銀耳豆漿（第46頁）：甜湯；白木耳不在主檔
+- 鮮蔬水餃（第47頁）：市售水餃，不是用主檔食材做
+- 豆漿（第47頁）：飲料
+- 滷海帶結（第47頁）：海帶結不在主檔
+- 鳳梨（第47頁）：水果，不是料理
+- 百香果汁（第48頁）：飲料
+- 黑豆飯（第49頁）：主食；黑豆不在主檔
+- 蝦醬空心菜（第49頁）：和第22頁同名同主料，算同一道
+- 洋菜凍（第49頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -177,3 +185,13 @@ gov-ntpcfiber-122 山藥蝦仁菜飯｜沒有圖片
 gov-ntpcfiber-123 苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpcfiber-124 炒地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
 gov-ntpcfiber-125 蔥爆羊肉｜沒有圖片
+gov-ntpcfiber-126 紅蘿蔔煎蛋｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcfiber-127 涼拌苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcfiber-128 番茄海鮮湯｜沒有圖片
+gov-ntpcfiber-129 百菇飯｜沒有圖片
+gov-ntpcfiber-130 絲瓜炒肉片｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcfiber-131 涼拌洋蔥｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
+gov-ntpcfiber-132 脆炒荷蘭豆｜沒有圖片
+gov-ntpcfiber-133 香菇竹筍雞湯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcfiber-134 彩椒鴻喜菇｜代替圖（鴻喜菇照片）｜作者：Akira.Sasaki｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
+gov-ntpcfiber-135 糖醋蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
