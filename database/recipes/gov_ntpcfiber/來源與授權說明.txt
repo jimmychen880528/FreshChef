@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（204 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（210 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -111,6 +111,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 珍菇煎蛋（第76頁）：和第20頁同名同主料，算同一道
 - 豆腐豆瓣魚（第76頁）：和第26頁同名同主料，算同一道
 - 世紀梨（第76頁）：水果，不是料理
+- 菜豆飯（第77頁）：和第28頁同名同主料，算同一道
+- 香瓜（第77頁）：水果，不是料理
+- 山藥南瓜粥（第78頁）：和第72頁同名同主料，算同一道
+- 甜椒炒雞柳（第78頁）：和第30頁同名同主料，算同一道
+- 清蒸鱸魚（第78頁）：和第34頁同名同主料，算同一道
+- 蜂蜜山粉圓（第78頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -318,3 +324,9 @@ gov-ntpcfiber-201 高麗菜捲｜代替圖（高麗菜照片）｜作者：Coyau
 gov-ntpcfiber-202 滑蛋蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
 gov-ntpcfiber-203 地瓜粥｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
 gov-ntpcfiber-204 肉末炒麻筍｜沒有圖片
+gov-ntpcfiber-205 香菇鑲肉塔｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcfiber-206 梅漬茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcfiber-207 蠔油豆包｜沒有圖片
+gov-ntpcfiber-208 豆腐海鮮湯｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcfiber-209 韭黃肉絲炒豆芽｜沒有圖片
+gov-ntpcfiber-210 木耳香菇彩蘆｜沒有圖片
