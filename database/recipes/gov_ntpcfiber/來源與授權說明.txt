@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（221 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（228 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -122,6 +122,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 文旦（第81頁）：水果，不是料理
 - 海菜煎蛋捲（第82頁）：海菜不在主檔
 - 豆花、糖心滷蛋（第82頁）：市售成品
+- 法式炒雙菇（第83頁）：和第26頁同名同主料，算同一道
+- 火紅香芒果汁（第83頁）：飲料
+- 白酒蒸淡菜（第84頁）：淡菜不在主檔
+- 蘋果（第84頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -346,3 +350,10 @@ gov-ntpcfiber-218 麻油炒肉絲｜代替圖（金針花照片）｜作者：Ci
 gov-ntpcfiber-219 咖哩烏龍麵｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpcfiber-220 香菇炒時蔬｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
 gov-ntpcfiber-221 韓風小卷｜沒有圖片
+gov-ntpcfiber-222 地瓜蛋餅｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpcfiber-223 涼拌秋葵番茄丁｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcfiber-224 茄汁秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg
+gov-ntpcfiber-225 鮮蔬吐司｜沒有圖片
+gov-ntpcfiber-226 南瓜濃湯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcfiber-227 牛肉沙拉｜沒有圖片
+gov-ntpcfiber-228 涼拌山藥｜沒有圖片
