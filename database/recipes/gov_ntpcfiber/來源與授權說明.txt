@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（267 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（268 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -184,6 +184,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 葡萄柚（第108頁）：水果，不是料理
 - 蒜炒豌豆（第109頁）：和第33頁同名同主料，算同一道
 - 蘋果（第109頁）：水果，不是料理
+- 高麗菜煎餅、清蒸鱸魚、焗烤牛番茄、雙椒炒杏鮑菇（第110頁）：都和前面同名同主料，算同一道
+- 黑芝麻鮮奶酪（第110頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -454,3 +456,4 @@ gov-ntpcfiber-264 山藥冷豆腐｜沒有圖片
 gov-ntpcfiber-265 南瓜煎餅｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-ntpcfiber-266 番茄羅宋湯｜沒有圖片
 gov-ntpcfiber-267 茼蒿醬烤雞腿排｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-268 干貝芥菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
