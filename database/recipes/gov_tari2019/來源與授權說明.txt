@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（5 道）來源與授權說明
+FreshChef 官方教材食譜：行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（7 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -17,3 +17,5 @@ gov-tari2019-02 麻油芝麻漬菇｜代替圖（杏鮑菇照片）｜作者：D
 gov-tari2019-03 薑黃雞粒炒飯｜沒有圖片
 gov-tari2019-04 三絲蛋皮捲｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-tari2019-05 炭燒味噌茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-tari2019-06 杭菊蛤蜊蒸蛋｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
+gov-tari2019-07 五彩山藥乳酪烘蛋｜沒有圖片

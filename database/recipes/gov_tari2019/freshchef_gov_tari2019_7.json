@@ -614,5 +614,215 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
   "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-tari2019-06",
+  "name_zh": "杭菊蛤蜊蒸蛋",
+  "name_original": "杭菊蛤蜊蒸蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・海鮮",
+  "description": "杭菊泡水出香，和蛋液、鮮奶、鹽、雞高湯調勻，倒在吐好沙的蛤蜊上隔水蒸到凝固，撒蔥絲。",
+  "main_ingredient": "蛤蜊",
+  "ingredients": [
+   {
+    "name": "蛤蜊",
+    "amount": "150公克",
+    "name_original": "蛤蜊",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "150公克",
+    "name_original": "雞蛋",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "30公克",
+    "name_original": "青蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "菊花",
+    "amount": "30公克（乾燥杭菊）",
+    "name_original": "菊花",
+    "amount_original": "30公克（乾燥杭菊）"
+   },
+   {
+    "name": "鮮奶",
+    "amount": "100毫升",
+    "name_original": "鮮奶",
+    "amount_original": "100毫升"
+   },
+   {
+    "name": "水",
+    "amount": "300毫升",
+    "name_original": "水",
+    "amount_original": "300毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "30毫升（雞高湯）",
+    "name_original": "高湯",
+    "amount_original": "30毫升（雞高湯）"
+   }
+  ],
+  "steps": [
+   "乾燥杭菊用300毫升飲用水泡著，讓香味出來。",
+   "蛋打散過濾，加杭菊水、鮮奶、鹽和雞高湯攪勻。",
+   "蛤蜊吐沙洗淨；青蔥切絲。",
+   "蛋液倒進放了蛤蜊的容器，隔水蒸15到20分鐘到凝固。",
+   "撒上蔥絲即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）。步驟由 Claude 改寫。5人份。原書鹽寫10公克，以5人份蒸蛋來說偏多，可自行減量（見待確認.md）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）",
+    "url": "https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ruditapes_philippinarum.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg",
+  "image_match": "代替圖（蛤蜊照片）"
+ },
+ {
+  "id": "gov-tari2019-07",
+  "name_zh": "五彩山藥乳酪烘蛋",
+  "name_original": "五彩山藥乳酪烘蛋",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋",
+   "烤箱"
+  ],
+  "category": "烤・蛋",
+  "description": "山藥和花椰菜燙熟，甜椒、木耳、洋蔥炒香，拌進加了鮮奶油的蛋液入模烘40分鐘，鋪乳酪絲焗到上色。",
+  "main_ingredient": "山藥",
+  "ingredients": [
+   {
+    "name": "山藥",
+    "amount": "200公克",
+    "name_original": "山藥",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "300公克",
+    "name_original": "雞蛋",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "50公克（紅甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "50公克（紅甜椒）"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "50公克",
+    "name_original": "黑木耳",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "50公克",
+    "name_original": "洋蔥",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "50公克（原書寫花椰菜）",
+    "name_original": "白花椰菜",
+    "amount_original": "50公克（原書寫花椰菜）"
+   },
+   {
+    "name": "香菜",
+    "amount": "5公克（芫荽）",
+    "name_original": "香菜",
+    "amount_original": "5公克（芫荽）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克（蒜碎）",
+    "name_original": "大蒜",
+    "amount_original": "5公克（蒜碎）"
+   },
+   {
+    "name": "百里香",
+    "amount": "1公克",
+    "name_original": "百里香",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "鮮奶油",
+    "amount": "30公克",
+    "name_original": "鮮奶油",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "乳酪絲",
+    "amount": "120公克",
+    "name_original": "乳酪絲",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2.5公克",
+    "name_original": "鹽",
+    "amount_original": "2.5公克"
+   },
+   {
+    "name": "胡椒",
+    "amount": "1公克",
+    "name_original": "胡椒",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "紅甜椒粉",
+    "amount": "1公克",
+    "name_original": "紅甜椒粉",
+    "amount_original": "1公克"
+   }
+  ],
+  "steps": [
+   "山藥去皮、花椰菜切小朵，都切片燙熟。",
+   "紅甜椒、黑木耳、洋蔥切片，和蒜碎、芫荽、百里香一起炒香，用胡椒調味。",
+   "蛋加鮮奶油和鹽打散，拌入山藥、花椰菜和炒好的料，倒進模具隔水烘烤約40分鐘（也可以用電鍋蒸熟）。",
+   "取出鋪上乳酪絲，進烤箱焗到表面上色，撒紅甜椒粉，切片上盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）。步驟由 Claude 改寫。5人份。原書寫「花椰菜」，沒說是白花椰菜還是青花菜，這裡先算白花椰菜。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會農業試驗所《尋味臺灣‧在地養生》（2019年，與靜宜大學合作）",
+    "url": "https://fae.moa.gov.tw/files/topics/1881/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
