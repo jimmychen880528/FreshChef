@@ -116,3 +116,47 @@ LANGUAGE sql STABLE AS $$
   ORDER BY matched DESC, missing ASC, r.id
   LIMIT max_rows;
 $$;
+
+-- ---------- W2（Zoe 12/20 的 W2 工作清單 B-M4-1）----------
+-- 200 樣食材主檔（M3_and_M4_要看ingredient-names-200.md）
+DROP VIEW IF EXISTS v_w2_recipes, v_w2_ingredient_counts;
+DROP TABLE IF EXISTS recipe_master_items, recipe_w2, ingredient_master, master_ingredients CASCADE;
+CREATE TABLE master_ingredients (
+  name     TEXT PRIMARY KEY,
+  category TEXT NOT NULL CHECK (category IN ('蔬菜','肉類','海鮮','豆'))
+);
+-- 資料庫裡的標準化食材對到主檔的哪一樣（例：番茄 → 牛番茄）
+CREATE TABLE ingredient_master (
+  ingredient_id INT PRIMARY KEY REFERENCES ingredients(id),
+  master_name   TEXT NOT NULL REFERENCES master_ingredients(name)
+);
+-- 每道食譜的 W2 標記
+CREATE TABLE recipe_w2 (
+  recipe_id     TEXT PRIMARY KEY REFERENCES recipes(id) ON DELETE CASCADE,
+  cuisine_w2    TEXT CHECK (cuisine_w2 IN ('台式','義式','日式','西式','韓式','東南亞')),
+  cookware      TEXT[] NOT NULL DEFAULT '{}',  -- 只用 8 項：炒鍋、平底鍋、湯鍋、電鍋、烤箱、氣炸鍋、微波爐、蒸籠
+  w2_status     TEXT NOT NULL,                 -- 符合 / 改名後符合 / 不符合 / 沒有主檔食材
+  master_items  TEXT,                          -- 用到的主檔食材
+  rename_items  TEXT,                          -- 名稱太籠統、要改成主檔部位的（例：雞肉）
+  not_in_master TEXT,                          -- 不在主檔的主要食材
+  duplicate_of  TEXT REFERENCES recipes(id),   -- 同菜名＋同主要食材，保留的那一筆
+  note          TEXT
+);
+-- 每道食譜用到哪些主檔食材（已把名稱寫法不同的對好，例：番茄 → 牛番茄）
+CREATE TABLE recipe_master_items (
+  recipe_id   TEXT REFERENCES recipes(id) ON DELETE CASCADE,
+  master_name TEXT REFERENCES master_ingredients(name),
+  PRIMARY KEY (recipe_id, master_name)
+);
+-- W2 可用的食譜：主要食材都在主檔、不重複
+CREATE VIEW v_w2_recipes AS
+SELECT r.id, r.name_zh, w.cuisine_w2, w.cookware, w.w2_status, w.master_items, w.rename_items, w.note
+FROM recipes r JOIN recipe_w2 w ON w.recipe_id = r.id
+WHERE w.w2_status IN ('符合','改名後符合') AND w.duplicate_of IS NULL;
+-- 每樣主檔食材出現在幾道 W2 可用食譜（W2 目標每樣 ≥10 道）
+CREATE VIEW v_w2_ingredient_counts AS
+SELECT m.name, m.category, COUNT(DISTINCT v.id) AS recipes
+FROM master_ingredients m
+LEFT JOIN recipe_master_items rm ON rm.master_name = m.name
+LEFT JOIN v_w2_recipes v ON v.id = rm.recipe_id
+GROUP BY m.name, m.category;

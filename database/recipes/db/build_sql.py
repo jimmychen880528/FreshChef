@@ -9,6 +9,8 @@
 之後：  psql -d freshchef -f schema.sql && psql -d freshchef -f data.sql
 """
 import glob, json, os, re, sqlite3, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import w2_rules
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -21,12 +23,14 @@ SOURCES = {
     "mealdb": dict(name="TheMealDB", license="TheMealDB API 條款（免費方案限開發與個人專案）",
                    license_url="https://www.themealdb.com/api.php", url="https://www.themealdb.com",
                    attribution="食譜資料來源：TheMealDB（https://www.themealdb.com），中文為 Claude 翻譯，未經人工校對。"),
+    "gov": dict(name="政府機關出版的食譜教材（單一官方來源）", license="各出版機關所有；份量與做法依原書，文字由 Claude 改寫", license_url="", url="",
+                attribution="食材份量依政府機關（農業部所屬改良場等）出版的食譜教材，步驟文字由 Claude 改寫，未經實際試做。出處見 reference_pages。"),
     "tw": dict(name="Claude 原創撰寫", license="原創（供課堂專題使用）", license_url="", url="",
                attribution="食譜文字由 Claude 參考台灣家常做法原創撰寫，未經實際試做。圖片各自授權，見 images 表。"),
 }
 
 def source_key(rid):
-    return "hakka" if rid.startswith("hakka") else "mealdb" if rid.startswith("mealdb") else "tw"
+    return "hakka" if rid.startswith("hakka") else "mealdb" if rid.startswith("mealdb") else "gov" if rid.startswith("gov-") else "tw"
 
 # ---------- 食材正規化 ----------
 # 標準名稱: (英文名, 是否調味料/常備品, [別名...])
@@ -144,6 +148,7 @@ def ins(table, cols, vals):
 def load_files():
     files = [os.path.join(ROOT, "freshchef_recipes_100.json")]
     files += sorted(glob.glob(os.path.join(ROOT, "*", "freshchef_tw_*.json")))
+    files += sorted(glob.glob(os.path.join(ROOT, "*", "freshchef_gov_*.json")))
     return files
 
 def main():
@@ -160,7 +165,7 @@ def main():
     for c, (en, pantry, _) in CANON.items():
         get_ing(c, en, bool(pantry))
 
-    recipe_sql, seen, count, files = [], set(), 0, []
+    recipe_sql, seen, count, files, w2rec = [], set(), 0, [], []
     for path in load_files():
         rel = os.path.relpath(path, ROOT)
         n_file = 0
@@ -192,6 +197,7 @@ def main():
                 recipe_sql.append(ins("images", ["recipe_id", "url", "author", "license", "license_url", "file_page", "match_level"], [r["id"]] + img))
             for p in r.get("reference_pages", []):
                 recipe_sql.append(ins("reference_pages", ["recipe_id", "title", "url"], [r["id"], p["title"], p["url"]]))
+            w2rec.append((r, [(canonical(i["name"]), bool(CANON.get(canonical(i["name"]), (None, False))[1]), re.sub(r"（.*?）|\(.*?\)", "", i["name"]).strip()) for i in r["ingredients"]]))
             count += 1
         files.append(f"{rel}: {n_file}")
 
@@ -200,6 +206,43 @@ def main():
     for a, c in ALIAS.items():
         out.append(ins("ingredient_aliases", ["alias", "ingredient_id"], [a, ing_id[c]]))
     out += recipe_sql
+    # ---------- W2：200 樣主檔、菜系、廚具、重複 ----------
+    for n in w2_rules.LIST200:
+        out.append(ins("master_ingredients", ["name", "category"], [n, w2_rules.CAT[n]]))
+    for name, (_, pantry, _) in CANON.items():
+        m = name if name in w2_rules.LIST200 else w2_rules.MAP.get(name)
+        if m and not pantry and name not in w2_rules.EXCL:
+            out.append(ins("ingredient_master", ["ingredient_id", "master_name"], [ing_id[name], m]))
+    for name in list(ing_id):
+        if name in CANON: continue
+        m = name if name in w2_rules.LIST200 else w2_rules.MAP.get(name)
+        if m and name not in w2_rules.EXCL:
+            out.append(ins("ingredient_master", ["ingredient_id", "master_name"], [ing_id[name], m]))
+    PRI = {"gov": 0, "tw": 1, "hakka": 2, "mealdb": 3}
+    keyed = {}
+    w2rows = []
+    for r, np in w2rec:
+        st, inn, vague, staple, outl = w2_rules.classify(np)
+        cw = r.get("cookware") or w2_rules.infer_cookware(r["steps"])
+        cu = r.get("cuisine_w2") or w2_rules.CUISINE.get(r["cuisine"])
+        w2rows.append([r, st, inn, vague, staple, outl, cw, cu])
+        if st in ("符合", "改名後符合"):
+            keyed.setdefault((r["name_zh"], tuple(inn + vague)), []).append(r["id"])
+    dup = {}
+    for k, ids in keyed.items():
+        if len(ids) > 1:
+            keep = sorted(ids, key=lambda i: PRI[source_key(i)])[0]
+            for i in ids:
+                if i != keep: dup[i] = keep
+    for r, st, inn, vague, staple, outl, cw, cu in w2rows:
+        note = []
+        if r["cuisine"] == "中式" and not r.get("cuisine_w2"): note.append("原標中式，W2 沒有中式，暫歸台式")
+        if not r.get("cookware"): note.append("廚具依步驟文字判斷")
+        if staple: note.append("用到主食（" + "、".join(staple) + "），主檔沒有主食類")
+        for m in inn:
+            out.append(ins("recipe_master_items", ["recipe_id", "master_name"], [r["id"], m]))
+        out.append(ins("recipe_w2", ["recipe_id", "cuisine_w2", "cookware", "w2_status", "master_items", "rename_items", "not_in_master", "duplicate_of", "note"],
+                       [r["id"], cu, "{" + ",".join(cw) + "}", st, "、".join(inn), "、".join(vague), "、".join(outl), dup.get(r["id"]), "；".join(note)]))
     out.append("SELECT setval('ingredients_id_seq', (SELECT MAX(id) FROM ingredients));")
     out.append("COMMIT;")
     open(os.path.join(HERE, "data.sql"), "w", encoding="utf-8").write("\n".join(out) + "\n")

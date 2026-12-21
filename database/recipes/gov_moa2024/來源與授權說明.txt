@@ -1,0 +1,60 @@
+FreshChef 官方教材食譜：農業部《國產農漁畜產品教材》（22 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 農業部臺中區農業改良場《國產農漁畜產品教材》胡蘿蔔（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40355
+- 農業部臺中區農業改良場《國產農漁畜產品教材》結球白菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40391
+- 農業部臺中區農業改良場《國產農漁畜產品教材》茄子（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40392
+- 農業部臺南區農業改良場《國產農漁畜產品教材》不結球白菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40390
+- 農業部桃園區農業改良場《國產農漁畜產品教材》蕹菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40376
+- 農業部水產試驗所《國產農漁畜產品教材》白蝦（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40381
+- 農業部桃園區農業改良場《國產農漁畜產品教材》菠菜（2024年9月）：https://fae.moa.gov.tw/files/topics/5026/A02_1.pdf
+- 農業部苗栗區農業改良場《國產農漁畜產品教材》芥菜（2024年9月）：https://fae.moa.gov.tw/files/topics/5021/A02_1.pdf
+- 農業部桃園區農業改良場《國產農漁畜產品教材》竹筍（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40375
+- 農業部桃園區農業改良場《國產農漁畜產品教材》夏南瓜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40352
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》龍鬚菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40363
+- 農業部水產試驗所《國產農漁畜產品教材》牡蠣（2024年9月）：https://fae.moa.gov.tw/files/topics/5020/A02_1.pdf
+- 農業部農業試驗所《國產農漁畜產品教材》杏鮑菇（2024年9月）：https://fae.moa.gov.tw/files/topics/5019/A02_1.pdf
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》木耳（2024年9月）：https://fae.moa.gov.tw/files/topics/5014/A02_1.pdf
+- 農業部水產試驗所《國產農漁畜產品教材》金目鱸（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=119975
+- 農業部農業試驗所《國產農漁畜產品教材》香菇（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=119986
+- 行政院農業委員會水產試驗所《國產農漁畜產品教材》虱目魚（2019年12月）：https://fae.moa.gov.tw/redirect_files.php?id=17954
+- 農業部水產試驗所《國產農漁畜產品教材》文蛤（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=18020
+- 行政院農業委員會花蓮區農業改良場《國產農漁畜產品教材》南瓜（2019年12月）：https://fae.moa.gov.tw/redirect_files.php?id=17972
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》番茄（2024年9月）：https://fae.moa.gov.tw/files/topics/990/A02_2.pdf
+
+二、讀過但沒收的食譜
+- 胡瓜（種苗場、臺南場）兩道：原書沒寫份量
+- 南瓜（花蓮場）紅糯米南瓜牛奶：紅糯米、牛奶不在主檔，是甜點
+- 香菇教案（公館國小）：不是農業部教材，也沒有份量
+- 苦瓜（鳳山分所）白玉錦荔枝：用到舞菇、石斛蘭，不在 200 樣主檔
+- 小白菜（臺南場）食譜一 滷肉麵：原書只寫「肉類1,000公克」，部位不明，又有麵條
+- 紅蔥頭（生物多樣性所）油蔥酥：是調味品做法，不是一道菜
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-moa2024-01 紅蘿蔔炒蛋｜沒有圖片
+gov-moa2024-02 香菇蝦米炒大白菜｜沒有圖片
+gov-moa2024-03 涼拌茄子｜沒有圖片
+gov-moa2024-04 青梗白菜東坡肉｜沒有圖片
+gov-moa2024-05 蝦醬炒空心菜｜沒有圖片
+gov-moa2024-06 麻油杏鮑菇炒白蝦｜沒有圖片
+gov-moa2024-07 菠菜馬鈴薯烘蛋｜沒有圖片
+gov-moa2024-08 芥菜雞湯｜沒有圖片
+gov-moa2024-09 薑絲炒芥菜｜沒有圖片
+gov-moa2024-10 番茄鑲豆腐菠菜｜沒有圖片
+gov-moa2024-11 番茄甜椒燉菜｜沒有圖片
+gov-moa2024-12 涼筍佐芝麻醬｜沒有圖片
+gov-moa2024-13 番茄燉櫛瓜｜沒有圖片
+gov-moa2024-14 龍鬚菜炒金針菇｜沒有圖片
+gov-moa2024-15 酥炸蚵仔｜沒有圖片
+gov-moa2024-16 清蒸杏鮑菇佐山葵醬油｜沒有圖片
+gov-moa2024-17 涼拌黑木耳｜沒有圖片
+gov-moa2024-18 泰式檸檬鱸魚｜沒有圖片
+gov-moa2024-19 香菇雞腿湯｜沒有圖片
+gov-moa2024-20 乾煎虱目魚｜沒有圖片
+gov-moa2024-21 文蛤蒸蛋｜沒有圖片
+gov-moa2024-22 南瓜蒸蛋｜沒有圖片
