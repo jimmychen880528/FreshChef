@@ -1,12 +1,12 @@
 """可獨立測試的推薦規則；保守過敏字串比對，不是完整過敏原資料庫。"""
-import hashlib,json,unicodedata
+import hashlib,json
 from functools import lru_cache
 from decimal import Decimal,ROUND_HALF_UP
 from fractions import Fraction
 from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
-from .synonyms import same_food,group,canonical
+from .synonyms import norm,same_food,group,canonical
 from . import allergen_supplement
 from .health_rules import is_low_oil_low_salt
 from .master_lists import ALLERGEN_CATEGORIES
@@ -21,7 +21,8 @@ STAPLES={"水","冷開水","清水","鹽","食鹽","醬油","生抽","老抽","�
          "蠔油","醬油膏","魚露","番茄醬","番茄糊","豆瓣醬","辣豆瓣醬","甜麵醬","沙茶醬","豆豉","豆腐乳","味噌","韓式辣椒醬",
          "韓式大醬","辣椒醬","是拉差辣椒醬","辣油","美乃滋","芥末籽醬","伍斯特醬","泡打粉","太白粉","玉米粉","地瓜粉","麵包粉","高湯","雞高湯",
          "柴魚高湯","椰漿","檸檬汁","咖哩粉","咖哩塊","五香粉","孜然粉","紅椒粉","辣椒粉","韓式辣椒粉","薑黃粉","花椒粒","八角",
-         "滷包","月桂葉","乾辣椒","義式香料","迷迭香","百里香","羅勒","油蔥酥","白芝麻","黑芝麻"}
+         "滷包","月桂葉","乾辣椒","義式香料","迷迭香","百里香","羅勒","油蔥酥","白芝麻","黑芝麻",
+         "麵粉","胡麻醬","泰式綠咖哩醬","泰式紅咖哩醬","泰式酸辣醬","蝦醬","花生粉","起司粉","枸杞"}
 # 蛋不在食材主檔 200 樣內：比照調味料，不算齊全、不列缺料（W2 任務表 D-1 的附註）。
 EGGS=frozenset(("雞蛋","蛋","鴨蛋","皮蛋","鹹蛋","鹹鴨蛋","鵪鶉蛋","蛋黃","蛋白"))
 # 沿用 V1.3.5 原型別名，並保守擴充常見名稱。不是完整過敏原資料庫。
@@ -37,9 +38,6 @@ ALIASES={
 }
 # 一般食用油可能是花生油或芝麻油，但標示不出來：不排除食譜，只在家庭成員對花生或芝麻過敏時提醒。
 GENERIC_OILS={"食用油","油","沙拉油","植物油","調和油","蔬菜油"}
-
-def norm(s):
-    return unicodedata.normalize('NFKC',s).strip().casefold()
 
 STAPLE_KEYS=frozenset(norm(x) for x in STAPLES|EGGS)
 def is_staple(name):
@@ -112,6 +110,9 @@ def validate_candidate(raw,data,foods,tools,restrictions):
 CATALOG_MODEL='recipe-catalog'
 CATALOG_VERSION='catalog-v1'
 CATALOG_NOTE='此食譜來自食譜資料庫（非 AI 生成），份量與時間請依實際情況調整。'
+# W2 擴充的食譜庫（scripts/import_recipe_library.py 匯入）是 AI 寫的，要照實告訴使用者。
+LIBRARY_SOURCE='freshchef_library_w2'
+LIBRARY_NOTE='此食譜來自 FreshChef 自編食譜庫（AI 撰寫、尚未試做），份量、時間與熟度請依實際情況確認。'
 
 def catalog_candidate(row,tools):
     """把 recipe_catalog 的一筆轉成與模型輸出相同的 raw 格式；只做最小轉換。
@@ -237,6 +238,17 @@ def rank_recipes(recipes,data,foods,today,usable=None):
         return (*rank_group(r,usable),-ratio,-expiring,-have,-stocked,difficulty_order[r["difficulty"]])
     recipes.sort(key=key)
     return recipes[:data["count"]]
+
+def spread(recipes,together=2):
+    """食譜庫裡同一種做法有很多道（照燒雞腿排、照燒豆腐、照燒里肌…）：同一組內，菜名開頭或結尾相同的
+    每滿 together 道，後面的就往後排，讓前幾道的做法不要都一樣。不同組的先後不變。"""
+    seen={};out=[]
+    for r in recipes:
+        title=r["title"]
+        keys=[(r["group"],0,title[:4] if title[1:2]=="式" else title[:2]),(r["group"],1,title[-2:])]
+        out.append((max(seen.get(k,0) for k in keys)//together,r))
+        for k in keys: seen[k]=seen.get(k,0)+1
+    return [r for n,r in sorted(out,key=lambda x:(x[1]["group"],x[0]))]
 
 def completion_hash(data:CompleteRecipe,ident:int):
     changes={r.ingredient_id:r.stock_status for r in data.consumptions}

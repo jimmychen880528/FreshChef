@@ -10,7 +10,7 @@ from .models import (Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestrict
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,ChatRequest,CompleteRecipe
 from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
-    catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION,TO_TASTE)
+    catalog_recipes,rank_group,by_group,spread,CATALOG_MODEL,CATALOG_VERSION,TO_TASTE,LIBRARY_SOURCE,LIBRARY_NOTE)
 from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,rule_reason,days_left,PROMPT_VERSION,RULE_MODEL
@@ -61,7 +61,8 @@ PAD_NOTE="庫存能做的不夠多，補上這道湊滿道數"
 
 def catalog_rows(s):
     return [{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"servings":r.servings,"ingredients":r.ingredients,
-             "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags,"cuisine_tag":r.cuisine_tag}
+             "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags,"cuisine_tag":r.cuisine_tag,
+             "note":LIBRARY_NOTE if r.source==LIBRARY_SOURCE else None}
             for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
 
 def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True):
@@ -258,6 +259,7 @@ def finish(valid,data,foods,owned_tool_ids,today,prefer=None,prefs=None):
     for r in out:
         key=dish_key(r["title"])
         if key not in seen: seen.add(key);unique.append(r)
+    if prefer is None: unique=spread(unique)
     return unique[:data["count"]]
 
 def store_rows(s,uid,data,model,version,final):

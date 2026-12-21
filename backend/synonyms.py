@@ -8,6 +8,7 @@
 這不是完整的食材本體論；新增時請只放「同一種食材、彼此可以互相替代」的名稱。
 """
 import unicodedata
+from functools import lru_cache
 
 SYNONYMS={
     "豬肉":("絞肉","豬絞肉","豬五花","豬五花肉","五花肉","梅花肉","里肌肉","豬里肌",
@@ -57,6 +58,7 @@ SYNONYMS={
     "豌豆莢":("荷蘭豆",),
 }
 
+@lru_cache(maxsize=8192)   # 食譜庫上千道，同一批名稱每次推薦會比對幾十萬次
 def norm(s):
     return unicodedata.normalize("NFKC",s).strip().casefold()
 
@@ -64,6 +66,7 @@ GROUPS={norm(k):frozenset({norm(k),*(norm(a) for a in v)}) for k,v in SYNONYMS.i
 CANONICAL={name:key for key,group in GROUPS.items() for name in group}
 assert len(CANONICAL)==sum(len(g) for g in GROUPS.values()),"同一個名稱不能出現在兩組"
 
+@lru_cache(maxsize=8192)
 def canonical(name):
     """標準名（已正規化）；不在表中時回傳正規化後的原名。"""
     n=norm(name)
