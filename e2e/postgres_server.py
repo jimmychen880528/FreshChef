@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 from threading import Thread
+from unittest.mock import patch
 
 from e2e.browser_fixture import NUTRITION_SOURCE, SAMPLE_NAME, SAMPLE_NUTRIENTS, recipe_candidate
 
@@ -55,7 +56,7 @@ def serve_postgres(dist, username, password, tag):
         from sqlalchemy import text
         from backend.models import Admin,FoodNutrition
         from werkzeug.security import generate_password_hash
-        from backend import ai_provider,nutrition
+        from backend import ai_provider,nutrition,shopping_live
         from backend.main import create_app
         from fastapi.staticfiles import StaticFiles
         import uvicorn
@@ -97,7 +98,14 @@ def serve_postgres(dist, username, password, tag):
                 if not thread.is_alive() or time.monotonic()>end:
                     raise RuntimeError("測試 API 啟動失敗")
                 time.sleep(0.1)
-            yield f"http://127.0.0.1:{port}"
+            # E2E-10 固定外部賣場回應，仍走實際 API、商品解析及五家比價。
+            def store_fixture(store, name):
+                if store == "全聯福利中心" and name == "牛番茄":
+                    return [shopping_live.parse(name, ("牛番茄", "65", True, "/item"))]
+                return []
+
+            with patch.object(shopping_live, "fetch", store_fixture):
+                yield f"http://127.0.0.1:{port}"
         finally:
             server.should_exit=True
             thread.join(10)
