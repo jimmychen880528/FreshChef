@@ -13254,5 +13254,330 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
   "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-162",
+  "name_zh": "涼拌雞肉絲",
+  "name_original": "涼拌雞肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "涼拌・雞肉",
+  "description": "雞胸肉蒸熟切細片汆燙瀝乾，和小番茄、韭菜、小黃瓜、洋蔥、紅蔥頭、蔥花、香菜末和九層塔末切絲拌勻。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "60公克",
+    "name_original": "雞胸肉",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "小番茄",
+    "amount": "80公克",
+    "name_original": "小番茄",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "韭菜",
+    "amount": "40公克",
+    "name_original": "韭菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "80公克",
+    "name_original": "小黃瓜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "80公克",
+    "name_original": "洋蔥",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "15公克",
+    "name_original": "紅蔥頭",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "15公克（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "15公克（蔥花）"
+   },
+   {
+    "name": "香菜",
+    "amount": "15公克（香菜末）",
+    "name_original": "香菜",
+    "amount_original": "15公克（香菜末）"
+   },
+   {
+    "name": "九層塔",
+    "amount": "15公克（九層塔末）",
+    "name_original": "九層塔",
+    "amount_original": "15公克（九層塔末）"
+   }
+  ],
+  "steps": [
+   "雞胸肉蒸熟後切細片，汆燙後瀝乾水分。",
+   "所有材料和香料洗淨後切絲，混合攪拌即可盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第58頁。原書沒列調味料；也沒寫用什麼蒸，這裡標蒸籠。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-163",
+  "name_zh": "蔬菜蛋餅",
+  "name_original": "蔬菜蛋餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "蛋液加番茄醬和少許鹽，全麥蛋餅皮兩面煎到淡金黃，熱油倒蛋液，放豆芽菜蓋上餅皮，蛋煎熟後翻面切塊。",
+  "main_ingredient": "綠豆芽",
+  "ingredients": [
+   {
+    "name": "全麥蛋餅皮",
+    "amount": "8張",
+    "name_original": "全麥蛋餅皮",
+    "amount_original": "8張"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "4顆（約280公克）",
+    "name_original": "雞蛋",
+    "amount_original": "4顆（約280公克）"
+   },
+   {
+    "name": "豆芽菜",
+    "amount": "40公克",
+    "name_original": "豆芽菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "2湯匙",
+    "name_original": "番茄醬",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "蛋液加番茄醬和少許鹽拌勻備用。",
+   "蛋餅皮兩面煎到淡金黃色，盛起備用。",
+   "熱油加入蛋液，放上豆芽菜，蓋上蛋餅皮，把蛋液煎熟後翻面，完成後切塊。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第58頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Mung_bean_sprouts.jpg",
+  "image_author": "국립국어원",
+  "image_license": "CC BY-SA 2.0 kr",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg",
+  "image_match": "代替圖（綠豆芽照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-164",
+  "name_zh": "烤菇串",
+  "name_original": "烤菇串",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・菇類",
+  "description": "杏鮑菇較厚處劃幾刀，用竹籤串起，刷上醬油、香油和糖拌的醬，放預熱的烤箱烤熟。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "200公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2湯匙",
+    "name_original": "醬油",
+    "amount_original": "1/2湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2湯匙",
+    "name_original": "糖",
+    "amount_original": "1/2湯匙"
+   }
+  ],
+  "steps": [
+   "杏鮑菇洗淨，較厚的地方用刀橫劃幾刀，燒烤時才能受熱均勻、比較容易熟。",
+   "杏鮑菇用竹籤串起，調味料拌勻備用；烤箱預熱。",
+   "調味料刷在串好的杏鮑菇上，放進烤箱烤熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第58頁。原書沒寫烤箱溫度和時間。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpcfiber-165",
+  "name_zh": "清炒黑白絲",
+  "name_original": "清炒黑白絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "肉片和蔥段爆香略炒盛起，綠竹筍和黑木耳炒2到3分鐘，加回肉片和醬油、糖、香油翻炒，加水煮滾後小火收乾湯汁。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "80公克（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "80公克（綠竹筍）"
+   },
+   {
+    "name": "豬里肌",
+    "amount": "40公克（里肌肉）",
+    "name_original": "豬里肌",
+    "amount_original": "40公克（里肌肉）"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "80公克",
+    "name_original": "黑木耳",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1湯匙",
+    "name_original": "糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2湯匙",
+    "name_original": "香油",
+    "amount_original": "1/2湯匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "綠竹筍切成菱形塊狀備用。",
+   "里肌肉和黑木耳切片，蔥切段備用。",
+   "鍋子預熱，放少許油，依序放肉片和蔥段爆香，略炒後盛起。",
+   "綠竹筍和黑木耳下鍋翻炒2到3分鐘，再把肉片、醬油、糖和香油加入，繼續翻炒入味，最後加水煮到沸騰，轉小火煮到湯汁收乾，盛盤食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高纖），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第58頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高纖食譜：幸福健康好美味》（衛生局網站「食譜專區」，營養小叮嚀由新北市立聯合醫院營養師提供）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY57qW6aOf6K2cLjk3Njk4ODAyNQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
  }
 ]
