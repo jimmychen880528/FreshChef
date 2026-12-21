@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（188 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（193 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -93,6 +93,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 沙茶豆腐（第69頁）：和第27頁同名同主料，算同一道
 - 紅燒鮭魚（第69頁）：和第24頁同名同主料，算同一道
 - 木瓜香蕉牛奶（第69頁）：飲料
+- 糖醋豆皮（第70頁）：和第20頁同名同主料，算同一道
+- 文旦（第70頁）：水果，不是料理
+- 野菇燉飯（第71頁）：和第15頁同名同主料，算同一道
+- 紅燒牛腩（第71頁）：和第31頁同名同主料，算同一道
+- 蓮子木耳湯（第71頁）：甜湯；白木耳不在主檔
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -284,3 +289,8 @@ gov-ntpcfiber-185 香菇炊飯｜代替圖（香菇照片）｜作者：frankens
 gov-ntpcfiber-186 芹菜炒透抽｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
 gov-ntpcfiber-187 紅燒鮮肉丸｜沒有圖片
 gov-ntpcfiber-188 山藥玉米粥｜沒有圖片
+gov-ntpcfiber-189 滷肉飯｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
+gov-ntpcfiber-190 豬肉味噌湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcfiber-191 涼拌龍鬚菜｜沒有圖片
+gov-ntpcfiber-192 蘆筍炒鮮菇｜沒有圖片
+gov-ntpcfiber-193 茄汁豆腐｜沒有圖片
