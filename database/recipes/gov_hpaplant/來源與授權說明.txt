@@ -1,0 +1,53 @@
+FreshChef 官方教材食譜：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）（39 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）：https://fae.moa.gov.tw/redirect_files.php?id=39042
+
+二、讀過但沒收的食譜
+- 植物為主飲食手冊其他道：水果、飲料、優格、燕麥、只煮米飯的不收
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-hpaplant-01 炒干絲｜沒有圖片
+gov-hpaplant-02 皇帝豆冬瓜湯｜沒有圖片
+gov-hpaplant-03 清炒芥蘭｜沒有圖片
+gov-hpaplant-04 豆皮烏龍湯麵｜沒有圖片
+gov-hpaplant-05 烤竹筴魚｜沒有圖片
+gov-hpaplant-06 茄汁鷹嘴豆烤蛋｜沒有圖片
+gov-hpaplant-07 金瓜蔬菜燉飯｜沒有圖片
+gov-hpaplant-08 豆芽豆腐味噌湯｜沒有圖片
+gov-hpaplant-09 鯛魚毛豆炊飯｜沒有圖片
+gov-hpaplant-10 青江炒鮮菇｜沒有圖片
+gov-hpaplant-11 涼拌素雞｜沒有圖片
+gov-hpaplant-12 鮮菇炒蛋｜沒有圖片
+gov-hpaplant-13 豆包蔬菜麵線｜沒有圖片
+gov-hpaplant-14 烤豆腐｜沒有圖片
+gov-hpaplant-15 南瓜海帶湯｜沒有圖片
+gov-hpaplant-16 辣炒黃豆｜沒有圖片
+gov-hpaplant-17 鮮蚵芋頭糙米粥｜沒有圖片
+gov-hpaplant-18 薑黃紅藜飯捲｜沒有圖片
+gov-hpaplant-19 毛豆水餃｜沒有圖片
+gov-hpaplant-20 鳳梨苦瓜雞湯｜沒有圖片
+gov-hpaplant-21 豆皮蔬菜捲｜沒有圖片
+gov-hpaplant-22 蕎麥沾麵｜沒有圖片
+gov-hpaplant-23 竹筍炒黃豆｜沒有圖片
+gov-hpaplant-24 千張地瓜捲｜沒有圖片
+gov-hpaplant-25 皇帝豆炒肉末｜沒有圖片
+gov-hpaplant-26 涼拌木耳蓮藕｜沒有圖片
+gov-hpaplant-27 黃瓜天貝捲｜沒有圖片
+gov-hpaplant-28 地瓜葉炒肉絲｜沒有圖片
+gov-hpaplant-29 毛豆地瓜堅果碗｜沒有圖片
+gov-hpaplant-30 番茄豆腸咖哩飯｜沒有圖片
+gov-hpaplant-31 蒜味四季豆佐鷹嘴豆｜沒有圖片
+gov-hpaplant-32 玉米排骨湯｜沒有圖片
+gov-hpaplant-33 蔬菜豆腐煎餅｜沒有圖片
+gov-hpaplant-34 水炒紅莧菜｜沒有圖片
+gov-hpaplant-35 泡菜豆干鮮蔬拌飯｜沒有圖片
+gov-hpaplant-36 薑絲炒小白菜｜沒有圖片
+gov-hpaplant-37 百香果涼拌蓮藕｜沒有圖片
+gov-hpaplant-38 海鮮豆腐煲｜沒有圖片
+gov-hpaplant-39 蕈菇櫛瓜百頁結｜沒有圖片

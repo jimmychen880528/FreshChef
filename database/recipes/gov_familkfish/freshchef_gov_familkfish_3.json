@@ -1,0 +1,256 @@
+[
+ {
+  "id": "gov-familkfish-01",
+  "name_zh": "梅子虱目魚沙拉",
+  "name_original": "梅子虱目魚沙拉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・海鮮",
+  "description": "虱目魚肚切塊沾太白粉燙熟放涼，和番茄、洋蔥、青花菜、梅子拌梅醋，冰過再吃。",
+  "main_ingredient": "虱目魚",
+  "ingredients": [
+   {
+    "name": "虱目魚",
+    "amount": "1尾（虱目魚肚）",
+    "name_original": "虱目魚",
+    "amount_original": "1尾（虱目魚肚）"
+   },
+   {
+    "name": "番茄",
+    "amount": "2粒（紅番茄）",
+    "name_original": "番茄",
+    "amount_original": "2粒（紅番茄）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1/2粒",
+    "name_original": "洋蔥",
+    "amount_original": "1/2粒"
+   },
+   {
+    "name": "青花菜",
+    "amount": "1朵（青花椰）",
+    "name_original": "青花菜",
+    "amount_original": "1朵（青花椰）"
+   },
+   {
+    "name": "梅子",
+    "amount": "10粒",
+    "name_original": "梅子",
+    "amount_original": "10粒"
+   },
+   {
+    "name": "太白粉",
+    "amount": "2大匙",
+    "name_original": "太白粉",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "梅醋",
+    "amount": "2大匙",
+    "name_original": "梅醋",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "果糖",
+    "amount": "1小匙",
+    "name_original": "果糖",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1大匙",
+    "name_original": "橄欖油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "虱目魚洗淨去刺切小塊，沾太白粉，放進滾水燙熟，撈起瀝乾放涼。",
+   "青花菜切小朵洗淨，用滾水燙過瀝乾。",
+   "番茄洗淨切丁；洋蔥去皮洗淨切細絲。",
+   "魚肉、蔬菜、梅子加梅醋、鹽、果糖和橄欖油拌勻，放冰箱冰過再吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）",
+  "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf",
+  "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf",
+  "notes": "【單一官方來源】份量照原書：《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書內文沒有印出版單位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）",
+    "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-familkfish-02",
+  "name_zh": "虱目魚粥",
+  "name_original": "虱目魚粥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "粥・海鮮",
+  "description": "魚骨加薑和蔥段熬高湯，倒入白粥調味，再加燙到七分熟的魚肉條和蔥花。",
+  "main_ingredient": "虱目魚",
+  "ingredients": [
+   {
+    "name": "虱目魚",
+    "amount": "半尾",
+    "name_original": "虱目魚",
+    "amount_original": "半尾"
+   },
+   {
+    "name": "青蔥",
+    "amount": "半支",
+    "name_original": "青蔥",
+    "amount_original": "半支"
+   },
+   {
+    "name": "薑",
+    "amount": "半兩",
+    "name_original": "薑",
+    "amount_original": "半兩"
+   },
+   {
+    "name": "魚骨高湯",
+    "amount": "3碗（用虱目魚骨熬）",
+    "name_original": "魚骨高湯",
+    "amount_original": "3碗（用虱目魚骨熬）"
+   },
+   {
+    "name": "白粥",
+    "amount": "1碗",
+    "name_original": "白粥",
+    "amount_original": "1碗"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1/4小匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1茶匙",
+    "name_original": "米酒",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "魚洗淨去皮；薑切絲；蔥一部分切蔥花、一部分切段。",
+   "取出魚的中骨和旁邊的刺，魚肉切長條。",
+   "米洗好泡30分鐘，加水用中火煮開再轉小火，煮成粥後關火。",
+   "魚骨加水、約三分之二的薑絲和蔥段，用中火熬，撈掉料，留下湯當高湯。",
+   "高湯加剩下的薑絲，倒入白粥。",
+   "加鹽、胡椒粉和米酒拌勻，盛碗。",
+   "魚肉條放進滾水燙到七分熟，撈起放到粥上，撒蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）",
+  "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf",
+  "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf",
+  "notes": "【單一官方來源】份量照原書：《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。原書沒寫煮粥的米和水各多少，材料只列白粥1碗。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）",
+    "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-familkfish-03",
+  "name_zh": "當歸枸杞虱目魚湯",
+  "name_original": "當歸枸杞虱目魚湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・海鮮",
+  "description": "當歸、枸杞和虱目魚塊加5碗水，大火煮開轉小火燉約25分鐘，再調味煮5分鐘。",
+  "main_ingredient": "虱目魚",
+  "ingredients": [
+   {
+    "name": "虱目魚",
+    "amount": "1尾",
+    "name_original": "虱目魚",
+    "amount_original": "1尾"
+   },
+   {
+    "name": "當歸",
+    "amount": "5錢",
+    "name_original": "當歸",
+    "amount_original": "5錢"
+   },
+   {
+    "name": "枸杞",
+    "amount": "3錢",
+    "name_original": "枸杞",
+    "amount_original": "3錢"
+   },
+   {
+    "name": "鹽",
+    "amount": "2小匙",
+    "name_original": "鹽",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "料酒",
+    "amount": "半瓶（原書沒寫瓶子多大）",
+    "name_original": "料酒",
+    "amount_original": "半瓶（原書沒寫瓶子多大）"
+   },
+   {
+    "name": "水",
+    "amount": "5碗",
+    "name_original": "水",
+    "amount_original": "5碗"
+   }
+  ],
+  "steps": [
+   "虱目魚洗淨切大塊。",
+   "當歸、魚塊和枸杞放進5碗水裡，大火煮開後轉小火燉約25分鐘。",
+   "加調味料再煮5分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）",
+  "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf",
+  "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf",
+  "notes": "【單一官方來源】份量照原書：《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）。步驟由 Claude 改寫。料酒原書寫「半瓶」，沒寫瓶子大小；原書另寫了補血功效，這裡沒收。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）",
+    "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]

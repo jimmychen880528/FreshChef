@@ -222,6 +222,7 @@ def main():
     keyed = {}
     w2rows = []
     for r, np in w2rec:
+        r["_np"] = np
         st, inn, vague, staple, outl = w2_rules.classify(np)
         cw = r.get("cookware") or w2_rules.infer_cookware(r["steps"])
         cu = r.get("cuisine_w2") or w2_rules.CUISINE.get(r["cuisine"])
@@ -240,7 +241,9 @@ def main():
         if not r.get("cookware"): note.append("廚具依步驟文字判斷")
         if staple: note.append("用到主食（" + "、".join(staple) + "），主檔沒有主食類")
         for m in inn:
-            out.append(ins("recipe_master_items", ["recipe_id", "master_name"], [r["id"], m]))
+            out.append(ins("recipe_master_items", ["recipe_id", "master_name", "role"], [r["id"], m, "主要"]))
+        for m in w2_rules.aromatics(r["_np"], inn):
+            out.append(ins("recipe_master_items", ["recipe_id", "master_name", "role"], [r["id"], m, "辛香料"]))
         out.append(ins("recipe_w2", ["recipe_id", "cuisine_w2", "cookware", "w2_status", "master_items", "rename_items", "not_in_master", "duplicate_of", "note"],
                        [r["id"], cu, "{" + ",".join(cw) + "}", st, "、".join(inn), "、".join(vague), "、".join(outl), dup.get(r["id"]), "；".join(note)]))
     out.append("SELECT setval('ingredients_id_seq', (SELECT MAX(id) FROM ingredients));")

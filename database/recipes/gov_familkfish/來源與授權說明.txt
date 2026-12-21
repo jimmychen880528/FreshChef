@@ -1,0 +1,14 @@
+FreshChef 官方教材食譜：《虱目魚食譜》（農業部漁業署網站）（3 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 《虱目魚食譜》（放在農業部漁業署網站，內文沒有印出版單位和日期）：https://wm.moa.gov.tw/upload/fa/files/web_structure/489/%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%A3%9F%E8%AD%9C.pdf
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-familkfish-01 梅子虱目魚沙拉｜沒有圖片
+gov-familkfish-02 虱目魚粥｜沒有圖片
+gov-familkfish-03 當歸枸杞虱目魚湯｜沒有圖片

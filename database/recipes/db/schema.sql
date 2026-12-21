@@ -143,9 +143,11 @@ CREATE TABLE recipe_w2 (
   note          TEXT
 );
 -- 每道食譜用到哪些主檔食材（已把名稱寫法不同的對好，例：番茄 → 牛番茄）
+-- role：主要＝主要食材；辛香料＝主檔裡的辛香料（青蔥、大蒜、辣椒…），不影響 W2 是否符合，但算「這道菜有用到」
 CREATE TABLE recipe_master_items (
   recipe_id   TEXT REFERENCES recipes(id) ON DELETE CASCADE,
   master_name TEXT REFERENCES master_ingredients(name),
+  role        TEXT NOT NULL DEFAULT '主要' CHECK (role IN ('主要','辛香料')),
   PRIMARY KEY (recipe_id, master_name)
 );
 -- W2 可用的食譜：主要食材都在主檔、不重複
@@ -155,7 +157,8 @@ FROM recipes r JOIN recipe_w2 w ON w.recipe_id = r.id
 WHERE w.w2_status IN ('符合','改名後符合') AND w.duplicate_of IS NULL;
 -- 每樣主檔食材出現在幾道 W2 可用食譜（W2 目標每樣 ≥10 道）
 CREATE VIEW v_w2_ingredient_counts AS
-SELECT m.name, m.category, COUNT(DISTINCT v.id) AS recipes
+SELECT m.name, m.category, COUNT(DISTINCT v.id) AS recipes,
+       COUNT(DISTINCT v.id) FILTER (WHERE rm.role = '主要') AS main_recipes
 FROM master_ingredients m
 LEFT JOIN recipe_master_items rm ON rm.master_name = m.name
 LEFT JOIN v_w2_recipes v ON v.id = rm.recipe_id
