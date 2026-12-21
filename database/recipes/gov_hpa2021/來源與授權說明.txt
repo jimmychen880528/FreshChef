@@ -1,0 +1,26 @@
+FreshChef 官方教材食譜：國民健康署新聞稿附件食譜（2020 夏日輕食、2021 牛年有魚圍爐菜，與漁業署合辦）（10 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）：https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html
+- 衛福部國民健康署〈慶祝祖父母節 洗手作羹湯〉新聞稿附件「夏日輕食一起動手做料理」（2020年8月21日）：https://www.mohw.gov.tw/dl-62968-8397fa69-3a7a-430c-a2fa-c46866cf8464.html
+
+二、讀過但沒收的食譜
+- 藜麥角飯糰、酪梨牛奶：主食與飲品
+- 愛媽咪一日三餐：整份套餐，不是單一道菜
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-hpa2021-01 午仔魚蛤蜊水餃｜沒有圖片
+gov-hpa2021-02 毛豆高麗菜水餃｜代替圖（毛豆照片）｜作者：Tammy Green (aka Zesmerelda)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg
+gov-hpa2021-03 紅燒金鯧｜沒有圖片
+gov-hpa2021-04 檸檬酒燒蛤蜊｜沒有圖片
+gov-hpa2021-05 鮮蔬豆皮捲｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-hpa2021-06 清炒長年菜｜沒有圖片
+gov-hpa2021-07 白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-hpa2021-08 山藥排骨湯｜沒有圖片
+gov-hpa2021-09 芋頭南瓜珍穀飯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-hpa2021-10 香烤時蔬雞絲溫沙拉｜代替圖（櫛瓜照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg
