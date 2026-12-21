@@ -1,0 +1,1504 @@
+[
+ {
+  "id": "gov-swcb2023-01",
+  "name_zh": "金沙南瓜",
+  "name_original": "金沙南瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炸・蔬菜",
+  "description": "南瓜片燙到半熟裹粉炸酥，再和炒到起泡的鹹蛋黃拌勻，鹹香酥脆。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "500公克",
+    "name_original": "南瓜",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "鹹蛋黃",
+    "amount": "4顆",
+    "name_original": "鹹蛋黃",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "蒜末",
+    "amount": "適量",
+    "name_original": "蒜末",
+    "amount_original": "適量"
+   },
+   {
+    "name": "蔥花",
+    "amount": "適量",
+    "name_original": "蔥花",
+    "amount_original": "適量"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1根",
+    "name_original": "辣椒",
+    "amount_original": "1根"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "酥炸粉",
+    "amount": "適量",
+    "name_original": "酥炸粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量（炸油）",
+    "name_original": "沙拉油",
+    "amount_original": "適量（炸油）"
+   }
+  ],
+  "steps": [
+   "南瓜洗淨切片，用熱水燙到半熟，瀝乾後加少許鹽和胡椒醃5到10分鐘。",
+   "南瓜裹上酥炸粉，下油鍋炸到外皮酥脆，撈起備用。",
+   "鍋中留少許油，中火放入壓碎的鹹蛋黃炒到起泡，再放入炸好的南瓜。",
+   "加入蒜末、蔥花和辣椒快速拌炒幾秒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-02",
+  "name_zh": "南瓜咖哩雞",
+  "name_original": "南瓜咖哩雞",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燉煮・雞肉",
+  "description": "雞腿肉先煎金黃，再炒洋蔥紅蘿蔔南瓜和咖哩粉，加水煮滾後放咖哩塊。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "半顆",
+    "name_original": "南瓜",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "去骨雞腿肉",
+    "amount": "2隻",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "2隻"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1根",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1根"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "半顆",
+    "name_original": "洋蔥",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "2茶匙",
+    "name_original": "咖哩粉",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "咖哩塊",
+    "amount": "3塊",
+    "name_original": "咖哩塊",
+    "amount_original": "3塊"
+   },
+   {
+    "name": "水",
+    "amount": "蓋過材料",
+    "name_original": "水",
+    "amount_original": "蓋過材料"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "雞肉、紅蘿蔔、南瓜和洋蔥切塊。",
+   "熱油把雞肉煎到表面金黃。",
+   "同一鍋放洋蔥、紅蘿蔔、南瓜和咖哩粉拌炒。",
+   "加水蓋過材料，蓋上鍋蓋中火煮滾後關火，放入咖哩塊攪拌到完全融化即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「南瓜咖哩」，6人份；原書沒寫煮多久，要煮到南瓜和紅蘿蔔軟。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-03",
+  "name_zh": "芋泥球",
+  "name_original": "芋泥球",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "點心・蔬菜",
+  "description": "芋頭蒸熟趁熱加糖鹽壓成泥，拌入鮮奶油搓成球，冷藏2小時。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭",
+    "amount": "1顆（約700公克）",
+    "name_original": "芋頭",
+    "amount_original": "1顆（約700公克）"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "60公克",
+    "name_original": "細砂糖",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "鮮奶油",
+    "amount": "40公克",
+    "name_original": "鮮奶油",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "芋頭洗淨去皮切小塊，放電鍋蒸，外鍋加3杯水，蒸到熟透。",
+   "趁熱加入砂糖和鹽，壓成細滑的芋泥。",
+   "拌入鮮奶油，分成小份搓成球。",
+   "放冰箱冷藏2小時定型。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-04",
+  "name_zh": "白雪地瓜",
+  "name_original": "白雪地瓜",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "蒸熟的地瓜壓成小球，配冰鎮高麗菜絲，擠上美乃滋撒香鬆。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "1條",
+    "name_original": "地瓜",
+    "amount_original": "1條"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆"
+   },
+   {
+    "name": "美乃滋",
+    "amount": "適量",
+    "name_original": "美乃滋",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香鬆",
+    "amount": "適量",
+    "name_original": "香鬆",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香菜",
+    "amount": "適量",
+    "name_original": "香菜",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "地瓜洗淨去皮切塊，放電鍋蒸到軟，壓成小球。",
+   "高麗菜切絲洗淨，泡冰水。",
+   "高麗菜絲瀝乾鋪盤，放上地瓜球，擠美乃滋、撒香鬆，最後放香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-05",
+  "name_zh": "薑絲炒大腸",
+  "name_original": "薑絲炒大腸",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "熱炒・豬肉",
+  "description": "大腸燙去腥味，大火爆香大量薑絲，下大腸加醬油和醋精快炒。",
+  "main_ingredient": "豬大腸",
+  "ingredients": [
+   {
+    "name": "豬大腸",
+    "amount": "300公克",
+    "name_original": "豬大腸",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "薑",
+    "amount": "100公克（切絲）",
+    "name_original": "薑",
+    "amount_original": "100公克（切絲）"
+   },
+   {
+    "name": "蒜末",
+    "amount": "少許",
+    "name_original": "蒜末",
+    "amount_original": "少許"
+   },
+   {
+    "name": "辣椒",
+    "amount": "少許",
+    "name_original": "辣椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "蒜苗",
+    "amount": "少許",
+    "name_original": "蒜苗",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醋精",
+    "amount": "1茶匙",
+    "name_original": "醋精",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "大腸洗淨，斜切成段，用熱水燙過去腥；薑切絲，辣椒斜切，蒜苗切片。",
+   "大火熱油，爆香薑絲、辣椒和蒜末。",
+   "放入大腸翻炒幾下，加醬油和鹽調味，淋上醋精，放蒜苗快炒6到7秒就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「薑絲大腸」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-06",
+  "name_zh": "薑爆麻油松阪豬",
+  "name_original": "薑爆麻油松阪豬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "熱炒・豬肉",
+  "description": "麻油把薑片煎到微焦，大火炒松阪豬、高麗菜和杏鮑菇，加米酒煮滾。",
+  "main_ingredient": "松阪豬",
+  "ingredients": [
+   {
+    "name": "松阪豬",
+    "amount": "300公克",
+    "name_original": "松阪豬",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "80公克",
+    "name_original": "老薑",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "麻油",
+    "amount": "3大匙",
+    "name_original": "麻油",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1瓶",
+    "name_original": "米酒",
+    "amount_original": "1瓶"
+   },
+   {
+    "name": "枸杞",
+    "amount": "15公克",
+    "name_original": "枸杞",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "少許",
+    "name_original": "高麗菜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "2支",
+    "name_original": "杏鮑菇",
+    "amount_original": "2支"
+   }
+  ],
+  "steps": [
+   "老薑和杏鮑菇切片；松阪豬逆紋切片，用熱水燙過；高麗菜切塊；枸杞洗淨。",
+   "鍋中放麻油，中火把薑片煎到金黃、邊緣微焦。",
+   "轉中大火放入松阪豬稍微拌炒，加高麗菜和杏鮑菇，倒入米酒用中火煮滾。",
+   "起鍋前加入枸杞，大火拌炒幾秒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書提醒全程火要夠大，豬肉才不會過老。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-07",
+  "name_zh": "蘿蔔香菇雞湯",
+  "name_original": "蘿蔔香菇雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・雞肉",
+  "description": "雞腿和白蘿蔔先煮，加老菜脯和香菇燉20分鐘，最後放蛤蜊煮到開口。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "半根",
+    "name_original": "白蘿蔔",
+    "amount_original": "半根"
+   },
+   {
+    "name": "雞腿",
+    "amount": "1隻",
+    "name_original": "雞腿",
+    "amount_original": "1隻"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "12朵",
+    "name_original": "乾香菇",
+    "amount_original": "12朵"
+   },
+   {
+    "name": "蘿蔔乾",
+    "amount": "4片（老菜脯2片、一般菜脯2片）",
+    "name_original": "蘿蔔乾",
+    "amount_original": "4片（老菜脯2片、一般菜脯2片）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "10顆",
+    "name_original": "蛤蜊",
+    "amount_original": "10顆"
+   },
+   {
+    "name": "薑",
+    "amount": "少許（切片）",
+    "name_original": "薑",
+    "amount_original": "少許（切片）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "雞腿切塊，用滾水燙過去雜質；白蘿蔔去皮切塊；菜脯切條；香菇用溫水泡開（泡香菇的水留著）。",
+   "煮一鍋滾水，放雞肉和白蘿蔔煮約10分鐘。",
+   "加入切塊的老菜脯、香菇連泡香菇水和薑片，中小火燉20分鐘。",
+   "再放一般菜脯煮5分鐘，加入蛤蜊。",
+   "蛤蜊開口就關火，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「三代同堂蘿蔔香菇雞湯」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-08",
+  "name_zh": "香菇鑲肉",
+  "name_original": "香菇鑲肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "燉・豬肉",
+  "description": "香菇填入絞肉和蔥、芹菜、紅蘿蔔做的餡，加醬油和水小火燉40分鐘以上。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "12朵（新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "12朵（新鮮香菇）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "150公克",
+    "name_original": "豬絞肉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "芹菜",
+    "amount": "1支",
+    "name_original": "芹菜",
+    "amount_original": "1支"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2小匙",
+    "name_original": "醬油",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "2小匙",
+    "name_original": "米酒",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "太白粉",
+    "amount": "適量",
+    "name_original": "太白粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蔥、芹菜和紅蘿蔔切細末；香菇去蒂。",
+   "絞肉加切好的菜末、鹽、米酒和胡椒拌勻，加少許太白粉讓餡料黏在一起。",
+   "把餡料填進香菇。",
+   "香菇排在平底鍋裡，加醬油和水，水大約到香菇高度的三分之二。",
+   "蓋上鍋蓋小火燉40分鐘到1小時，中間舀湯汁淋在上面避免變乾，筷子能輕鬆插入就完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-09",
+  "name_zh": "茭白筍炒米粉",
+  "name_original": "茭白筍炒米粉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・米麵",
+  "description": "茭白筍、香菇、木耳、紅蘿蔔和高麗菜炒軟調味，再放燙好的米粉拌炒收汁。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "3到4根",
+    "name_original": "茭白筍",
+    "amount_original": "3到4根"
+   },
+   {
+    "name": "米粉",
+    "amount": "1片（乾米粉）",
+    "name_original": "米粉",
+    "amount_original": "1片（乾米粉）"
+   },
+   {
+    "name": "香菇",
+    "amount": "5到6朵",
+    "name_original": "香菇",
+    "amount_original": "5到6朵"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "2到3片",
+    "name_original": "黑木耳",
+    "amount_original": "2到3片"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "130公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "130公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "250公克",
+    "name_original": "高麗菜",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "1株",
+    "name_original": "香菜",
+    "amount_original": "1株"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4顆",
+    "name_original": "蒜頭",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "醬油",
+    "amount": "2大匙",
+    "name_original": "醬油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1大匙（香菇素蠔油）",
+    "name_original": "素蠔油",
+    "amount_original": "1大匙（香菇素蠔油）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "味精",
+    "amount": "適量（可省略）",
+    "name_original": "味精",
+    "amount_original": "適量（可省略）"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "乾米粉泡軟瀝乾，剪短。",
+   "茭白筍、香菇、木耳、紅蘿蔔和高麗菜洗淨切絲；香菜和蒜頭切碎。",
+   "米粉放進滾水燙熟後撈起瀝乾。",
+   "熱油把蒜頭和香菇炒香，加紅蘿蔔和木耳炒1到2分鐘，再加高麗菜和茭白筍炒軟，太乾可以加一點水。",
+   "加醬油、素蠔油和適量水拌勻，用鹽、味精和胡椒調味。",
+   "放入米粉拌勻，加香菜，炒到湯汁收乾即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。6人份；原書作法沒寫茭白筍什麼時候下鍋，這裡寫成和高麗菜一起炒。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-10",
+  "name_zh": "茭白筍滷肉",
+  "name_original": "茭白筍滷肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "電鍋"
+  ],
+  "category": "滷・豬肉",
+  "description": "五花肉炒到半熟加醬油冰糖，電鍋燉過後加入茭白筍再煮8到10分鐘。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "4根",
+    "name_original": "茭白筍",
+    "amount_original": "4根"
+   },
+   {
+    "name": "豬五花",
+    "amount": "500公克（可換梅花肉）",
+    "name_original": "豬五花",
+    "amount_original": "500公克（可換梅花肉）"
+   },
+   {
+    "name": "醬油",
+    "amount": "2大匙",
+    "name_original": "醬油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1大匙",
+    "name_original": "醬油膏",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1大匙",
+    "name_original": "冰糖",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "6瓣",
+    "name_original": "蒜頭",
+    "amount_original": "6瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "熱油爆香蒜頭，放入切塊的五花肉，炒到四面變白、半熟。",
+   "加入醬油、醬油膏、冰糖和少許水，攪拌到糖融化。",
+   "把肉移到鍋子裡，加水蓋過，放進電鍋，外鍋加2杯水。",
+   "等待時把茭白筍去殼洗淨，切滾刀塊。",
+   "電鍋跳起後倒回炒鍋，加入茭白筍煮8到10分鐘，湯汁太少可加熱水。",
+   "轉小火試味道，調整後即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-11",
+  "name_zh": "金針竹筍排骨湯",
+  "name_original": "金針竹筍排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "排骨燙過和竹筍片煮30分鐘，再放金針花煮10分鐘，加鹽和蔥花香菜。",
+  "main_ingredient": "金針花",
+  "ingredients": [
+   {
+    "name": "金針花",
+    "amount": "60公克",
+    "name_original": "金針花",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "竹筍",
+    "amount": "1支（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "1支（綠竹筍）"
+   },
+   {
+    "name": "排骨",
+    "amount": "200公克",
+    "name_original": "排骨",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香菜",
+    "amount": "適量",
+    "name_original": "香菜",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "蓋過材料",
+    "name_original": "水",
+    "amount_original": "蓋過材料"
+   }
+  ],
+  "steps": [
+   "排骨放進滾水燙到外面變白，撈起沖冷水。",
+   "金針花去掉硬梗；竹筍去殼切片。",
+   "排骨和竹筍放進鍋裡加水蓋過，中火煮30分鐘，再加金針花煮10分鐘。",
+   "起鍋前加香菜和蔥花，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「忘憂金針筍片湯」。竹筍要煮熟。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-12",
+  "name_zh": "蔥爆胡椒蝦",
+  "name_original": "蔥爆胡椒蝦",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "熱炒・海鮮",
+  "description": "蒜薑蔥段和洋蔥大火爆香，下白蝦淋米酒燜一下，再加胡椒醬油糖炒到全紅。",
+  "main_ingredient": "白蝦",
+  "ingredients": [
+   {
+    "name": "白蝦",
+    "amount": "1斤（約500公克）",
+    "name_original": "白蝦",
+    "amount_original": "1斤（約500公克）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "3支",
+    "name_original": "青蔥",
+    "amount_original": "3支"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1顆",
+    "name_original": "洋蔥",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "蒜末",
+    "amount": "10公克",
+    "name_original": "蒜末",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "少許",
+    "name_original": "枸杞",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2大匙",
+    "name_original": "醬油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "2大匙",
+    "name_original": "米酒",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量",
+    "name_original": "黑胡椒",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "白蝦剪掉鬚和尖嘴，洗淨；一支蔥切段，兩支切蔥花；洋蔥切絲；枸杞泡水。",
+   "熱2大匙油，快速爆香蒜末、薑絲和蔥段，再放洋蔥大火炒到半軟，放入白蝦。",
+   "倒入米酒，蓋上鍋蓋燜一下，讓蝦子開始變紅。",
+   "打開鍋蓋加黑胡椒、醬油和糖，炒到蝦子全紅。",
+   "撒上蔥花和枸杞即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-13",
+  "name_zh": "鮮蝦烘蛋",
+  "name_original": "鮮蝦烘蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・雞蛋",
+  "description": "蝦仁丁和洋蔥蔥花拌進蛋液，熱油中火烘到凝固翻面，撒柴魚擠美乃滋。",
+  "main_ingredient": "蝦仁",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "5顆",
+    "name_original": "雞蛋",
+    "amount_original": "5顆"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "150公克",
+    "name_original": "蝦仁",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1/4顆",
+    "name_original": "洋蔥",
+    "amount_original": "1/4顆"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/2茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4大匙",
+    "name_original": "沙拉油",
+    "amount_original": "4大匙"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "少許",
+    "name_original": "柴魚片",
+    "amount_original": "少許"
+   },
+   {
+    "name": "美乃滋",
+    "amount": "少許",
+    "name_original": "美乃滋",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許（醃蝦用）",
+    "name_original": "米酒",
+    "amount_original": "少許（醃蝦用）"
+   }
+  ],
+  "steps": [
+   "蝦仁去腸泥切丁，用少許米酒和白胡椒醃一下。",
+   "蔥和洋蔥切丁。",
+   "蛋打散，加入蔥、洋蔥、蝦仁、鹽和太白粉拌勻。",
+   "鍋中放油燒到剛冒煙，從中間倒入蛋液。",
+   "保持中火，轉動鍋子讓蛋液均勻攤開；開始凝固、可以滑動時翻面，煎到熟。",
+   "撒上柴魚片，擠上美乃滋即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「好蝦烘蛋」；原書提醒烘蛋很吃油，油不要放太少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-14",
+  "name_zh": "絲瓜蒸蛤蜊",
+  "name_original": "絲瓜蒸蛤蜊",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "燜煮・海鮮",
+  "description": "絲瓜片鋪鍋底，放薑絲和文蛤，加少許水和米酒煮到開口，撒枸杞燜一下。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "1條（中型）",
+    "name_original": "絲瓜",
+    "amount_original": "1條（中型）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "1斤（約500公克，文蛤）",
+    "name_original": "蛤蜊",
+    "amount_original": "1斤（約500公克，文蛤）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "適量",
+    "name_original": "薑絲",
+    "amount_original": "適量"
+   },
+   {
+    "name": "枸杞",
+    "amount": "少許",
+    "name_original": "枸杞",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "絲瓜削皮，切成約0.5公分厚的片。",
+   "絲瓜片鋪在平底鍋裡，放上薑絲，再放文蛤。",
+   "加少許水和米酒，中火煮滾。",
+   "文蛤開始開口時轉小火，幾乎都開了就關火，撒上枸杞，蓋上鍋蓋燜2到3分鐘。",
+   "依口味加鹽調整鹹度。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「翠絲文蛤」，用文蛤，主檔歸在蛤蜊。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-15",
+  "name_zh": "塔香蛤蜊",
+  "name_original": "塔香蛤蜊",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "熱炒・海鮮",
+  "description": "薑絲爆香後下蛤蜊和米酒，開口的先撈起，最後加九層塔、蔥段和辣椒拌炒。",
+  "main_ingredient": "蛤蜊",
+  "ingredients": [
+   {
+    "name": "蛤蜊",
+    "amount": "1斤（約500公克）",
+    "name_original": "蛤蜊",
+    "amount_original": "1斤（約500公克）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "適量",
+    "name_original": "薑絲",
+    "amount_original": "適量"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "九層塔",
+    "amount": "少許",
+    "name_original": "九層塔",
+    "amount_original": "少許"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2支",
+    "name_original": "青蔥",
+    "amount_original": "2支"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1根",
+    "name_original": "辣椒",
+    "amount_original": "1根"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "熱少許油，把薑絲爆香。",
+   "放入蛤蜊、米酒和少許水，拌一拌。",
+   "蛤蜊一開口就先撈起，避免煮老。",
+   "大部分開口後，加入九層塔、蔥段和辣椒，翻炒兩三下就關火盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-16",
+  "name_zh": "苦茶油雞",
+  "name_original": "苦茶油雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "煎・雞肉",
+  "description": "苦茶油爆香薑片，雞腿皮朝下煎金黃，加蒜、米酒、醬油燜5分鐘再收汁。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "2隻",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "2隻"
+   },
+   {
+    "name": "薑",
+    "amount": "10片",
+    "name_original": "薑",
+    "amount_original": "10片"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "8瓣",
+    "name_original": "蒜頭",
+    "amount_original": "8瓣"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1把（切段）",
+    "name_original": "青蔥",
+    "amount_original": "1把（切段）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1根",
+    "name_original": "辣椒",
+    "amount_original": "1根"
+   },
+   {
+    "name": "苦茶油",
+    "amount": "2大匙",
+    "name_original": "苦茶油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "100毫升",
+    "name_original": "米酒",
+    "amount_original": "100毫升"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "炒鍋放1大匙苦茶油，把薑片爆香。",
+   "放入雞腿，皮朝下煎到金黃後翻面。",
+   "兩面都半熟時，加蒜頭、米酒、糖和醬油拌勻，加少許水，蓋上鍋蓋燜約5分鐘。",
+   "加入蔥段、辣椒、鹽和白胡椒，大火炒到醬汁收乾。",
+   "起鍋前拌入剩下的1大匙苦茶油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-swcb2023-17",
+  "name_zh": "可可咖哩雞",
+  "name_original": "可可咖哩雞",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燉煮・雞肉",
+  "description": "雞肉和洋蔥炒軟，加紅蘿蔔和水煮10分鐘、放馬鈴薯再煮20分鐘，最後拌入咖哩塊和可可粉。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "1隻",
+    "name_original": "雞腿",
+    "amount_original": "1隻"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1根",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1根"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "1顆",
+    "name_original": "馬鈴薯",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1顆",
+    "name_original": "洋蔥",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "咖哩塊",
+    "amount": "4小塊",
+    "name_original": "咖哩塊",
+    "amount_original": "4小塊"
+   },
+   {
+    "name": "可可粉",
+    "amount": "1中匙（無糖）",
+    "name_original": "可可粉",
+    "amount_original": "1中匙（無糖）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "1000毫升",
+    "name_original": "水",
+    "amount_original": "1000毫升"
+   }
+  ],
+  "steps": [
+   "馬鈴薯和紅蘿蔔切塊，洋蔥切碎，雞肉切塊。",
+   "熱少許油，炒雞肉和洋蔥；洋蔥變軟後加紅蘿蔔和1000毫升水，煮10分鐘。",
+   "加入馬鈴薯再煮20分鐘。",
+   "關火，放入咖哩塊攪拌到融化，再拌入可可粉；咖哩沒有完全融化可以再開小火加熱。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+  "source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "original_source_url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「可可咖哩」，4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會水土保持局《島嶼食紀──家香味》（2023年5月）",
+    "url": "https://fae.moa.gov.tw/files/topics/4237/A02_1.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
