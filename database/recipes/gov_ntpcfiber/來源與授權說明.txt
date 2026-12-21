@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（145 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高纖食譜》（152 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -64,6 +64,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 海帶結燉排骨（第52頁）：海帶結不在主檔
 - 紫米飯（第52頁）：主食；紫米、桂圓不在主檔
 - 愛玉（第52頁）：甜點
+- 火龍果（第53頁）：水果，不是料理
+- 滷豆干海帶（第54頁）：海帶不在主檔
+- 蜂蜜檸檬（第54頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -212,3 +215,10 @@ gov-ntpcfiber-142 和風蘆筍｜沒有圖片
 gov-ntpcfiber-143 山藥枸杞絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
 gov-ntpcfiber-144 酸辣湯｜沒有圖片
 gov-ntpcfiber-145 香菇蒸蛋｜沒有圖片
+gov-ntpcfiber-146 乾拌意麵｜代替圖（韭菜照片）｜作者：Krzysztof Ziarnek, Kenraiz｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg
+gov-ntpcfiber-147 燴雙椒｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcfiber-148 筍絲燒肉｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
+gov-ntpcfiber-149 蔥花蛋｜沒有圖片
+gov-ntpcfiber-150 咖哩海鮮麵｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-ntpcfiber-151 炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcfiber-152 蒜香什錦鮮菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
