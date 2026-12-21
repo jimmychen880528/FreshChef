@@ -652,5 +652,328 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
   "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-misc1-08",
+  "name_zh": "南瓜粉蒸排骨",
+  "name_original": "粉蒸排骨",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "蒸籠"
+  ],
+  "category": "蒸・豬肉",
+  "description": "小排骨用蒜末、醬油、辣豆瓣等醃10分鐘，沾蒸肉粉鋪在先蒸過的南瓜上，水滾後再蒸約25分鐘。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "1斤（豬小排骨，帶骨）",
+    "name_original": "排骨",
+    "amount_original": "1斤（豬小排骨，帶骨）"
+   },
+   {
+    "name": "南瓜",
+    "amount": "半個（去籽不去皮）",
+    "name_original": "南瓜",
+    "amount_original": "半個（去籽不去皮）"
+   },
+   {
+    "name": "蒸肉粉",
+    "amount": "1盒（五香）",
+    "name_original": "蒸肉粉",
+    "amount_original": "1盒（五香）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "6粒",
+    "name_original": "大蒜",
+    "amount_original": "6粒"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1大匙",
+    "name_original": "糖",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "辣豆瓣醬",
+    "amount": "2大匙",
+    "name_original": "辣豆瓣醬",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "麻油",
+    "amount": "1/2小匙",
+    "name_original": "麻油",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "大蒜拍扁切末，和所有調味料一起放進裝排骨的大碗，拌勻醃10分鐘。",
+   "南瓜去籽不去皮切塊，鋪在深盤底，先蒸10分鐘。",
+   "醃好的排骨沾上蒸肉粉，排在南瓜上。",
+   "炒鍋放蒸架，加水到和蒸架一樣高，放入深盤用大火蒸，水滾後再蒸約25分鐘（也可以用蒸籠）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。高中家政課三年級的烹飪實習講義，原書沒寫幾人份。原書菜名是「粉蒸排骨」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-09",
+  "name_zh": "甜豆蝦仁",
+  "name_original": "甜豆蝦仁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "蝦仁醃過先煎到變色盛出，用餘油炒甜豆加半杯水燜熟，加鹽，倒回蝦仁拌勻。",
+  "main_ingredient": "甜豆",
+  "ingredients": [
+   {
+    "name": "甜豆",
+    "amount": "300公克（甜豌豆）",
+    "name_original": "甜豆",
+    "amount_original": "300公克（甜豌豆）"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "300公克（原書寫蝦子，去殼前重量）",
+    "name_original": "蝦仁",
+    "amount_original": "300公克（原書寫蝦子，去殼前重量）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙（調味）＋1/2小匙（醃蝦）",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙（調味）＋1/2小匙（醃蝦）"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1小匙",
+    "name_original": "太白粉",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "數滴",
+    "name_original": "香油",
+    "amount_original": "數滴"
+   },
+   {
+    "name": "水",
+    "amount": "1/2杯",
+    "name_original": "水",
+    "amount_original": "1/2杯"
+   }
+  ],
+  "steps": [
+   "蝦子去頭、挑腸泥、剝殼，蝦仁拌入米酒、鹽、太白粉和香油醃著。",
+   "甜豆撕掉兩邊粗纖維，洗淨。",
+   "炒鍋用1小匙油熱鍋，放蝦仁煎到兩面變淺紅色，盛出。",
+   "用鍋中餘油炒甜豆，加半杯水燜熟，用鹽調味，倒回蝦仁拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）。步驟由 Claude 改寫。高中家政課三年級的烹飪實習講義，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-10",
+  "name_zh": "蔥花烘蛋",
+  "name_original": "蔥花烘蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "6顆蛋加蔥花、鹽和水打勻，小火烘成圓餅，凝固後翻面烘到全熟。",
+  "main_ingredient": "青蔥",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "6個",
+    "name_original": "雞蛋",
+    "amount_original": "6個"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "鹽",
+    "amount": "3/4小匙",
+    "name_original": "鹽",
+    "amount_original": "3/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   }
+  ],
+  "steps": [
+   "蔥去掉枯葉和根，切蔥花。",
+   "蛋打散，加蔥花、鹽和水拌勻。",
+   "炒鍋倒1.5大匙油潤鍋，油熱後倒入蛋液，用小火烘成圓餅狀。",
+   "蛋液凝固後翻面，再烘到全熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）。步驟由 Claude 改寫。高中家政課三年級的烹飪實習講義，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-misc1-11",
+  "name_zh": "素炒絲瓜",
+  "name_original": "素炒絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "絲瓜切半圓片，蔥段薑片爆香（可加蝦米），下絲瓜略炒加一杯水燜軟，加鹽。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "2條",
+    "name_original": "絲瓜",
+    "amount_original": "2條"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "嫩薑",
+    "amount": "2片（原書寫薑）",
+    "name_original": "嫩薑",
+    "amount_original": "2片（原書寫薑）"
+   },
+   {
+    "name": "蝦米",
+    "amount": "1大匙（可不加）",
+    "name_original": "蝦米",
+    "amount_original": "1大匙（可不加）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "約1杯",
+    "name_original": "水",
+    "amount_original": "約1杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2到1小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2到1小匙"
+   }
+  ],
+  "steps": [
+   "絲瓜去皮，縱切兩半，再切成1到1.5公分厚的半圓片；蔥切段。",
+   "炒鍋放1大匙油，爆香蔥段、薑片（要加蝦米就一起爆香）。",
+   "放絲瓜略炒，加約1杯水，蓋鍋蓋燜到絲瓜變軟。",
+   "加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+  "source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "original_source_url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）。步驟由 Claude 改寫。高中家政課三年級的烹飪實習講義，原書沒寫幾人份。原書蝦米寫在括號裡，可加可不加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市立成功高中 104 學年度三年級家政科《烹飪實習講義（一）中式料理二部曲》（未署名作者）",
+    "url": "https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg255/中式料理食譜.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
  }
 ]
