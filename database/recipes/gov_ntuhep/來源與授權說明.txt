@@ -1,0 +1,29 @@
+FreshChef 官方教材食譜：臺大醫院健康電子報「健康營養補給站」食譜（2016–2022，營養室）（9 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 臺大醫院《台大醫網》vol.132（2016年11月）健康營養補給站〈得舒飲食〉：https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no132/%E5%BE%97%E8%88%92%E9%A3%B2%E9%A3%9F.pdf
+- 臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）：https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf
+- 臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）：https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf
+- 臺大醫院健康電子報 2018年10月 健康營養補給站，營養師蔡書玫〈萬聖節低鈉料理〉：https://epaper.ntuh.gov.tw/health/201810/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf
+- 臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉：https://epaper.ntuh.gov.tw/health/202201/health_1.html
+
+二、讀過但沒收的食譜
+- 古早味茶油麵線：主要是麵線
+- 奶香紫高麗菜飯：主食材是白米和紫高麗菜
+- 歐姆蛋鬆餅：點心
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-ntuhep-01 檸檬烤鮭魚｜沒有圖片
+gov-ntuhep-02 黑胡椒烤時蔬｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntuhep-03 鮭魚味噌湯｜沒有圖片
+gov-ntuhep-04 橄欖油拌A菜｜沒有圖片
+gov-ntuhep-05 起司彩椒烘蛋｜沒有圖片
+gov-ntuhep-06 烤肉丸子｜沒有圖片
+gov-ntuhep-07 燙什錦蔬菜｜沒有圖片
+gov-ntuhep-08 南瓜雞肉蔬菜咖哩麵｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntuhep-09 香煎嫩雞溫沙拉｜沒有圖片

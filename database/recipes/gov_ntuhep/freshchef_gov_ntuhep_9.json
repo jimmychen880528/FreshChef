@@ -1,0 +1,774 @@
+[
+ {
+  "id": "gov-ntuhep-01",
+  "name_zh": "檸檬烤鮭魚",
+  "name_original": "檸檬烤鮭魚",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・魚",
+  "description": "烘焙紙鋪檸檬片，放鮭魚和洋蔥片捲起，用烤箱180度烤20分鐘。",
+  "main_ingredient": "鮭魚",
+  "ingredients": [
+   {
+    "name": "鮭魚",
+    "amount": "90公克",
+    "name_original": "鮭魚",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "檸檬",
+    "amount": "10公克（切片）",
+    "name_original": "檸檬",
+    "amount_original": "10公克（切片）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "10公克（切片）",
+    "name_original": "洋蔥",
+    "amount_original": "10公克（切片）"
+   }
+  ],
+  "steps": [
+   "檸檬片鋪在烘焙紙上。",
+   "放上鮭魚和洋蔥片，把烘焙紙捲起來放在烤盤上。",
+   "放進烤箱，180度烤20分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉",
+  "source_url": "https://epaper.ntuh.gov.tw/health/202201/health_1.html",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/202201/health_1.html",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉。步驟由 Claude 改寫。1人份，原文和黑胡椒烤時蔬一起放進烤箱。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉",
+    "url": "https://epaper.ntuh.gov.tw/health/202201/health_1.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-02",
+  "name_zh": "黑胡椒烤時蔬",
+  "name_original": "黑胡椒烤時蔬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・蔬菜",
+  "description": "香菇、杏鮑菇、秋葵、玉米筍、櫛瓜、甜椒和茄子切塊，淋橄欖油撒黑胡椒，用烤箱180度烤20分鐘。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "50公克",
+    "name_original": "香菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "20公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "秋葵",
+    "amount": "30公克",
+    "name_original": "秋葵",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "30公克",
+    "name_original": "玉米筍",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "櫛瓜",
+    "amount": "30公克",
+    "name_original": "櫛瓜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "20公克（紅甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "20公克（紅甜椒）"
+   },
+   {
+    "name": "茄子",
+    "amount": "20公克",
+    "name_original": "茄子",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "10毫升",
+    "name_original": "橄欖油",
+    "amount_original": "10毫升"
+   },
+   {
+    "name": "黑胡椒粒",
+    "amount": "少許",
+    "name_original": "黑胡椒粒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蔬菜切成適當大小。",
+   "鋪在烤盤上，淋橄欖油、撒黑胡椒粒。",
+   "烤箱預熱到180度。",
+   "放進烤箱烤20分鐘，取出擺盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉",
+  "source_url": "https://epaper.ntuh.gov.tw/health/202201/health_1.html",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/202201/health_1.html",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉。步驟由 Claude 改寫。1人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2022年1月 健康營養補給站，營養師詹貽婷〈500卡低鹽高纖健康餐盤〉",
+    "url": "https://epaper.ntuh.gov.tw/health/202201/health_1.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg",
+  "image_author": "frankenstoen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+  "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-ntuhep-03",
+  "name_zh": "鮭魚味噌湯",
+  "name_original": "鮭魚味噌湯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・魚",
+  "description": "洋蔥、柴魚片和海帶芽煮10分鐘成高湯，加豆腐和調開的味噌小火煮5分鐘，最後放鮭魚丁煮熟撒蔥花。",
+  "main_ingredient": "鮭魚",
+  "ingredients": [
+   {
+    "name": "鮭魚",
+    "amount": "140公克",
+    "name_original": "鮭魚",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "嫩豆腐",
+    "amount": "1盒",
+    "name_original": "嫩豆腐",
+    "amount_original": "1盒"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1/2顆",
+    "name_original": "洋蔥",
+    "amount_original": "1/2顆"
+   },
+   {
+    "name": "海帶芽",
+    "amount": "2湯匙",
+    "name_original": "海帶芽",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "2湯匙",
+    "name_original": "柴魚片",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "味噌",
+    "amount": "2湯匙",
+    "name_original": "味噌",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2茶匙（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "2茶匙（蔥花）"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "水煮開，放洋蔥、柴魚片和海帶芽煮約10分鐘成高湯。",
+   "熬湯時把味噌用冷水調開。",
+   "加入豆腐和味噌，小火煮5分鐘。",
+   "放入切丁的鮭魚，煮熟後撒蔥花關火。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）",
+  "source_url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）。步驟由 Claude 改寫。2人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）",
+    "url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-04",
+  "name_zh": "橄欖油拌A菜",
+  "name_original": "橄欖油拌A菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "A菜加鹽燙熟瀝乾，拌橄欖油和蒜末。",
+  "main_ingredient": "A菜",
+  "ingredients": [
+   {
+    "name": "A菜",
+    "amount": "200公克",
+    "name_original": "A菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "2茶匙（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "2茶匙（蒜末）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "水煮滾，放入A菜和鹽，燙熟撈出。",
+   "稍微瀝乾，加橄欖油和蒜末拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）",
+  "source_url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。原書菜名是「油拌時蔬」，青菜用的是A菜，2人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2017年8月 健康營養補給站〈正確用好油 健康跟著走〉（營養室）",
+    "url": "https://epaper.ntuh.gov.tw/health/201708/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-05",
+  "name_zh": "起司彩椒烘蛋",
+  "name_original": "起司彩椒烘蛋",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・蛋",
+  "description": "蛋液拌紅甜椒丁、鮮奶和撕碎的起司片，倒進烤盤用烤箱180度烤約20分鐘。",
+  "main_ingredient": "甜椒",
+  "ingredients": [
+   {
+    "name": "甜椒",
+    "amount": "30公克（紅甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "30公克（紅甜椒）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆",
+    "name_original": "雞蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "鮮奶",
+    "amount": "80毫升",
+    "name_original": "鮮奶",
+    "amount_original": "80毫升"
+   },
+   {
+    "name": "起司片",
+    "amount": "1片",
+    "name_original": "起司片",
+    "amount_original": "1片"
+   }
+  ],
+  "steps": [
+   "蛋打散，紅甜椒切丁；蛋液倒進烤盤，加甜椒和鮮奶拌勻。",
+   "起司片撕小塊放進蛋液。",
+   "放進烤箱，180度烤約20分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）",
+  "source_url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）。步驟由 Claude 改寫。親子便當的一道，2人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）",
+    "url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-06",
+  "name_zh": "烤肉丸子",
+  "name_original": "烤肉丸子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・豬肉",
+  "description": "豬絞肉拌洋蔥、蛋液和醬油香油胡椒，摔打後搓成丸子，用烤箱180度烤約20分鐘。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "140公克",
+    "name_original": "豬絞肉",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "30公克",
+    "name_original": "洋蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "少許（蛋液）",
+    "name_original": "雞蛋",
+    "amount_original": "少許（蛋液）"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "絞肉、洋蔥、蛋液、醬油、香油和胡椒放進碗裡拌勻。",
+   "輕輕摔打肉餡，讓丸子比較好成形。",
+   "搓成丸子放在烤盤上。",
+   "放進烤箱，180度烤約20分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）",
+  "source_url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）。步驟由 Claude 改寫。親子便當的一道，2人份；洋蔥原書沒寫要切碎，應是切末。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）",
+    "url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-07",
+  "name_zh": "燙什錦蔬菜",
+  "name_original": "燙什錦蔬菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "青花菜切小朵、紅蘿蔔壓花、玉米筍對切、香菇刻十字，一起燙2到3分鐘。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "1朵",
+    "name_original": "青花菜",
+    "amount_original": "1朵"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "少許",
+    "name_original": "紅蘿蔔",
+    "amount_original": "少許"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "2根",
+    "name_original": "玉米筍",
+    "amount_original": "2根"
+   },
+   {
+    "name": "香菇",
+    "amount": "4朵",
+    "name_original": "香菇",
+    "amount_original": "4朵"
+   }
+  ],
+  "steps": [
+   "香菇去蒂，菇傘用刀刻十字。",
+   "紅蘿蔔斜切片，用模型壓出造型。",
+   "玉米筍對半切，青花菜切小朵。",
+   "燒一鍋水，所有蔬菜燙2到3分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）",
+  "source_url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。親子便當的配菜，原文沒有菜名也沒有調味料，2人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2017年4月 健康營養補給站〈卡哇伊創意親子便當〉（營養室）",
+    "url": "https://epaper.ntuh.gov.tw/health/201704/PDF/%E5%8D%A1%E5%93%87%E4%BC%8A%E5%89%B5%E6%84%8F%E8%A6%AA%E5%AD%90%E4%BE%BF%E7%95%B6.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhep-08",
+  "name_zh": "南瓜雞肉蔬菜咖哩麵",
+  "name_original": "南瓜雞肉蔬菜咖哩麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "湯鍋"
+  ],
+  "category": "咖哩・雞肉",
+  "description": "雞腿煎出油，炒洋蔥、南瓜和蘋果加牛奶煮軟打成南瓜醬，再和薑蒜、雞肉、咖哩粉煮成醬，淋在燙好的麵和蔬菜上。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "255公克",
+    "name_original": "南瓜",
+    "amount_original": "255公克"
+   },
+   {
+    "name": "去骨雞腿肉",
+    "amount": "240公克",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "255公克（花椰菜）",
+    "name_original": "白花椰菜",
+    "amount_original": "255公克（花椰菜）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "90公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "45公克",
+    "name_original": "玉米筍",
+    "amount_original": "45公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "60公克",
+    "name_original": "洋蔥",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "蘋果",
+    "amount": "120公克",
+    "name_original": "蘋果",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "鮮奶",
+    "amount": "360毫升（分兩次各180）",
+    "name_original": "鮮奶",
+    "amount_original": "360毫升（分兩次各180）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "15公克",
+    "name_original": "大蒜",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "9公克",
+    "name_original": "老薑",
+    "amount_original": "9公克"
+   },
+   {
+    "name": "麵條",
+    "amount": "180公克（乾麵條）",
+    "name_original": "麵條",
+    "amount_original": "180公克（乾麵條）"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "15公克",
+    "name_original": "咖哩粉",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1小匙",
+    "name_original": "橄欖油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "5公克",
+    "name_original": "鹽",
+    "amount_original": "5公克"
+   }
+  ],
+  "steps": [
+   "材料洗淨去皮；南瓜切薄片，洋蔥切絲，紅蘿蔔、玉米筍和蘋果切丁，蒜和薑磨成泥。",
+   "熱鍋，雞腿皮朝下小火煎出油。",
+   "用雞油炒香洋蔥、南瓜和蘋果，加180毫升牛奶。",
+   "煮到蔬菜軟爛，用果汁機打成南瓜醬。",
+   "燒一鍋水，分別燙熟紅蘿蔔、玉米筍、花椰菜和麵條。",
+   "熱鍋加橄欖油，放薑蒜、切塊雞肉、咖哩粉、鹽、南瓜醬和另外180毫升牛奶，煮滾到雞肉熟。",
+   "麵和蔬菜擺盤，淋上咖哩醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院健康電子報 2018年10月 健康營養補給站，營養師蔡書玫〈萬聖節低鈉料理〉",
+  "source_url": "https://epaper.ntuh.gov.tw/health/201810/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
+  "original_source_url": "https://epaper.ntuh.gov.tw/health/201810/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院健康電子報 2018年10月 健康營養補給站，營養師蔡書玫〈萬聖節低鈉料理〉。步驟由 Claude 改寫。低鈉料理，3人份；原書寫「花椰菜」，沒說白色或綠色，這裡先算白花椰菜；蘋果不在主檔。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院健康電子報 2018年10月 健康營養補給站，營養師蔡書玫〈萬聖節低鈉料理〉",
+    "url": "https://epaper.ntuh.gov.tw/health/201810/PDF/%E5%81%A5%E5%BA%B7%E7%87%9F%E9%A4%8A%E8%A3%9C%E7%B5%A6%E7%AB%99.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-ntuhep-09",
+  "name_zh": "香煎嫩雞溫沙拉",
+  "name_original": "香煎嫩雞溫沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱",
+   "平底鍋"
+  ],
+  "category": "沙拉・雞肉",
+  "description": "南瓜和紫地瓜烤熟，雞胸肉醃過用蒜片煎熟切片，和生菜、甜椒、小黃瓜、小番茄、奇異果擺盤，撒核桃淋酒醋芥末籽醬。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "120公克",
+    "name_original": "雞胸肉",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "南瓜",
+    "amount": "1/4顆",
+    "name_original": "南瓜",
+    "amount_original": "1/4顆"
+   },
+   {
+    "name": "地瓜",
+    "amount": "2條（紫地瓜）",
+    "name_original": "地瓜",
+    "amount_original": "2條（紫地瓜）"
+   },
+   {
+    "name": "蘿蔓",
+    "amount": "80公克（蘿蔓心）",
+    "name_original": "蘿蔓",
+    "amount_original": "80公克（蘿蔓心）"
+   },
+   {
+    "name": "紅捲生菜",
+    "amount": "40公克",
+    "name_original": "紅捲生菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "芝麻葉",
+    "amount": "10公克",
+    "name_original": "芝麻葉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "紅、黃各1/3顆",
+    "name_original": "甜椒",
+    "amount_original": "紅、黃各1/3顆"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "1條",
+    "name_original": "小黃瓜",
+    "amount_original": "1條"
+   },
+   {
+    "name": "小番茄",
+    "amount": "12顆",
+    "name_original": "小番茄",
+    "amount_original": "12顆"
+   },
+   {
+    "name": "奇異果",
+    "amount": "1顆（金黃奇異果）",
+    "name_original": "奇異果",
+    "amount_original": "1顆（金黃奇異果）"
+   },
+   {
+    "name": "核桃",
+    "amount": "2大匙",
+    "name_original": "核桃",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "起司塊",
+    "amount": "90公克",
+    "name_original": "起司塊",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙醃肉、2茶匙做醬，另取少許煎肉",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙醃肉、2茶匙做醬，另取少許煎肉"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "黑胡椒粉",
+    "amount": "1/4茶匙",
+    "name_original": "黑胡椒粉",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "大蒜",
+    "amount": "1大匙蒜片、1茶匙蒜末",
+    "name_original": "大蒜",
+    "amount_original": "1大匙蒜片、1茶匙蒜末"
+   },
+   {
+    "name": "紅酒醋",
+    "amount": "2茶匙",
+    "name_original": "紅酒醋",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "蜂蜜",
+    "amount": "1/2茶匙",
+    "name_original": "蜂蜜",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "芥末籽醬",
+    "amount": "2茶匙",
+    "name_original": "芥末籽醬",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "南瓜切塊，和紫地瓜一起放進烤箱烤約15分鐘到熟。",
+   "雞胸肉用鹽、橄欖油、胡椒醃15分鐘；平底鍋放油和蒜片，大火把雞胸兩面煎白，蓋鍋轉小火煎熟，取出切片。",
+   "小黃瓜、甜椒切好，小番茄對切，奇異果去皮切片，烤好的地瓜去皮切塊。",
+   "所有材料依顏色擺盤，核桃壓碎撒上。",
+   "橄欖油、蒜末、紅酒醋、芥末籽醬和蜂蜜拌成醬汁。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.132（2016年11月）健康營養補給站〈得舒飲食〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no132/%E5%BE%97%E8%88%92%E9%A3%B2%E9%A3%9F.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no132/%E5%BE%97%E8%88%92%E9%A3%B2%E9%A3%9F.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.132（2016年11月）健康營養補給站〈得舒飲食〉。步驟由 Claude 改寫。原書菜名是「香煎嫩雞溫沙拉 佐酒醋芥末籽醬」，原書沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.132（2016年11月）健康營養補給站〈得舒飲食〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no132/%E5%BE%97%E8%88%92%E9%A3%B2%E9%A3%9F.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
