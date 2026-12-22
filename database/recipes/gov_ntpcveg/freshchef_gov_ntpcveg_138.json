@@ -10368,5 +10368,111 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-137",
+  "name_zh": "豆皮蘿蔔乾",
+  "name_original": "豆皮蘿蔔乾",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆腐",
+  "description": "蘿蔔乾洗淨，豆皮下油鍋煎到兩面金黃，再放蘿蔔乾拌炒。",
+  "main_ingredient": "豆皮",
+  "ingredients": [
+   {
+    "name": "蘿蔔乾",
+    "amount": "60公克",
+    "name_original": "蘿蔔乾",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "豆皮",
+    "amount": "120公克",
+    "name_original": "豆皮",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蘿蔔乾洗淨備用。",
+   "起油鍋，煎豆皮至二面呈金黃色，加入蘿蔔乾包覆即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第75頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Tofu_skin.png",
+  "image_author": "Andrea Nguyen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tofu_skin.png",
+  "image_match": "代替圖（豆皮照片）"
+ },
+ {
+  "id": "gov-ntpcveg-138",
+  "name_zh": "素蠔汁秋葵",
+  "name_original": "素蠔汁秋葵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "秋葵洗淨去蒂，汆燙至熟後冰鎮撈起盛盤，食用時淋素蠔油或沾著吃。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "秋葵",
+    "amount": "160公克",
+    "name_original": "秋葵",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "秋葵洗淨去蒂，汆燙至熟後，冰鎮後撈起盛盤備用。",
+   "食用時，將素蠔油淋於秋葵上或沾著吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第75頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
  }
 ]

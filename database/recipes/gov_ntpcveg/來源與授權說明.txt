@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（136 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（138 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -134,6 +134,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（136 
 - 香蕉（第73頁）：水果
 - 白飯（第74頁）：主食
 - 羅宋湯（第74頁）：資料庫已有同名同主食材的一道
+- 紅豆燕麥片（第75頁）：甜品主食
+- 素筍包（第75頁）：市售包子
+- 黑豆漿（第75頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -273,3 +276,5 @@ gov-ntpcveg-133 鮮菇菜心湯｜沒有圖片
 gov-ntpcveg-134 豆瓣豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-ntpcveg-135 麻醬牛蒡絲｜沒有圖片
 gov-ntpcveg-136 炒紅莧菜｜沒有圖片
+gov-ntpcveg-137 豆皮蘿蔔乾｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcveg-138 素蠔汁秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
