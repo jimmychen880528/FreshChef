@@ -1,6 +1,6 @@
 """原版七餐候選與最佳化規則。完整採買、不扣庫存、不調整每人份量。"""
 from collections import Counter,defaultdict
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING
 from itertools import combinations, combinations_with_replacement
 from .weekly_catalog import catalog_options
 from .recipe_rules import conflict
@@ -11,7 +11,7 @@ class NoFeasiblePlan(ValueError): pass
 class BudgetShortfall(NoFeasiblePlan):
     def __init__(self, minimum):
         self.minimum = minimum
-        super().__init__(f"預算不足，最低需 NT${minimum:,.2f}")
+        super().__init__(f"預算不足，最低需 NT${minimum:,.0f}")
 
 
 # 取自 V1.3.5 展示版 market.js；每人原始份量，不按預算縮減。
@@ -83,9 +83,12 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
             if key not in cache:
                 cache[key]=select_quotes(quotes[(name,unit)],name,qty,unit)[0]
             quote=cache[key]
-            total+=quote['total']
+            line_total = quote['total']
+            if catalog is not None:
+                line_total = line_total.to_integral_value(rounding=ROUND_CEILING)
+            total += line_total
             if total>budget and minimum is not None and total>=minimum: break
-            purchases.append(dict(name=name,quantity=float(qty),unit=unit,offer=quote['offer'],packs=quote['packs'],total=float(quote['total'])))
+            purchases.append(dict(name=name,quantity=float(qty),unit=unit,offer=quote['offer'],packs=quote['packs'],total=int(line_total) if catalog is not None else float(line_total)))
         else:
             minimum = total if minimum is None else min(minimum,total)
             if total > budget:
@@ -113,7 +116,7 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
             if title in sources:
                 row = sources[title]
                 days[-1].update(recipe_id=row["id"],source_url=row["url"],license=row["license"],
-                                steps=steps, demo_portions=row["demo"])
+                                steps=steps, demo_portions=row["estimated"])
             remaining[i]-=1
             if remaining[i]==0: del remaining[i]
     if fixed:

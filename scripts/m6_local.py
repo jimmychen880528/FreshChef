@@ -75,7 +75,7 @@ def main():
                     raise RuntimeError("Port 8016 is in use")
             webbrowser.open(URL+"#16")
             return
-    os.environ.update(M6_LOCAL_DEMO="1", POSTGRES_DB="freshchef_m6", POSTGRES_USER="m6_local",
+    os.environ.update(M6_MARKET_CACHE=str(LOCAL/"markets"), POSTGRES_DB="freshchef_m6", POSTGRES_USER="m6_local",
         POSTGRES_HOST="127.0.0.1", POSTGRES_PORT="55448",
         POSTGRES_PASSWORD=secret("pg.key"), JWT_SECRET_KEY=secret("jwt.key"),
         OLLAMA_BASE_URL="http://127.0.0.1:11434", OLLAMA_MODEL="qwen2.5:7b",
@@ -97,6 +97,8 @@ def main():
         run(sys.executable, "-m", "alembic", "upgrade", "head")
         from backend.db import transaction
         from backend.main import app
+        from backend.weekly_prices import live_prices
+        live_prices()
         if not (LOCAL/"seeded").exists():
             with transaction() as s:
                 s.connection().exec_driver_sql((ROOT/"database/seed.sql").read_text(encoding="utf8").replace("%","%%"))

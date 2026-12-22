@@ -6,7 +6,8 @@ import hmac
 import json
 import time
 import os
-from .weekly_catalog import load_catalog
+from .weekly_catalog import canonical, load_catalog
+from .weekly_prices import live_prices
 
 from fastapi import APIRouter
 from pydantic import Field, field_validator
@@ -26,8 +27,8 @@ from .security import authorized, fail, key
 
 router = APIRouter()
 GROUPS = {
-    "蔬菜": {"青花菜", "牛番茄", "高麗菜", "紅蘿蔔"},
-    "蛋白質": {"雞胸肉", "板豆腐", "雞蛋", "雞腿肉", "豆腐", "豬肉"},
+    "蔬菜": {"菠菜", "小白菜", "絲瓜", "地瓜葉", "茄子", "白花椰菜", "青江菜", "芹菜", "青椒", "甜椒", "玉米筍", "黑木耳", "金針菇", "小黃瓜", "白蘿蔔", "香菇", "杏鮑菇", "洋蔥", "青花菜", "牛番茄", "高麗菜", "紅蘿蔔"},
+    "蛋白質": {"豬肉絲", "豬絞肉", "雞胸肉", "板豆腐", "雞蛋", "雞腿肉", "豆腐", "豬肉"},
     "主食": {"地瓜", "白米", "白飯"},
 }
 
@@ -92,6 +93,16 @@ def arrange(days, urgent, preferences, client):
     return result, mode
 
 
+def price_inputs(session):
+    if os.getenv("M6_MARKET_CACHE"):
+        offers = live_prices()
+        if not offers:
+            fail(503, "PRICE_PENDING", "正在更新賣場價格，暫無可用報價，請稍後再試。")
+        return offers, load_catalog(session, offers)
+    offers = get_offers(session)
+    return offers, load_catalog(session, offers, os.getenv("M6_LOCAL_DEMO") == "1")
+
+
 @router.post("/meal-plans/draft")
 def draft(data: Draft, claims: Member):
     start = date.fromisoformat(data.week_start)
@@ -106,8 +117,8 @@ def draft(data: Draft, claims: Member):
             Ingredient.stock_status == "remaining",
             Ingredient.expiry_date.between(max(start, today_tw()), start+timedelta(days=6))
         ).order_by(Ingredient.expiry_date, Ingredient.id))))
-        offers = get_offers(s)
-        catalog = load_catalog(s, offers, os.getenv("M6_LOCAL_DEMO") == "1")
+        offers, catalog = price_inputs(s)
+    urgent = list(dict.fromkeys(canonical(name) for name in urgent))
     args = data.budget, data.people, tools, restrictions, offers
     try:
         total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog)
@@ -125,7 +136,7 @@ def draft(data: Draft, claims: Member):
         fail(422, "NO_FEASIBLE_PLAN", str(error))
     days, mode = arrange(days, urgent, preferences, get_llm_client())
     plan = dict(user_id=uid, week_start=data.week_start, people=data.people,
-                budget=float(data.budget), estimated_total=float(total), scope="dinner",
+                budget=float(data.budget), estimated_total=int(total), scope="dinner",
                 days=days, purchases=purchases)
     return preview(plan, mode, data.exclude, preferences is not None)
 
@@ -158,8 +169,7 @@ def swap(data: Swap, claims: Member):
         tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
                               .where(UserKitchenware.user_id == user.id, Kitchenware.active.is_(True))))
         restrictions = restrictions_for(s, user.id) if payload["exclude"] else []
-        offers = get_offers(s)
-        catalog = load_catalog(s, offers, os.getenv("M6_LOCAL_DEMO") == "1")
+        offers, catalog = price_inputs(s)
     days = plan["days"]
     old = days[data.day-1]
     previous = old.get("replaced", [])
@@ -174,7 +184,7 @@ def swap(data: Swap, claims: Member):
     replacement["day"] = data.day
     replacement["replaced"] = [name for name in previous if name != old["title"]][-15:] + [old["title"]]
     days[data.day-1] = replacement
-    plan.update(estimated_total=float(total), purchases=purchases)
+    plan.update(estimated_total=int(total), purchases=purchases)
     return preview(plan, payload["mode"], payload["exclude"], payload["available"])
 
 
