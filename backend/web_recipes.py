@@ -136,11 +136,18 @@ def ingredient(i):
         return {"name":name,"quantity":1,"unit":"適量"}
     return {"name":name,"quantity":round(float(qty),3),"unit":unit}
 
+def clean_title(value):
+    """菜名去掉網頁標題留下的括號：「【麻婆豆腐}」→ 麻婆豆腐、「【小美廚房】麻婆豆腐」→ 麻婆豆腐。不然和食譜庫、評分的同一道菜對不起來。"""
+    title=clean_text(value,200)
+    if title is None: return None
+    rest=re.sub(r"[【\[〔].*?[】\]〕]","",title)
+    return clean_text(re.sub(r"[【】\[\]〔〕{}《》「」『』]","",rest if rest.strip() else title),200)
+
 def to_row(r,urls):
     """模型給的一道菜 → recipe_catalog 格式；資料不足、來源不是這次搜尋到的網頁、
     菜系或廚具不在固定清單時回 None（不猜、不補預設值）。"""
     if not isinstance(r,dict): return None
-    title=clean_text(r.get("title"),200);url=safe_url(r.get("source_url"))
+    title=clean_title(r.get("title"));url=safe_url(r.get("source_url"))
     if title is None or url is None or url not in urls: return None
     ingredients=[x for x in map(ingredient,r["ingredients"][:40]) if x] if isinstance(r.get("ingredients"),list) else []
     steps=[s for s in map(lambda x:clean_text(x,2000),r["steps"][:50]) if s] if isinstance(r.get("steps"),list) else []

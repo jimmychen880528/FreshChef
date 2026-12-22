@@ -205,5 +205,37 @@ class OldTopicIsNotAvoided(unittest.TestCase):
         self.assertEqual(repair(wish(),"想喝番茄湯",["想吃佛跳牆"]).avoid,[])
         self.assertEqual(repair(wish(),"想喝番茄湯，不要佛跳牆").avoid,["佛跳牆"])
 
+class NewTopicAndTaste(unittest.TestCase):
+    def words(self,message,keywords,styles=(),history=()):
+        from backend.recipe_chat import repair
+        w=repair(Wish(keywords_zh=list(keywords),styles=list(styles)),message,list(history));return w.keywords_zh,w.styles
+    def test_new_dish_drops_the_old_food(self):   # 實測 Qwen 把「豆腐可以做什麼」的豆腐留到「想吃咖哩」
+        old=["豆腐可以做什麼"]
+        self.assertEqual(self.words("想吃咖哩",["豆腐","咖哩"],history=old)[0],["咖哩"])
+        self.assertEqual(self.words("想吃咖哩",["豆腐","咖喱"],history=old)[0],["咖哩"])   # Qwen 的寫法
+        self.assertEqual(self.words("再加雞肉",["豆腐","雞肉"],history=old)[0],["豆腐","雞肉"])
+        self.assertEqual(self.words("換成湯",["豆腐","湯"],history=old)[0],["豆腐","湯"])
+        self.assertEqual(self.words("快一點的",["豆腐"],["快速"],old)[0],["豆腐"])
+    def test_taste_alone_is_required(self):   # 實測「吃辣的」混進番茄馬鈴薯燉肉
+        self.assertEqual(self.words("吃辣的",[],["辣"]),(["辣"],[]))
+        self.assertEqual(self.words("想吃清淡的",[],["清淡"]),([],["清淡"]))
+        self.assertEqual(self.words("想吃辣的豆腐",["豆腐"],["辣"]),(["豆腐"],["辣"]))
+        self.assertEqual(self.words("不要辣的",[],[]),([],[]))
+
+class SwitchWords(unittest.TestCase):
+    def test_switch_is_not_a_dish(self):
+        from backend.recipe_chat import rule_wish
+        self.assertEqual(rule_wish("換成湯").keywords_zh,["湯"]);self.assertEqual(rule_wish("改成咖哩").keywords_zh,["咖哩"])
+
+class AskingForIdeas(unittest.TestCase):
+    """實測問「番茄可以做什麼菜」，Qwen 自己舉了三道菜，結果只找那三道。"""
+    def test_examples_are_replaced_by_the_food(self):
+        from backend.recipe_chat import repair
+        words=lambda m,*k:repair(Wish(keywords_zh=list(k)),m).keywords_zh
+        self.assertEqual(words("番茄可以做什麼菜","番茄炒蛋","番茄牛腩","番茄炖豆腐"),["番茄"])
+        self.assertEqual(words("豆腐可以做什麼","麻婆豆腐","豆腐湯"),["豆腐"])
+        self.assertEqual(words("想吃麻婆豆腐","麻婆豆腐"),["麻婆豆腐"])
+        self.assertEqual(words("番茄炒蛋怎麼做","番茄炒蛋"),["番茄炒蛋"])
+
 if __name__=="__main__":
     unittest.main()

@@ -245,5 +245,10 @@ class Config(unittest.TestCase):
             src=get_web_recipe_source()   # 只有本機 Qwen 也能整理網頁，逾時給久一點
             self.assertIsNone(src.gemini_key);self.assertEqual(src.local.timeout,web_recipes.LOCAL_TIMEOUT)
 
+class CleanTitle(unittest.TestCase):
+    def test_leftover_brackets(self):   # 實測 Qwen 回過「【麻婆豆腐}」，1 星的麻婆豆腐因此又出現
+        for raw,want in (("【麻婆豆腐}","麻婆豆腐"),("【小美廚房】麻婆豆腐","麻婆豆腐"),("佛跳牆（簡易版）","佛跳牆（簡易版）"),("【】",None)):
+            with self.subTest(raw): self.assertEqual(web_recipes.clean_title(raw),want)
+
 if __name__=="__main__":
     unittest.main()

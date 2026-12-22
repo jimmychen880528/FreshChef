@@ -84,6 +84,9 @@ def salvage(reply)->Wish:
 
 REFUSE=re.compile(r"不|別|沒|無|除了|免|避|少|過敏|討厭|戒|怕")
 KETCHUP=re.compile(r"\b(?:ketchup|sauce|paste|puree|juice|powder)\b",re.I)
+ADDS=re.compile(r"加|也|還|再|一起|配|搭|跟|和|同時")
+MUST_STYLES=("涼拌","辣","蒸","炸","烤","滷","燉","煎","炒")
+ASKS_IDEAS=re.compile(r"(?:做|煮|弄|變)(?:出|成)?(?:些|點)?(?:什麼|甚麼|哪些|啥)|(?:怎麼|如何)(?:做|煮|料理|處理|弄|吃)")   # 「番茄可以做什麼」：沒有指定哪一道
 PAST=re.compile(r"昨|前天|上次|剛|喝過|吃過|喝了|吃了|膩")   # 「昨天喝湯，今天想吃雞」的湯不是現在想要的
 
 def repair(wish:Wish,message:str,history=()):
@@ -98,8 +101,18 @@ def repair(wish:Wish,message:str,history=()):
     foods=[w for w in words if is_food(w)];real=[w for w in foods if said_food(w,said)]
     if not history and sure and all(w in DISH_FORMS for w in sure): added=[w for w in words if norm(w) not in norm(said) and not any(f in w for f in sure)]   # 只說「想喝湯」：和湯無關的菜名也不能多加
     else: added=[w for w in foods if w not in real] if real else []   # 說的食材一樣都認不出來時不刪：可能是同義詞表沒有收
+    # 問「番茄可以做什麼菜」時，小模型會自己舉例（番茄牛腩、番茄炒蛋）：換回使用者說的食材，不然只會找那幾道。
+    talk=norm(said);mains=[w for w in sure if is_food(w)] if ASKS_IDEAS.search(message) else []
+    added+=[w for w in words if w not in foods and norm(w) not in talk and any(c not in talk for c in norm(w)) and any(contains([w],f) for f in mains)]
+    added+=[w for w in words if mains and w in DISH_FORMS and w not in talk]   # 「豆腐湯」拆出來的湯，使用者也沒說
     words=[w for w in words if w not in added]
+    # 先說豆腐、後來說咖哩：這次說了新的菜或食材，就不留先前的食材（除非說「再加」「配」）。
+    if history and not ADDS.search(message) and any(w in sure and w not in DISH_FORMS and w not in STYLE_WORDS for w in words):
+        words=[w for w in words if not is_food(w) or said_food(w,message)]
+    if mains and not any(is_food(w) for w in words) and any(w not in foods for w in added): words=[*mains,*words]
     if not (words or wish.styles or wish.avoid or wish.max_minutes): words=[w for w in sure if w!="飯"]   # 飯不補：「今天想煮飯」多半是指做菜
+    # 只說「想吃辣的」：口味就是條件，不能只拿來排序，不然會混進不辣的菜。
+    if not words: words=[w for w in sure if w in MUST_STYLES]
     missing=[w for w in sure if w in DISH_FORMS and w!="飯" and not any(k.endswith(w) for k in words)]
     words=[*words[:5-len(missing)],*missing]
     styles=[w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
@@ -118,7 +131,7 @@ def traditional(text:str)->str:
     """有簡體字才轉繁體。Big5 裝得下的就是繁體，不轉：opencc 會把「豆干」改成「豆乾」、「台式」改成「臺式」。"""
     try: text.encode("big5")
     except UnicodeEncodeError: text=_s2tw().convert(text)
-    return re.sub("面$","麵",text)   # 「牛肉面」的面 Big5 也有，單獨處理
+    return re.sub("面$","麵",text.replace("咖喱","咖哩"))   # 「牛肉面」的面 Big5 也有，單獨處理
 
 def split_form(word:str)->list[str]:
     """「番茄湯」→ 番茄、湯：分開才會要求兩個都符合（chooser）。前半不是食材的菜名（蛋花湯、咖哩飯）不拆。"""
@@ -140,7 +153,7 @@ _UNWANTED=r"(?:(?!的|想|但|可以|料理|食譜)[^，,。；;、\s和跟與�
 NEGATIVE=re.compile(r"(?:(?<!要)不要|不想?[吃喝]|不想要|別[放給煮做]|除了|不是|不加|不含|(?<!有)沒有|不太?(?=辣))(?:放|加|有|太)?("
                     +_UNWANTED+r"(?:[、和跟與或及]"+_UNWANTED+")*)")
 MINUTES=re.compile(r"(\d{1,3})\s*分鐘")
-FILLER=re.compile(r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
+FILLER=re.compile(r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
                   r"怎麼|如何|料理|食譜|菜色|今天|今晚|晚餐|午餐|早餐|冰箱|剩下|還有|裡|的|了|嗎|呢|吧|啊|用|跟|和|與|或|家裡|簡單|以內|內|好|隨便|都|[\s，,。.！!？?、；;：:]")
 
 # 只有一個字也認得的說法（AI 不能用時）。只用在對話，不進同義詞表：過敏是包含比對，單字別名會誤擋。

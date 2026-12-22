@@ -233,7 +233,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       async function send(data:ChatRequest,said:string,alive:()=>boolean,more=false){
         const box=el<HTMLTextAreaElement>('chat-message'),round=chatRound;
         const again=el<HTMLButtonElement>('chat-reset');again.disabled=true;
-        el('chat-log').insertAdjacentHTML('beforeend',chatBubble({role:'user',text:said})+'<div class="bubble bot muted">AI 思考中…（約 5–10 秒）</div>');
+        el('chat-log').insertAdjacentHTML('beforeend',chatBubble({role:'user',text:said})+'<div class="bubble bot muted">AI 思考中…（約 5–10 秒；要上網找時可能要 1 分鐘）</div>');
         el('chat-log').scrollTop=el('chat-log').scrollHeight;
         try{
           const out=await api<ChatReply>('member','/recipes/chat',{method:'POST',data:more?{...data,exclude_titles:shown}:data});

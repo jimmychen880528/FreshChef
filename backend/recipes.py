@@ -73,7 +73,7 @@ def catalog_rows(s):
                 {"note":LIBRARY_NOTE if r.source==LIBRARY_SOURCE else None})}
             for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
 
-def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True,lead=()):
+def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True,lead=(),avoid=()):
     """程式篩候選：資料庫＋外部食譜 →（對話推薦時先依 wish 篩）→ 忌口／過敏／難度檢查 → 套用偏好（開關有開才做）
     → 依「偏好 → 食材 → 廚具 → 即期」排序，取前 candidate_limit 道。
 
@@ -87,6 +87,7 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
     # 網路食譜一定要做得出來：需要的廚具都在可用廚具裡（完全沒設定廚具時不篩）。
     rows=catalog_rows(s)+[r for r in external_rows if r.get("source")!=WEB_SOURCE or fits(r,usable)]
     if wish is not None: rows=chooser(wish)(rows)
+    if avoid: rows=chooser(Wish(avoid=list(avoid)))(rows)   # 找不到想吃的、改用一般推薦時，「不要牛肉」仍然有效
     prefs=preferences_for(s,uid,data,reader)
     order=None if wish is None else lambda r:prefer(r,wish)
     def pick(require_stock):
@@ -183,7 +184,7 @@ def request_data(body,exclude=None):
     if data.get("member_ids")==[]: data.pop("member_ids")
     return data
 
-def general_external(claims,data,clock,source,web,reader):
+def general_external(claims,data,clock,source,web,reader,avoid=()):
     """一般推薦的外部食譜列。外部查詢與 LLM 都不在資料庫交易裡等待；外部只送食材名稱，不送任何使用者資料。
 
     TheMealDB：沒有任何飲食限制時才查。網路食譜（A-M4-1）：食譜庫用得到庫存的菜不夠 count 道時才查；
@@ -194,21 +195,21 @@ def general_external(claims,data,clock,source,web,reader):
     rows=list(source.search(names)) if source is not None and use_external(restrictions) else []
     if web is not None and names:
         with authorized(claims) as (s,u,_):
-            enough=unseen(candidates_for(s,u.id,data,clock.today(),rows,reader=reader,pad=False)[0])>=data["count"]
+            enough=unseen(candidates_for(s,u.id,data,clock.today(),rows,reader=reader,pad=False,avoid=avoid)[0])>=data["count"]
         if not enough: rows+=web.search(names)
     return rows
 
-def run(claims,data,llm,clock,external,wish=None,version=PROMPT_VERSION,extra=lambda r:"",reader=None,lead=()):
+def run(claims,data,llm,clock,external,wish=None,version=PROMPT_VERSION,extra=lambda r:"",reader=None,lead=(),avoid=()):
     """候選 → LLM 排序 → 翻譯 → 重新檢查 → 存檔；回傳 (回應列, 模型名稱, 偏好套用狀態)。extra(r) 會接在理由後面（不存資料庫）。"""
     with authorized(claims) as (s,u,_):
         today=clock.today()
-        candidates,foods=candidates_for(s,u.id,data,today,external,wish,reader,lead=lead)
+        candidates,foods=candidates_for(s,u.id,data,today,external,wish,reader,lead=lead,avoid=avoid)
     picks,model=choose(llm,candidates,foods,today,data,data["count"])
     picks=[translate(llm,r) if r.get("needs_translation") else r for r in picks]
     # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。
     with authorized(claims) as (s,u,_):
         today=clock.today()
-        fresh,fresh_foods=candidates_for(s,u.id,data,today,external,wish,reader,lead=lead)
+        fresh,fresh_foods=candidates_for(s,u.id,data,today,external,wish,reader,lead=lead,avoid=avoid)
         final=refresh(picks,fresh,days_left(fresh_foods,today),data["count"])
         state=preference_state(data,preferences_for(s,u.id,data,reader))
         saved=store_rows(s,u.id,data,model,version if model!=RULE_MODEL else CATALOG_VERSION,final)
@@ -258,8 +259,9 @@ def chat(body:ChatRequest,claims:Member,
         return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model),"preferences":state})
     def general():
         # 已經依描述上網找過就不再找第二次，免得使用者等太久。
-        more=general_external(claims,data,clock,source,None if searched else web,reader)
-        result=run(claims,data,llm if wish is not None else None,clock,more,reader=reader)
+        avoid=wish.avoid if wish is not None else ()
+        more=general_external(claims,data,clock,source,None if searched else web,reader,avoid)
+        result=run(claims,data,llm if wish is not None else None,clock,more,reader=reader,avoid=avoid)
         save_web_recipes([*external,*more])
         return result
     def hits_for(rows,**change):

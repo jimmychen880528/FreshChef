@@ -134,6 +134,9 @@ def test_recipe_chat(monkeypatch):
         # 6. 都找不到 → 一般推薦
         out,_=ask("怪菜",{"keywords_zh":["不存在-"+tag]})
         assert out["note"]==f"找不到符合「不存在-{tag}」的食譜，以下是一般推薦" and out["understood"]==f"不存在-{tag}"
+        # 6b. 實測「不要牛肉，想吃麵」沒有麵時，一般推薦卻列出牛腩：說了不要的，改用一般推薦也不能出現
+        out,titles=ask("怪菜，不要蛋花湯",{"keywords_zh":["不存在-"+tag],"avoid":["蛋花湯"]},count=10)
+        assert "以下是一般推薦" in out["note"] and titles and not any("蛋花湯" in r["title"] for r in out["recipes"])
 
         # 7. Qwen 解析失敗（自由文字、逾時）→ 改用關鍵字比對，依規則排序
         for wish in ({"reply":"我推薦你煮湯！"},LLMError("timeout")):
