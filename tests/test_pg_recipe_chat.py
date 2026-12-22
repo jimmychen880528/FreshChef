@@ -126,7 +126,7 @@ def test_recipe_chat(monkeypatch):
         member=call("POST","/family/members",201,{"name":"家人","allergens":["花生"]},u)["id"]
         out,titles=ask("湯",{"keywords_zh":["蛋花湯-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
         assert meal[0].names==[] and titles==["蛋花湯"] and out["note"]=="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜；符合的只有 1 道，少於你選的 3 道"
-        out,_=ask("湯",{"keywords_zh":["不存在-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
+        out,_=ask("怪菜",{"keywords_zh":["不存在-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
         assert meal[0].names==[] and meal[0].searched==0   # 一般推薦也不查外部
         assert out["note"]==f"家中有過敏／忌口設定，為了安全沒有搜尋外部食譜；找不到符合「不存在-{tag}」的食譜，以下是一般推薦"
         call("DELETE",f"/family/members/{member}",token=u)
@@ -140,6 +140,20 @@ def test_recipe_chat(monkeypatch):
             out,_=ask("湯",wish)
             assert out["note"].startswith("AI 暫時無法使用，改用關鍵字比對；") and out["understood"]=="湯" and out["ranked_by"]=="rule"
             assert all(r["ranked_by"]=="rule" for r in out["recipes"])
+
+        # 7b. 「用冰箱有的食材」：勾著允許缺料也不列缺料的菜，換一批也一樣；取消勾選時一般說法也不列
+        egg_only={"炒蛋","蒸蛋","蛋花湯"}
+        full=lambda out:all(i["available"] for r in out["recipes"] for i in r["ingredients"])
+        out,titles=ask("用我冰箱有的食材煮",{"keywords_zh":["豆腐"]},count=10,allow_missing=True)
+        assert full(out) and egg_only<=set(titles) and "豆腐煲" not in titles and out["understood"]=="只用現有食材" and not llm[0].parsed
+        assert out["note"].endswith("；只列食材齊全的菜")
+        out,titles=ask("用我冰箱有的食材煮",{},count=10,exclude_titles=[r["title"] for r in out["recipes"]][:2])
+        assert full(out) and "豆腐煲" not in titles
+        out,titles=ask("用冰箱有的食材煮豆腐煲",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"]})
+        assert full(out) and "豆腐煲" not in titles
+        out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"]},allow_missing=False)
+        assert full(out) and "豆腐煲" not in titles
+
 
         # 8. 長度限制：沿用既有契約 400 VALIDATION_ERROR
         base={"servings":2,"message":"湯"}

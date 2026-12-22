@@ -2,7 +2,7 @@
 import unittest
 from pydantic import ValidationError
 from backend.llm_client import LLMError
-from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,SYSTEM,CHAT_PROMPT_VERSION
+from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,stock_only,without_stock_words,SYSTEM,CHAT_PROMPT_VERSION
 from backend.recipe_schemas import ChatRequest
 from backend.recipe_sources import MealDbRecipeSource,SOURCE
 from tests.test_llm_recommend import FakeLLM
@@ -20,15 +20,18 @@ class Parse(unittest.TestCase):
         self.assertEqual(CHAT_PROMPT_VERSION,"chat-v2");self.assertIn("keywords_en",SYSTEM)
 
     def test_bad_answers_return_none(self):
-        for reply in ({"keywords_zh":["湯"],"reply":"好的！"},               # 自由文字欄位
-                      {"keywords_zh":["a"]*6},                             # 超過 5 個
-                      {"keywords_en":["soup&i=1"]},                        # 英文只能是字母、空白、連字號
-                      {"keywords_en":["a","b","c","d"]},
-                      {"max_minutes":0},{"max_minutes":"15"},{"keywords_zh":[""]},
-                      LLMError("timeout")):
+        for reply in ({"reply":"好的！"},{"keywords_en":["soup&i=1"]},{"max_minutes":0},{"keywords_zh":[""]},
+                      {"intent":"聊天"},LLMError("timeout")):
             with self.subTest(reply=reply):
                 self.assertIsNone(parse(FakeLLM(reply),"湯",[]))
         self.assertIsNone(parse(None,"湯",[]))
+
+    def test_only_the_bad_part_is_dropped(self):
+        for reply,expected in (({"keywords_zh":["豆腐"],"reply":"好的！"},{}),                     # 自由文字欄位
+                               ({"keywords_zh":["豆腐"],"keywords_en":["豆腐","tofu","soup&i=1"]},{"keywords_en":["tofu"]}),
+                               ({"keywords_zh":"豆腐","styles":None,"max_minutes":"15"},{"max_minutes":15}),
+                               ({"keywords_zh":["豆腐",""],"keywords_en":["a","b","c","d"],"max_minutes":0},{"keywords_en":["a","b","c"]})):
+            with self.subTest(reply=reply): self.assertEqual(parse(FakeLLM(reply),"豆腐",[]),Wish(keywords_zh=["豆腐"],**expected))
 
     def test_failure_log_has_no_message_text(self):
         with self.assertLogs("backend.recipe_chat","WARNING") as logs:
@@ -149,6 +152,51 @@ class RequestLimits(unittest.TestCase):
             with self.subTest(bad=bad),self.assertRaises(ValidationError):
                 ChatRequest.model_validate({**self.BASE,**bad})
         self.assertNotIn("message",ChatRequest.model_validate(self.BASE).model_dump(exclude={"message","history"}))
+
+class RepairQwen(unittest.TestCase):
+    """真的 qwen2.5:7b 問「想喝番茄湯」時的錯誤回答（2026-12-22 實測）。"""
+    def ask(self,message,history=(),**reply): return parse(FakeLLM(reply),message,list(history))
+    def test_simplified_compound_and_invented_food(self):
+        w=self.ask("想喝番茄湯",keywords_zh=["番茄汤","番茄","豆腐"],styles=["汤"],keywords_en=["tomato soup","tofu"])
+        self.assertEqual((w.keywords_zh,w.styles,w.keywords_en),(["番茄","湯"],[],[]))
+        rows=[row("番茄燒豆腐",ingredients=("牛番茄","板豆腐")),row("番茄蛋花湯",ingredients=("牛番茄","雞蛋"))]
+        self.assertEqual([r["title"] for r in chooser(w)(rows)],["番茄蛋花湯"])
+    def test_what_the_user_said_is_kept(self):
+        for message,words,expected in (
+                ("想喝雞湯",["雞肉","湯"],["雞肉","湯"]),("番茄炒蛋",["番茄","雞蛋"],["番茄","雞蛋"]),
+                ("洋芋可以做什麼",["馬鈴薯"],["馬鈴薯"]),("想喝蛋花湯",["蛋花湯"],["蛋花湯"]),
+                ("想喝番茄汤",["番茄汤"],["番茄","湯"]),("牛肉面",["牛肉面"],["牛肉","麵"]),
+                ("豆干怎麼煮",["豆干"],["豆干"]),("冰箱剩下的",["豆腐"],["豆腐"])):
+            with self.subTest(message=message): self.assertEqual(self.ask(message,keywords_zh=words).keywords_zh,expected)
+        w=self.ask("想喝湯",["想吃番茄"],keywords_zh=["番茄","湯"],keywords_en=["tomato"],styles=["台式"],avoid=["鸡肉"])
+        self.assertEqual((w.keywords_zh,w.keywords_en,w.styles,w.avoid),(["番茄","湯"],["tomato"],["台式"],["雞肉"]))
+
+    def test_dish_form_is_never_lost_or_reversed(self):
+        for message,reply,words,avoid in (
+                ("想喝湯",{"keywords_zh":["麻婆豆腐"]},["湯"],[]),("想喝湯",{"keywords_zh":[],"styles":["清淡"]},["湯"],[]),
+                ("有沒有湯",{},["湯"],[]),("想喝雞湯",{"keywords_zh":["雞湯"],"avoid":["湯"]},["雞","湯"],[]),
+                ("不想喝湯",{"avoid":["湯"]},[],["湯"]),("不要湯",{"avoid":["湯"]},[],["湯"]),
+                ("不要辣的湯",{"keywords_zh":["湯"],"avoid":["辣"]},["湯"],["辣"]),
+                ("昨天喝湯了，今天想吃雞肉",{"keywords_zh":["雞肉"]},["雞肉"],[]),
+                ("今天想煮飯",{"keywords_zh":[]},[],[]),("我只有湯鍋，想吃豆腐",{"keywords_zh":["豆腐"]},["豆腐"],[])):
+            with self.subTest(message=message,reply=reply):
+                w=self.ask(message,**reply);self.assertEqual((w.keywords_zh,w.avoid),(words,avoid))
+
+class StockOnly(unittest.TestCase):
+    def test_phrases(self):
+        for m in ("用我冰箱有的食材煮","用冰箱裡現有的食材","冰箱剩下的可以煮什麼","家裡有什麼可以煮","只用現有食材","我不想再買東西","用现有的食材煮汤",
+                  "不要缺料的","食材齊全的菜","用我目前有的食材","冰箱還有什麼可以煮"):
+            with self.subTest(m=m): self.assertTrue(stock_only(m))
+        for m in ("冰箱有番茄，可以做什麼","冰箱沒有的也可以","我有的時候想吃辣","想喝湯","番茄可以做什麼","現在有什麼湯","不一定要用冰箱有的食材","有沒有湯"):
+            with self.subTest(m=m): self.assertFalse(stock_only(m))
+    def test_latest_mention_wins(self):
+        self.assertTrue(stock_only("想喝湯",["用冰箱有的食材"]))
+        self.assertFalse(stock_only("可以買一點",["用冰箱有的食材"]))
+        self.assertFalse(stock_only("想喝湯",["用冰箱有的食材","缺料也沒關係"]))
+    def test_words_are_not_searched_as_a_dish(self):
+        self.assertEqual(without_stock_words("用我冰箱有的食材煮"),"")
+        self.assertEqual(without_stock_words("用冰箱有的食材煮湯"),"煮湯")
+        self.assertEqual(without_stock_words("番茄可以做什麼"),"番茄可以做什麼")
 
 if __name__=="__main__":
     unittest.main()

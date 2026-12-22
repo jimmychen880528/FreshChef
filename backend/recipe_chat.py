@@ -55,18 +55,76 @@ def parse(llm:LLMClient|None,message:str,history:list[str],settings:dict|None=No
     if llm is None: return None
     user={"history":list(history),"message":message}
     if settings is not None: user["settings"]=settings
-    try: return repair(Wish.model_validate(llm.chat_json(SYSTEM,user)),"\n".join([*history,message]))
+    try: return repair(salvage(llm.chat_json(SYSTEM,user)),message,history)
     except (LLMError,ValidationError,ValueError,TypeError) as e:
         log.warning("需求解析失敗，改用一般推薦：%s",type(e).__name__)   # 不記使用者原文
         return None
 
+def salvage(reply)->Wish:
+    """小模型常有一兩格寫錯（多一個欄位、英文欄填中文、"15" 分鐘）：只丟掉不合格的部分，其餘照用。
+    留下來的每個值仍然通過 Wish 的檢查；丟完什麼都不剩就算失敗（ValueError）。"""
+    if not isinstance(reply,dict): raise ValueError("不是 JSON 物件")
+    kept={};dropped=False
+    def valid(field,value):
+        try: return getattr(Wish.model_validate({field:value}),field)
+        except ValidationError: return None
+    for field,value in reply.items():
+        if field not in Wish.model_fields: dropped=True;continue
+        if field in ("intent","max_minutes"):
+            if isinstance(value,str) and value.isascii() and value.isdigit(): value=int(value)
+            good=valid(field,value);dropped|=good is None and value is not None
+            if good is not None: kept[field]=good
+            continue
+        items=value if isinstance(value,list) else [] if value is None else [value]
+        good=[v[0] for v in (valid(field,[i]) for i in items) if v]
+        limit=3 if field in ("styles","keywords_en") else 5
+        dropped|=len(good)<len(items);kept[field]=good[:limit]
+    if dropped and not any(v for k,v in kept.items() if k!="intent") and kept.get("intent")!="settings": raise ValueError("沒有可用的欄位")
+    return Wish.model_validate(kept)
+
 KETCHUP=re.compile(r"\b(?:ketchup|sauce|paste|puree|juice|powder)\b",re.I)
-def repair(wish:Wish,said:str):
-    """小模型常把「番茄」寫成「番茄醬」：使用者沒說過加工品時改回食材本身，英文的 sauce／paste 也一併拿掉。"""
-    words=list(dict.fromkeys(plain_food(w,said) for w in wish.keywords_zh))
-    if words==wish.keywords_zh: return wish
-    english=[w for w in wish.keywords_en if not KETCHUP.search(w)]
-    return wish.model_copy(update={"keywords_zh":words,"keywords_en":english})
+PAST=re.compile(r"昨|前天|上次|剛|喝過|吃過|喝了|吃了|膩")   # 「昨天喝湯，今天想吃雞」的湯不是現在想要的
+
+def repair(wish:Wish,message:str,history=()):
+    """小模型常犯的錯由程式改回來：寫簡體（番茄汤）、把菜和形式黏在一起（番茄湯）、自己加食材或「不要湯」、漏掉「湯」、番茄寫成番茄醬。
+    改掉食材時，英文關鍵字也一併處理：加工品的 sauce／paste 拿掉；分不出哪個字是多加的食材，就整組不用。"""
+    if wish.intent=="settings": return wish
+    message=traditional(message);said="\n".join([*(f"{h}\n{traditional(h)}" for h in history),message])   # 使用者自己打簡體也對得上
+    now=rule_wish("，".join(c for c in re.split("[，,。；;\n]",message) if not PAST.search(c)))   # 程式自己從這次的話認出來的
+    sure=now.keywords_zh if now else []
+    plain=[plain_food(traditional(w),said) for w in wish.keywords_zh]
+    words=list(dict.fromkeys(p for w in plain for p in split_form(w)))
+    foods=[w for w in words if is_food(w)];real=[w for w in foods if said_food(w,said)]
+    if not history and sure and all(w in DISH_FORMS for w in sure): added=[w for w in words if norm(w) not in norm(said) and not any(f in w for f in sure)]   # 只說「想喝湯」：和湯無關的菜名也不能多加
+    else: added=[w for w in foods if w not in real] if real else []   # 說的食材一樣都認不出來時不刪：可能是同義詞表沒有收
+    words=[w for w in words if w not in added]
+    if not (words or wish.styles or wish.avoid or wish.max_minutes): words=[w for w in sure if w!="飯"]   # 飯不補：「今天想煮飯」多半是指做菜
+    missing=[w for w in sure if w in DISH_FORMS and w!="飯" and not any(k.endswith(w) for k in words)]
+    words=[*words[:5-len(missing)],*missing]
+    styles=[w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
+    english=[] if added else wish.keywords_en if plain==[traditional(w) for w in wish.keywords_zh] else [w for w in wish.keywords_en if not KETCHUP.search(w)]
+    avoid=[w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure]
+    return wish.model_copy(update={"keywords_zh":words,"styles":styles,"keywords_en":english,"avoid":avoid})
+
+@lru_cache(maxsize=1)
+def _s2tw():
+    from opencc import OpenCC
+    return OpenCC("s2tw")
+
+def traditional(text:str)->str:
+    """有簡體字才轉繁體。Big5 裝得下的就是繁體，不轉：opencc 會把「豆干」改成「豆乾」、「台式」改成「臺式」。"""
+    try: text.encode("big5")
+    except UnicodeEncodeError: text=_s2tw().convert(text)
+    return re.sub("面$","麵",text)   # 「牛肉面」的面 Big5 也有，單獨處理
+
+def split_form(word:str)->list[str]:
+    """「番茄湯」→ 番茄、湯：分開才會要求兩個都符合（chooser）。前半不是食材的菜名（蛋花湯、咖哩飯）不拆。"""
+    head,form=word[:-1],word[-1:]
+    return [head,form] if form in DISH_FORMS and (head in SHORT_FOODS or is_food(head)) else [word]
+
+def said_food(word:str,said:str)->bool:
+    """使用者有沒有說到這個食材：同義詞也算；「雞湯」寫成雞肉、「番茄炒蛋」寫成雞蛋也算。"""
+    return any(k in norm(said) for k in group(word)) or any(c in word and c in said for c in SHORT_FOODS)
 
 @lru_cache(maxsize=1)
 def food_names():
@@ -76,7 +134,7 @@ def food_names():
 
 # 「有沒有湯」「要不要喝湯」是在問，不是不要；「不要蝦、蟹跟花枝」三樣都不要；「不要辣的湯」只有辣是不要的。
 _UNWANTED=r"(?:(?!的|想|但|可以|料理|食譜)[^，,。；;、\s和跟與或及]){1,6}"
-NEGATIVE=re.compile(r"(?:(?<!要)不要|不吃|不想吃|別放|不加|不含|(?<!有)沒有|不太?(?=辣))(?:放|加|有|太)?("
+NEGATIVE=re.compile(r"(?:(?<!要)不要|不想?[吃喝]|不想要|別[放給煮做]|除了|不是|不加|不含|(?<!有)沒有|不太?(?=辣))(?:放|加|有|太)?("
                     +_UNWANTED+r"(?:[、和跟與或及]"+_UNWANTED+")*)")
 MINUTES=re.compile(r"(\d{1,3})\s*分鐘")
 FILLER=re.compile(r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
@@ -188,6 +246,29 @@ def score(recipe,wish:Wish):
 def prefer(recipe,wish:Wish):
     """組內排序鍵（小的在前）：有時間上限時，有標時間的排在沒標的前面；再來是命中的關鍵字與口味多的。"""
     return (wish.max_minutes is not None and recipe.get("minutes") is None,-score(recipe,wish))
+
+# 「用我冰箱有的食材煮」：這次只給食材齊全的菜。由程式認，不靠模型。「冰箱有番茄」「冰箱沒有的」「有的時候」都不算。
+_THINGS=r"(?:食材|材料|東西|菜|料)"
+_PLACE=r"(?:冰箱|廚房|手邊|手上|家裡|家中|我家|家)(?:裡面|裡|內|中)?(?:目前|現在|還|已經|現)*"
+STOCK_ONLY=re.compile(r"(?:只|就|盡量)?(?:能|想|要|可以)?(?:用|拿|靠)?(?:我們?|目前|現在|的)*(?:"
+    +_PLACE+r"(?:有|剩)(?:下|著)?(?:的(?!時候|人)|什麼|甚麼|哪些)"+_THINGS+"?"
+    r"|(?:我們?|目前|現在|現|已)有的?"+_THINGS+r"|(?:食材|材料)(?:都)?(?:要)?齊全的?"
+    r"|不(?:用|要|想|必)(?:再|另外|出門|出去)*買(?:東西|食材|材料|菜)?|不(?:要|能|可以)缺(?:料|食材|材料|東西)?的?)")
+MAY_BUY=re.compile(r"可以(?:再|另外|去)*買|(?:沒有的|缺(?:料|食材|一點|一兩樣|幾樣)?)(?:也)?(?:沒關係|可以|行|好|無所謂)|不一定要")
+
+def stock_only(message:str,history=())->bool:
+    """這次是不是只要食材齊全的菜；以最後一次提到的為準，之後沒再提就延續（換一批會重送同一句話）。"""
+    for said in (message,*reversed(history)):
+        said=traditional(said)
+        if MAY_BUY.search(said): return False
+        if STOCK_ONLY.search(said): return True
+    return False
+
+def without_stock_words(text:str)->str:
+    """把「用冰箱有的食材」拿掉再解析，免得模型把它當成菜名，或把庫存一樣樣列成關鍵字。只剩語助詞時回空字串。"""
+    if not STOCK_ONLY.search(traditional(text)): return text
+    rest=STOCK_ONLY.sub(" ",traditional(text)).strip(" ，,。.！!？?、；;")
+    return rest if FILLER.sub("",rest) else ""
 
 def understood(wish:Wish):
     """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。"""

@@ -22,7 +22,7 @@ const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -85,6 +85,10 @@ assert.equal(reasonLine({reason:'用掉今天到期的<豆腐>'}),'<p class="rea
 console.log('PASS 推薦理由：有值才顯示且跳脫');
 const chat=chatPayload(rec,'  想吃清淡的湯  ',['a','b','c','d','e','f']);
 assert.equal(chat.message,'想吃清淡的湯');assert.deepEqual(chat.history,['b','c','d','e','f']);assert.equal(chat.servings,4);assert.equal(chat.exclude_dislikes,true);
+// 換一批：問完才改的勾選與道數要生效，那句話與先前描述不變
+const changed=new FormData();for(const [k,v] of rec)if(k!=='allow_missing'&&k!=='count')changed.append(k,v);changed.append('count','9');
+const again=morePayload(changed,chat);assert.equal(again.count,9);assert.equal(again.allow_missing,false);assert.equal(again.message,chat.message);assert.deepEqual(again.history,chat.history);
+assert.equal(fewerNote(3,{count:3,allow_missing:false}),'');assert.match(fewerNote(4,{count:9,allow_missing:false}),/只找到 4 道.*只列食材齊全/);
 assert.throws(()=>chatPayload(rec,'   ',[]),/請輸入/);assert.throws(()=>chatPayload(rec,'湯'.repeat(201),[]),/最多 200/);assert.equal(chatPayload(rec,'湯'.repeat(200),[]).message.length,200);
 const noConsent=new FormData();for(const [k,v] of rec)noConsent.append(k,v);noConsent.delete('consent');assert.throws(()=>chatPayload(noConsent,'湯',[]),/同意|AI 資料處理/);
 assert.deepEqual(pushHistory(['1','2','3','4','5'],'6'),['2','3','4','5','6']);assert.deepEqual(pushHistory([],'x'),['x']);
