@@ -12757,5 +12757,331 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
   "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-177",
+  "name_zh": "甜豆莢炒花枝",
+  "name_original": "甜豆莢炒花枝",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "甜豆莢撕筋斜切，紅蘿蔔切片，花枝切交叉刀紋汆燙，鍋裡少許水燒熱先炒甜豆莢和紅蘿蔔到八分軟，再放花枝和XO醬炒勻。",
+  "main_ingredient": "花枝",
+  "ingredients": [
+   {
+    "name": "甜豆",
+    "amount": "120公克（原書寫甜豆莢）",
+    "name_original": "甜豆",
+    "amount_original": "120公克（原書寫甜豆莢）"
+   },
+   {
+    "name": "花枝",
+    "amount": "320公克",
+    "name_original": "花枝",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "60公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "XO醬",
+    "amount": "1湯匙",
+    "name_original": "XO醬",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "甜豆莢洗淨，撕除老筋，斜切成兩半；紅蘿蔔去皮，切片；花枝表面切交叉刀紋，汆燙。",
+   "鍋中放少許水燒熱，放入甜豆莢及紅蘿蔔拌炒至八分軟，加入花枝及XO醬炒勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第103頁。原書材料列了橄欖油，作法卻寫用少許水炒。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sepia_com%C3%BAn_%28Sepia_officinalis%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2020-07-21%2C_DD_62.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg",
+  "image_match": "代替圖（花枝照片）"
+ },
+ {
+  "id": "gov-ntpclipid-178",
+  "name_zh": "炒四季豆",
+  "name_original": "炒四季豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "四季豆切段，蒜頭爆香後放四季豆拌炒，加鹽。",
+  "main_ingredient": "四季豆",
+  "ingredients": [
+   {
+    "name": "四季豆",
+    "amount": "240公克",
+    "name_original": "四季豆",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "四季豆洗乾淨切段。",
+   "起油鍋，爆香蒜頭，再加入四季豆拌炒，最後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第103頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_match": "代替圖（四季豆照片）"
+ },
+ {
+  "id": "gov-ntpclipid-179",
+  "name_zh": "薑絲海帶排骨湯",
+  "name_original": "海帶排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "排骨汆燙洗淨，和海帶、薑絲加水淹過煮到海帶軟，加鹽。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "海帶",
+    "amount": "120公克",
+    "name_original": "海帶",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "300公克",
+    "name_original": "排骨",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "20公克",
+    "name_original": "薑絲",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "排骨汆燙、洗淨。",
+   "與海帶、薑絲放入鍋中，加入淹蓋過材料的水煮至海帶熟軟，加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第103頁。原書菜名是「海帶排骨湯」；資料庫已有同名但主料是蘿蔔的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-180",
+  "name_zh": "黑胡椒香炒雞丁",
+  "name_original": "黑胡椒香炒雞丁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "西洋芹、紅蘿蔔切斜片，雞胸肉切條汆燙，先炒紅蘿蔔，再放其他材料和黑胡椒、鹽炒熟入味。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "160公克",
+    "name_original": "雞胸肉",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "西洋芹",
+    "amount": "120公克",
+    "name_original": "西洋芹",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "100公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒粒",
+    "amount": "1/4茶匙",
+    "name_original": "黑胡椒粒",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "西洋芹撕除老筋，紅蘿蔔去皮，均切斜片；雞胸肉切條狀，汆燙。",
+   "橄欖油入鍋燒熱，放入紅蘿蔔略炒，加入其他材料及調味料炒熟入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第104頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntpclipid-181",
+  "name_zh": "鮮茄雞湯",
+  "name_original": "鮮茄雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "帶骨雞腿汆燙，番茄切塊，加雞腿燉煮入味，加鹽，吃前撒芹菜末。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "200公克（原書寫紅番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "200公克（原書寫紅番茄）"
+   },
+   {
+    "name": "雞腿",
+    "amount": "320公克（原書寫帶骨雞腿）",
+    "name_original": "雞腿",
+    "amount_original": "320公克（原書寫帶骨雞腿）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "30公克（切末）",
+    "name_original": "芹菜",
+    "amount_original": "30公克（切末）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "帶骨雞腿汆燙撈起備用。",
+   "番茄切塊，加入雞腿，燉煮入味，加鹽煮勻，食用前灑上芹菜末即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第104頁。原書沒寫水量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
  }
 ]

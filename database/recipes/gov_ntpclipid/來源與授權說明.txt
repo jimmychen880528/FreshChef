@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（176 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（181 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -206,6 +206,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 粉蒸排骨（第101頁）：資料庫已有同名同主食材的一道
 - 山藥粥（第102頁）：主食（粥）
 - 蓮藕糊（第102頁）：甜點，只有蓮藕粉
+- 地瓜飯（第103頁）：主食
+- 木瓜（第103頁）：水果
+- 糙米粥（第104頁）：主食（粥）
+- 燙地瓜葉（第104頁）：資料庫已有同名同主食材的一道
+- 菠菜炒蛋（第104頁）：資料庫已有同名同主食材的一道
+- 黃金玉米飯（第104頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -385,3 +391,8 @@ gov-ntpclipid-173 破布子蒸魚｜沒有圖片
 gov-ntpclipid-174 麻醬蘆筍｜沒有圖片
 gov-ntpclipid-175 椒香豆芽｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
 gov-ntpclipid-176 什錦白菜羹｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpclipid-177 甜豆莢炒花枝｜代替圖（花枝照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg
+gov-ntpclipid-178 炒四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpclipid-179 薑絲海帶排骨湯｜沒有圖片
+gov-ntpclipid-180 黑胡椒香炒雞丁｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpclipid-181 鮮茄雞湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
