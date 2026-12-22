@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（71 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（76 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -89,6 +89,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 蒟蒻炒絲瓜（第48頁）：用到草決明、火麻仁（中藥材）
 - 人蔘枸杞土雞湯（第48頁）：用到人蔘（中藥材）
 - 芭樂、火龍果（第48頁）：水果
+- 堅果烤飯糰（第49頁）：主食
+- 洋蔥炒蛋（第49頁）：資料庫已有同名同主食材的一道
+- 黑糖檸檬愛玉（第49頁）：甜點
+- 紫米飯（第50頁）：主食
+- 三色花椰菜（第51頁）：資料庫已有同名同主食材的一道
+- 番茄炒蛋（第51頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -163,3 +169,8 @@ gov-ntpclipid-068 碧綠鮮貝湯｜沒有圖片
 gov-ntpclipid-069 蒜蓉地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
 gov-ntpclipid-070 檸檬秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg
 gov-ntpclipid-071 綠竹筍炒肉絲｜沒有圖片
+gov-ntpclipid-072 咖哩雞丁｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpclipid-073 和風水果沙拉｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpclipid-074 香菇金針湯｜代替圖（金針花照片）｜作者：Citron｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hemerocallis_citrina_hémérocalle.jpg
+gov-ntpclipid-075 菠菜芋頭南瓜燕麥粥｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpclipid-076 紅酒燉牛肉｜沒有圖片
