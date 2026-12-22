@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（122 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（126 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -117,6 +117,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（122 
 - 甜柿（第67頁）：水果
 - 紅糖薑汁地瓜（第68頁）：甜湯
 - 小米粥（第68頁）：主食
+- 蘿蔔糕（第69頁）：市售品，只要煎
+- 鮮蔬果汁（第69頁）：市售飲品
+- 麵線糊（第69頁）：主食
+- 茄汁烏龍麵（第69頁）：主食
+- 五味肚絲（第70頁）：主角是加工素料素肚，不在 200 項清單內
+- 葡萄（第70頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -242,3 +248,7 @@ gov-ntpcveg-119 香菇苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：a
 gov-ntpcveg-120 塔香山菇｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
 gov-ntpcveg-121 番茄烤麩｜沒有圖片
 gov-ntpcveg-122 黃豆芽炒海帶｜沒有圖片
+gov-ntpcveg-123 醃大頭菜｜沒有圖片
+gov-ntpcveg-124 素茶碗蒸｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-125 雙色花椰｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpcveg-126 拌珊瑚草｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg

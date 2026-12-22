@@ -9362,5 +9362,323 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-123",
+  "name_zh": "醃大頭菜",
+  "name_original": "醃大頭菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [],
+  "category": "涼拌",
+  "description": "大頭菜去皮切厚片加鹽拌勻醃 30 分鐘，取出瀝乾水分，加紅辣椒片和醬油拌勻，淋香油。",
+  "main_ingredient": "大頭菜",
+  "ingredients": [
+   {
+    "name": "大頭菜",
+    "amount": "160公克",
+    "name_original": "大頭菜",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "15公克",
+    "name_original": "紅辣椒",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "將大頭菜洗淨去皮切厚片加鹽拌勻，醃30分鐘至入味。",
+   "紅辣椒切片。",
+   "將醃出水的大頭菜取出，瀝乾水分，加入紅辣椒、醬油拌勻，最後淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第69頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-124",
+  "name_zh": "素茶碗蒸",
+  "name_original": "素茶碗蒸",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・豆腐",
+  "description": "乾香菇泡軟，和薑、素火腿切末；盒裝豆腐磨成泥加調味料拌勻；碗裡抹油先鋪一半豆腐泥，中間放配料，再蓋上其餘豆腐泥，放蒸籠蒸 20 分鐘。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "盒裝豆腐",
+    "amount": "2盒",
+    "name_original": "盒裝豆腐",
+    "amount_original": "2盒"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "20公克",
+    "name_original": "乾香菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "50公克",
+    "name_original": "素火腿",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白果",
+    "amount": "20公克",
+    "name_original": "白果",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1/4茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "乾香菇泡軟後，與薑、素火腿切末。",
+   "盒裝豆腐磨成泥後，加入所有調味料攪拌入味。",
+   "碗裡抹油先鋪上一半的豆腐泥中間放入作法1配料再將剩餘的豆腐泥鋪蓋上。",
+   "放入蒸籠蒸20分鐘取出即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第70頁。原書作法沒寫白果放在哪一層。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcveg-125",
+  "name_zh": "雙色花椰",
+  "name_original": "雙色花椰",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "綠白花椰菜切小朵，汆燙至熟撈起，加糖和鹽拌勻，淋香油。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "綠花椰菜",
+    "amount": "100公克",
+    "name_original": "綠花椰菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "100公克",
+    "name_original": "白花椰菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "20公克",
+    "name_original": "薑絲",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "綠白色花椰菜洗淨切小朵，汆燙至熟後撈起。",
+   "加入糖及鹽拌勻入味，淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第70頁。原書作法沒寫薑絲何時用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-126",
+  "name_zh": "拌珊瑚草",
+  "name_original": "拌珊瑚草",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "珊瑚草洗淨剝小塊，小黃瓜和紅蘿蔔切條汆燙，三樣拌勻後加調味料。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "珊瑚草",
+    "amount": "200公克",
+    "name_original": "珊瑚草",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "30公克",
+    "name_original": "小黃瓜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1茶匙",
+    "name_original": "烏醋",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "珊瑚草洗淨剝成小塊。",
+   "小黃瓜及紅蘿蔔洗淨切條並汆燙備用。",
+   "將珊瑚草加入小黃瓜及紅蘿蔔拌勻，再加入調味料攪拌入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第70頁。珊瑚草不在 200 項清單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
  }
 ]
