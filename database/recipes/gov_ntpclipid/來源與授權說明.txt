@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（137 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（140 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -163,6 +163,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 紅燒茄子（第81頁）：資料庫已有同名同主食材的一道
 - 水蜜桃（第81頁）：水果
 - 紅豆飯（第81頁）：主食
+- 菱角湯（第82頁）：主料菱角不在主食材名單內，只有菱角加鹽
+- 芭樂（第82頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -303,3 +305,6 @@ gov-ntpclipid-134 海帶湯｜沒有圖片
 gov-ntpclipid-135 鮪魚蒸蛋｜沒有圖片
 gov-ntpclipid-136 肉末茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
 gov-ntpclipid-137 蔥爆豬肉絲｜沒有圖片
+gov-ntpclipid-138 香菇炒絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpclipid-139 秋葵玉米筍涼拌｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpclipid-140 清燉番茄湯｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
