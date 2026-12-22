@@ -1,0 +1,26 @@
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（8 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）：https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf
+
+二、讀過但沒收的食譜
+- 黃豆糙米飯（第14頁）：主食
+- 清蒸鱸魚（第14頁）：資料庫已有同名同主食材的一道
+- 薏仁粥（第15頁）：甜點
+- 南瓜飯（第15頁）：主食
+- 蓮霧（第15頁）：水果
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-ntpcbp-001 番茄魚片蔬菜麵｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-ntpcbp-002 韭菜炒豆干｜代替圖（韭菜照片）｜作者：Krzysztof Ziarnek, Kenraiz｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg
+gov-ntpcbp-003 香菇絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcbp-004 木須金菇湯｜沒有圖片
+gov-ntpcbp-005 蒜蓉蒸小卷｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-ntpcbp-006 銀芽炒雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcbp-007 蒼蠅頭空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcbp-008 茭白筍排骨湯｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
