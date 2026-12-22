@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（33 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（35 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -53,6 +53,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燕麥紫米紅麴飯（第28頁）：主食
 - 益氣番茄濃湯（第29頁）：用到黃耆、黨參、洋參等中藥材
 - 補血紫米紅豆湯（第29頁）：甜湯，主料是紅豆和紫米
+- 十穀養生飯（第30頁）：主食
+- 清肝蜆仔湯（第30頁）：用到茵陳、白芍、玉竹、甘草等中藥材
+- 安神助眠松阪肉（第30頁）：用到酸棗仁、柏子仁、遠志等中藥材
+- 參棗燜苦瓜（第31頁）：用到玄參、麥冬、生地等中藥材
+- 芭樂（第31頁）：水果
+- 白飯（第31頁）：主食
+- 養榮益氣百菇湯（第31頁）：用到東洋參、玉竹等中藥材
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -89,3 +96,5 @@ gov-ntpcyang-030 枸杞韭黃炒蛋｜沒有圖片
 gov-ntpcyang-031 西洋芹炒三鮮｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpcyang-032 香椿烘蛋｜沒有圖片
 gov-ntpcyang-033 麻香紅鳳菜｜沒有圖片
+gov-ntpcyang-034 南瓜餅｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcyang-035 豆腐高麗菜捲｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
