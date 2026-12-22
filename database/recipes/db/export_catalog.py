@@ -9,8 +9,8 @@ recipe_catalog 每一欄要的樣子，寫成 JSON，再用 import_catalog.py �
   python3 db/export_catalog.py --db freshchef_recipes --out catalog/freshchef_catalog.json
 
 轉換規則：
-- 食材名稱：對得到 200 樣主檔的用主檔寫法（番茄→牛番茄、豆腐→板豆腐），App 用名稱比對庫存；
-  對不到的保留原名，再套固定清單 v2 的 NAME_FIXES。換名後重複的，第二個保留原名。
+- 食材名稱：標準化名稱就是主檔名稱時用主檔寫法（薑絲→薑）；其他保留原名，再套固定清單 v2 的 NAME_FIXES（番茄→牛番茄）。
+  雞肉→雞胸肉、豬肉丁→豬後腿肉這種會改掉原意的對應不換，App 的同義詞表會把雞肉和雞胸肉當同一種。換名後重複的，第二個保留原名。
 - 份量：「300公克」拆成數量 300、單位「公克」；「少許」「適量」或拆不出數字的，記成 1「適量」（App 只顯示「適量」）。
   括號裡的說明（例：原書寫鮮香菇）放進 source_text，不放進單位。
 - 份數：notes 寫「N人份」就用 N；沒寫的，如果同一本書寫了份數的都一樣就用那個數，否則用 2（和 App 的維基教科書食譜一樣）。
@@ -131,12 +131,13 @@ def build(db):
       FROM v_w2_recipes v JOIN recipes r ON r.id=v.id JOIN recipe_w2 w ON w.recipe_id=r.id
       JOIN sources s ON s.source_key=r.source_key ORDER BY r.id""")
     ings = {}
-    for rid, pos, raw, amount, master in psql(db, """
-      SELECT ri.recipe_id, ri.position, coalesce(ri.raw_name, i.name), coalesce(ri.amount,''), coalesce(im.master_name,'')
+    for rid, pos, raw, amount, master, std in psql(db, """
+      SELECT ri.recipe_id, ri.position, coalesce(ri.raw_name, i.name), coalesce(ri.amount,''), coalesce(im.master_name,''), i.name
       FROM recipe_ingredients ri JOIN ingredients i ON i.id=ri.ingredient_id
       LEFT JOIN ingredient_master im ON im.ingredient_id=ri.ingredient_id
       JOIN recipe_w2 w ON w.recipe_id=ri.recipe_id ORDER BY ri.recipe_id, ri.position"""):
-        ings.setdefault(rid, []).append((raw, amount, master))
+        # 只有標準化名稱就是主檔名稱時才換成主檔寫法（薑絲→薑）；雞肉→雞胸肉這種會改掉原意的對應不換。
+        ings.setdefault(rid, []).append((raw, amount, master if master == std else ''))
     steps = {}
     for rid, no, text in psql(db, "SELECT recipe_id, step_no, text FROM recipe_steps ORDER BY recipe_id, step_no"):
         steps.setdefault(rid, []).append(text)
