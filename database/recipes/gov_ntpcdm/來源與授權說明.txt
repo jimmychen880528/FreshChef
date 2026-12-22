@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（166 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（171 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -198,6 +198,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 枸杞木耳飲（第96頁）：飲品
 - 糙米飯（第96頁）：主食
 - 木瓜（第97頁）：水果
+- 地瓜燕麥粥（第98頁）：主食（粥）
+- 南瓜飯（第98頁）：主食
+- 蒜味菠菜（第99頁）：這本第85頁已收同名同主食材的一道
+- 薏仁奶（第99頁）：飲品
+- 胚芽米飯（第99頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -367,3 +372,8 @@ gov-ntpcdm-164 蒸肉餅｜沒有圖片
 gov-ntpcdm-165 甜豆魚片｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
 gov-ntpcdm-166 醬燒茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
 gov-ntpcdm-167 玉米蛋花湯｜沒有圖片
+gov-ntpcdm-168 涼拌豆腐秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcdm-169 魩仔魚酥｜沒有圖片
+gov-ntpcdm-170 黃瓜鑲肉｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcdm-171 番茄濃湯｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpcdm-172 雞胸肉披薩｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
