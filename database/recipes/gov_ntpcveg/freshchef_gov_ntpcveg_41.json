@@ -2559,5 +2559,220 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
   "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-039",
+  "name_zh": "梅甘苦瓜",
+  "name_original": "梅甘苦瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "苦瓜切塊，梅甘菜切末，熱油鍋把苦瓜炒軟，加梅甘菜和調味料，再加少許水拌炒。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "300公克",
+    "name_original": "苦瓜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "梅甘菜",
+    "amount": "20公克",
+    "name_original": "梅甘菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "苦瓜切塊、梅甘菜切末備用。",
+   "熱油鍋，將苦瓜炒至軟後，加入梅甘菜及調味料，再加入少許水拌炒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第28頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-040",
+  "name_zh": "彩椒炒美白菇",
+  "name_original": "彩椒炒美白菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "鮮香菇和彩椒切粗絲，炒香香菇絲後放美白菇拌炒，最後加調味料和彩椒絲快炒。",
+  "main_ingredient": "鴻喜菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "30公克（原書寫鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "30公克（原書寫鮮香菇）"
+   },
+   {
+    "name": "甜椒",
+    "amount": "160公克（原書寫彩椒）",
+    "name_original": "甜椒",
+    "amount_original": "160公克（原書寫彩椒）"
+   },
+   {
+    "name": "美白菇",
+    "amount": "80公克",
+    "name_original": "美白菇",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "義大利香料",
+    "amount": "少許（原書寫義大利綜合香料）",
+    "name_original": "義大利香料",
+    "amount_original": "少許（原書寫義大利綜合香料）"
+   }
+  ],
+  "steps": [
+   "將鮮香菇與彩椒切粗絲備用。",
+   "熱油鍋，炒香香菇絲後，再下美白菇拌炒香。",
+   "最後加入調味料及彩椒絲，快速翻炒即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第28頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hypsizygus_marmoreus.jpg",
+  "image_author": "Akira.Sasaki",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg",
+  "image_match": "代替圖（鴻喜菇照片）"
+ },
+ {
+  "id": "gov-ntpcveg-041",
+  "name_zh": "竹笙鮮菇湯",
+  "name_original": "竹笙鮮菇湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "竹笙泡軟切小段，鮑魚菇和草菇切片，水鍋放鮑魚菇、草菇和薑絲煮熟，加鹽，撒芹菜末。",
+  "main_ingredient": "鮑魚菇",
+  "ingredients": [
+   {
+    "name": "竹笙",
+    "amount": "20公克",
+    "name_original": "竹笙",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鮑魚菇",
+    "amount": "50公克",
+    "name_original": "鮑魚菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "草菇",
+    "amount": "50公克",
+    "name_original": "草菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "20公克",
+    "name_original": "薑絲",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "少許（切末）",
+    "name_original": "芹菜",
+    "amount_original": "少許（切末）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   }
+  ],
+  "steps": [
+   "將竹笙泡水至軟後切小段備用。",
+   "鮑魚菇與草菇切片備用。",
+   "起水鍋，放入鮑魚菇、草菇、薑絲煮熟。",
+   "最後加鹽調味撒上芹菜末即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第28頁。原書作法沒寫竹笙何時下鍋。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
