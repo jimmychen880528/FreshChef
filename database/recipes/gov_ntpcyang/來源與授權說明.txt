@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（15 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（19 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -46,3 +46,7 @@ gov-ntpcyang-012 蒜炒紅莧菜｜沒有圖片
 gov-ntpcyang-013 什錦炒粄條｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpcyang-014 豆豉蒸魩仔魚｜沒有圖片
 gov-ntpcyang-015 開陽小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpcyang-016 時令水果炒豌豆｜沒有圖片
+gov-ntpcyang-017 豆瓣醬炒桂竹筍｜沒有圖片
+gov-ntpcyang-018 黑胡椒洋蔥炒肉絲｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
+gov-ntpcyang-019 桔餅芋泥｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
