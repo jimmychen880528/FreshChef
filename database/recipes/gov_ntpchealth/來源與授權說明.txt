@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（166 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（169 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -116,6 +116,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 養生蔬菜汁（第86頁）：飲品
 - 紅豆飯（第87頁）：主食
 - 芭樂（第88頁）：水果
+- 薏仁漿（第92頁）：飲品
+- 茶油麵線（第92頁）：主食
+- 燙地瓜葉（第93頁）：資料庫已有同名同主食材的一道
+- 巧克力草莓（第93頁）：甜點
+- 芋頭飯（第93頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -285,3 +290,6 @@ gov-ntpchealth-163 烤白鯧魚｜沒有圖片
 gov-ntpchealth-164 味噌炒過貓｜沒有圖片
 gov-ntpchealth-165 豆包芹菜拌三絲｜沒有圖片
 gov-ntpchealth-166 牛蒡白玉湯｜沒有圖片
+gov-ntpchealth-167 養生饅頭漢堡｜沒有圖片
+gov-ntpchealth-168 香菇雞湯｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-169 橙汁排骨｜沒有圖片
