@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（151 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（160 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -109,6 +109,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 洛神花凍（第80頁）：甜點
 - 奇異果（第81頁）：水果
 - 茶香薏仁飯（第82頁）：主食
+- 客家擂茶（第83頁）：飲品
+- 糙米飯（第84頁）：主食
+- 黃瓜湯（第85頁）：本書夏季已收同名同做法的一道
+- 蘋果（第85頁）：水果
+- 養生蔬菜汁（第86頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -263,3 +268,12 @@ gov-ntpchealth-148 三杯雞｜代替圖（雞肉照片）｜作者：gran｜授
 gov-ntpchealth-149 古早味碗粿｜沒有圖片
 gov-ntpchealth-150 貢丸湯｜沒有圖片
 gov-ntpchealth-151 香檸味噌魚｜沒有圖片
+gov-ntpchealth-152 枸杞小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpchealth-153 冬瓜杏菇湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-ntpchealth-154 鮮筍嫩薑｜沒有圖片
+gov-ntpchealth-155 清炒龍鬚菜｜沒有圖片
+gov-ntpchealth-156 紅糖排骨｜沒有圖片
+gov-ntpchealth-157 鹹蛋炒茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpchealth-158 割包｜沒有圖片
+gov-ntpchealth-159 四神排骨粥｜沒有圖片
+gov-ntpchealth-160 百香青木瓜｜沒有圖片
