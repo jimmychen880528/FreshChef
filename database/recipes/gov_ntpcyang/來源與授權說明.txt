@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（86 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（91 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -140,6 +140,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 養生饅頭、米漿（第66頁）：市售品
 - 西瓜、芭樂（第67頁）：水果
 - 紅豆薏仁飯（第67頁）：主食
+- 鮮奶蜂蜜杏仁豆腐（第68頁）：市售杏仁豆腐加鮮奶
+- 優酪乳（第69頁）：市售飲品
+- 四神糙米飯（第69頁）：主食，用到芡實、乾山藥
+- 杜仲木瓜排骨湯（第69頁）：用到杜仲
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -229,3 +233,8 @@ gov-ntpcyang-083 素炒小黃瓜｜代替圖（小黃瓜照片）｜作者：Ste
 gov-ntpcyang-084 茄汁蝦｜沒有圖片
 gov-ntpcyang-085 雙筍蛋捲｜沒有圖片
 gov-ntpcyang-086 金針菱角百合魚頭湯｜沒有圖片
+gov-ntpcyang-087 麻香四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpcyang-088 丁香南瓜｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcyang-089 黑白木耳炒西芹｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpcyang-090 蔥花麵餅｜沒有圖片
+gov-ntpcyang-091 韭黃炒黑木耳｜沒有圖片
