@@ -73,6 +73,20 @@ def test_weekly_plan_workflow(monkeypatch):
 def verify_w2(client, call, u, v, request, monkeypatch, email):
     from datetime import date, timedelta
     monkeypatch.setenv("OLLAMA_MODEL", "")
+    monkeypatch.setenv("M6_LOCAL_DEMO", "1")
+    # A clean integration DB has no M4 catalog. Load the actual bundled rows for this test.
+    from backend import weekly
+    from scripts.import_curated_recipes import DEFAULT
+    import json
+    load = weekly.load_catalog
+    def fixtures(session, offers, demo):
+        rows = load(session, offers, demo)
+        if rows:
+            return rows
+        return [dict(r, tools=r["required_kitchenware"], url=r["source_url"],
+                     license=r["source_license"], id=i, demo=demo)
+                for i, r in enumerate(json.loads(DEFAULT.read_text(encoding="utf8"))["recipes"], 1)]
+    monkeypatch.setattr(weekly, "load_catalog", fixtures)
     start = date.today() + timedelta(days=7-date.today().weekday())
     week = start.isoformat()
     route = "/meal-plans/week/" + week
@@ -99,6 +113,9 @@ def verify_w2(client, call, u, v, request, monkeypatch, email):
     call("POST", swap, 400, dict(body, day=8), u)
     changed = call("POST", swap, 200, dict(body, day=3), u)
     revised = changed["plan"]
+    assert len({d["title"] for d in days}) == 7
+    assert any(d.get("recipe_id") for d in days)
+    assert len({d["title"] for d in revised["days"]}) == 7
     assert revised["days"][2]["title"] != days[2]["title"]
     assert revised["days"][:2]+revised["days"][3:] == days[:2]+days[3:]
     assert sum(x["total"] for x in revised["purchases"]) == pytest.approx(revised["estimated_total"])

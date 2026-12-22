@@ -5,7 +5,7 @@ import {quantity,safeSource,type PriceOffer} from './market_rules';
 
 import type {ShoppingDraft} from './shopping';
 import {weekDates} from './dashboard';
-export interface PlanDay {fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
+export interface PlanDay {recipe_id?:number;source_url?:string;license?:string;demo_portions?:boolean;fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
 export interface PlanPurchase {name:string;quantity:number;unit:string;offer:PriceOffer;packs:number;total:number}
 export interface MealPlan {id:number;budget:number;people:number;scope:'dinner';estimated_total:number;days:PlanDay[];purchases:PlanPurchase[];created_at:string}
 export function planPayload(f:FormData){
@@ -74,6 +74,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
     return '<section class="card"><h2>'+title+'</h2><p>顯示週 '+E(week)+'</p>'+summary(p)+
        (draft?'':link('17/'+p.id,'確認一週食材採買'))+
        '<div class="grid market-grid">'+p.days.map(d=>'<article class="card"><h3>第 '+E(d.day)+' 天 · '+E(d.title)+'</h3>'+
+       (d.recipe_id?'<p>食譜庫 · '+(safeSource(d.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+E(safeSource(d.source_url))+'">原食譜</a> ':'')+E(d.license??'')+(d.demo_portions?' · 份量換算為展示估計，水不計價':'')+'</p>':'')+
        (draft?'<button type="button" data-swap="'+E(d.day)+'">換週'+'一二三四五六日'[d.day-1]+'的菜</button>':'')+
        (d.fresh?.length?'<strong>優先使用 '+E(d.fresh.join('、'))+'</strong>':'')+
        (d.missing_groups?'<p>'+E(d.missing_groups.length?'建議補充 '+d.missing_groups.join('、'):'含主食、蔬菜及蛋白質')+'</p>':'')+

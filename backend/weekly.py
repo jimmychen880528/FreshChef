@@ -5,6 +5,8 @@ import hashlib
 import hmac
 import json
 import time
+import os
+from .weekly_catalog import load_catalog
 
 from fastapi import APIRouter
 from pydantic import Field, field_validator
@@ -25,8 +27,8 @@ from .security import authorized, fail, key
 router = APIRouter()
 GROUPS = {
     "蔬菜": {"青花菜", "牛番茄", "高麗菜", "紅蘿蔔"},
-    "蛋白質": {"雞胸肉", "板豆腐", "雞蛋"},
-    "主食": {"地瓜", "白米"},
+    "蛋白質": {"雞胸肉", "板豆腐", "雞蛋", "雞腿肉", "豆腐", "豬肉"},
+    "主食": {"地瓜", "白米", "白飯"},
 }
 
 
@@ -105,13 +107,14 @@ def draft(data: Draft, claims: Member):
             Ingredient.expiry_date.between(max(start, today_tw()), start+timedelta(days=6))
         ).order_by(Ingredient.expiry_date, Ingredient.id))))
         offers = get_offers(s)
+        catalog = load_catalog(s, offers, os.getenv("M6_LOCAL_DEMO") == "1")
     args = data.budget, data.people, tools, restrictions, offers
     try:
-        total, days, purchases = build_plan(*args, urgent=urgent)
+        total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog)
     except BudgetShortfall as error:
         for count in range(6, 0, -1):
             try:
-                build_plan(*args, count=count)
+                build_plan(*args, count=count, catalog=catalog)
                 break
             except NoFeasiblePlan:
                 continue
@@ -156,17 +159,20 @@ def swap(data: Swap, claims: Member):
                               .where(UserKitchenware.user_id == user.id, Kitchenware.active.is_(True))))
         restrictions = restrictions_for(s, user.id) if payload["exclude"] else []
         offers = get_offers(s)
+        catalog = load_catalog(s, offers, os.getenv("M6_LOCAL_DEMO") == "1")
     days = plan["days"]
     old = days[data.day-1]
+    previous = old.get("replaced", [])
     fixed = [d["title"] for d in days if d["day"] != data.day]
     try:
         total, choices, purchases = build_plan(
             Decimal(str(plan["budget"])), plan["people"], tools, restrictions, offers,
-            fixed=fixed, skip=old["title"], urgent=old["fresh"])
+            catalog=catalog, previous=previous, fixed=fixed, skip=old["title"], urgent=old["fresh"])
     except NoFeasiblePlan as error:
         fail(422, "NO_SWAP", f"換菜失敗，保留原草稿。{error}")
     replacement = arrange(choices, old["fresh"], None, None)[0][0]
     replacement["day"] = data.day
+    replacement["replaced"] = [name for name in previous if name != old["title"]][-15:] + [old["title"]]
     days[data.day-1] = replacement
     plan.update(estimated_total=float(total), purchases=purchases)
     return preview(plan, payload["mode"], payload["exclude"], payload["available"])

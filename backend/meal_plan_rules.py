@@ -1,7 +1,8 @@
 """原版七餐候選與最佳化規則。完整採買、不扣庫存、不調整每人份量。"""
 from collections import Counter,defaultdict
 from decimal import Decimal
-from itertools import combinations_with_replacement
+from itertools import combinations, combinations_with_replacement
+from .weekly_catalog import catalog_options
 from .recipe_rules import conflict
 from .shopping_rules import select_quotes
 
@@ -24,7 +25,7 @@ POOL = [
  ('番茄蔬菜豆腐飯','炒鍋',[('白米',90,'克'),('板豆腐',220,'克'),('牛番茄',120,'克'),('紅蘿蔔',80,'克'),('高麗菜',100,'克')],['用炒鍋加水煮飯。','豆腐及蔬菜炒熟後搭配。'])
 ]
 
-def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=7, fixed=(), skip=None):
+def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=7, fixed=(), skip=None, catalog=None, previous=()):
     """枚舉七餐組合，先最大化種類數，再最小化總整包成本。"""
     pool=[]
     quotes=defaultdict(list)
@@ -35,6 +36,21 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
         needs=[*needs,('食用油',10,'毫升'),('鹽',1,'克')]
         if tool in tools and not conflict([title,*steps,*[n for n,_,_ in needs]],restrictions) and all((n,u) in quotes for n,_,u in needs):
             pool.append((title,tool,needs,steps))
+    pool = [(title, tool, [(n,q*people,u) for n,q,u in needs], steps)
+            for title,tool,needs,steps in pool]
+    sources = {}
+    seen = {meal[0] for meal in pool}
+    for meal, row in catalog_options(catalog or [], tools, restrictions, quotes, people):
+        if meal[0] not in seen:
+            sources[meal[0]] = row
+            pool.append(meal)
+            seen.add(meal[0])
+    if catalog is not None and not fixed and len(pool) > 16:
+        # Bound weekly combinations. Swaps still search every eligible recipe.
+        def priority(meal):
+            names = {n for n,_,_ in meal[2]}
+            return (tuple(n not in names for n in urgent), meal[0] not in sources)
+        pool = sorted(pool, key=priority)[:16]
     minimum=None
     best=None
     cache={}
@@ -44,7 +60,13 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
         if any(name not in titles for name in fixed):
             raise NoFeasiblePlan("原菜單條件已變更，請重新排週")
         locked = tuple(titles.index(name) for name in fixed)
-        combos = (locked+(i,) for i, name in enumerate(titles) if name != skip)
+        combos = (locked+(i,) for i, name in enumerate(titles) if name != skip and name not in fixed)
+        if not any(name != skip and name not in fixed for name in titles):
+            raise NoFeasiblePlan("目前沒有不重複且可完整計價的替代菜")
+    elif catalog is not None:
+        if len(pool) < count:
+            raise NoFeasiblePlan("可完整計價的不重複菜色不足，請確認廚具、忌口與報價")
+        combos = combinations(range(len(pool)), count)
     else:
         combos = combinations_with_replacement(range(len(pool)),count)
     for combo in combos:
@@ -53,7 +75,7 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
         amounts=Counter()
         for i in combo:
             for name,q,unit in pool[i][2]:
-                amounts[(name,unit)]+=q*people
+                amounts[(name,unit)]+=q
         purchases=[]
         total=Decimal(0)
         for (name,unit),qty in sorted(amounts.items()):
@@ -63,20 +85,22 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
             quote=cache[key]
             total+=quote['total']
             if total>budget and minimum is not None and total>=minimum: break
-            purchases.append(dict(name=name,quantity=qty,unit=unit,offer=quote['offer'],packs=quote['packs'],total=float(quote['total'])))
+            purchases.append(dict(name=name,quantity=float(qty),unit=unit,offer=quote['offer'],packs=quote['packs'],total=float(quote['total'])))
         else:
             minimum = total if minimum is None else min(minimum,total)
             if total > budget:
                 continue
             used = {name for name, _ in amounts}
             priority = tuple(name not in used for name in urgent)
-            rank=(priority,-diversity,total,combo)
+            recent = fixed and pool[combo[-1]][0] in previous
+            penalty = previous.index(pool[combo[-1]][0])+1 if recent else 0
+            rank=(priority,-diversity,penalty,-sum(pool[i][0] in sources for i in combo),total,combo)
             if best is None or rank<best[0]:
                 best=(rank,purchases)
     if best is None and minimum is not None:
         raise BudgetShortfall(minimum)
     if best is None: raise NoFeasiblePlan('目前沒有符合預算、廚具、忌口及完整報價的七餐方案')
-    (_,_,total,combo),purchases=best
+    (_,_,_,_,total,combo),purchases=best
     replacement = pool[combo[-1]][0] if fixed else None
     remaining=Counter(combo)
     days=[]
@@ -84,8 +108,12 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
         for i in sorted(remaining):
             title,tool,needs,steps=pool[i]
             days.append(dict(day=len(days)+1,title=title,tool=tool,
-                ingredients=[dict(name=n,quantity=q*people,unit=u) for n,q,u in needs],
+                ingredients=[dict(name=n,quantity=float(q),unit=u) for n,q,u in needs],
                 steps=[*steps,'使用食用油與鹽適量調味；食材與調味料須人工核對過敏原，肉品及蛋務必煮熟。']))
+            if title in sources:
+                row = sources[title]
+                days[-1].update(recipe_id=row["id"],source_url=row["url"],license=row["license"],
+                                steps=steps, demo_portions=row["demo"])
             remaining[i]-=1
             if remaining[i]==0: del remaining[i]
     if fixed:
