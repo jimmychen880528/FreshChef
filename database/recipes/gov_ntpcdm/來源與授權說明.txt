@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（45 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（49 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -67,6 +67,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 莧菜魩仔魚（第37頁）：資料庫已有同名同主食材的一道
 - 綠豆薏仁湯（第37頁）：甜湯
 - 白飯（第37頁）：主食
+- 開陽胡瓜（第38頁）：資料庫已有同名的一道（同一道菜）
+- 葡萄（第38頁）：水果
+- 雜糧饅頭（第39頁）：市售主食
+- 無糖豆漿（第39頁）：飲品
+- 蔬菜拌飯（第39頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -115,3 +120,7 @@ gov-ntpcdm-042 起司焗白花｜沒有圖片
 gov-ntpcdm-043 蒜泥腰內肉｜沒有圖片
 gov-ntpcdm-044 薑絲鮮菇湯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
 gov-ntpcdm-045 敏豆拌干絲｜沒有圖片
+gov-ntpcdm-046 雞骨高麗菜羅宋湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcdm-047 蘋果咖哩雞｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcdm-048 蘆筍炒山藥｜沒有圖片
+gov-ntpcdm-049 香煎鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg

@@ -3394,5 +3394,301 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-046",
+  "name_zh": "雞骨高麗菜羅宋湯",
+  "name_original": "羅宋湯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "雞骨熬高湯並撈掉浮渣，番茄、洋蔥、高麗菜切丁放進高湯煮十分鐘，加鹽。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "40公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "40公克（原書寫番茄）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "40公克",
+    "name_original": "洋蔥",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "40公克",
+    "name_original": "高麗菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "雞骨",
+    "amount": "50公克",
+    "name_original": "雞骨",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將番茄、洋蔥、高麗菜切丁備用。",
+   "起水鍋將雞骨放入熬至高湯，過程中浮渣需撈除。",
+   "將食材放入高湯中煮約10分鐘即可調味起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第38頁。原書菜名是「羅宋湯」；資料庫已有同名但材料不同的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-047",
+  "name_zh": "蘋果咖哩雞",
+  "name_original": "蘋果咖哩雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・雞肉",
+  "description": "雞腿肉去皮切塊煎到兩面金黃，加蒜末和洋蔥丁炒香，再放紅蘿蔔、蘋果和調味料拌炒，加水淹過燉約半小時。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "雞腿肉",
+    "amount": "220公克",
+    "name_original": "雞腿肉",
+    "amount_original": "220公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "120公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "80公克",
+    "name_original": "洋蔥",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "蘋果",
+    "amount": "200公克",
+    "name_original": "蘋果",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "適量（原書材料沒列，作法有蒜末）",
+    "name_original": "蒜頭",
+    "amount_original": "適量（原書材料沒列，作法有蒜末）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "2湯匙",
+    "name_original": "咖哩粉",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "雞腿肉去皮切塊備用，紅蘿蔔、蘋果、洋蔥切丁，蒜切末備用。",
+   "起油鍋將雞腿肉塊煎至兩面金黃，加入蒜末、洋蔥丁炒香。",
+   "加入紅蘿蔔丁、蘋果丁及調味料拌炒。",
+   "加約可蓋過食材之水量燉煮約半小時即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第38頁。原書材料沒列蒜頭，作法卻有蒜末。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
+ },
+ {
+  "id": "gov-ntpcdm-048",
+  "name_zh": "蘆筍炒山藥",
+  "name_original": "蘆筍炒山藥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蘆筍切段，山藥去皮切條，薑絲爆香後炒蘆筍，加少許水煮，起鍋前拌入山藥略炒，加鹽。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "蘆筍",
+    "amount": "160公克",
+    "name_original": "蘆筍",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "220公克",
+    "name_original": "山藥",
+    "amount_original": "220公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將蘆筍洗淨切段、山藥去皮切條狀、薑切絲備用。",
+   "起油鍋用薑絲爆香，放入蘆筍拌炒，加少許水烹煮。",
+   "起鍋前將山藥拌入略炒調味即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。原書備註：山藥和米飯同屬主食類，這餐搭配蔬菜拌飯。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-049",
+  "name_zh": "香煎鮭魚",
+  "name_original": "香煎鮭魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・海鮮",
+  "description": "鮭魚加米酒和薑片靜置十分鐘去腥，兩面抹鹽，放不沾鍋煎熟。",
+  "main_ingredient": "鮭魚",
+  "ingredients": [
+   {
+    "name": "鮭魚",
+    "amount": "200公克",
+    "name_original": "鮭魚",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑片",
+    "amount": "20公克",
+    "name_original": "薑片",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將鮭魚洗淨，加入米酒、薑片靜置10分鐘去腥。",
+   "將鮭魚兩面抹上鹽巴，放入不沾鍋中煎熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。原書備註：鮭魚含油量高，不需放太多油；鍋具易沾黏可墊烘焙紙。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
  }
 ]
