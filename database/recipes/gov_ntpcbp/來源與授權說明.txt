@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（18 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（24 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -23,6 +23,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 米漿（第19頁）：市售飲品
 - 香菇雞湯（第19頁）：資料庫已有同名同主食材的一道
 - 南瓜牛奶甜湯（第19頁）：甜湯
+- 糙米飯（第20頁）：主食
+- 葡萄（第20頁）：水果
+- 敏豆粥（第21頁）：主食（粥）
+- 炒油菜（第21頁）：資料庫已有同名同主食材的一道
+- 紅豆飯（第21頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -44,3 +49,9 @@ gov-ntpcbp-015 炒敏豆｜代替圖（四季豆照片）｜作者：Rasbak｜�
 gov-ntpcbp-016 皇帝豆排骨湯｜代替圖（皇帝豆照片）｜作者：Howard F. Schwartz, Colorado State University, Bugwood.org｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Phaseoulus_lunatus.jpg
 gov-ntpcbp-017 韭菜炒粄條｜沒有圖片
 gov-ntpcbp-018 炒小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpcbp-019 紅燒番茄雞｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcbp-020 醋炒豆芽菜｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpcbp-021 茭白筍炒肉絲｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcbp-022 玉米豆腐湯｜沒有圖片
+gov-ntpcbp-023 金針菇炒肉絲｜沒有圖片
+gov-ntpcbp-024 豆瓣旗魚丁｜代替圖（旗魚照片）｜作者：Naturalis Biodiversity Center｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg
