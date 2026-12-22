@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（213 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（217 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -154,6 +154,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 柳丁（第111頁）：水果
 - 低脂牛奶（第112頁）：市售飲品
 - 紫米燕麥粥（第113頁）：甜粥
+- 紅蘿蔔飯（第114頁）：主食
+- 聖女番茄（第115頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -370,3 +372,7 @@ gov-ntpchealth-210 豌豆飯｜沒有圖片
 gov-ntpchealth-211 干貝芥菜心｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
 gov-ntpchealth-212 破布子蒸高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpchealth-213 海帶豆腐湯｜沒有圖片
+gov-ntpchealth-214 高昇排骨｜沒有圖片
+gov-ntpchealth-215 椰香南瓜｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpchealth-216 炒水蓮｜沒有圖片
+gov-ntpchealth-217 蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
