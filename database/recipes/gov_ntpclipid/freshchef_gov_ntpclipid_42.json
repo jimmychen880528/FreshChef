@@ -2494,5 +2494,611 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-036",
+  "name_zh": "樂活南瓜煎餅",
+  "name_original": "樂活南瓜煎餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・點心",
+  "description": "中筋麵粉、太白粉加水拌勻靜置15分鐘，拌入南瓜絲、芹菜末和調味料成麵糊，小火煎到兩面金黃。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "600公克",
+    "name_original": "南瓜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "100公克",
+    "name_original": "太白粉",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "中筋麵粉",
+    "amount": "400公克",
+    "name_original": "中筋麵粉",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "40公克（芹菜末）",
+    "name_original": "芹菜",
+    "amount_original": "40公克（芹菜末）"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "雞粉",
+    "amount": "適量",
+    "name_original": "雞粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "南瓜去皮去籽切絲備用。",
+   "中筋麵粉、太白粉放入容器中，加水拌勻，靜置15分鐘後，再加入南瓜絲、芹菜末及所有的調味料，攪拌均勻即為南瓜麵糊備用。",
+   "熱油鍋，倒入南瓜麵糊，用小火煎至雙面金黃色即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第29頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-037",
+  "name_zh": "黑胡椒牛柳",
+  "name_original": "黑胡椒牛柳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・牛肉",
+  "description": "牛肉條用香油、米酒、醬油、糖和玉米粉醃入味，蒜末爆香後炒洋蔥和牛柳，再放紅黃椒和黑胡椒調味。",
+  "main_ingredient": "牛肉",
+  "ingredients": [
+   {
+    "name": "牛肉",
+    "amount": "200公克",
+    "name_original": "牛肉",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "80公克",
+    "name_original": "洋蔥",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "適量（原書寫紅黃椒）",
+    "name_original": "紅甜椒",
+    "amount_original": "適量（原書寫紅黃椒）"
+   },
+   {
+    "name": "黃甜椒",
+    "amount": "適量",
+    "name_original": "黃甜椒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "少許",
+    "name_original": "蒜頭",
+    "amount_original": "少許"
+   },
+   {
+    "name": "玉米粉",
+    "amount": "1匙",
+    "name_original": "玉米粉",
+    "amount_original": "1匙"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "1湯匙",
+    "name_original": "黑胡椒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/2湯匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/2湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "牛肉切條後先以香油、米酒、醬油、糖及玉米粉醃漬入味備用，洋蔥和紅黃椒切絲備用。",
+   "熱油鍋，放入蒜末爆香，加入洋蔥拌炒，將醃漬入味的牛柳均勻炒熟，最後放入紅黃椒、調味料拌炒均勻即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第29頁。原書沒寫牛肉部位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-038",
+  "name_zh": "蒜炒四季豆",
+  "name_original": "蒜炒四季豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜瓣爆香後放四季豆段拌炒，加少許水煮軟，加鹽和胡椒。",
+  "main_ingredient": "四季豆",
+  "ingredients": [
+   {
+    "name": "四季豆",
+    "amount": "400公克",
+    "name_original": "四季豆",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "四季豆去絲切段，蒜拍碎備用。",
+   "熱油鍋，加入蒜瓣爆香，放入四季豆拌炒，加少許水煮軟，最後放入調味料拌炒即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第30頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_match": "代替圖（四季豆照片）"
+ },
+ {
+  "id": "gov-ntpclipid-039",
+  "name_zh": "百菇湯",
+  "name_original": "百菇湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "雪白菇、鴻喜菇和金針菇切去根部，放進滾水煮熟，加鹽和味醂。",
+  "main_ingredient": "鴻喜菇",
+  "ingredients": [
+   {
+    "name": "雪白菇",
+    "amount": "60公克",
+    "name_original": "雪白菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "60公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "60公克",
+    "name_original": "金針菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "味醂",
+    "amount": "少許",
+    "name_original": "味醂",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將所有食材切去根部，洗淨備用。",
+   "煮一鍋熱水，將所有菇放入鍋內煮熟，煮滾後加入調味料後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第30頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hypsizygus_marmoreus.jpg",
+  "image_author": "Akira.Sasaki",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg",
+  "image_match": "代替圖（鴻喜菇照片）"
+ },
+ {
+  "id": "gov-ntpclipid-040",
+  "name_zh": "彩椒糖醋排骨",
+  "name_original": "糖醋排骨",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "小排用蛋、米酒、鹽醃20到30分鐘，裹地瓜粉中小火炸5分鐘，蒜瓣和番茄醬炒香，加洋蔥和紅黃椒，勾薄芡後放回排骨收汁。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "豬小排",
+    "amount": "200公克",
+    "name_original": "豬小排",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "60公克",
+    "name_original": "洋蔥",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "60公克（原書寫紅黃椒）",
+    "name_original": "紅甜椒",
+    "amount_original": "60公克（原書寫紅黃椒）"
+   },
+   {
+    "name": "地瓜粉",
+    "amount": "適量",
+    "name_original": "地瓜粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆",
+    "name_original": "雞蛋",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5公克",
+    "name_original": "蒜頭",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "適量",
+    "name_original": "番茄醬",
+    "amount_original": "適量"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醋",
+    "amount": "少許",
+    "name_original": "醋",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "洋蔥和紅黃椒洗淨切小塊，蒜輕拍成蒜瓣備用。",
+   "排骨洗淨切成適當大小，加入雞蛋、米酒、鹽混合均勻後醃20-30分鐘，下鍋前以地瓜粉抓均勻。",
+   "熱油鍋，以中小火炸豬小排約5分鐘後撈起備用。",
+   "鍋內放入蒜瓣爆香並加入番茄醬後，再放入洋蔥和紅黃椒拌炒，最後勾薄芡放入豬小排翻炒待收汁，即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第30頁。原書菜名是「糖醋排骨」；資料庫已有同名但只有排骨的一道，所以我加上彩椒區分。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-041",
+  "name_zh": "芹菜炒魚片",
+  "name_original": "芹菜炒魚片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・魚類",
+  "description": "鯊魚片煎到微金黃，加蒜和米酒爆香，放芹菜段、蠔油和水蓋鍋燜到軟。",
+  "main_ingredient": "鯊魚",
+  "ingredients": [
+   {
+    "name": "鯊魚",
+    "amount": "200公克（鯊魚肉）",
+    "name_original": "鯊魚",
+    "amount_original": "200公克（鯊魚肉）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "200公克",
+    "name_original": "芹菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5公克",
+    "name_original": "蒜頭",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "適量",
+    "name_original": "米酒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1茶匙",
+    "name_original": "蠔油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "鯊魚肉洗淨切片，芹菜切段，蒜輕拍備用。",
+   "熱油鍋，放入魚片煎至微金黃色，加入蒜、米酒爆香。",
+   "之後加入芹菜段，加調味料和水，蓋鍋蓋，燜煮軟即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第31頁。鯊魚不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-042",
+  "name_zh": "鳳梨苦瓜湯",
+  "name_original": "鳳梨苦瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "滾水裡調入鳳梨醬，放苦瓜片煮軟，加鹽和雞粉，撒香菜。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "200公克",
+    "name_original": "苦瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "鳳梨醬",
+    "amount": "少許",
+    "name_original": "鳳梨醬",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "雞粉",
+    "amount": "少許",
+    "name_original": "雞粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "苦瓜洗淨切片備用。",
+   "煮一鍋熱水，放入適量鳳梨醬攪拌均勻，加入苦瓜熬煮變軟，最後加鹽和雞粉調味，起鍋前撒上些許香菜後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第31頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
  }
 ]
