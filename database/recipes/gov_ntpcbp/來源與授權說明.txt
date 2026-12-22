@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（13 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（18 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -18,6 +18,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 紅麴飯（第16頁）：主食
 - 薏仁糙米飯（第17頁）：主食
 - 紅豆麥片粥（第17頁）：甜點
+- 木瓜（第18頁）：水果
+- 洋蔥蛋煎餅（第19頁）：主食（麵粉煎餅）
+- 米漿（第19頁）：市售飲品
+- 香菇雞湯（第19頁）：資料庫已有同名同主食材的一道
+- 南瓜牛奶甜湯（第19頁）：甜湯
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -34,3 +39,8 @@ gov-ntpcbp-010 鮮蚵豆腐｜代替圖（牡蠣照片）｜作者：David Monni
 gov-ntpcbp-011 蠔油茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
 gov-ntpcbp-012 苦瓜排骨湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpcbp-013 紅燒番茄魚｜沒有圖片
+gov-ntpcbp-014 日式涼拌韭菜｜代替圖（韭菜照片）｜作者：Krzysztof Ziarnek, Kenraiz｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg
+gov-ntpcbp-015 炒敏豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpcbp-016 皇帝豆排骨湯｜代替圖（皇帝豆照片）｜作者：Howard F. Schwartz, Colorado State University, Bugwood.org｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Phaseoulus_lunatus.jpg
+gov-ntpcbp-017 韭菜炒粄條｜沒有圖片
+gov-ntpcbp-018 炒小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
