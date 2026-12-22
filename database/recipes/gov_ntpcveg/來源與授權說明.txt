@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（128 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（131 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -127,6 +127,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（128 
 - 薑絲紅鳳菜（第71頁）：資料庫已有同名同主食材的一道
 - 青木瓜湯（第71頁）：主食材青木瓜不在 200 項清單內，只有薑片
 - 桂圓紅棗白木耳（第71頁）：甜湯
+- 滷花生（第72頁）：主食材花生不在 200 項清單內
+- 什錦燕麥粥（第72頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -258,3 +260,6 @@ gov-ntpcveg-125 雙色花椰｜代替圖（青花菜照片）｜作者：David M
 gov-ntpcveg-126 拌珊瑚草｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpcveg-127 高麗菜豆皮｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpcveg-128 豆豉麻婆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-129 樹籽蒸豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-130 拌地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpcveg-131 焗烤番茄盅｜沒有圖片
