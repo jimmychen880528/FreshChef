@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（37 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（39 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -33,6 +33,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 雜糧飯（第26頁）：主食
 - 牛蒡腰果湯（第27頁）：資料庫已有同名同主料
 - 綠豆仁湯（第27頁）：甜湯，主料是綠豆仁
+- 紅棗糙米飯（第28頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -73,3 +74,5 @@ gov-ntpchealth-034 魚片湯｜代替圖（鯛魚照片）｜作者：Bjørn Chr
 gov-ntpchealth-035 鹽烤鮮蔬｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
 gov-ntpchealth-036 什錦花枝｜代替圖（花枝照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg
 gov-ntpchealth-037 冰糖滷雞腿｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-038 豆莢炒雞肉片｜沒有圖片
+gov-ntpchealth-039 炒高麗菜苗｜沒有圖片
