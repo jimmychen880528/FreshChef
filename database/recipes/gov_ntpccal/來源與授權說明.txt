@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（53 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（58 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -63,6 +63,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燙地瓜菜（第38頁）：高纖食譜已收燙地瓜葉
 - 芝麻飯（第39頁）：主食
 - 火龍果（第39頁）：水果，不是料理
+- 燙大陸妹（第40頁）：高纖食譜已收同名同主料
+- 草莓優格（第40頁）：飲品
+- 香蕉牛奶（第41頁）：飲料
+- 吐司夾起司（第41頁）：沒有主檔食材
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -119,3 +123,8 @@ gov-ntpccal-050 檸檬魚｜代替圖（鮭魚照片）｜作者：Knepp, Timoth
 gov-ntpccal-051 滷桂竹筍｜沒有圖片
 gov-ntpccal-052 味噌豆腐湯｜沒有圖片
 gov-ntpccal-053 絲瓜蛤蜊｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpccal-054 滷味｜沒有圖片
+gov-ntpccal-055 髮菜肉羹湯｜沒有圖片
+gov-ntpccal-056 開陽雙花菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpccal-057 醋溜鮮蔬芋片｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpccal-058 魩仔魚豆腐蓋飯｜沒有圖片
