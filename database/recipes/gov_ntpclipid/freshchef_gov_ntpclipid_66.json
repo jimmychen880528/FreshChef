@@ -4543,5 +4543,449 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
   "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpclipid-061",
+  "name_zh": "清蒸蒜頭蝦",
+  "name_original": "清蒸蒜頭蝦",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・海鮮",
+  "description": "蒜泥拌醬油做成醬料，草蝦鋪盤淋上，大火蒸10分鐘，撒蔥花。",
+  "main_ingredient": "草蝦",
+  "ingredients": [
+   {
+    "name": "草蝦",
+    "amount": "300公克",
+    "name_original": "草蝦",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "50公克",
+    "name_original": "蒜頭",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "草蝦去腸泥洗淨、蒜頭剁成泥狀備用。",
+   "將蒜泥及醬油拌勻製成調味醬料。",
+   "鋪放盤底放上草蝦，淋上醬料，放入鍋內以大火蒸10分鐘，起鍋撒上蔥花即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第43頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-062",
+  "name_zh": "皇帝豆杏鮑菇湯",
+  "name_original": "皇帝豆杏鮑菇湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "昆布和薑片熬成高湯，放皇帝豆煮15分鐘，再放杏鮑菇，加鹽。",
+  "main_ingredient": "皇帝豆",
+  "ingredients": [
+   {
+    "name": "皇帝豆",
+    "amount": "400公克",
+    "name_original": "皇帝豆",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "400公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "昆布",
+    "amount": "少許",
+    "name_original": "昆布",
+    "amount_original": "少許"
+   },
+   {
+    "name": "薑",
+    "amount": "少許（薑片）",
+    "name_original": "薑",
+    "amount_original": "少許（薑片）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "起水鍋，放入昆布及薑片，熬煮製成高湯。",
+   "將皇帝豆放入鍋中煮15分鐘，接著放入杏鮑菇後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第44頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Phaseoulus_lunatus.jpg",
+  "image_author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Phaseoulus_lunatus.jpg",
+  "image_match": "代替圖（皇帝豆照片）"
+ },
+ {
+  "id": "gov-ntpclipid-063",
+  "name_zh": "蛤蠣蒸蛋",
+  "name_original": "蛤蠣蒸蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "電鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "蛤蠣加米酒、鹽、薑片煮到開口取肉，蛋液過篩後加溫的蛤蠣湯，撈泡放蛤蠣肉，電鍋蒸熟。",
+  "main_ingredient": "蛤蜊",
+  "ingredients": [
+   {
+    "name": "蛤蠣",
+    "amount": "240公克（去殼）",
+    "name_original": "蛤蠣",
+    "amount_original": "240公克（去殼）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "4顆",
+    "name_original": "雞蛋",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑片）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑片）"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "起水鍋，加入蛤蠣、米酒、鹽、薑片煮至蛤蠣開口，熄火待涼，取出蛤蠣肉備用。",
+   "打蛋花以網子過濾幾次，慢慢加入溫熱的蛤蠣湯，份量介於蛋液的2-3倍，撈除邊緣氣泡。",
+   "最後放入已預熱的電鍋蒸熟，鍋蓋需稍留空隙。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第44頁。原書步驟沒寫蛤蠣肉放回的時機。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ruditapes_philippinarum.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg",
+  "image_match": "代替圖（蛤蜊照片）"
+ },
+ {
+  "id": "gov-ntpclipid-064",
+  "name_zh": "宮保蝦球",
+  "name_original": "宮保蝦球",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "草蝦用蛋白、鹽、胡椒、太白粉醃過快速汆燙，乾辣椒、蒜、薑、蔥白爆香後大火翻炒蝦子收汁，起鍋前拌蔥綠。",
+  "main_ingredient": "草蝦",
+  "ingredients": [
+   {
+    "name": "草蝦",
+    "amount": "120公克",
+    "name_original": "草蝦",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "10公克",
+    "name_original": "乾辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑片）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑片）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蛋白",
+    "amount": "1顆（醃料）",
+    "name_original": "蛋白",
+    "amount_original": "1顆（醃料）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許（醃料）",
+    "name_original": "鹽",
+    "amount_original": "少許（醃料）"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許（醃料）",
+    "name_original": "胡椒粉",
+    "amount_original": "少許（醃料）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許（醃料）",
+    "name_original": "太白粉",
+    "amount_original": "少許（醃料）"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1茶匙",
+    "name_original": "米酒",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "適量",
+    "name_original": "糖",
+    "amount_original": "適量"
+   },
+   {
+    "name": "檸檬汁",
+    "amount": "10cc",
+    "name_original": "檸檬汁",
+    "amount_original": "10cc"
+   }
+  ],
+  "steps": [
+   "先將草蝦洗淨去腸泥後，以醃料醃入味備用。",
+   "另混合所有調味料拌勻備用。",
+   "將醃入味的蝦子以熱水快速汆燙備用。",
+   "起鍋加入少許油將乾辣椒、蒜頭、薑片、蔥白部份等材料依序爆香處理後，再拌入蝦子大火快速翻炒收汁，起鍋前再加入蔥綠稍微拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第45頁。原書步驟沒寫調味料加入的時機。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-065",
+  "name_zh": "蝦米香菇南瓜飯",
+  "name_original": "南瓜飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "飯・米食",
+  "description": "南瓜帶皮切塊，和白米、泡軟的蝦米、香菇絲放電鍋，內鍋3杯水外鍋半杯水煮熟。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "400公克",
+    "name_original": "南瓜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "白米",
+    "amount": "160公克",
+    "name_original": "白米",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "5公克",
+    "name_original": "蝦米",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "5公克",
+    "name_original": "香菇",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "水",
+    "amount": "3杯（內鍋）＋半杯（外鍋）",
+    "name_original": "水",
+    "amount_original": "3杯（內鍋）＋半杯（外鍋）"
+   }
+  ],
+  "steps": [
+   "南瓜去籽（不用去皮）洗淨切成3公分塊狀，白米洗淨、蝦米泡軟、香菇泡軟切絲備用。",
+   "所有食材電鍋煮熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第45頁。原書菜名是「南瓜飯」；資料庫已有同名但有肉絲的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-066",
+  "name_zh": "醬瓜瘦肉蒸",
+  "name_original": "醬瓜瘦肉蒸",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・豬肉",
+  "description": "醬瓜切丁、蒜頭剁碎，和豬絞肉、醬油、糖拌勻，電鍋蒸30分鐘。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "140公克",
+    "name_original": "豬絞肉",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醬瓜",
+    "amount": "10公克",
+    "name_original": "醬瓜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "醬瓜切小丁、蒜頭剁碎。",
+   "豬絞肉放到容器中，加入醬油、蒜頭及醬瓜攪拌均勻。",
+   "放入電鍋蒸30分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第45頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
