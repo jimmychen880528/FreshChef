@@ -6950,5 +6950,273 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-092",
+  "name_zh": "大黃瓜海帶豆腐湯",
+  "name_original": "大黃瓜海帶豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "海帶芽泡發，豆腐切方塊，大黃瓜去皮切塊，薑切片；水滾後放薑片和大黃瓜燉約 20 分鐘，再放豆腐和海帶芽煮約 5 分鐘，加鹽。",
+  "main_ingredient": "大黃瓜",
+  "ingredients": [
+   {
+    "name": "海帶芽",
+    "amount": "10公克",
+    "name_original": "海帶芽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "豆腐",
+    "amount": "100公克",
+    "name_original": "豆腐",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "大黃瓜",
+    "amount": "200公克",
+    "name_original": "大黃瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "海帶芽泡發，豆腐切方塊，大黃瓜去皮切塊，薑切片。",
+   "起水鍋，水滾加薑片及大黃瓜燉煮約20分鐘，再加入豆腐及海帶芽續煮約5分鐘，最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第53頁。原書名為海帶豆腐湯，因資料庫已有同名但主食材不同的版本，依食材改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cucumis_sativus1.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
+  "image_match": "代替圖（大黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-093",
+  "name_zh": "香烤野菇",
+  "name_original": "香烤野菇",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤",
+  "description": "各種菇切片、小黃瓜切片，和香草、橄欖油、海鹽、黑胡椒拌勻，放烤盤以 200°C 烤 15 分鐘。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "鴻喜菇",
+    "amount": "40公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "洋菇",
+    "amount": "50公克",
+    "name_original": "洋菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "美白菇",
+    "amount": "40公克",
+    "name_original": "美白菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "60公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "秀珍菇",
+    "amount": "30公克",
+    "name_original": "秀珍菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "50公克（原書寫鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "50公克（原書寫鮮香菇）"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "1條",
+    "name_original": "小黃瓜",
+    "amount_original": "1條"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "3湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "羅勒葉",
+    "amount": "3片",
+    "name_original": "羅勒葉",
+    "amount_original": "3片"
+   },
+   {
+    "name": "百里香葉",
+    "amount": "3片",
+    "name_original": "百里香葉",
+    "amount_original": "3片"
+   },
+   {
+    "name": "迷迭香",
+    "amount": "5公克",
+    "name_original": "迷迭香",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "海鹽",
+    "amount": "1/2茶匙",
+    "name_original": "海鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "1茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "所有菇類洗淨切片，小黃瓜洗淨切片。",
+   "將所有食材和調味料混合拌勻，放入烤盤以200℃烤15分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第53頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpcveg-094",
+  "name_zh": "福菜滷桂竹筍",
+  "name_original": "福菜滷桂竹筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "滷・燉",
+  "description": "福菜乾泡水洗去沙切碎，薑切片、辣椒拍扁，桂竹筍切段汆燙；薑片和辣椒爆香後放福菜和桂竹筍炒香，加水和調味料滷 30 分鐘。",
+  "main_ingredient": "桂竹筍",
+  "ingredients": [
+   {
+    "name": "福菜乾",
+    "amount": "80公克",
+    "name_original": "福菜乾",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "桂竹筍",
+    "amount": "500公克",
+    "name_original": "桂竹筍",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "10公克",
+    "name_original": "辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "20公克",
+    "name_original": "老薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "福菜乾泡水洗淨去沙切碎，老薑切片，辣椒拍扁備用。",
+   "桂竹筍切成段，汆燙備用。",
+   "起油鍋，爆香老薑片與辣椒條，加入福菜與桂竹筍炒香，再加入適量的水及所有調味料滷30分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第53頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
