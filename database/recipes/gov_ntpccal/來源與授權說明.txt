@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（134 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（138 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -170,6 +170,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 滷蛋（第82頁）：主料只有雞蛋，W2 不算主食材
 - 草莓優格（第82頁）：市售優酪乳
 - 清粥（第86頁）：主食，只有白米
+- 薑絲奶酪（第87頁）：甜點，主料是奶粉和洋菜
+- 葡萄（第87頁）：水果
+- 芝麻飯（第87頁）：主食
+- 素雞拌大頭菜（第88頁）：原書寫買現成素雞拌大頭菜
+- 杏仁鮮奶（第88頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -307,3 +312,7 @@ gov-ntpccal-131 木耳拌紅絲｜代替圖（黑木耳照片）｜作者：트�
 gov-ntpccal-132 奶酪黑芝麻雞｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
 gov-ntpccal-133 起司蛋包飯｜沒有圖片
 gov-ntpccal-134 燙綠花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpccal-135 奶香玉米濃湯｜沒有圖片
+gov-ntpccal-136 炒香菇菜心｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpccal-137 味噌魚｜沒有圖片
+gov-ntpccal-138 番茄湯｜沒有圖片
