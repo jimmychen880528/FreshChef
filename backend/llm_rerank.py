@@ -52,6 +52,8 @@ def rule_reason(recipe,left):
     missing=missing_ingredients(recipe["ingredients"])
     parts.append(f"還缺 {len(missing)} 樣：{'、'.join(missing[:3])}{'等' if len(missing)>3 else ''}" if missing else "食材齊全")
     parts+=[w for w in recipe.get("warnings") or () if w.startswith("需要：")][:1]   # kitchenware_note 產生的缺廚具提醒
+    if recipe.get("rating") is not None: parts.append(f"你的評價：{recipe['rating']} 星")
+    elif recipe.get("preference_score",0)>0: parts.append("符合你評價過的食材或菜系")
     return "；".join(parts)
 
 def build_context(candidates,foods,today,data,count):
@@ -63,6 +65,7 @@ def build_context(candidates,foods,today,data,count):
         "inventory":[{"name":f["name"],"days_left":left[f["id"]]} for f in foods],
         "candidates":[{
             "index":n,"title":r["title"],"difficulty":r["difficulty"],"minutes":r.get("minutes"),
+            "personal_rating":r.get("rating"),"preference_score":r.get("preference_score",0),
             "uses":[i["name"] for i in r["ingredients"] if i.get("ingredient_id") is not None],
             "missing":missing_ingredients(r["ingredients"]),
             "other":[i["name"] for i in r["ingredients"] if i.get("ingredient_id") is None and is_staple(i["name"])][:5],
@@ -100,7 +103,7 @@ def choose(llm:LLMClient|None,candidates,foods,today:date,data,count):
             # 所以較好組別的菜一定在前面（W1：食材齊全的一定排最前），LLM 只影響同組內的順序，
             # 以及最後一個放不滿的組要挑哪幾道。LLM 回的理由不使用。
             rank={p.index:n for n,p in enumerate(picks)}
-            order=sorted(range(len(candidates)),key=lambda i:(candidates[i]["group"],rank.get(i,len(picks)),i))
+            order=sorted(range(len(candidates)),key=lambda i:(candidates[i]["group"],-candidates[i].get("preference_score",0),rank.get(i,len(picks)),i))
             return [{**candidates[i],"reason":rule_reason(candidates[i],left)} for i in order[:count]],llm.name
         except (LLMError,ValidationError,ValueError,TypeError) as e:
             # 任何失敗都退回規則推薦，使用者照樣拿到結果。只記錯誤類別與訊息，不記候選或使用者資料。

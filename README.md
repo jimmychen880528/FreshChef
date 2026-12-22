@@ -360,3 +360,8 @@ uv run python scripts/import_nutrition.py "C:\你的資料夾\nutrition.csv" --s
 
 ## Batch 16 雲端部署
 請閱讀 [GitHub Pages 與雲端部署](docs/BATCH16_CLOUD.md)。尚未發布；本機開發方式不變。
+
+### M1 偏好記憶更新（2026-12-22）
+本版本以原 FreshChef-M1- 為主，附上使用者提供的 1,723 道食譜 JSON，新增會員五星評價、料理日記、智慧推薦及一週食譜的個人化偏好。
+升級：`uv run --locked alembic upgrade head` → `uv run --locked python scripts/import_freshchef_catalog.py --apply`。
+詳見 [M1 偏好記憶安裝與驗收手冊](docs/M1_Preference_Memory.md)。不需重新訓練 LLM、刪除資料庫或更換原 .env。

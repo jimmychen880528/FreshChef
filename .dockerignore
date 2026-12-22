@@ -10,8 +10,12 @@
 !database/
 !database/001_schema.sql
 !database/seed.sql
+!data/
+!data/recipes/
+!data/recipes/freshchef_catalog.json
 !docs/
 !docs/FreshChef_API_V1.3.5.yaml
+!docs/W2_M2_API.yaml
 !scripts/
 !scripts/*.py
 !deploy/

@@ -18,3 +18,6 @@ class MealPlanInput(StrictBody):
                 raise ValueError("預算 1～1000000 元，最多兩位小數")
             return d
         except InvalidOperation: raise ValueError("預算不合法")
+
+class PreferencePreviewInput(StrictBody):
+    people: Annotated[int, Field(ge=1, le=12)]

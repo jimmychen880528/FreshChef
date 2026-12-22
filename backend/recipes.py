@@ -1,14 +1,15 @@
 """API-036～039：真實 LLM 推薦、會員食譜、交易式完成與料理日記。"""
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select
+from collections import Counter
+from sqlalchemy import select, func
 from pydantic import ValidationError
 from .auth import ok
 from .security import authorized,invalid,fail
 from .ingredients import Member,Ident,owned,cat_map,serialize,remaining_batches,change_stock_status
 from .inventory_rules import today_tw
 from .models import (Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestriction,
-    Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
-from .recipe_schemas import RecipeRequest,ChatRequest,CompleteRecipe
+    Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog,RecipeRating)
+from .recipe_schemas import RecipeRequest,ChatRequest,CompleteRecipe,RecipeRatingInput
 from .recipe_rules import (norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
     catalog_recipes,rank_group,by_group,CATALOG_MODEL,CATALOG_VERSION,TO_TASTE)
 from .clock import Clock,get_clock
@@ -18,6 +19,8 @@ from .recipe_sources import RecipeSource,get_recipe_source,SOURCE
 from .recipe_chat import CHAT_PROMPT_VERSION,parse,chooser,understood,matched,prefer
 from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
+from .preferences import catalog_key, annotate, features
+from .rating_store import profile_for, rating_for, save_rating, key_for
 
 router=APIRouter(prefix="/api/v1")
 
@@ -41,7 +44,8 @@ def snapshot(s,uid,data,today):
     return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
 
 def save_recipe(s,uid,rec_id,recipe):
-    row=Recipe(user_id=uid,recommendation_id=rec_id,base_servings=recipe.get("base_servings"),**{k:recipe[k] for k in
+    row=Recipe(user_id=uid,recommendation_id=rec_id,base_servings=recipe.get("base_servings"),preference_key=recipe.get("preference_key"),
+        preference_features=recipe.get("preference_features"),**{k:recipe[k] for k in
         ("title","image_url","servings","minutes","difficulty","warnings")})
     s.add(row);s.flush()
     s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**i) for i in recipe["ingredients"]])
@@ -54,10 +58,14 @@ def save_recipe(s,uid,rec_id,recipe):
 # 先由程式挑出的候選數量上限；再交給 LLM 從中選 count 道。
 CANDIDATE_LIMIT=12
 
+def catalog_row(r):
+    return {"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"servings":r.servings,"ingredients":r.ingredients,
+            "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags,
+            "catalog_source":r.source,"external_id":r.external_id,"cuisine_tag":r.cuisine_tag,"catalog_id":r.id}
+
 def catalog_rows(s):
-    return [{"title":r.title,"difficulty":r.difficulty,"minutes":r.minutes,"servings":r.servings,"ingredients":r.ingredients,
-             "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags}
-            for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
+    return [catalog_row(r) for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
+
 
 def candidates_for(s,uid,data,today,external_rows,wish=None):
     """程式篩候選：資料庫＋外部食譜 →（對話推薦時先依 wish 篩）→ 忌口／過敏／難度檢查 → 依「食材 → 廚具 → 即期」排序，
@@ -66,11 +74,13 @@ def candidates_for(s,uid,data,today,external_rows,wish=None):
     rows=catalog_rows(s)+list(external_rows)
     if wish is not None: rows=chooser(wish)(rows)
     valid=catalog_recipes(rows,data,foods,tools,restrictions,require_stock=wish is None)
+    profile=profile_for(s,uid)
+    valid=[annotate(r,profile) for r in valid]
     order=None if wish is None else lambda r:prefer(r,wish)
     return finish(valid,{**data,"count":CANDIDATE_LIMIT},foods,owned_tool_ids,today,order),foods
 
 def recipe_key(r):
-    return (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
+    return r.get("preference_key") or (r.get("source"),r.get("source_url"),r.get("original_title",r["title"]))
 
 def ranked_by(model):
     """回應的 ranked_by：本機 LLM 排序為 "ai"；沒設定、失敗而改用規則排序為 "rule"。"""
@@ -182,7 +192,7 @@ def finish(valid,data,foods,owned_tool_ids,today,prefer=None):
     usable=usable_tools(owned_tool_ids,selected)
     # 標上組別，讓 LLM 重排後仍能依四組排序（llm_rerank.choose、refresh）。
     out=[{**r,"group":rank_group(r,usable)} for r in rank_recipes(valid,{**data,"count":len(valid)},foods,today,usable)]
-    if prefer is not None: out=sorted(out,key=lambda r:(r["group"],prefer(r)))
+    out=sorted(out,key=lambda r:(r["group"],prefer(r) if prefer else (),-r.get("preference_score",0)))
     return out[:data["count"]]
 
 def store_rows(s,uid,data,model,version,final):
@@ -198,17 +208,46 @@ def owned_recipe(s,uid,ident,lock=False):
     return r
 
 @router.get("/recipe-catalog",operation_id="get_recipe_catalog")
-def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=1, le=200)):
-    """讀取不綁定會員的匯入食譜，供推薦器與練習頁使用。"""
-    with authorized(claims) as (s,_,_):
-        q=select(RecipeCatalog).order_by(RecipeCatalog.id)
-        if cuisine: q=q.where(RecipeCatalog.cuisine_tag==cuisine)
-        rows=s.scalars(q.limit(limit))
-        return ok([{"id":r.id,"title":r.title,"cuisine_tag":r.cuisine_tag,"tags":r.tags,
-                    "ingredients":r.ingredients,"steps":r.steps,"source_text":r.source_text,
-                    "required_kitchenware":r.required_kitchenware,
-                    "servings":r.servings,"minutes":r.minutes,"difficulty":r.difficulty,
-                    "source":r.source,"source_url":r.source_url,"source_license":r.source_license} for r in rows])
+def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=1, le=200),
+            offset: int = Query(0, ge=0), q: str|None = Query(None,max_length=80)):
+    """讀取共用食譜並附上登入會員星等；支援分頁、菜名搜尋。"""
+    with authorized(claims) as (s,u,_):
+        stmt=select(RecipeCatalog).order_by(RecipeCatalog.id)
+        if cuisine: stmt=stmt.where(RecipeCatalog.cuisine_tag==cuisine)
+        if q:
+            if "\x00" in q: invalid("q 不合法")
+            stmt=stmt.where(func.strpos(func.lower(RecipeCatalog.title),q.lower())>0)
+        profile=profile_for(s,u.id)
+        rows=s.scalars(stmt.offset(offset).limit(limit))
+        result=[]
+        for r in rows:
+            key=catalog_key({"source":r.source,"external_id":r.external_id})
+            result.append({"id":r.id,"title":r.title,"cuisine_tag":r.cuisine_tag,"tags":r.tags,
+                "ingredients":r.ingredients,"steps":r.steps,"source_text":r.source_text,
+                "required_kitchenware":r.required_kitchenware,"servings":r.servings,"minutes":r.minutes,
+                "difficulty":r.difficulty,"source":r.source,"source_url":r.source_url,"source_license":r.source_license,
+                "preference_key":key,"rating":profile.stars.get(key)})
+        return ok(result)
+
+@router.put("/recipe-catalog/{id}/rating",operation_id="put_recipe_catalog_rating")
+def rate_catalog(id:Ident,body:RecipeRatingInput,claims:Member):
+    with authorized(claims) as (s,u,_):
+        r=s.get(RecipeCatalog,id)
+        if r is None: fail(404,"NOT_FOUND","食譜不存在")
+        key=catalog_key({"source":r.source,"external_id":r.external_id})
+        old=rating_for(s,u.id,key)
+        if old:
+            row=owned_recipe(s,u.id,old.recipe_id)
+            return ok(save_rating(s,row,body.stars,[]))
+        # 評價是個人口味，不代表已煮過；不修改庫存，也不受目前庫存/忌口篩選限制。
+        foods,tools,_,_=snapshot(s,u.id,{},today_tw())
+        raw=catalog_row(r)
+        data={"servings":r.servings,"difficulty":"all","exclude_dislikes":False,"allow_missing":True}
+        candidates=catalog_recipes([raw],data,foods,tools,[],require_stock=False)
+        if not candidates: invalid("食譜內容不完整，無法保存評價快照")
+        saved=save_recipe(s,u.id,None,candidates[0])
+        row=owned_recipe(s,u.id,saved["id"])
+        return ok(save_rating(s,row,body.stars,saved["ingredients"]))
 
 def details(s,row):
     # 「適量」保存原始數字，但回應 quantity 為 null，畫面只顯示「適量」。
@@ -227,21 +266,34 @@ def details(s,row):
     missing_tools=[name for ident,name in tool_rows if ident not in usable]
     out={k:getattr(row,k) for k in ("id","title","image_url","servings","base_servings","difficulty")}
     if row.minutes is not None: out["minutes"]=row.minutes
-    return {**out,"missing_ingredients":missing_ingredients(ingredients),"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,
+    key=key_for(row)
+    rating=rating_for(s,row.user_id,key)
+    return {**out,"preference_key":key,"rating":rating.stars if rating else None,"missing_ingredients":missing_ingredients(ingredients),"ingredients":ingredients,"steps":steps,"required_kitchenware":tools,
             "missing_kitchenware":missing_tools,"warnings":row.warnings or []}
 
 # 固定路由必須先於 /recipes/{id}。
 @router.get("/recipes/history",operation_id="get_recipes_history")
 def history(claims:Member):
     with authorized(claims) as (s,u,_):
-        rows=s.scalars(select(Recipe).join(CookingHistory,
+        # 評價料理按最新評價排序，每道一筆。已完成紀錄仍保留每次料理；
+        # 與已評價的同一道菜重疊時，合併成一張日記卡並標示是否煮過。
+        ratings=list(s.scalars(select(RecipeRating).where(RecipeRating.user_id==u.id)
+                    .order_by(RecipeRating.updated_at.desc(),RecipeRating.preference_key)))
+        completed=list(s.scalars(select(Recipe).join(CookingHistory,
             (CookingHistory.recipe_id==Recipe.id)&(CookingHistory.user_id==Recipe.user_id))
-            .where(Recipe.user_id==u.id).order_by(CookingHistory.created_at.desc(),CookingHistory.id.desc()))
-        result=[];cache={}
-        for r in rows:
-            if r.id not in cache: cache[r.id]=details(s,r)
-            result.append(cache[r.id])
+            .where(Recipe.user_id==u.id).order_by(CookingHistory.created_at.desc(),CookingHistory.id.desc())))
+        cooked_counts=Counter(key_for(r) for r in completed)
+        rated_keys={r.preference_key for r in ratings}
+        result=[{**details(s,owned_recipe(s,u.id,r.recipe_id)),"cooked":r.preference_key in cooked_counts,"cooked_count":cooked_counts[r.preference_key]}
+                for r in ratings]
+        result.extend({**details(s,r),"cooked":True} for r in completed if key_for(r) not in rated_keys)
         return ok(result)
+
+@router.put("/recipes/{id}/rating",operation_id="put_recipe_rating")
+def rate_recipe(id:Ident,body:RecipeRatingInput,claims:Member):
+    with authorized(claims) as (s,u,_):
+        row=owned_recipe(s,u.id,id)
+        return ok(save_rating(s,row,body.stars,details(s,row)["ingredients"]))
 
 @router.get("/recipes/{id}",operation_id="get_recipes_id")
 def detail(id:Ident,claims:Member):
