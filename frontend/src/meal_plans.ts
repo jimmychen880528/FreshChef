@@ -69,9 +69,9 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
     if(!active(n))return;root.innerHTML=heading(page,'讀取失敗')+'<div class="card">'+errorBlock+'<div class="bar">'+link(16,'回一週規劃')+link(3,'回首頁')+'</div></div>';
     root.querySelector<HTMLElement>('[data-error]')!.textContent=errorText(e);
   }
-  function displayPlan(p:MealPlan,draft=false){
+  function displayPlan(p:MealPlan,draft=false,shownWeek=week){
     const title=draft?'草稿 · 尚未儲存':'已保存計畫 #'+E(p.id);
-    return '<section class="card"><h2>'+title+'</h2><p>顯示週 '+E(week)+'</p>'+summary(p)+
+    return '<section class="card"><h2>'+title+'</h2><p>顯示週 '+E(shownWeek)+'</p>'+summary(p)+
        (draft?'':link('17/'+p.id,'確認一週食材採買'))+
        '<div class="grid market-grid">'+p.days.map(d=>'<article class="card"><h3>第 '+E(d.day)+' 天 · '+E(d.title)+'</h3>'+
        (d.recipe_id?'<p>食譜庫 · '+(safeSource(d.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+E(safeSource(d.source_url))+'">原食譜</a> ':'')+E(d.license??'')+(d.demo_portions?' · 份量換算為展示估計，水不計價':'')+'</p>':'')+
@@ -80,26 +80,50 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
        (d.missing_groups?'<p>'+E(d.missing_groups.length?'建議補充 '+d.missing_groups.join('、'):'含主食、蔬菜及蛋白質')+'</p>':'')+
        '<p>廚具：'+E(d.tool)+'</p><ul>'+d.ingredients.map(x=>'<li>'+E(x.name)+' '+E(x.quantity)+' '+E(x.unit)+'</li>').join('')+'</ul><ol>'+d.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol></article>').join('')+'</div></section>';
   }
+  type SavedPlan=Pick<MealPlan,'id'|'created_at'|'people'|'budget'> & {week_start:string|null};
+  function historyForm(history:SavedPlan[]){
+    const title='<h2>取回已保存計畫</h2>';
+    if(!history.length)return '<section class="card">'+title+'<p>尚無已保存計畫，確認草稿後即可在這裡取回。</p></section>';
+    const options=history.map(plan=>{
+      const saved=new Date(plan.created_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+      const start=plan.week_start?'週起日 '+plan.week_start:'舊版計畫';
+      const label=[saved+' 儲存',start,plan.people+' 人',money(plan.budget),'#'+plan.id].join(' · ');
+      return '<option value="'+E(plan.id)+'">'+E(label)+'</option>';
+    }).join('');
+    return '<form id="restore-plan" class="card form">'+title+
+      '<label>已保存計畫（最新在前）<select name="id" required>'+options+'</select></label>'+
+      errorBlock+'<button type="submit">讀取計畫</button>'+
+      '<p class="muted">每個帳號保留最近 30 筆計畫。超過上限時，系統會刪除最早保存的一筆。</p></form>';
+  }
   async function planning(n:number,ident?:string){
     root.innerHTML=heading(16,'依預算規劃七天晚餐')+'<p>讀取中…</p>';
     try{
       const target=week;
-      const id=ident?planID(ident):(await api<{id:number|null}>('member','/meal-plans/week/'+target)).id;
+      const history=await api<SavedPlan[]>('member','/meal-plans');
       if(!active(n))return;
+      const id=ident?planID(ident):history.find(plan=>plan.week_start===target)?.id;
       if(id){
         const loaded=await api<MealPlan>('member','/meal-plans/'+id);
         if(!active(n))return;
         plans.set(target,loaded);
-      }
+      }else plans.delete(target);
       const existing=getPlan(target);
       root.innerHTML=heading(16,'一週晚餐規劃')+
         '<form id="week-select" class="card form"><label>顯示週（選任一天，對應周一）<input name="week" type="date" required value="'+E(target)+'"></label>'+errorBlock+'<button type="submit">切換顯示週</button><p class="muted">選擇週次即可讀取最近確認的計畫。</p></form>'+
         '<div class="household-grid"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="0.01" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">排除忌口</label><label><input type="checkbox" name="preferences">套用偏好</label><p>未勾選排除忌口時不會過濾，請自行確認過敏原。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted">至少需適合的廚具與全部食材報價。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
-        '<form id="restore-plan" class="card form"><h2>取回已保存計畫</h2><label>計畫編號<input name="id" type="number" min="1" step="1" required></label>'+errorBlock+'<button type="submit">讀取並顯示於本週</button><p class="muted">也可輸入舊計畫編號查閱。</p></form></div>'+disclaimer+
+        historyForm(history)+'</div>'+disclaimer+
         '<div id="preview" aria-live="polite"></div>'+
-        (existing?displayPlan(existing):'<div class="card">此週尚無已確認計畫。</div>');
+        '<div id="saved-plan">'+(existing?displayPlan(existing):'<div class="card">此週尚無已確認計畫。</div>')+'</div>';
       bindForm('week-select',async(f,alive)=>{const w=displayWeek(value(f,'week'));if(alive()){selectWeek(w);go(16);}});
-      bindForm('restore-plan',async(f,alive)=>{const p=await api<MealPlan>('member','/meal-plans/'+planID(value(f,'id')));if(alive())root.querySelector('#preview')!.innerHTML=displayPlan(p);});
+      if(history.length)bindForm('restore-plan',async(f,alive)=>{
+        const selected=planID(value(f,'id'));
+        const plan=await api<MealPlan>('member','/meal-plans/'+selected);
+        if(!alive())return;
+        const start=history.find(row=>row.id===selected)?.week_start;
+        const saved=root.querySelector<HTMLElement>('#saved-plan')!;
+        saved.innerHTML=displayPlan(plan,false,start??'舊版未指定週次');
+        saved.scrollIntoView({block:'start'});
+      });
       let revision=0;
       root.querySelector('#plan-form')!.addEventListener('input',()=>{
         revision++;

@@ -10,7 +10,13 @@ export function escape(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] ?? c));
 }
 export const errorBlock='<p class="error" role="alert" data-error></p>';
-export function errorText(e:unknown):string {return e instanceof ApiError && e.requestId ? e.message+'（請求編號：'+e.requestId+'）' : e instanceof Error?e.message:'操作失敗';}
+export function errorText(e:unknown):string {
+  if (!(e instanceof Error)) return '操作失敗';
+  if (!(e instanceof ApiError) || !e.requestId) return e.message;
+  if (e.status === 422 && e.message.startsWith('預算不足')) return e.message;
+  if (e.status === 404 && e.message === '計畫不存在或不可存取') return e.message;
+  return e.message+'（請求編號：'+e.requestId+'）';
+}
 export function value(form:FormData,name:string):string {return String(form.get(name)??'');}
 export type Page = string|number;
 export interface ViewContext {

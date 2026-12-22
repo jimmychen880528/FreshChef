@@ -36,10 +36,21 @@ def test_weekly_plan_workflow(monkeypatch):
         call("POST",path,422,{"budget":1,"people":2},u)
         # 只用有據的既有合成 seed；至少有全套報價才可計畫。
         call("POST","/ingredients",201,{"name":"雞蛋","storage":"refrigerated"},u)
-        verify_w2(client, call, u, v, request, monkeypatch, emails[0])
+        first = verify_w2(client, call, u, v, request, monkeypatch, emails[0])
+        for _ in range(29):
+            call("POST", path, 201, request, u)
+        assert call("GET", f"{path}/{first}", token=u)["id"] == first
         before=call("GET","/ingredients",token=u)
         p=call("POST",path,201,request,u)
         ident=p["id"];route=f"{path}/{ident}"
+        history = call("GET", path, token=u)
+        assert len(history) == 30 and history[0]["id"] == ident
+        assert history == sorted(history, key=lambda row: (row["created_at"], row["id"]), reverse=True)
+        assert call("GET", path, token=v) == []
+        call("GET", f"{path}/{first}", 404, token=u)
+        with transaction() as s:
+            assert s.scalar(text("SELECT count(*) FROM weekly_meal_plans WHERE user_id=(SELECT id FROM users WHERE email=:email)"), {"email": emails[0]}) == 30
+            assert s.scalar(text("SELECT count(*) FROM weekly_meal_plan_days WHERE plan_id=:id"), {"id": first}) == 0
         assert p["scope"]=="dinner" and p["people"]==2 and len(p["days"])==7 and p["purchases"]
         assert p["estimated_total"]<=1500
         assert call("GET",route,token=u)==p
@@ -148,3 +159,4 @@ def verify_w2(client, call, u, v, request, monkeypatch, email):
     assert call("GET", f"/meal-plans/{ident}", token=u)["days"] == days
     with transaction() as s:
         assert s.scalar(text("SELECT count(*) FROM weekly_meal_plan_days WHERE plan_id=:id"), {"id": ident}) == 7
+    return ident

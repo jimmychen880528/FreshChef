@@ -10,7 +10,7 @@ from .weekly_catalog import load_catalog
 
 from fastapi import APIRouter
 from pydantic import Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from .auth import ok
 from .ingredients import Member
@@ -178,6 +178,20 @@ def swap(data: Swap, claims: Member):
     return preview(plan, payload["mode"], payload["exclude"], payload["available"])
 
 
+PLAN_LIMIT = 30
+
+
+def trim_plan_history(session, user_id):
+    # Both creation paths hold the member row lock until this transaction commits.
+    expired = (select(WeeklyMealPlan.id)
+               .where(WeeklyMealPlan.user_id == user_id)
+               .order_by(WeeklyMealPlan.created_at.desc(), WeeklyMealPlan.id.desc())
+               .offset(PLAN_LIMIT))
+    session.execute(delete(WeeklyMealPlan).where(
+        WeeklyMealPlan.user_id == user_id, WeeklyMealPlan.id.in_(expired)
+    ).execution_options(synchronize_session=False))
+
+
 @router.post("/meal-plans/confirm", status_code=201)
 def confirm(data: Confirmation, claims: Member):
     with authorized(claims) as (s, user, _):
@@ -192,6 +206,7 @@ def confirm(data: Confirmation, claims: Member):
         s.flush()
         s.add_all(WeeklyMealDay(plan_id=row.id, day=d["day"], meal=d) for d in row.days)
         s.flush()
+        trim_plan_history(s, user.id)
         return ok({"id": row.id})
 
 
@@ -200,5 +215,16 @@ def by_week(start: date, claims: Member):
     with authorized(claims) as (s, user, _):
         ident = s.scalar(select(WeeklyMealPlan.id).where(
             WeeklyMealPlan.user_id == user.id, WeeklyMealPlan.week_start == start
-        ).order_by(WeeklyMealPlan.id.desc()).limit(1))
+        ).order_by(WeeklyMealPlan.created_at.desc(), WeeklyMealPlan.id.desc()).limit(1))
         return ok({"id": ident})
+
+@router.get("/meal-plans")
+def history(claims: Member):
+    with authorized(claims) as (s, user, _):
+        query = (select(WeeklyMealPlan.id, WeeklyMealPlan.week_start, WeeklyMealPlan.created_at,
+                        WeeklyMealPlan.people, WeeklyMealPlan.budget)
+                 .where(WeeklyMealPlan.user_id == user.id)
+                 .order_by(WeeklyMealPlan.created_at.desc(), WeeklyMealPlan.id.desc())
+                 .limit(PLAN_LIMIT))
+        return ok([dict(id=row.id, week_start=row.week_start, created_at=row.created_at,
+                        people=row.people, budget=float(row.budget)) for row in s.execute(query)])

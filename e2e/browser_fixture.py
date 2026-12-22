@@ -190,6 +190,8 @@ class FixtureState:
                     account["history"].append(account["recipes"][ident])
                     return ok({"cooking_id": self.ident(), "updated_ingredients": updated})
                 return ok(account["recipes"][ident])
+            if path == "/meal-plans" and method == "GET":
+                return ok(list(reversed(account["plans"].values()))[:30])
             if path.startswith("/meal-plans/week/"):
                 return ok({"id": account.get("weeks", {}).get(path.split("/")[-1])})
             if path == "/meal-plans/confirm":

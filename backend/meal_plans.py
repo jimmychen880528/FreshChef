@@ -9,7 +9,7 @@ from .recipes import restrictions_for
 from .prices import get_offers
 from .shopping import merge_pending,shopping_list
 from .shopping_schemas import ConfirmedItems
-from .weekly import router as weekly_router
+from .weekly import router as weekly_router, trim_plan_history
 from .meal_plan_schemas import MealPlanInput
 from .meal_plan_rules import build_plan,NoFeasiblePlan
 
@@ -39,6 +39,7 @@ def create(data:MealPlanInput,claims:Member):
         row=WeeklyMealPlan(user_id=u.id,budget=data.budget,people=data.people,scope="dinner",
             estimated_total=total,days=days,purchases=purchases)
         s.add(row);s.flush();s.refresh(row)
+        trim_plan_history(s, u.id)
         return ok(serialize(row))
 
 @router.get("/meal-plans/{id}",operation_id="get_meal_plans_id_")
