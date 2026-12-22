@@ -13083,5 +13083,284 @@
   "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
   "image_match": "代替圖（雞腿照片）"
+ },
+ {
+  "id": "gov-ntpclipid-182",
+  "name_zh": "香菇燴絲瓜",
+  "name_original": "香菇燴絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燴・蔬菜",
+  "description": "絲瓜切滾刀塊，鮮香菇切絲，炒鍋加薑絲燜煮到絲瓜和香菇熟軟，加鹽。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "200公克",
+    "name_original": "絲瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2朵（原書寫鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "2朵（原書寫鮮香菇）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "20公克",
+    "name_original": "薑絲",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "絲瓜削皮、切滾刀塊；鮮香菇洗淨，切絲。",
+   "炒鍋加薑絲燜煮至絲瓜與香菇熟軟，最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第105頁。原書沒列油和水。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-183",
+  "name_zh": "炒芥蘭菜",
+  "name_original": "炒芥蘭菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "芥蘭菜切段，蒜頭爆香後放芥蘭菜拌炒，加鹽。",
+  "main_ingredient": "芥蘭菜",
+  "ingredients": [
+   {
+    "name": "芥蘭菜",
+    "amount": "200公克",
+    "name_original": "芥蘭菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "芥蘭菜洗乾淨切段。",
+   "起油鍋，爆香蒜頭，加入芥蘭菜拌炒後，調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第105頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gailan.jpg",
+  "image_author": "Kowloonese",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Gailan.jpg",
+  "image_match": "代替圖（芥蘭菜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-184",
+  "name_zh": "鮮菇湯",
+  "name_original": "鮮菇湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "三種菇都切絲，放進高湯裡煮熟，加鹽調味。",
+  "main_ingredient": "金針菇",
+  "ingredients": [
+   {
+    "name": "金針菇",
+    "amount": "80公克",
+    "name_original": "金針菇",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "20公克",
+    "name_original": "香菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "秀珍菇",
+    "amount": "60公克",
+    "name_original": "秀珍菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "高湯塊",
+    "amount": "1塊",
+    "name_original": "高湯塊",
+    "amount_original": "1塊"
+   }
+  ],
+  "steps": [
+   "所有食材切絲。",
+   "入鍋以高湯煮熟調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第106頁。原書沒寫水量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-185",
+  "name_zh": "橙汁肉片",
+  "name_original": "橙汁肉片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燴・豬肉",
+  "description": "肉片用醬油、鹽、米酒、糖拌勻靜置二十分鐘，三色椒切菱形汆燙，肉片和三色椒燙熟撈起，柳丁汁煮滾勾芡後淋上拌炒。",
+  "main_ingredient": "豬肉片",
+  "ingredients": [
+   {
+    "name": "豬肉片",
+    "amount": "240公克（原書寫肉片）",
+    "name_original": "豬肉片",
+    "amount_original": "240公克（原書寫肉片）"
+   },
+   {
+    "name": "柳丁",
+    "amount": "4顆",
+    "name_original": "柳丁",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（原書寫黃椒、紅椒各40公克）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（原書寫黃椒、紅椒各40公克）"
+   },
+   {
+    "name": "青椒",
+    "amount": "40公克",
+    "name_original": "青椒",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "3茶匙",
+    "name_original": "糖",
+    "amount_original": "3茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "肉片以醬油、鹽、少許米酒、糖拌勻，靜置約20分鐘，備用。",
+   "三色椒切菱形塊備用。",
+   "肉片、三色椒汆燙撈起。",
+   "橙汁煮滾，加入太白粉水勾芡，再淋在肉片與三色椒上拌炒勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第106頁。原書材料寫柳丁4顆，作法用橙汁，沒寫怎麼取汁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]

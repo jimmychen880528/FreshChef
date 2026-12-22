@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（181 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（185 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -212,6 +212,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燙地瓜葉（第104頁）：資料庫已有同名同主食材的一道
 - 菠菜炒蛋（第104頁）：資料庫已有同名同主食材的一道
 - 黃金玉米飯（第104頁）：主食
+- 麥片豆漿粥（第105頁）：飲品／主食
+- 豆酥鱈魚（第105頁）：資料庫已有同名同主食材的一道
+- 栗子炊飯（第105頁）：主食
+- 麻婆豆腐（第106頁）：資料庫已有同名同主食材的一道
+- 奇異果（第106頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -396,3 +401,7 @@ gov-ntpclipid-178 炒四季豆｜代替圖（四季豆照片）｜作者：Rasba
 gov-ntpclipid-179 薑絲海帶排骨湯｜沒有圖片
 gov-ntpclipid-180 黑胡椒香炒雞丁｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
 gov-ntpclipid-181 鮮茄雞湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpclipid-182 香菇燴絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpclipid-183 炒芥蘭菜｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
+gov-ntpclipid-184 鮮菇湯｜沒有圖片
+gov-ntpclipid-185 橙汁肉片｜沒有圖片
