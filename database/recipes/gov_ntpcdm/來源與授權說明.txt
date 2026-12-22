@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（42 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（45 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -60,6 +60,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 糙米飯（第32頁）：主食
 - 芭樂（第32頁）：水果
 - 香菇雞湯（第32頁）：資料庫已有同名同主食材的一道
+- 彩蔬鮪魚三明治（第36頁）：主食
+- 低脂鮮奶（第36頁）：飲品
+- 胚芽米飯（第36頁）：主食
+- 紅蘿蔔炒蛋（第36頁）：資料庫已有同名同主食材的一道
+- 莧菜魩仔魚（第37頁）：資料庫已有同名同主食材的一道
+- 綠豆薏仁湯（第37頁）：甜湯
+- 白飯（第37頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -105,3 +112,6 @@ gov-ntpcdm-039 什錦小火鍋｜代替圖（高麗菜照片）｜作者：Coyau
 gov-ntpcdm-040 蒜泥秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
 gov-ntpcdm-041 茄汁魚排｜沒有圖片
 gov-ntpcdm-042 起司焗白花｜沒有圖片
+gov-ntpcdm-043 蒜泥腰內肉｜沒有圖片
+gov-ntpcdm-044 薑絲鮮菇湯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcdm-045 敏豆拌干絲｜沒有圖片
