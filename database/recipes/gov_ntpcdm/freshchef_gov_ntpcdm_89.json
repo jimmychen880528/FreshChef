@@ -6328,5 +6328,272 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
   "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcdm-086",
+  "name_zh": "鮮菇豆腐",
+  "name_original": "鮮菇豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・豆腐",
+  "description": "盒裝豆腐切成四分之一塊鋪盤底，鴻喜菇切段鋪在豆腐上，淋日式醬油蒸五分鐘，撒蔥花。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "盒裝豆腐",
+    "amount": "280公克（市售）",
+    "name_original": "盒裝豆腐",
+    "amount_original": "280公克（市售）"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "60公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "10公克",
+    "name_original": "蔥花",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "日式醬油",
+    "amount": "1湯匙",
+    "name_original": "日式醬油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "蔥切蔥花備用。",
+   "盒裝豆腐切1/4塊，鋪於盤底。",
+   "鴻喜菇洗淨切3公分段鋪於豆腐上。",
+   "淋上日式醬油，放入蒸鍋蒸5分鐘。",
+   "取出撒上蔥花即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第60頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcdm-087",
+  "name_zh": "蒜炒莧菜",
+  "name_original": "炒莧菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜頭拍碎、莧菜切段，蒜頭爆香後放莧菜拌炒，加鹽。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "320公克",
+    "name_original": "莧菜",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "蒜頭拍碎、莧菜洗淨切段。",
+   "起油鍋用蒜頭爆香，加入莧菜拌炒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第61頁。原書菜名是「炒莧菜」；資料庫已有同名但多了甜椒的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-088",
+  "name_zh": "薑片苦瓜湯",
+  "name_original": "苦瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "苦瓜去籽切塊，薑切片，水鍋放薑片和苦瓜煮熟，加鹽。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "100公克",
+    "name_original": "苦瓜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "苦瓜去籽切塊，薑切片備用。",
+   "起水鍋放入薑片、苦瓜煮熟調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第61頁。原書菜名是「苦瓜湯」，我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-089",
+  "name_zh": "黑胡椒洋蔥旗魚",
+  "name_original": "黑胡椒洋蔥旗魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "洋蔥、薑切絲，旗魚切條，紅蘿蔔切片，洋蔥絲、蔥白、薑絲爆香後炒旗魚條和紅蘿蔔，起鍋前加醬油膏、黑胡椒和蔥綠。",
+  "main_ingredient": "旗魚",
+  "ingredients": [
+   {
+    "name": "旗魚肉",
+    "amount": "140公克",
+    "name_original": "旗魚肉",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "120公克",
+    "name_original": "洋蔥",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "20公克",
+    "name_original": "蔥",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "洋蔥、薑切絲，旗魚切條，紅蘿蔔切片，蔥切段備用。",
+   "起油鍋爆香洋蔥絲、蔥白、薑絲。",
+   "放入旗魚條、紅蘿蔔拌炒。",
+   "起鍋前加入調味料、蔥綠拌炒即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第61頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Xiphias_gladius_Linnaeus%2C_1758_2599925021.jpg",
+  "image_author": "Naturalis Biodiversity Center",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg",
+  "image_match": "代替圖（旗魚照片）"
  }
 ]

@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（85 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（89 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -113,6 +113,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 山粉圓湯（第55頁）：甜湯
 - 白飯（第55頁）：主食
 - 玫瑰桃（第56頁）：水果
+- 五穀壽司（第60頁）：主食
+- 低脂鮮奶（第60頁）：飲品
+- 胚芽米飯（第60頁）：主食
+- 紅燒獅仔頭（第60頁）：資料庫已有「紅燒獅子頭」，同一道菜、主食材相同
+- 地瓜薑湯（第61頁）：甜湯
+- 白飯（第61頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -201,3 +207,7 @@ gov-ntpcdm-082 梅子燒排骨｜沒有圖片
 gov-ntpcdm-083 蠔油大陸妹｜沒有圖片
 gov-ntpcdm-084 黃瓜炒木耳｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpcdm-085 豆腐味噌湯｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcdm-086 鮮菇豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcdm-087 蒜炒莧菜｜沒有圖片
+gov-ntpcdm-088 薑片苦瓜湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcdm-089 黑胡椒洋蔥旗魚｜代替圖（旗魚照片）｜作者：Naturalis Biodiversity Center｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg
