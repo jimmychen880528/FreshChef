@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（48 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（50 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -40,6 +40,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 黑糖發糕（第31頁）：甜點
 - 地瓜飯（第31頁）：資料庫已有同名同主料
 - 柳丁（第32頁）：水果
+- 鮪魚三明治（第33頁）：主料是吐司和鮪魚罐頭
+- 鮮豆奶（第33頁）：飲料
+- 綠豆薏仁飯（第33頁）：主食
+- 清蒸鱈魚（第33頁）：資料庫已有同名同主料（高纖食譜）
+- 麻香紅鳳菜（第34頁）：資料庫已有同名同主料（養生食譜）
+- 燕麥胚芽餅乾（第34頁）：點心
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -90,4 +96,6 @@ gov-ntpchealth-044 油醋番茄｜代替圖（牛番茄照片）｜作者：Soft
 gov-ntpchealth-045 檸香鯖魚｜代替圖（鯖魚照片）｜作者：Titus Tscharntke｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg
 gov-ntpchealth-046 玉米筍炒百頁｜沒有圖片
 gov-ntpchealth-047 翠炒青江菜｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
-gov-ntpchealth-048 四神湯｜沒有圖片
+gov-ntpchealth-048 排骨四神湯｜沒有圖片
+gov-ntpchealth-049 洋芋炒肉絲｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpchealth-050 番茄豆芽湯｜沒有圖片
