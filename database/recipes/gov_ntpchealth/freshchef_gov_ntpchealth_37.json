@@ -2724,5 +2724,238 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
   "image_match": "代替圖（鯛魚照片）"
+ },
+ {
+  "id": "gov-ntpchealth-035",
+  "name_zh": "鹽烤鮮蔬",
+  "name_original": "鹽烤鮮蔬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・菇類",
+  "description": "杏鮑菇切滾刀塊、紅甜椒切片，和鹽、胡椒鹽拌勻，放進預熱180度的烤箱烤約10分鐘。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "300公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "100公克（紅甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "100公克（紅甜椒）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "少許",
+    "name_original": "胡椒鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "杏鮑菇洗淨後滾刀切塊備用。",
+   "甜椒洗淨後去蒂頭及籽後切片備用。",
+   "烤箱180℃預熱。",
+   "將切好的材料與調味料一同拌勻後放入烤箱中，180℃烤約10分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第26頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpchealth-036",
+  "name_zh": "什錦花枝",
+  "name_original": "什錦花枝",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "花枝去內臟切片，蒜末薑絲炒香後放花枝、蝦仁、蟹腳肉和芹菜段一起拌炒，調味。",
+  "main_ingredient": "花枝",
+  "ingredients": [
+   {
+    "name": "花枝",
+    "amount": "300公克（1隻）",
+    "name_original": "花枝",
+    "amount_original": "300公克（1隻）"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "100公克（新鮮）",
+    "name_original": "蝦仁",
+    "amount_original": "100公克（新鮮）"
+   },
+   {
+    "name": "蟹腳肉",
+    "amount": "100公克",
+    "name_original": "蟹腳肉",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "150公克（去葉）",
+    "name_original": "芹菜",
+    "amount_original": "150公克（去葉）"
+   },
+   {
+    "name": "蒜末",
+    "amount": "10公克",
+    "name_original": "蒜末",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑絲）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑絲）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "2茶匙",
+    "name_original": "烏醋",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "芹菜洗淨後切段。",
+   "花枝洗淨後去內臟及外膜，切片備用。",
+   "蝦仁及蟹腳洗淨備用。",
+   "熱油鍋中放入蒜末薑絲炒香後，放入花枝、蝦仁、蟹腳及芹菜一同拌炒。",
+   "調味後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第27頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sepia_com%C3%BAn_%28Sepia_officinalis%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2020-07-21%2C_DD_62.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg",
+  "image_match": "代替圖（花枝照片）"
+ },
+ {
+  "id": "gov-ntpchealth-037",
+  "name_zh": "冰糖滷雞腿",
+  "name_original": "冰糖滷雞腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "滷・雞肉",
+  "description": "大蒜、冰糖和調味料拌勻，雞腿醃約1小時，放平底鍋蓋上蓋子中火煮到冒水蒸氣，轉小火煮到收汁。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "4隻（原書寫去骨雞腿）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "4隻（原書寫去骨雞腿）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "3顆（蒜瓣）",
+    "name_original": "大蒜",
+    "amount_original": "3顆（蒜瓣）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "水",
+    "amount": "200cc",
+    "name_original": "水",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "醬油",
+    "amount": "4湯匙",
+    "name_original": "醬油",
+    "amount_original": "4湯匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "50公克",
+    "name_original": "冰糖",
+    "amount_original": "50公克"
+   }
+  ],
+  "steps": [
+   "大蒜洗淨連同冰糖、調味料全部材料放入碗中拌勻，將雞腿放入，醃約1小時，待其入味。",
+   "雞腿放入平底鍋中，然後蓋上蓋開中火煮至鍋邊有水蒸氣冒出，再轉小火煮至汁收乾即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第27頁。原書沒寫蔥怎麼用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
  }
 ]
