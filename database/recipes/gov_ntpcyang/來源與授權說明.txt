@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（103 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（105 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -158,6 +158,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 百合白木耳蓮子湯（第74頁）：甜湯，主料不在名單內
 - 紅麴燕麥粥（第75頁）：沖泡即食
 - 小米松子飯（第75頁）：主食
+- 涼拌高麗菜絲（第76頁）：資料庫已有同名同主料
+- 櫻桃（第76頁）：水果
+- 薏仁黃豆糙米飯（第76頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -264,3 +267,5 @@ gov-ntpcyang-100 三色洋蔥牛肉片｜沒有圖片
 gov-ntpcyang-101 瑤柱薏仁燒冬瓜｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
 gov-ntpcyang-102 九層塔葡萄乾煎蛋｜沒有圖片
 gov-ntpcyang-103 大蒜白菇湯｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
+gov-ntpcyang-104 蒟蒻蘆筍炒雞柳｜沒有圖片
+gov-ntpcyang-105 綜合蔬菜湯｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
