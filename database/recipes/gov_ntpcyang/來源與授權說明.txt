@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（42 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（44 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -70,6 +70,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 開陽高麗菜（第38頁）：和高鈣食譜的開陽高麗是同一道菜（高麗菜加蝦米），資料庫已有
 - 玉竹樹子清蒸杏鮑菇（第38頁）：用到玉竹（中藥材）
 - 薏仁綠豆湯（第38頁）：甜湯，主料是薏仁和綠豆，不在名單內
+- 養生饅頭、鮮奶（第39頁）：市售品和飲料
+- 黑白雙色飯（第39頁）：主食
+- 杜仲魩仔魚杏菜湯（第39頁）：用到杜仲（中藥材）
+- 補腦紅燒牛腩（第40頁）：用到遠志、陳皮、石菖蒲、甘草等中藥材
+- 奇異果（第40頁）：水果
+- 糙米飯（第40頁）：主食
+- 首烏黑豆番茄排骨湯（第40頁）：用到何首烏
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -115,3 +122,5 @@ gov-ntpcyang-039 黑白木耳蓮子湯｜代替圖（黑木耳照片）｜作者
 gov-ntpcyang-040 紅棗栗子雞｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpcyang-041 枸杞蝦仁烘蛋｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
 gov-ntpcyang-042 涼拌四喜｜沒有圖片
+gov-ntpcyang-043 雙色豆芽菜｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpcyang-044 百合西芹炒軟絲｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
