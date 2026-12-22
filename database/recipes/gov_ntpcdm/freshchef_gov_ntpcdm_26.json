@@ -1693,5 +1693,234 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-024",
+  "name_zh": "蘆筍鮑魚菇",
+  "name_original": "蘆筍鮑魚菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蘆筍切段，鮑魚菇、紅蘿蔔、薑切絲，爆香薑絲和紅蘿蔔絲後放蘆筍和鮑魚菇拌炒，起鍋前加鹽。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "蘆筍",
+    "amount": "240公克",
+    "name_original": "蘆筍",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "鮑魚菇",
+    "amount": "80公克",
+    "name_original": "鮑魚菇",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "蘆筍切段，鮑魚菇、紅蘿蔔、薑切絲備用。",
+   "起油鍋爆香薑絲、紅蘿蔔絲。",
+   "加入蘆筍、鮑魚菇拌炒，起鍋前加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第24頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-025",
+  "name_zh": "香蒜雞柳",
+  "name_original": "香蒜雞柳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "雞胸肉切粗條用醬油和太白粉醃，敏豆切段，蒜末爆香後放雞胸肉和敏豆拌炒，加鹽和白胡椒。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "220公克",
+    "name_original": "雞胸肉",
+    "amount_original": "220公克"
+   },
+   {
+    "name": "四季豆",
+    "amount": "120公克（原書寫敏豆）",
+    "name_original": "四季豆",
+    "amount_original": "120公克（原書寫敏豆）"
+   },
+   {
+    "name": "蒜末",
+    "amount": "20公克",
+    "name_original": "蒜末",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞胸肉切粗條，加入醬油、太白粉醃入味，敏豆切段備用。",
+   "起油鍋爆香蒜末，加入雞胸肉、敏豆拌炒。",
+   "加入鹽、白胡椒粉調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第25頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntpcdm-026",
+  "name_zh": "紅白豆腐",
+  "name_original": "紅白豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "豬血和豆腐切丁，韭菜切段，爆香韭菜頭後放豬血、豆腐、少量水和鹽煮入味，起鍋前放剩下的韭菜和香油。",
+  "main_ingredient": "豬血",
+  "ingredients": [
+   {
+    "name": "豬血",
+    "amount": "220公克",
+    "name_original": "豬血",
+    "amount_original": "220公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "140公克（原書寫傳統豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "140公克（原書寫傳統豆腐）"
+   },
+   {
+    "name": "韭菜",
+    "amount": "40公克",
+    "name_original": "韭菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "豬血、豆腐切丁，韭菜切段備用。",
+   "起油鍋爆香韭菜頭，加入豬血、豆腐、少量水、鹽煮入味。",
+   "起油前加入剩餘韭菜、香油提香即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第25頁。原書第3步寫「起油前」，依前後文應是起鍋前。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
