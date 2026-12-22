@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（41 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（48 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -39,6 +39,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（41 �
 - 什錦炒飯（第28頁）：主食
 - 枸杞絲瓜（第28頁）：資料庫已有同名同主食材的一道
 - 仙草粉條（第28頁）：甜點
+- 養生天麻湯（第29頁）：用中藥材天麻
+- 鳳梨（第29頁）：水果
+- 香菇粥（第30頁）：主食
+- 蘋果（第30頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -83,3 +87,10 @@ gov-ntpcveg-038 薑末拍黃瓜｜代替圖（小黃瓜照片）｜作者：Step
 gov-ntpcveg-039 梅甘苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpcveg-040 彩椒炒美白菇｜代替圖（鴻喜菇照片）｜作者：Akira.Sasaki｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
 gov-ntpcveg-041 竹笙鮮菇湯｜沒有圖片
+gov-ntpcveg-042 三絲炒冬粉｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-043 花生滷麵筋｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcveg-044 素肉絲麻婆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-045 炒龍鬚菜｜沒有圖片
+gov-ntpcveg-046 炒紅蘿蔔豆包絲｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcveg-047 糯米椒炒豆干｜沒有圖片
+gov-ntpcveg-048 涼拌黃豆芽｜沒有圖片
