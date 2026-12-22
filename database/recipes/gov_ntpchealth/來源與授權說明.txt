@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（142 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（151 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -106,6 +106,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 梨子（第78頁）：水果
 - 亞麻蘋果漿（第79頁）：飲品
 - 清炒地瓜葉（第79頁）：本書夏季已收同名同主食材的一道
+- 洛神花凍（第80頁）：甜點
+- 奇異果（第81頁）：水果
+- 茶香薏仁飯（第82頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -251,3 +254,12 @@ gov-ntpchealth-139 雙色高麗菜｜代替圖（高麗菜照片）｜作者：C
 gov-ntpchealth-140 洋蔥番茄湯｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
 gov-ntpchealth-141 咖哩吐司披薩｜沒有圖片
 gov-ntpchealth-142 酪梨沙拉｜沒有圖片
+gov-ntpchealth-143 糙米海鮮粥｜沒有圖片
+gov-ntpchealth-144 水蓮炒肉絲｜沒有圖片
+gov-ntpchealth-145 蘆筍飯｜沒有圖片
+gov-ntpchealth-146 竹笙豆腐湯｜沒有圖片
+gov-ntpchealth-147 清炒皇宮菜｜沒有圖片
+gov-ntpchealth-148 三杯雞｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-149 古早味碗粿｜沒有圖片
+gov-ntpchealth-150 貢丸湯｜沒有圖片
+gov-ntpchealth-151 香檸味噌魚｜沒有圖片
