@@ -3100,5 +3100,370 @@
   "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
   "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-043",
+  "name_zh": "養生蔬菜捲",
+  "name_original": "養生蔬菜捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [],
+  "category": "早餐・春捲",
+  "description": "苜蓿芽、紫高麗菜、小黃瓜和紅蘿蔔切絲放上春捲皮，可加花生醬，捲起來。",
+  "main_ingredient": "苜蓿芽",
+  "ingredients": [
+   {
+    "name": "春捲皮",
+    "amount": "4張",
+    "name_original": "春捲皮",
+    "amount_original": "4張"
+   },
+   {
+    "name": "苜蓿芽",
+    "amount": "120公克",
+    "name_original": "苜蓿芽",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "紫高麗菜",
+    "amount": "50公克",
+    "name_original": "紫高麗菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "50公克",
+    "name_original": "小黃瓜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "花生醬",
+    "amount": "少許",
+    "name_original": "花生醬",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將所有蔬菜洗淨切絲，放上春捲皮，可依口味添加少許花生醬，捲起來後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-044",
+  "name_zh": "洋蔥豬排",
+  "name_original": "洋蔥豬排",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豬肉",
+  "description": "豬大排用蛋液、太白粉、鹽醃過煎到微金黃，洋蔥絲炒香加蘋果丁和柳橙汁，小火煮滾勾薄芡成醬汁淋上。",
+  "main_ingredient": "豬里肌",
+  "ingredients": [
+   {
+    "name": "豬大排",
+    "amount": "200公克",
+    "name_original": "豬大排",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "80公克",
+    "name_original": "洋蔥",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "蘋果",
+    "amount": "半顆",
+    "name_original": "蘋果",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "柳橙汁",
+    "amount": "1湯匙（原書寫柳澄汁）",
+    "name_original": "柳橙汁",
+    "amount_original": "1湯匙（原書寫柳澄汁）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "3茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "3茶匙"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆",
+    "name_original": "雞蛋",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "洋蔥切絲，蘋果切丁，豬排洗淨後以蛋液、太白粉、鹽醃漬備用。",
+   "熱油鍋，放入豬排煎至微金黃色，取出備用。",
+   "放入洋蔥炒香，加入蘋果丁、柳澄汁拌炒，以小火煮滾後勾薄芡製成醬汁。",
+   "將醬汁淋上豬排上即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。原書沒寫醬油的用法。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-045",
+  "name_zh": "銀芽干絲",
+  "name_original": "銀芽干絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "綠豆芽、紅蘿蔔絲和干絲燙熟泡冰水，拌香油、醬油、鹽和蠔油。",
+  "main_ingredient": "綠豆芽",
+  "ingredients": [
+   {
+    "name": "綠豆芽",
+    "amount": "150公克",
+    "name_original": "綠豆芽",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克（紅蘿蔔絲）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克（紅蘿蔔絲）"
+   },
+   {
+    "name": "豆干絲",
+    "amount": "150公克（原書寫干絲）",
+    "name_original": "豆干絲",
+    "amount_original": "150公克（原書寫干絲）"
+   },
+   {
+    "name": "香油",
+    "amount": "適量",
+    "name_original": "香油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1/2茶匙",
+    "name_original": "蠔油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將食材洗淨切絲、切段備用。",
+   "煮一鍋熱水，放入蔬菜燙熟後撈起，放入冰水備用。",
+   "備一個容器放入所有食材，加入調味料攪拌均勻即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Mung_bean_sprouts.jpg",
+  "image_author": "국립국어원",
+  "image_license": "CC BY-SA 2.0 kr",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg",
+  "image_match": "代替圖（綠豆芽照片）"
+ },
+ {
+  "id": "gov-ntpclipid-046",
+  "name_zh": "涼拌牛蒡絲",
+  "name_original": "涼拌牛蒡絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "牛蒡絲泡醋水防變黑，燙熟後拌醬油、香油、糖、醋，撒白芝麻。",
+  "main_ingredient": "牛蒡",
+  "ingredients": [
+   {
+    "name": "牛蒡",
+    "amount": "300公克（牛蒡絲）",
+    "name_original": "牛蒡",
+    "amount_original": "300公克（牛蒡絲）"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "適量",
+    "name_original": "白芝麻",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "醋",
+    "amount": "少許",
+    "name_original": "醋",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "牛蒡削皮洗淨切絲，泡醋水避免變黑。",
+   "煮一個熱水，將牛蒡絲燙熟撈起備用。",
+   "備一個容器加入調味料混合均勻調製成醬汁，加入牛蒡絲攪拌均勻，撒上些許白芝麻後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第33頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-047",
+  "name_zh": "香煎白帶魚",
+  "name_original": "香煎白帶魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・魚類",
+  "description": "白帶魚切塊，中小火慢煎到兩面金黃熟透，撒胡椒鹽。",
+  "main_ingredient": "白帶魚",
+  "ingredients": [
+   {
+    "name": "白帶魚",
+    "amount": "180公克",
+    "name_original": "白帶魚",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "適量",
+    "name_original": "胡椒鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "白帶魚洗淨切塊備用。",
+   "熱油鍋，放入白帶魚塊以中小火慢煎至雙面呈金黃色，煎熟後撒上胡椒鹽調味即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第33頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Trichiurus_lepturus_Umitamago.jpg",
+  "image_author": "Totti",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_Umitamago.jpg",
+  "image_match": "代替圖（白帶魚照片）"
  }
 ]
