@@ -950,5 +950,223 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
   "image_match": "代替圖（地瓜葉照片）"
+ },
+ {
+  "id": "gov-ntpchealth-012",
+  "name_zh": "水果芋香煎餅",
+  "name_original": "水果芋香煎餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "平底鍋"
+  ],
+  "category": "煎・根莖",
+  "description": "芋頭蒸透趁熱拌太白粉、糖、鹽揉成糰切片，煎到兩面金黃，抹上自己煮的蘋果醬。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭",
+    "amount": "600公克（大芋頭，去皮）",
+    "name_original": "芋頭",
+    "amount_original": "600公克（大芋頭，去皮）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "120公克",
+    "name_original": "太白粉",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "蘋果",
+    "amount": "250公克",
+    "name_original": "蘋果",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "奶油",
+    "amount": "1茶匙（原書寫奶油）",
+    "name_original": "奶油",
+    "amount_original": "1茶匙（原書寫奶油）"
+   },
+   {
+    "name": "糖",
+    "amount": "2湯匙＋3湯匙＋3湯匙",
+    "name_original": "糖",
+    "amount_original": "2湯匙＋3湯匙＋3湯匙"
+   },
+   {
+    "name": "檸檬汁",
+    "amount": "2茶匙",
+    "name_original": "檸檬汁",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "5湯匙＋5湯匙",
+    "name_original": "水",
+    "amount_original": "5湯匙＋5湯匙"
+   },
+   {
+    "name": "肉桂粉",
+    "amount": "少許",
+    "name_original": "肉桂粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "玉米粉",
+    "amount": "少許",
+    "name_original": "玉米粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙＋1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙＋1茶匙"
+   }
+  ],
+  "steps": [
+   "煮蘋果醬：蘋果去皮，一半切丁，一半磨成泥，放入小鍋中。",
+   "同時加入奶油1茶匙、糖2湯匙及檸檬汁2茶匙來炒，加入糖之後，蘋果再加入水5湯匙來煮，煮至水快收乾（七八分乾），加入少許的玉米粉水勾芡，再灑入肉桂粉拌勻，即可熄火備用。",
+   "芋頭切塊，入電鍋中蒸至熟透。",
+   "從電鍋中取出蒸好的芋頭塊，趁熱加入太白粉120公克、糖3湯匙及鹽1茶匙，用湯匙將材料壓拌混合均勻。",
+   "用手將所有材料拌揉成糰，整形成粗條狀後切片。",
+   "熱平底鍋，放入芋餅煎至二面呈金黃色後抹上蘋果醬即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。材料寫「奶油」，作法寫「奶油」；原書煮蘋果醬和芋頭餅分兩組調味料，我合併列出。原書沒寫煎芋餅的油。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/TaroAKL.jpg",
+  "image_author": "Kahuroa",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
+  "image_match": "代替圖（芋頭照片）"
+ },
+ {
+  "id": "gov-ntpchealth-013",
+  "name_zh": "蒜鹽四季豆",
+  "name_original": "蒜香四季豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙拌・蔬菜",
+  "description": "四季豆對半切燙熟泡冷開水，拌入蒜末、鹽和香油。",
+  "main_ingredient": "四季豆",
+  "ingredients": [
+   {
+    "name": "四季豆",
+    "amount": "300公克",
+    "name_original": "四季豆",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "蒜末",
+    "amount": "10公克",
+    "name_original": "蒜末",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "四季豆去粗絲，洗淨對半切後放入滾水中燙熟，撈出後用放入冷開水中泡冷後撈出備用。",
+   "將蒜末、鹽巴及香油一同混合拌勻後拌入四季豆中即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。原書菜名是「蒜香四季豆」，資料庫已有同名同主料（高鈣食譜，電鍋蒸），這道是燙拌，所以改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_match": "代替圖（四季豆照片）"
+ },
+ {
+  "id": "gov-ntpchealth-014",
+  "name_zh": "乾煎土魠魚",
+  "name_original": "乾煎土魠魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・魚",
+  "description": "土魠魚擦乾抹少許鹽，熱平底鍋放油，煎到兩面金黃。",
+  "main_ingredient": "土魠魚",
+  "ingredients": [
+   {
+    "name": "土魠魚",
+    "amount": "1片（約300公克，原書寫魠魠魚）",
+    "name_original": "土魠魚",
+    "amount_original": "1片（約300公克，原書寫魠魠魚）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "魠魠魚洗淨後拭乾，塗上少許鹽巴。",
+   "熱平底鍋，放上植物油後再擺上魠魠魚片。",
+   "煎至二面金黃後即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。原書寫「魠魠魚」，就是土魠魚。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
