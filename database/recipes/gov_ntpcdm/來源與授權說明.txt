@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（91 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（95 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -121,6 +121,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 地瓜薑湯（第61頁）：甜湯
 - 白飯（第61頁）：主食
 - 柚子（第62頁）：水果
+- 堅果燕麥粥（第63頁）：主食（粥）
+- 綜合水果（第63頁）：水果
+- 藥膳雞腿（第63頁）：用黃耆、當歸，中藥材
+- 鮮菇炊飯（第63頁）：主食
+- 杏仁豆腐（第64頁）：甜點
+- 糙米飯（第64頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -215,3 +221,7 @@ gov-ntpcdm-089 黑胡椒洋蔥旗魚｜代替圖（旗魚照片）｜作者：Na
 gov-ntpcdm-090 香菜蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpcdm-091 柴魚菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
 gov-ntpcdm-092 黃瓜雞片｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcdm-093 回鍋肉片｜沒有圖片
+gov-ntpcdm-094 蒜炒雙色花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpcdm-095 三絲芋頭湯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcdm-096 豆腐肉餅｜沒有圖片
