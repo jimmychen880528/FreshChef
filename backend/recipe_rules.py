@@ -69,12 +69,28 @@ def blocked(name):
     extra=frozenset(g for n in names for x in allergen_supplement.extra(n) or allergen_supplement.extra(canonical(n)) for g in group(x))
     return keys,extra-keys
 
+# 只因為名稱有相同的字而誤擋的組合（Jimmy 2026-12-22 同意放寬，只限這三種；其他一律照舊寧可多擋）。
+# 用標準名查，所以忌口寫「蔥」「豬絞肉」也適用。
+NOT_WHEN_ALONE={"亞硫酸鹽類":("鹽",),"亞硫酸鹽":("鹽",),"洋蔥":tuple(group("青蔥"))}   # 整段文字就是這個詞時不擋
+NOT_INSIDE={"青蔥":tuple(group("洋蔥")),"豬肉":("牛絞肉","雞絞肉")}                  # 先拿掉這些詞再比對；只寫「絞肉」照樣擋
+
+def without_lookalikes(texts,name):
+    if norm(name)=="絞肉": return texts   # 忌口只寫「絞肉」：看不出是哪種肉，全部照擋
+    key=canonical(name);alone=NOT_WHEN_ALONE.get(key,());inside=NOT_INSIDE.get(key,())
+    if not alone and not inside: return texts
+    out=[]
+    for t in texts:
+        if norm(t) in alone: continue
+        for word in inside: t=norm(t).replace(word,"\x00")
+        out.append(t)
+    return out
+
 def conflict(texts,restrictions,kind=None):
     """保守字串比對；不能識別全部隱藏成分，永遠附人工核對提示。"""
     for r in restrictions:
         if kind is not None and r['kind'] not in kind: continue
         keys,extra=blocked(r['name'])
-        for t in texts:
+        for t in without_lookalikes(texts,r['name']):
             if any(a and any(a in b or b in a for b in keys) for a in terms(t)): return True
             if extra and any(b in norm(t) for b in extra): return True
     return False

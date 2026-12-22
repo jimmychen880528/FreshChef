@@ -46,4 +46,15 @@ class SimilarFoods(unittest.TestCase):
             for f in foods:
                 with self.subTest(f"{name} 擋 {f}"): self.assertTrue(conflict([f],[{"kind":"allergen","name":name}]))
 
+    def test_only_three_lookalikes_are_relaxed(self):   # Jimmy 2026-12-22 同意放寬的三種；該擋的照擋
+        hit=lambda name,*texts:conflict(list(texts),[{"kind":"allergen","name":name}])
+        for name,*foods in (("亞硫酸鹽類","鹽"),("青蔥","洋蔥"),("蔥","洋蔥","加入洋蔥炒軟"),("洋蔥","青蔥","蔥","撒上蔥花"),("豬肉","牛絞肉","雞絞肉"),("豬絞肉","牛絞肉")):
+            for f in foods:
+                with self.subTest(f"{name} 不擋 {f}"): self.assertFalse(hit(name,f))
+        for name,*foods in (("亞硫酸鹽類","金針乾","葡萄乾","蜜餞"),("亞硫酸鹽","金針乾"),("青蔥","蔥","蔥花","蔥段","珠蔥","油蔥酥","洋蔥和蔥花下鍋"),("洋蔥","洋葱","炒洋蔥"),
+            ("豬肉","豬絞肉","絞肉","放入絞肉拌炒","牛絞肉和豬絞肉","排骨","培根"),("絞肉","牛絞肉","豬絞肉"),("牛肉","牛絞肉"),("雞肉","雞絞肉")):
+            for f in foods:
+                with self.subTest(f"{name} 擋 {f}"): self.assertTrue(hit(name,f))
+        self.assertTrue(hit("豬肉","牛絞肉","絞肉"))   # 同一道菜另外寫了「絞肉」：不確定就擋
+
 if __name__=="__main__": unittest.main()
