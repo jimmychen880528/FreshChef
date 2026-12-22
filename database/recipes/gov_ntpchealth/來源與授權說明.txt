@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（17 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（22 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -17,6 +17,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 木瓜（第16頁）：水果
 - 燕麥松子飯（第18頁）：主食
 - 草莓（第19頁）：水果
+- 古早味三明治（第20頁）：主料是吐司和火腿
+- 巧克力牛奶（第20頁）：市售飲料
+- 紫米飯（第20頁）：主食
+- 青椒鑲肉（第20頁）：資料庫已有同名同主料（高鈣食譜）
+- 花生仁粥（第21頁）：甜粥，主料是花生和糯米
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -37,3 +42,8 @@ gov-ntpchealth-014 乾煎土魠魚｜沒有圖片
 gov-ntpchealth-015 油蔥萵苣菜｜代替圖（萵苣照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Kropsla_herfst.jpg
 gov-ntpchealth-016 草原雞肉餅｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
 gov-ntpchealth-017 福菜肉片湯｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
+gov-ntpchealth-018 山藥白果｜沒有圖片
+gov-ntpchealth-019 燙青花菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpchealth-020 木瓜排骨湯｜沒有圖片
+gov-ntpchealth-021 牛蒡肉絲飯｜沒有圖片
+gov-ntpchealth-022 紫蘇魚條｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
