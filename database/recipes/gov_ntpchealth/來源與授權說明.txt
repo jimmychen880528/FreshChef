@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（107 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（117 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -86,6 +86,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 清炒莧菜（第60頁）：資料庫已有同名同主食材的一道
 - 糙米飯（第61頁）：主食
 - 火龍果（第62頁）：水果
+- 藍莓吐司（第66頁）：甜的吐司點心
+- 巧克力香蕉棒（第67頁）：甜點
+- 芝麻糙米飯（第67頁）：主食
+- 葡萄（第68頁）：水果
+- 養生地瓜粥（第69頁）：資料庫已有地瓜粥，主食材相同
+- 蠔油芥蘭菜（第69頁）：資料庫已有同名同主食材的一道
+- 薑黃飯（第69頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -196,3 +203,13 @@ gov-ntpchealth-104 炒腐竹雪菜｜沒有圖片
 gov-ntpchealth-105 滷苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpchealth-106 炒青江菜｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
 gov-ntpchealth-107 虱目魚丸芹菜湯｜沒有圖片
+gov-ntpchealth-108 玉米濃湯｜沒有圖片
+gov-ntpchealth-109 牛肉麵疙瘩｜沒有圖片
+gov-ntpchealth-110 烤文蛤美人｜沒有圖片
+gov-ntpchealth-111 秋葵香腐乳｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpchealth-112 雙棗雞｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-113 柚香蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpchealth-114 清炒小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpchealth-115 筍片花菇肉片湯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpchealth-116 豆腐燒｜沒有圖片
+gov-ntpchealth-117 雜炒三蔬｜沒有圖片
