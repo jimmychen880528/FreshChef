@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（4 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（11 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -14,6 +14,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 乾煎鮭魚（第14頁）：資料庫已有同名同主料
 - 茯苓豆腐（第15頁）：用到茯苓粉
 - 草莓奶酪（第15頁）：甜點
+- 木瓜（第16頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -21,3 +22,10 @@ gov-ntpchealth-001 清炒芋梗｜沒有圖片
 gov-ntpchealth-002 香芹丸子湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpchealth-003 紅麴醬蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpchealth-004 蝦仁炒飯｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpchealth-005 孜然雞腿｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-006 玉米番茄湯｜沒有圖片
+gov-ntpchealth-007 蒜炒A菜｜沒有圖片
+gov-ntpchealth-008 紫菜魩仔魚粥｜沒有圖片
+gov-ntpchealth-009 大滷湯｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpchealth-010 高麗菜水餃｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpchealth-011 蒜末燙地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
