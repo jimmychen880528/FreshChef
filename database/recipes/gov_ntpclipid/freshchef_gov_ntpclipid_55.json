@@ -3751,5 +3751,354 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-052",
+  "name_zh": "牡蠣豆腐湯",
+  "name_original": "牡蠣豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "蒜片爆香後加水煮滾，放豆腐丁和少許鹽同煮，最後放牡蠣、小白菜和蔥絲。",
+  "main_ingredient": "牡蠣",
+  "ingredients": [
+   {
+    "name": "牡蠣",
+    "amount": "260公克",
+    "name_original": "牡蠣",
+    "amount_original": "260公克"
+   },
+   {
+    "name": "豆腐",
+    "amount": "320公克",
+    "name_original": "豆腐",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "小白菜",
+    "amount": "200公克",
+    "name_original": "小白菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "適量（蔥絲）",
+    "name_original": "蔥",
+    "amount_original": "適量（蔥絲）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "少許（蒜片）",
+    "name_original": "蒜頭",
+    "amount_original": "少許（蒜片）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將牡蠣肉洗淨，豆腐洗淨切丁，小白菜切段。",
+   "鍋置火上，放入橄欖油，下蒜片煸香，加入水待水燒開後加入豆腐丁、鹽少許一同燒煮，最後加入牡蠣、小白菜及蔥絲。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。原書材料沒列蒜，份量是我寫的「少許」；豆腐種類原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Crassostrea_gigas_p1040848.jpg",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg",
+  "image_match": "代替圖（牡蠣照片）"
+ },
+ {
+  "id": "gov-ntpclipid-053",
+  "name_zh": "清炒薑絲菠菜",
+  "name_original": "清炒薑絲菠菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "橄欖油爆香薑絲，放菠菜和鹽快炒起鍋。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "600公克",
+    "name_original": "菠菜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑絲）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑絲）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將橄欖油放入鍋內，再放進薑絲爆香。",
+   "依序加入菠菜、鹽快炒後即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-054",
+  "name_zh": "芋頭塊肉絲",
+  "name_original": "芋頭塊肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・豬肉",
+  "description": "紅辣椒、薑絲、香菇、蒜頭爆香後炒肉絲，加芋頭梗和小芋頭拌勻，放黃豆醬加水淹過，蓋鍋燜20分鐘。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭梗",
+    "amount": "2支",
+    "name_original": "芋頭梗",
+    "amount_original": "2支"
+   },
+   {
+    "name": "小芋頭",
+    "amount": "240公克",
+    "name_original": "小芋頭",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "140公克（原書寫豬肉）",
+    "name_original": "豬肉絲",
+    "amount_original": "140公克（原書寫豬肉）"
+   },
+   {
+    "name": "香菇",
+    "amount": "200公克",
+    "name_original": "香菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑",
+    "amount": "適量（薑絲）",
+    "name_original": "薑",
+    "amount_original": "適量（薑絲）"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "適量",
+    "name_original": "紅辣椒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克（青蔥）",
+    "name_original": "蔥",
+    "amount_original": "10公克（青蔥）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量（淹過食材）",
+    "name_original": "水",
+    "amount_original": "適量（淹過食材）"
+   },
+   {
+    "name": "黃豆醬",
+    "amount": "1湯匙",
+    "name_original": "黃豆醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "芋頭梗撕去外皮後剝成塊狀備用。",
+   "小芋頭用刀切成塊狀備用。",
+   "紅辣椒去籽切片、薑切絲、香菇切絲備用。",
+   "起油鍋依序加入紅辣椒、薑絲、香菇、蒜頭一起爆香，再放入肉絲拌炒。",
+   "最後放入芋頭梗、小芋頭、水拌炒均勻後，接著把黃豆醬放入加水淹蓋過食材，蓋上鍋蓋燜煮20分鐘，即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。芋頭梗不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/TaroAKL.jpg",
+  "image_author": "Kahuroa",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
+  "image_match": "代替圖（芋頭照片）"
+ },
+ {
+  "id": "gov-ntpclipid-055",
+  "name_zh": "土雞腿鳳梨苦瓜湯",
+  "name_original": "鳳梨苦瓜雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "雞腿肉汆燙去血水，水滾後放雞肉小火煮20分鐘，再放苦瓜、鳳梨、醬筍和薑片煮30分鐘，加鹽和米酒。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "140公克（土雞腿）",
+    "name_original": "雞腿",
+    "amount_original": "140公克（土雞腿）"
+   },
+   {
+    "name": "苦瓜",
+    "amount": "200公克",
+    "name_original": "苦瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "鳳梨",
+    "amount": "50公克",
+    "name_original": "鳳梨",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "醬筍",
+    "amount": "20公克",
+    "name_original": "醬筍",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克（薑片）",
+    "name_original": "薑",
+    "amount_original": "5公克（薑片）"
+   },
+   {
+    "name": "水",
+    "amount": "1600cc",
+    "name_original": "水",
+    "amount_original": "1600cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞腿肉洗淨後放入沸水汆燙去血水，撈起以冷水沖洗備用。",
+   "苦瓜切開、去籽切塊狀，鳳梨去皮切塊狀備用。",
+   "取一湯鍋，放入水1600cc，以大火煮沸後，加入雞腿肉，轉小火煮約20分鐘。",
+   "將其餘材料放入，以小火煮約30分鐘，起鍋前加入所有調味料拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第40頁。原書菜名是「鳳梨苦瓜雞湯」；資料庫已有同名但用去骨雞腿肉的一道，所以我照材料改名。鳳梨不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
  }
 ]
