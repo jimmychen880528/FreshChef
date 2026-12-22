@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（19 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（22 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -28,6 +28,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 山藥黃豆飯（第19頁）：主食
 - 蘆根石斛什錦白菜湯（第19頁）：用到蘆竹根、石斛、天花粉等中藥材
 - 桃子（第19頁）：水果
+- 紅麴燕麥粥（第21頁）：市售燕麥沖泡
+- 雙米飯（第21頁）：主食
+- 菊麻番茄白菜豆腐湯（第22頁）：用到天麻等中藥材
+- 楊桃（第22頁）：水果
+- 清蒸鮭魚（第22頁）：用到川芎、天麻、遠志等中藥材
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -50,3 +55,6 @@ gov-ntpcyang-016 時令水果炒豌豆｜沒有圖片
 gov-ntpcyang-017 豆瓣醬炒桂竹筍｜沒有圖片
 gov-ntpcyang-018 黑胡椒洋蔥炒肉絲｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
 gov-ntpcyang-019 桔餅芋泥｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcyang-020 堅果炒雞丁｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcyang-021 清炒白花椰菜｜沒有圖片
+gov-ntpcyang-022 韭黃黑木耳炒乾絲｜沒有圖片
