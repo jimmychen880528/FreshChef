@@ -8339,5 +8339,369 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-114",
+  "name_zh": "韭菜炒豆芽",
+  "name_original": "韭菜炒豆芽",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "豆芽汆燙撈出，蒜末爆香後放韭菜段和豆芽菜，加鹽和胡椒炒勻。",
+  "main_ingredient": "韭菜",
+  "ingredients": [
+   {
+    "name": "豆芽菜",
+    "amount": "200公克",
+    "name_original": "豆芽菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "韭菜",
+    "amount": "100公克",
+    "name_original": "韭菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "蒜末",
+    "amount": "20公克",
+    "name_original": "蒜末",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將豆芽洗淨，放入沸水中汆燙撈出，韭菜切段洗淨備用。",
+   "起鍋後倒入少量油，放入蒜末爆香後，加入韭菜及豆芽菜，再放入所有調味料炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第72頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Allium_tuberosum_kz01.jpg",
+  "image_author": "Krzysztof Ziarnek, Kenraiz",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg",
+  "image_match": "代替圖（韭菜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-115",
+  "name_zh": "蘑菇濃湯",
+  "name_original": "蘑菇濃湯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "奶油融化後炒香蘑菇、洋蔥和西洋芹，加高湯小火煮15分鐘放涼，打勻後加雞粉和奶油，慢慢熬煮20分鐘。",
+  "main_ingredient": "蘑菇",
+  "ingredients": [
+   {
+    "name": "蘑菇",
+    "amount": "200公克",
+    "name_original": "蘑菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "西洋芹",
+    "amount": "100公克",
+    "name_original": "西洋芹",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "100公克",
+    "name_original": "洋蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "奶油",
+    "amount": "4茶匙",
+    "name_original": "奶油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量",
+    "name_original": "高湯",
+    "amount_original": "適量"
+   },
+   {
+    "name": "雞粉",
+    "amount": "適量",
+    "name_original": "雞粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蘑菇切丁，西洋芹切塊，洋蔥去皮切塊備用。",
+   "熱鍋，放入奶油融化後，加入蘑菇、洋蔥及西洋芹炒香，再加入高湯以小火煮約15分鐘後放置冷卻。",
+   "再將作法2的高湯以果汁機打勻，加入雞粉、奶油調味，最後慢慢熬煮約20分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第72頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-116",
+  "name_zh": "茄汁蛋包飯",
+  "name_original": "茄汁蛋包飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "飯・米食",
+  "description": "白飯灑水抓散，和青豆仁中火炒散，加番茄醬和白胡椒炒到上色；另煎蛋皮，包入炒飯倒扣盤上。",
+  "main_ingredient": "青豆仁",
+  "ingredients": [
+   {
+    "name": "白米",
+    "amount": "240公克（煮好的白飯）",
+    "name_original": "白米",
+    "amount_original": "240公克（煮好的白飯）"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "300公克",
+    "name_original": "青豆仁",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "4顆",
+    "name_original": "雞蛋",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "8茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "8茶匙"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "1湯匙",
+    "name_original": "番茄醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "20cc",
+    "name_original": "水",
+    "amount_original": "20cc"
+   }
+  ],
+  "steps": [
+   "將煮好的白飯放入大碗中，灑上20cc的水，用大湯匙或手將有結塊的白飯抓散，備用。",
+   "起油鍋，輕輕搖動鍋子使表面都覆蓋薄薄一層油，轉中火加入白飯和青豆仁，以鍋鏟將飯炒至飯粒完全散開，再加入番茄醬、白胡椒粉拌勻，持續翻炒至飯粒均勻上色後，熄火取出備用。",
+   "再起油鍋，使鍋子表面覆蓋油，轉小火倒入打好的蛋液，凝固煎成蛋皮後，中間包入炒飯，再倒扣至盤裡即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第73頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-117",
+  "name_zh": "水煮青花菜",
+  "name_original": "水煮青花菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "青花菜在滾水中燙幾分鐘撈出，拌入蒜末。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "200公克",
+    "name_original": "青花菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蒜末",
+    "amount": "5公克",
+    "name_original": "蒜末",
+    "amount_original": "5公克"
+   }
+  ],
+  "steps": [
+   "在滾水中汆燙青花菜幾分鐘後撈出拌入蒜末即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第73頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-118",
+  "name_zh": "精力蔬菜湯",
+  "name_original": "精力蔬菜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "高麗菜、洋蔥切塊，牛蒡切片，紅蘿蔔和香菇切丁，小番茄燙過去皮，全部放進滾高湯煮約15分鐘，加鹽。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "200公克",
+    "name_original": "高麗菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "200公克",
+    "name_original": "洋蔥",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "牛蒡",
+    "amount": "200公克",
+    "name_original": "牛蒡",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "小番茄",
+    "amount": "100公克",
+    "name_original": "小番茄",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "200公克",
+    "name_original": "香菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "200公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量",
+    "name_original": "高湯",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "高麗菜、洋蔥洗淨瀝乾水分，切塊狀，牛蒡洗淨去皮後切片狀，紅蘿蔔切丁、香菇泡水後切丁。",
+   "小番茄放入滾水中汆燙去皮備用。",
+   "取湯鍋，倒入高湯煮沸後，放入所有食材，約煮15分鐘，加入調味料拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第73頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
  }
 ]
