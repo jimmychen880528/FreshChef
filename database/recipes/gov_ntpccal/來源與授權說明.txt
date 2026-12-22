@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（97 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（100 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -114,6 +114,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 青木瓜排骨湯（第63頁）：青木瓜不在主檔
 - 柚子（第63頁）：水果，不是料理
 - 芝麻飯（第63頁）：主食
+- 番茄炒蛋（第64頁）：資料庫已有同名同主料
+- 高鮮蔬果汁（第64頁）：飲料
+- 奶焗鮮蔬豆腐（第65頁）：和第50頁同名同主料
+- 芝麻包、熱豆漿（第65頁）：市售成品和飲料
+- 芝麻飯（第65頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -214,3 +219,6 @@ gov-ntpccal-094 味噌秋葵｜代替圖（秋葵照片）｜作者：Earth100�
 gov-ntpccal-095 焗烤番茄吐司｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
 gov-ntpccal-096 泰式檸檬魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
 gov-ntpccal-097 黑胡椒豬柳｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
+gov-ntpccal-098 薑絲炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpccal-099 三色丸湯｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpccal-100 木須蒸肉｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
