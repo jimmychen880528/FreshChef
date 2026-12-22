@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（28 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（34 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -24,6 +24,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 花生仁粥（第21頁）：甜粥，主料是花生和糯米
 - 蓮霧（第22頁）：水果
 - 薏仁堅果飯（第23頁）：主食
+- 清炒莧菜（第24頁）：資料庫已有同名同主料（養生食譜）
+- 糙米凍（第24頁）：甜點
+- 紅豆飯（第24頁）：主食
+- 梨子（第25頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -55,3 +59,9 @@ gov-ntpchealth-025 菇菇排骨湯｜沒有圖片
 gov-ntpchealth-026 地瓜麥片粥｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
 gov-ntpchealth-027 乳酪沙拉｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpchealth-028 滷牛腱肉｜沒有圖片
+gov-ntpchealth-029 雲腿燜白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpchealth-030 花枝丸湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpchealth-031 菠菜炒蛋｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpchealth-032 紙包雞｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpchealth-033 炒油菜｜沒有圖片
+gov-ntpchealth-034 魚片湯｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
