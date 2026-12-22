@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（69 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（73 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -68,6 +68,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（69 �
 - 栗香飯（第43頁）：主食
 - 炒地瓜葉（第43頁）：資料庫已有同名同主食材的一道
 - 檸檬愛玉（第43頁）：甜點
+- 養生蟹黃絲瓜麵（第44頁）：用中藥材當歸
+- 三杯杏鮑菇（第44頁）：資料庫已有同名同主食材的一道
+- 奇異果（第45頁）：水果
+- 紅豆糙米飯（第45頁）：主食
+- 涼拌木耳（第45頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -140,3 +145,7 @@ gov-ntpcveg-066 西芹炒美人腿｜代替圖（茭白筍照片）｜作者：F
 gov-ntpcveg-067 咖哩燉洋芋｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
 gov-ntpcveg-068 蘆筍炒雪白菇｜沒有圖片
 gov-ntpcveg-069 什錦蔬菜湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-070 蘿蔔燉湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-071 涼拌寒天三絲｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-072 豆芽炒彩椒｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpcveg-073 臺式炒鱔糊｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
