@@ -2374,5 +2374,216 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-031",
+  "name_zh": "西洋芹炒三鮮",
+  "name_original": "西洋芹炒三鮮",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "蝦仁和花枝汆燙，和西洋芹條、黑木耳絲、紅蘿蔔片一起炒，加鹽和水炒3分鐘，淋米酒。",
+  "main_ingredient": "西洋芹",
+  "ingredients": [
+   {
+    "name": "西洋芹",
+    "amount": "80公克",
+    "name_original": "西洋芹",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "20公克",
+    "name_original": "蝦仁",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "花枝",
+    "amount": "20公克",
+    "name_original": "花枝",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "20公克",
+    "name_original": "黑木耳",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "300cc（汆燙用）＋30cc",
+    "name_original": "水",
+    "amount_original": "300cc（汆燙用）＋30cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1茶匙",
+    "name_original": "米酒",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "西洋芹去外面粗纖維後切條狀，蝦仁去泥沙洗淨瀝乾，花枝切滾花塊洗淨瀝乾，黑木耳洗淨切絲，紅蘿蔔去皮切片。",
+   "用水300cc燒滾，放入蝦仁、花枝汆燙瀝乾備用。",
+   "起一油鍋，將所有材料一起放入，加入鹽調味，再加入30cc水炒3分鐘，起鍋前淋上一點米酒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第28頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Celery_1.jpg",
+  "image_author": "Lombroso",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Celery_1.jpg",
+  "image_match": "代替圖（西洋芹照片）"
+ },
+ {
+  "id": "gov-ntpcyang-032",
+  "name_zh": "香椿烘蛋",
+  "name_original": "香椿烘蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "香椿切末拌入蛋液和鹽，平底鍋熱油後倒入，中火慢煎到兩面金黃。",
+  "main_ingredient": "香椿",
+  "ingredients": [
+   {
+    "name": "香椿",
+    "amount": "60公克",
+    "name_original": "香椿",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "3顆",
+    "name_original": "雞蛋",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "香椿去頭部粗梗洗淨切粗末置大碗中，將雞蛋打入，加鹽攪拌均勻。",
+   "用一平底鍋，放入油，待油熱放入第1步的蛋汁，用中火慢慢煎至二面金黃即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第29頁。香椿不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-033",
+  "name_zh": "麻香紅鳳菜",
+  "name_original": "麻香紅鳳菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "老薑片用麻油中小火爆到薑縮，再放紅鳳菜和鹽炒3分鐘。",
+  "main_ingredient": "紅鳳菜",
+  "ingredients": [
+   {
+    "name": "紅鳳菜",
+    "amount": "150公克",
+    "name_original": "紅鳳菜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "15公克",
+    "name_original": "老薑",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "麻油",
+    "amount": "1湯匙",
+    "name_original": "麻油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "紅鳳菜去粗梗留葉洗淨瀝乾備用。",
+   "老薑去皮切薄片。",
+   "鍋內放入麻油、薑片，用中小火爆炒薑片至薑縮，再放入紅鳳菜、鹽炒3分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第29頁。紅鳳菜不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
