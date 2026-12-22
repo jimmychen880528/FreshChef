@@ -6321,5 +6321,347 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
   "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpccal-093",
+  "name_zh": "番茄豆腐湯",
+  "name_original": "番茄豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・豆腐",
+  "description": "豆腐和番茄切小，放進滾水中，加高湯塊和鹽。",
+  "main_ingredient": "番茄",
+  "ingredients": [
+   {
+    "name": "番茄",
+    "amount": "200公克",
+    "name_original": "番茄",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豆腐",
+    "amount": "280公克",
+    "name_original": "豆腐",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "高湯塊",
+    "amount": "1塊",
+    "name_original": "高湯塊",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "豆腐及番茄洗淨切小後，放入滾水中加入高湯塊及鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第58頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-094",
+  "name_zh": "味噌秋葵",
+  "name_original": "味噌秋葵",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "秋葵放進滾水燙數秒，淋醬油膏和味噌。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "秋葵",
+    "amount": "280公克",
+    "name_original": "秋葵",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "味噌",
+    "amount": "40公克",
+    "name_original": "味噌",
+    "amount_original": "40公克"
+   }
+  ],
+  "steps": [
+   "秋葵洗淨後放入滾水中燙數秒即可，並淋上適量醬油膏及味噌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第58頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
+ },
+ {
+  "id": "gov-ntpccal-095",
+  "name_zh": "焗烤番茄吐司",
+  "name_original": "焗烤番茄吐司",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・蔬菜",
+  "description": "白吐司去邊，紅番茄去皮切1公分小丁，蒜蓉、九層塔和麵粉煮成糊淋在吐司上，放番茄丁蓋起司片，放進預熱180°C烤箱烤7分鐘。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "80公克（原書寫紅番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "80公克（原書寫紅番茄）"
+   },
+   {
+    "name": "吐司",
+    "amount": "4片（厚片）",
+    "name_original": "吐司",
+    "amount_original": "4片（厚片）"
+   },
+   {
+    "name": "起司片",
+    "amount": "4片",
+    "name_original": "起司片",
+    "amount_original": "4片"
+   },
+   {
+    "name": "九層塔",
+    "amount": "20公克",
+    "name_original": "九層塔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "20公克（蒜蓉）",
+    "name_original": "大蒜",
+    "amount_original": "20公克（蒜蓉）"
+   },
+   {
+    "name": "低筋麵粉",
+    "amount": "80公克",
+    "name_original": "低筋麵粉",
+    "amount_original": "80公克"
+   }
+  ],
+  "steps": [
+   "白吐司去邊備用。",
+   "紅番茄去皮切1公分見方小丁。",
+   "蒜蓉、九層塔、麵粉煮成糊狀。",
+   "淋在吐司上，再放上番茄丁後，上層蓋上一片起司。",
+   "放入預熱180°C烤箱中，烤7分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。原書沒寫麵糊要加多少水。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
+ },
+ {
+  "id": "gov-ntpccal-096",
+  "name_zh": "泰式檸檬魚",
+  "name_original": "泰式檸檬魚",
+  "cuisine": "東南亞",
+  "cuisine_w2": "東南亞",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・魚",
+  "description": "圓鱈加米酒、鹽、薑絲和蝦米放電鍋蒸熟，滴上檸檬和泰式酸辣醬。",
+  "main_ingredient": "鱈魚",
+  "ingredients": [
+   {
+    "name": "鱈魚",
+    "amount": "400公克（原書寫圓鱈）",
+    "name_original": "鱈魚",
+    "amount_original": "400公克（原書寫圓鱈）"
+   },
+   {
+    "name": "薑",
+    "amount": "適量（薑絲）",
+    "name_original": "薑",
+    "amount_original": "適量（薑絲）"
+   },
+   {
+    "name": "蝦米",
+    "amount": "適量",
+    "name_original": "蝦米",
+    "amount_original": "適量"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "檸檬",
+    "amount": "幾滴",
+    "name_original": "檸檬",
+    "amount_original": "幾滴"
+   },
+   {
+    "name": "泰式酸辣醬",
+    "amount": "2湯匙",
+    "name_original": "泰式酸辣醬",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "圓鱈加酒、鹽、薑絲、蝦米後放入電鍋中蒸熟，滴上檸檬與泰式酸辣醬即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG",
+  "image_author": "Hans-Petter Fjeld",
+  "image_license": "CC BY-SA 2.5",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG",
+  "image_match": "代替圖（鱈魚照片）"
+ },
+ {
+  "id": "gov-ntpccal-097",
+  "name_zh": "黑胡椒豬柳",
+  "name_original": "黑胡椒豬柳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "豬肉切條、洋蔥切絲，鍋中放油先把洋蔥炒軟，再放豬柳條加黑胡椒醬和醬油拌炒。",
+  "main_ingredient": "洋蔥",
+  "ingredients": [
+   {
+    "name": "豬後腿肉",
+    "amount": "280公克（原書寫豬肉）",
+    "name_original": "豬後腿肉",
+    "amount_original": "280公克（原書寫豬肉）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "120公克",
+    "name_original": "洋蔥",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黑胡椒醬",
+    "amount": "1湯匙",
+    "name_original": "黑胡椒醬",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "豬肉切條狀、洋蔥洗淨後切絲狀備用。",
+   "鍋中放入油，先加入洋蔥炒軟後放入豬柳條並加入黑胡椒醬即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第63頁。原書只寫豬肉，沒寫部位，先歸到豬後腿肉。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg",
+  "image_author": "Colin",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+  "image_match": "代替圖（洋蔥照片）"
  }
 ]

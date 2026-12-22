@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（92 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（97 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -105,6 +105,15 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 白飯、芝麻飯（第56到57頁）：主食
 - 開陽高麗（第57頁）：和第25頁同名同主料
 - 哈密瓜（第57頁）：水果，不是料理
+- 滷蛋（第58頁）：只有蛋
+- 草莓優格（第58頁）：飲品
+- 抹茶牛奶（第62頁）：飲料
+- 芝麻飯（第62頁）：主食
+- 蝦醬空心菜（第62頁）：高纖食譜已收同名同主料
+- 肉絲海芽（第63頁）：和第47頁同名同主料
+- 青木瓜排骨湯（第63頁）：青木瓜不在主檔
+- 柚子（第63頁）：水果，不是料理
+- 芝麻飯（第63頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -200,3 +209,8 @@ gov-ntpccal-089 烤芝麻雞腿｜代替圖（雞腿照片）｜作者：gran｜
 gov-ntpccal-090 莧菜魩仔魚｜沒有圖片
 gov-ntpccal-091 溫州餛飩湯｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
 gov-ntpccal-092 咖哩豬肉｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpccal-093 番茄豆腐湯｜沒有圖片
+gov-ntpccal-094 味噌秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpccal-095 焗烤番茄吐司｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpccal-096 泰式檸檬魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
+gov-ntpccal-097 黑胡椒豬柳｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
