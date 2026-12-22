@@ -6395,64 +6395,6 @@
   "image_match": "代替圖（嫩豆腐照片）"
  },
  {
-  "id": "gov-ntpcdm-087",
-  "name_zh": "蒜炒莧菜",
-  "name_original": "炒莧菜",
-  "cuisine": "台式",
-  "cuisine_w2": "台式",
-  "cookware": [
-   "炒鍋"
-  ],
-  "category": "炒・蔬菜",
-  "description": "蒜頭拍碎、莧菜切段，蒜頭爆香後放莧菜拌炒，加鹽。",
-  "main_ingredient": "莧菜",
-  "ingredients": [
-   {
-    "name": "莧菜",
-    "amount": "320公克",
-    "name_original": "莧菜",
-    "amount_original": "320公克"
-   },
-   {
-    "name": "蒜頭",
-    "amount": "10公克",
-    "name_original": "蒜頭",
-    "amount_original": "10公克"
-   },
-   {
-    "name": "沙拉油",
-    "amount": "4茶匙",
-    "name_original": "沙拉油",
-    "amount_original": "4茶匙"
-   },
-   {
-    "name": "鹽",
-    "amount": "1/2茶匙",
-    "name_original": "鹽",
-    "amount_original": "1/2茶匙"
-   }
-  ],
-  "steps": [
-   "蒜頭拍碎、莧菜洗淨切段。",
-   "起油鍋用蒜頭爆香，加入莧菜拌炒調味即可。"
-  ],
-  "translated": false,
-  "steps_from_summary": false,
-  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
-  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
-  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
-  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第61頁。原書菜名是「炒莧菜」；資料庫已有同名但多了甜椒的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
-  "amount_check": "單一官方來源",
-  "reference_pages": [
-   {
-    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
-    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
-   }
-  ],
-  "image_url": "",
-  "image_match": "沒有圖片"
- },
- {
   "id": "gov-ntpcdm-088",
   "name_zh": "薑片苦瓜湯",
   "name_original": "苦瓜湯",
@@ -6595,5 +6537,198 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg",
   "image_match": "代替圖（旗魚照片）"
+ },
+ {
+  "id": "gov-ntpcdm-090",
+  "name_zh": "香菜蘿蔔湯",
+  "name_original": "香菜蘿蔔湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "白蘿蔔切塊小火燉煮，起鍋前加香菜段、香油和鹽。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "120公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "10公克",
+    "name_original": "香菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "蘿蔔切塊，香菜切段備用。",
+   "起水鍋將蘿蔔放入小火燉煮，起鍋前加入香菜、香油、鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpcdm-091",
+  "name_zh": "柴魚菠菜",
+  "name_original": "柴魚菠菜",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "菠菜燙熟切段，淋日式醬油、撒柴魚片。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "320公克",
+    "name_original": "菠菜",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "8公克",
+    "name_original": "柴魚片",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "日式醬油",
+    "amount": "2湯匙",
+    "name_original": "日式醬油",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "菠菜洗淨後燙熟，切段備用。",
+   "淋上日式醬油，撒上柴魚即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-092",
+  "name_zh": "黃瓜雞片",
+  "name_original": "黃瓜雞片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "雞胸肉、大黃瓜、鮑魚菇切片，蔥段爆香後放所有材料拌炒，加鹽。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "140公克",
+    "name_original": "雞胸肉",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "大黃瓜",
+    "amount": "120公克",
+    "name_original": "大黃瓜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "鮑魚菇",
+    "amount": "80公克",
+    "name_original": "鮑魚菇",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "雞胸肉、大黃瓜、鮑魚菇切片，蔥切段備用。",
+   "起油鍋爆香蔥段，放入上述食材拌炒。",
+   "加鹽調味即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
  }
 ]
