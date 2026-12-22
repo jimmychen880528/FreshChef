@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（197 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（206 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -144,6 +144,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 低糖黑豆漿（第105頁）：飲品
 - 酒釀小湯圓（第106頁）：甜湯
 - 黃豆糙米飯（第106頁）：主食
+- 芭樂（第107頁）：水果
+- 蘿蔔糕（第108頁）：市售品
+- 薏仁飯（第108頁）：主食
+- 清炒青江菜（第109頁）：本書夏季已收做法相同的炒青江菜
+- 花生豆花（第109頁）：甜品
+- 糙米飯（第110頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -344,3 +350,12 @@ gov-ntpchealth-194 海鮮河粉湯｜沒有圖片
 gov-ntpchealth-195 胡麻醬菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
 gov-ntpchealth-196 香根炒牛柳｜沒有圖片
 gov-ntpchealth-197 麻油雞｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-198 炒芥菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpchealth-199 三杯素肚｜沒有圖片
+gov-ntpchealth-200 關東煮｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpchealth-201 蔬菜蛋花湯｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpchealth-202 紅燒牛肉｜沒有圖片
+gov-ntpchealth-203 黑胡椒魚片｜沒有圖片
+gov-ntpchealth-204 山藥杏菇湯｜沒有圖片
+gov-ntpchealth-205 紅燒剝皮魚｜沒有圖片
+gov-ntpchealth-206 豉汁豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
