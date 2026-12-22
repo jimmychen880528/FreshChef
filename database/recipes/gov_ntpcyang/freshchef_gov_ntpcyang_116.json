@@ -9330,5 +9330,277 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-114",
+  "name_zh": "紅燒洋蔥百頁",
+  "name_original": "紅燒洋蔥百頁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "洋蔥和香菇切方塊，中火慢炒到軟香，再放百頁，加調味料和水燜煮到收汁。",
+  "main_ingredient": "洋蔥",
+  "ingredients": [
+   {
+    "name": "洋蔥",
+    "amount": "200公克",
+    "name_original": "洋蔥",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "百頁豆腐",
+    "amount": "150公克（原書寫百頁）",
+    "name_original": "百頁豆腐",
+    "amount_original": "150公克（原書寫百頁）"
+   },
+   {
+    "name": "香菇",
+    "amount": "20公克（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "20公克（鮮香菇）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1湯匙",
+    "name_original": "蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "半茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "洋蔥去外皮切方塊狀，百頁、鮮香菇洗淨切方塊狀。",
+   "鍋內放入沙拉油，將洋蔥、香菇以中火慢慢炒軟、炒香，再下百頁，加入所有調味料和水100cc，燜煮至收汁即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第85頁。原書「百頁」配圖是方塊豆腐，我記百頁豆腐。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg",
+  "image_author": "Colin",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+  "image_match": "代替圖（洋蔥照片）"
+ },
+ {
+  "id": "gov-ntpcyang-115",
+  "name_zh": "素炒綜合丁",
+  "name_original": "素炒綜合丁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "香菇丁和素火腿略爆香，再下甜豆、西洋芹、玉米筍、枸杞和葡萄乾，灑水翻炒4到5分鐘，加鹽和胡椒粉。",
+  "main_ingredient": "甜豆",
+  "ingredients": [
+   {
+    "name": "甜豆",
+    "amount": "60公克",
+    "name_original": "甜豆",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "西洋芹",
+    "amount": "60公克",
+    "name_original": "西洋芹",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "50公克",
+    "name_original": "素火腿",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "40公克",
+    "name_original": "玉米筍",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "5公克",
+    "name_original": "枸杞",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "葡萄乾",
+    "amount": "10公克（原書寫葡萄干）",
+    "name_original": "葡萄乾",
+    "amount_original": "10公克（原書寫葡萄干）"
+   },
+   {
+    "name": "香菇",
+    "amount": "15公克（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "15公克（鮮香菇）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "20cc",
+    "name_original": "水",
+    "amount_original": "20cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "甜豆、西洋芹去葉洗淨切丁，素火腿、玉米筍、鮮香菇洗淨切丁。",
+   "鍋內放入沙拉油，先下香菇丁、素火腿略爆香，再下其他所有材料，灑上約20cc水，翻炒4–5分鐘後，加入鹽和胡椒粉拌炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第85頁。配圖有玉米粒，材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-116",
+  "name_zh": "雞翅芥菜地瓜湯",
+  "name_original": "雞翅芥菜地瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "雞翅汆燙，和地瓜塊加水煮15分鐘，再放芥菜煮10分鐘，加鹽，淋米酒。",
+  "main_ingredient": "芥菜",
+  "ingredients": [
+   {
+    "name": "芥菜",
+    "amount": "250公克",
+    "name_original": "芥菜",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "雞翅",
+    "amount": "100公克",
+    "name_original": "雞翅",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "地瓜",
+    "amount": "150公克",
+    "name_original": "地瓜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "薑",
+    "amount": "15公克（生薑）",
+    "name_original": "薑",
+    "amount_original": "15公克（生薑）"
+   },
+   {
+    "name": "水",
+    "amount": "1000cc",
+    "name_original": "水",
+    "amount_original": "1000cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "2茶匙",
+    "name_original": "米酒",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "雞翅切段洗淨汆燙去血水，芥菜洗淨切大塊，地瓜去皮切塊，生薑切片。",
+   "鍋內放水1000cc，先下雞翅、地瓜煮15分鐘，再下芥菜煮10分鐘，起鍋前加入鹽調味，最後淋入米酒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第86頁。作法沒寫薑片何時放。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Brassica_juncea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-168.jpg",
+  "image_author": "Walther Otto Müller",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
+  "image_match": "代替圖（芥菜照片）"
  }
 ]
