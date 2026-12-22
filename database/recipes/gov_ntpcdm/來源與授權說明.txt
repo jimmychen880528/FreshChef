@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（6 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（14 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -16,6 +16,15 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 薑汁豆花（第15頁）：甜點
 - 白飯（第15頁）：主食
 - 木瓜（第16頁）：水果
+- 小米粥（第17頁）：主食（粥）
+- 燙A菜（第17頁）：資料庫已有同名同主食材的一道
+- 燕麥飯（第17頁）：主食
+- 燙大陸妹（第18頁）：資料庫已有同名同主食材的一道
+- 鮮奶麥片（第18頁）：飲品
+- 奇異果（第18頁）：水果
+- 無糖豆漿（第19頁）：飲品
+- 雜糧饅頭（第19頁）：市售主食
+- 白飯（第19頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -25,3 +34,11 @@ gov-ntpcdm-003 蔭豉蚵仔｜代替圖（牡蠣照片）｜作者：David Monni
 gov-ntpcdm-004 蘿蔔肉絲｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpcdm-005 XO醬炒青花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
 gov-ntpcdm-006 黃瓜雞湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcdm-007 滷味拼盤｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcdm-008 香烤雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcdm-009 蒜蓉菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpcdm-010 白菜蟹肉絲｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcdm-011 什錦蔬菜味噌湯｜沒有圖片
+gov-ntpcdm-012 麻油腰內肉麵線｜沒有圖片
+gov-ntpcdm-013 樹子蒸魚片｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-ntpcdm-014 彩椒雞丁｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
