@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（178 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（185 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -125,6 +125,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 清炒A菜（第95頁）：本書春季已收做法相同的蒜炒A菜
 - 紅豆薏仁飯（第95頁）：主食
 - 燒仙草（第96頁）：甜品
+- 燕麥飯（第97頁）：主食
+- 鮮奶茶（第98頁）：飲品
+- 香蕉（第98頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -306,3 +309,10 @@ gov-ntpchealth-175 蘿蔔燉肉｜沒有圖片
 gov-ntpchealth-176 大頭菜湯｜沒有圖片
 gov-ntpchealth-177 芹香透抽｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
 gov-ntpchealth-178 菠菜拌菇｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpchealth-179 麻油燒烏魚｜代替圖（烏魚照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg
+gov-ntpchealth-180 紅燒烤麩｜沒有圖片
+gov-ntpchealth-181 雙冬湯｜沒有圖片
+gov-ntpchealth-182 清炒山茼蒿｜沒有圖片
+gov-ntpchealth-183 蛋沙拉三明治｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpchealth-184 炒烏龍麵｜沒有圖片
+gov-ntpchealth-185 蛤蠣芥菜雞湯｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
