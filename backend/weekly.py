@@ -7,6 +7,7 @@ import json
 import time
 import os
 from .weekly_catalog import canonical, load_catalog
+from .weekly_stock import fridge, applied
 from .weekly_prices import live_prices
 
 from fastapi import APIRouter
@@ -18,7 +19,7 @@ from .ingredients import Member
 from .inventory_rules import today_tw
 from .inventory_schemas import StrictBody
 from .llm_client import get_llm_client, LLMError
-from .meal_plan_rules import build_plan, BudgetShortfall, NoFeasiblePlan
+from .meal_plan_rules import build_plan, reprice, BudgetShortfall, NoFeasiblePlan
 from .meal_plan_schemas import MealPlanInput
 from .models import Ingredient, Kitchenware, UserKitchenware, WeeklyMealDay, WeeklyMealPlan
 from .prices import get_offers
@@ -61,7 +62,7 @@ def preference_summary(session, user_id):
     return None
 
 
-def arrange(days, urgent, preferences, client):
+def arrange(days, urgent, preferences, client, *, preserve_order=False):
     mode = "規則排程"
     if client:
         try:
@@ -82,7 +83,7 @@ def arrange(days, urgent, preferences, client):
         def rank(meal):
             names = {item["name"] for item in meal["ingredients"]}
             return tuple(name not in names for name in pending)
-        day = min(remaining, key=rank)
+        day = remaining[0] if preserve_order else min(remaining, key=rank)
         remaining.remove(day)
         names = {item["name"] for item in day["ingredients"]}
         day["fresh"] = [name for name in pending if name in names]
@@ -117,15 +118,16 @@ def draft(data: Draft, claims: Member):
             Ingredient.stock_status == "remaining",
             Ingredient.expiry_date.between(max(start, today_tw()), start+timedelta(days=6))
         ).order_by(Ingredient.expiry_date, Ingredient.id))))
+        stock = fridge(s, uid, start, today_tw())
         offers, catalog = price_inputs(s)
     urgent = list(dict.fromkeys(canonical(name) for name in urgent))
     args = data.budget, data.people, tools, restrictions, offers
     try:
-        total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog)
+        total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog, stock=stock, week=start)
     except BudgetShortfall as error:
         for count in range(6, 0, -1):
             try:
-                build_plan(*args, count=count, catalog=catalog)
+                build_plan(*args, count=count, catalog=catalog, stock=stock, urgent=urgent, week=start)
                 break
             except NoFeasiblePlan:
                 continue
@@ -134,7 +136,15 @@ def draft(data: Draft, claims: Member):
         fail(422, "LOW_BUDGET", f"{error}。目前預算可安排 {count} 天。")
     except NoFeasiblePlan as error:
         fail(422, "NO_FEASIBLE_PLAN", str(error))
+    original = list(days)
     days, mode = arrange(days, urgent, preferences, get_llm_client())
+    if stock and applied(original, stock) != applied(days, stock):
+        # An AI reorder may move a meal past the last usable day of a batch.
+        cost = reprice(days, offers, stock, data.budget)
+        if cost and cost[0] <= data.budget:
+            total, purchases = cost
+        else:
+            days, mode = arrange(original, urgent, None, None, preserve_order=True)
     plan = dict(user_id=uid, week_start=data.week_start, people=data.people,
                 budget=float(data.budget), estimated_total=int(total), scope="dinner",
                 days=days, purchases=purchases)
@@ -166,6 +176,7 @@ def swap(data: Swap, claims: Member):
     with authorized(claims) as (s, user, _):
         payload = verified(data, user.id)
         plan = payload["plan"]
+        stock = fridge(s, user.id, date.fromisoformat(plan["week_start"]), today_tw())
         tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
                               .where(UserKitchenware.user_id == user.id, Kitchenware.active.is_(True))))
         restrictions = restrictions_for(s, user.id) if payload["exclude"] else []
@@ -177,7 +188,7 @@ def swap(data: Swap, claims: Member):
     try:
         total, choices, purchases = build_plan(
             Decimal(str(plan["budget"])), plan["people"], tools, restrictions, offers,
-            catalog=catalog, previous=previous, fixed=fixed, skip=old["title"], urgent=old["fresh"])
+            catalog=catalog, stock=stock, swap_day=data.day, previous=previous, fixed=fixed, skip=old["title"], urgent=old["fresh"])
     except NoFeasiblePlan as error:
         fail(422, "NO_SWAP", f"換菜失敗，保留原草稿。{error}")
     replacement = arrange(choices, old["fresh"], None, None)[0][0]

@@ -47,3 +47,54 @@ def test_weekly_units():
     assert convert("鹽","茶匙") == ("鹽",10,"克")
     assert convert("香油","cc") == ("香油",2,"毫升")
     assert convert("香菇","盒") == ("香菇",2,"盒")
+
+
+def test_weekly_batches_by_meal_date():
+    from backend.weekly_stock import allocate
+    stock = {("豆腐","克"): [(1,200), (5,100)]}
+    meals = [[("豆腐",150,"克")], [("豆腐",180,"克")], [("豆腐",100,"盒")]]
+    assert allocate(meals, stock) == {("豆腐","克"):250}
+    assert allocate(meals, stock) == {("豆腐","克"):250}
+    assert not allocate([[]]*5+meals, stock)
+
+
+def test_amis_report_and_net_cost():
+    from datetime import date
+    from backend.weekly_amis import parse_report
+    from backend.meal_plan_rules import build_plan
+    from decimal import Decimal
+    cells = ["104 台北二","FF1 絲瓜","50","40","20","30.8","+ 2","500","- 2"]
+    page = '<span id="x_lblTransDate">115/12/22</span><tr>'+''.join(
+        '<td><span>'+c+'</span></td>' for c in cells)+'</tr>'
+    assert not parse_report(page,date(2026,12,26))
+    assert not parse_report(page.replace("台北二","台北一"),date(2026,12,22))
+    offers = parse_report(page,date(2026,12,22))
+    row = dict(tools=[],servings=1,steps=["煮"],title="絲瓜湯",tags=[],id=1,url="",license="",
+               ingredients=[dict(name="絲瓜",unit="克",quantity=500)])
+    def plan(q):
+        return build_plan(Decimal(100),1,set(),[],offers,catalog=[row],count=1,
+                          stock={("絲瓜","克"):[(1,q)]})
+    total,days,items = plan(200)
+    assert total == 10 and items[0]["quantity"] == 300
+    assert days[0]["ingredients"][0]["quantity"] == 500
+    assert plan(500)[2] == []
+    offers[0].update(source_type="live",package_quantity=250,price=35)
+    assert plan(200)[0] == 70
+    assert plan(250)[0] == 35
+    offers.clear()
+    assert plan(500)[0] == 0
+    from backend.meal_plan_rules import NoFeasiblePlan
+    with pytest.raises(NoFeasiblePlan):
+        plan(499)
+
+
+def test_reprice_after_ai_moves_dinner_past_expiry():
+    from backend.meal_plan_rules import reprice
+    meal = dict(ingredients=[dict(name="絲瓜",quantity=200,unit="克")])
+    blank = dict(ingredients=[])
+    stock = {("絲瓜","克"):[(1,200)]}
+    assert reprice([meal,blank],[],stock,100) == (0,[])
+    assert reprice([blank,meal],[],stock,100) is None
+    quote = dict(product_name="絲瓜",unit="克",price=45,package_quantity=1000,
+                 currency="TWD",availability="unknown",source_type="wholesale")
+    assert reprice([blank,meal],[quote],stock,100)[0] == 9
