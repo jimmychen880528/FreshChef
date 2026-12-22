@@ -6061,5 +6061,265 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
   "image_match": "代替圖（豆干照片）"
+ },
+ {
+  "id": "gov-ntpccal-089",
+  "name_zh": "烤芝麻雞腿",
+  "name_original": "烤芝麻雞腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・雞肉",
+  "description": "雞腿放進烤箱烤幾分鐘，塗上烤肉醬撒芝麻。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "360公克",
+    "name_original": "雞腿",
+    "amount_original": "360公克"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "28公克（原書寫芝麻）",
+    "name_original": "白芝麻",
+    "amount_original": "28公克（原書寫芝麻）"
+   },
+   {
+    "name": "烤肉醬",
+    "amount": "2湯匙",
+    "name_original": "烤肉醬",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "雞腿放入烤箱中烤數分鐘後，上面塗上烤肉醬並撒上芝麻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。原書沒寫烤箱溫度，只寫烤數分鐘；雞腿要烤到全熟。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
+ },
+ {
+  "id": "gov-ntpccal-090",
+  "name_zh": "莧菜魩仔魚",
+  "name_original": "莧菜魩仔魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "魩仔魚和莧菜洗淨，莧菜切小，一起放進滾水燙數秒，淋醬油膏加鹽。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "240公克",
+    "name_original": "莧菜",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "吻仔魚",
+    "amount": "80公克（原書寫魩仔魚）",
+    "name_original": "吻仔魚",
+    "amount_original": "80公克（原書寫魩仔魚）"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "魩仔魚洗淨、莧菜洗淨並切小後，放入滾水中燙數秒即可，並淋上適量醬油膏、鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-091",
+  "name_zh": "溫州餛飩湯",
+  "name_original": "溫州餛飩湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・豬肉",
+  "description": "香菇和小白菜切小塊，雞湯塊放進水中煮滾，先加餛飩再加其他食材一起煮。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "溫州餛飩",
+    "amount": "280公克",
+    "name_original": "溫州餛飩",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "200公克（香菇片）",
+    "name_original": "香菇",
+    "amount_original": "200公克（香菇片）"
+   },
+   {
+    "name": "小白菜",
+    "amount": "80公克",
+    "name_original": "小白菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "雞湯塊",
+    "amount": "1塊",
+    "name_original": "雞湯塊",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "香菇及小白菜洗後切小塊。",
+   "雞湯塊放入鍋中煮水到滾後，先加餛飩再放其他食材一起煮。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。餛飩是市售成品。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）"
+ },
+ {
+  "id": "gov-ntpccal-092",
+  "name_zh": "咖哩豬肉",
+  "name_original": "咖哩豬肉",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "煮・豬肉",
+  "description": "豬後腿瘦肉丁先用熱水汆燙，600cc水煮滾加咖哩塊和起司粉，再加高麗菜一起煮。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "豬後腿肉",
+    "amount": "280公克（豬後腿瘦肉丁）",
+    "name_original": "豬後腿肉",
+    "amount_original": "280公克（豬後腿瘦肉丁）"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "320公克",
+    "name_original": "高麗菜",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "水",
+    "amount": "600cc",
+    "name_original": "水",
+    "amount_original": "600cc"
+   },
+   {
+    "name": "咖哩塊",
+    "amount": "1塊",
+    "name_original": "咖哩塊",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "起司粉",
+    "amount": "2湯匙",
+    "name_original": "起司粉",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "肉丁先用熱水汆燙備用。",
+   "600cc水煮滾加入咖哩塊與起司粉，並加入高麗菜一起烹煮。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。原書沒寫汆燙好的肉丁何時加回，照常理和高麗菜一起煮。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
  }
 ]

@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（88 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（92 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -100,6 +100,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 肉粽（第55頁）：市售成品
 - 紫菜湯（第55頁）：紫菜不在主檔
 - 西瓜牛奶（第55頁）：飲料
+- 鮮奶饅頭起司（第56頁）：市售成品
+- 木瓜牛奶（第56頁）：飲料
+- 白飯、芝麻飯（第56到57頁）：主食
+- 開陽高麗（第57頁）：和第25頁同名同主料
+- 哈密瓜（第57頁）：水果，不是料理
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -191,3 +196,7 @@ gov-ntpccal-085 枸杞絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl
 gov-ntpccal-086 嫩豆腐燴三鮮｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-ntpccal-087 泡菜肉絲湯｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
 gov-ntpccal-088 滷豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpccal-089 烤芝麻雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpccal-090 莧菜魩仔魚｜沒有圖片
+gov-ntpccal-091 溫州餛飩湯｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpccal-092 咖哩豬肉｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
