@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（52 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（67 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -47,6 +47,19 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 麻香紅鳳菜（第34頁）：資料庫已有同名同主料（養生食譜）
 - 燕麥胚芽餅乾（第34頁）：點心
 - 芋頭飯（第35頁）：和養生食譜的芋頭飯同名同主料
+- 芭樂（第36頁）：水果
+- 低糖芝麻豆漿（第40頁）：飲品
+- 養生鮮鱈（第40頁）：用到當歸、川芎等中藥材
+- 糙米飯（第40頁）：主食
+- 芒果奶凍（第41頁）：甜點
+- 紅燒海參（第42頁）：材料表和步驟對不上（步驟有紅甜椒但材料沒列，竹筍片寫1500公克疑誤），為求準確先不收
+- 黃豆糙米飯（第42頁）：主食
+- 香蕉（第43頁）：水果
+- 雜糧饅頭（第44頁）：市售品
+- 低糖黑豆漿（第44頁）：飲品
+- 香蕉船（第45頁）：甜點
+- 原味梅子飯糰（第45頁）：主食
+- 西瓜（第46頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -102,3 +115,18 @@ gov-ntpchealth-049 洋芋炒肉絲｜代替圖（馬鈴薯照片）｜作者：S
 gov-ntpchealth-050 番茄豆芽湯｜沒有圖片
 gov-ntpchealth-051 豉汁排骨｜沒有圖片
 gov-ntpchealth-052 蘋果素蝦鬆｜沒有圖片
+gov-ntpchealth-053 高麗菜湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpchealth-054 清炒人蔘菜｜沒有圖片
+gov-ntpchealth-055 烤地瓜｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpchealth-056 紅玉牛蒡湯｜沒有圖片
+gov-ntpchealth-057 麻油薑絲炒紅鳳菜｜沒有圖片
+gov-ntpchealth-058 秀菇絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpchealth-059 白斬雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-ntpchealth-060 金針豆腐湯｜沒有圖片
+gov-ntpchealth-061 炒空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpchealth-062 滷豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpchealth-063 芋頭米粉｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpchealth-064 清炒地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpchealth-065 醬拌松阪肉｜沒有圖片
+gov-ntpchealth-066 紅黃玉米湯｜沒有圖片
+gov-ntpchealth-067 涼拌筍｜沒有圖片
