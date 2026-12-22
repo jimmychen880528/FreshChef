@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（111 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（113 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -133,6 +133,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燙秋葵（第69頁）：資料庫已有同名同主食材的一道
 - 百香果（第69頁）：水果
 - 南瓜粥（第69頁）：資料庫已有同名同主食材的一道
+- 燙綠花椰菜（第70頁）：資料庫已有同名同主食材的一道
+- 愛玉（第70頁）：甜點
+- 葡萄（第70頁）：水果
+- 蘿蔔糕（第71頁）：市售品
+- 豬肉干（第71頁）：市售品
+- 低脂牛奶（第71頁）：市售飲品
+- 地瓜飯（第71頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -247,3 +254,5 @@ gov-ntpclipid-108 紅燒豬腳｜沒有圖片
 gov-ntpclipid-109 滑蛋豆芽菜｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
 gov-ntpclipid-110 紅燒冬瓜｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
 gov-ntpclipid-111 粉蒸排骨｜沒有圖片
+gov-ntpclipid-112 什錦燴菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpclipid-113 玉米炒肉末｜沒有圖片
