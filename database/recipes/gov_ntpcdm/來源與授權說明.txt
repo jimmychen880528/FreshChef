@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（155 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（160 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -191,6 +191,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 地瓜飯（第92頁）：主食
 - 草莓牛奶（第93頁）：飲品
 - 白飯（第93頁）：主食
+- 蓮霧（第94頁）：水果
+- 低脂鮮奶（第95頁）：飲品
+- 五穀飯（第95頁）：主食
+- 蒜蓉白斬雞（第95頁）：市售白斬雞
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -349,3 +353,8 @@ gov-ntpcdm-153 鮑魚菇炒青花椰菜｜代替圖（青花菜照片）｜作�
 gov-ntpcdm-154 鱸魚薑湯｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
 gov-ntpcdm-155 西芹炒豆包｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpcdm-156 紅燒鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
+gov-ntpcdm-157 三色雞丁｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcdm-158 蠔油青江菜｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
+gov-ntpcdm-159 金菇蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcdm-160 蕎麥炸醬麵｜沒有圖片
+gov-ntpcdm-161 彩椒肉絲｜沒有圖片
