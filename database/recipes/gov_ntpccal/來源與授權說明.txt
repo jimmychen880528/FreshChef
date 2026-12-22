@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（30 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（37 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -33,6 +33,17 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 芝麻飯（第24頁）：主食
 - 奇異果（第24頁）：水果，不是料理
 - 味噌海芽湯（第25頁）：海帶芽不在主檔
+- 芝麻包、豆漿（第26頁）：市售成品和飲料
+- 高麗菜捲（第26頁）：原書寫買現成
+- 蓮棗銀耳湯（第27頁）：甜湯；白木耳、糯米不在主檔
+- 芝麻飯（第27頁）：主食
+- 奇異果（第27頁）：水果，不是料理
+- 九層塔蛋（第28頁）：主料九層塔是辛香料，只有蛋
+- 沙茶米血（第28頁）：豬血糕不在主檔
+- 香蕉牛奶（第28頁）：飲料
+- 醋拌乾海帶（第29頁）：原書寫買現成
+- 牛蒡絲（第29頁）：沒有作法
+- 芝麻飯（第29頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -66,3 +77,10 @@ gov-ntpccal-027 金針湯｜代替圖（金針花照片）｜作者：Citron｜�
 gov-ntpccal-028 開陽高麗｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpccal-029 芋頭蓮子湯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
 gov-ntpccal-030 豆瓣龍鬚菜｜沒有圖片
+gov-ntpccal-031 櫻花蝦炒飯｜沒有圖片
+gov-ntpccal-032 燙青江菜｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
+gov-ntpccal-033 滷油豆腐｜沒有圖片
+gov-ntpccal-034 涼拌牛肉｜沒有圖片
+gov-ntpccal-035 苦瓜鳳梨湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpccal-036 魩仔魚粥｜沒有圖片
+gov-ntpccal-037 起司肉捲｜沒有圖片
