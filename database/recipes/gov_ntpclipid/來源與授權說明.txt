@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（82 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（87 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -98,6 +98,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 香蕉、水梨（第52頁）：水果
 - 紅豆西米露（第53頁）：甜品
 - 水梨（第53頁）：水果
+- 南瓜飯（第54頁）：資料庫已有同名同主食材的一道
+- 鳳梨炒木耳（第54頁）：資料庫已有同名同主食材的一道
+- 香瓜（第55頁）：水果
+- 蘋果、香蕉（第55頁）：水果
+- 牛蒡茶凍（第55頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -183,3 +188,8 @@ gov-ntpclipid-079 紅燒嫩豆腐｜代替圖（嫩豆腐照片）｜作者：Dr
 gov-ntpclipid-080 開陽胡瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpclipid-081 蘋果雞塊湯｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpclipid-082 金針菇小黃瓜涼拌牛蒡絲｜沒有圖片
+gov-ntpclipid-083 燕麥南瓜粥｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpclipid-084 和風烤鴨肉片｜沒有圖片
+gov-ntpclipid-085 海鮮燉芋頭｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpclipid-086 薑絲菱角冬瓜湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-ntpclipid-087 滿漢全瓜揪片｜沒有圖片
