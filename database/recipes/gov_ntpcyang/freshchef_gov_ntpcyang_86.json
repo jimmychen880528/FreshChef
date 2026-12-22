@@ -6565,5 +6565,527 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
   "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-081",
+  "name_zh": "筍蓮荷葉飯",
+  "name_original": "筍蓮荷葉飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "電鍋"
+  ],
+  "category": "蒸・飯類",
+  "description": "紅蔥頭、香菇、蝦米爆香，下筍絲和白米略炒，加醬油、鹽和水小火燜到八分熟，用荷葉包起來進電鍋蒸20分鐘。",
+  "main_ingredient": "綠竹筍",
+  "ingredients": [
+   {
+    "name": "綠竹筍",
+    "amount": "80公克",
+    "name_original": "綠竹筍",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "蓮子",
+    "amount": "30公克",
+    "name_original": "蓮子",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紅棗",
+    "amount": "20公克",
+    "name_original": "紅棗",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "白米",
+    "amount": "100公克",
+    "name_original": "白米",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "10公克",
+    "name_original": "香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "6公克",
+    "name_original": "蝦米",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "荷葉",
+    "amount": "1張",
+    "name_original": "荷葉",
+    "amount_original": "1張"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "6公克",
+    "name_original": "紅蔥頭",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "水",
+    "amount": "200cc",
+    "name_original": "水",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "4茶匙",
+    "name_original": "醬油",
+    "amount_original": "4茶匙"
+   }
+  ],
+  "steps": [
+   "竹筍去粗纖維、香菇泡軟切絲，蓮子洗淨用水浸泡1小時，蝦米、白米洗淨，紅蔥頭去膜切碎，荷葉整張泡軟備用。",
+   "起油鍋，先下紅蔥頭爆炒，香菇、蝦米爆香，再下筍絲、白米拌炒一下，加入醬油、鹽，拌勻，最後加入水約200cc，以小火燜炒至8分熟，將飯用荷葉包起來，放入電鍋再蒸20分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第66頁。作法沒寫蓮子和紅棗何時加入；配圖看不到。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-082",
+  "name_zh": "火龍果花白果雞湯",
+  "name_original": "火龍果花白果雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "雞肉切塊汆燙，白果泡半小時，加火龍果花和水煮30分鐘，加鹽。",
+  "main_ingredient": "雞肉",
+  "ingredients": [
+   {
+    "name": "雞肉",
+    "amount": "150公克",
+    "name_original": "雞肉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "火龍果花",
+    "amount": "50公克",
+    "name_original": "火龍果花",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白果",
+    "amount": "30公克",
+    "name_original": "白果",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "水",
+    "amount": "1500cc",
+    "name_original": "水",
+    "amount_original": "1500cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "雞肉切塊狀汆燙去血水，白果洗淨用水浸泡半小時。",
+   "將第1步的材料加火龍果花和水1500cc一起煮30分鐘，起鍋前加少許鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第66頁。原書沒寫雞肉部位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞肉照片）"
+ },
+ {
+  "id": "gov-ntpcyang-083",
+  "name_zh": "素炒小黃瓜",
+  "name_original": "素炒小黃瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "素火腿煎到金黃，下小黃瓜條加水中火燜5分鐘，加鹽，撒枸杞和芹菜段。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "200公克",
+    "name_original": "小黃瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "80公克",
+    "name_original": "素火腿",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "20公克",
+    "name_original": "芹菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "3公克",
+    "name_original": "枸杞",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "小黃瓜切條狀，素火腿切條狀，芹菜段狀。",
+   "起油鍋，先下素火腿煎至金黃色，再下小黃瓜，用水100cc以中火燜煮5分鐘，起鍋前加鹽調味，再撒入枸杞、芹菜段拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第66頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-084",
+  "name_zh": "茄汁蝦",
+  "name_original": "茄汁蝦",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "煎・海鮮",
+  "description": "草蝦剪鬚挑沙筋，用酒和太白粉醃20分鐘，煎熟擺盤；薑蔥爆香，番茄丁加水燜5分鐘，加鹽和糖，勾芡淋在蝦上，淋香油。",
+  "main_ingredient": "草蝦",
+  "ingredients": [
+   {
+    "name": "草蝦",
+    "amount": "300公克",
+    "name_original": "草蝦",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "番茄",
+    "amount": "150公克",
+    "name_original": "番茄",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "薑",
+    "amount": "30公克（生薑）",
+    "name_original": "薑",
+    "amount_original": "30公克（生薑）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "30公克",
+    "name_original": "青蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "水",
+    "amount": "200cc",
+    "name_original": "水",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "太白粉",
+    "amount": "半茶匙",
+    "name_original": "太白粉",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "5湯匙",
+    "name_original": "米酒",
+    "amount_original": "5湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "草蝦剪去鬚腳，挑去沙筋，洗淨瀝乾，用酒、太白粉醃20分鐘。",
+   "番茄、蔥洗淨切成丁狀，生薑切末。",
+   "起油鍋，待油熱將蝦子下鍋煎炒至熟，擺放於盤中。",
+   "鍋內放少許沙拉油，放入薑、蔥爆香，再將番茄丁加水200cc燜煮5分鐘，加入鹽、糖調味，再以少許太白粉水勾芡，起鍋淋於蝦子上，再淋上少許香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第67頁。原書沒寫油量；米酒5湯匙是醃蝦和調味合計。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-085",
+  "name_zh": "雙筍蛋捲",
+  "name_original": "雙筍蛋捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "蘆筍和玉米筍切丁；蛋打散加枸杞、筍丁、太白粉、鹽和胡椒粉，平底鍋煎到熟透，用鍋鏟捲起切段。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "3顆",
+    "name_original": "雞蛋",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "30公克",
+    "name_original": "蘆筍",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "20公克",
+    "name_original": "玉米筍",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "6公克",
+    "name_original": "枸杞",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "半茶匙",
+    "name_original": "太白粉",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蘆筍、玉米筍洗淨切丁狀。",
+   "蛋打散，將枸杞和第1步的料加太白粉、鹽、胡椒粉充份打散。",
+   "用平底鍋放入沙拉油，待油熱加蛋液倒入煎至熟透，加入第1步的料，用鍋鏟將蛋捲起，再切段即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第67頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-086",
+  "name_zh": "金針菱角百合魚頭湯",
+  "name_original": "金針菱角百合魚頭湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "金針和乾百合泡15分鐘，魚頭切塊汆燙，酸菜梗切塊，和去皮菱角、薑片加水小火煮40分鐘，加米酒。",
+  "main_ingredient": "魚頭",
+  "ingredients": [
+   {
+    "name": "魚頭",
+    "amount": "150公克",
+    "name_original": "魚頭",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "金針花",
+    "amount": "12公克（原書寫金針，乾品）",
+    "name_original": "金針花",
+    "amount_original": "12公克（原書寫金針，乾品）"
+   },
+   {
+    "name": "菱角",
+    "amount": "70公克（去皮）",
+    "name_original": "菱角",
+    "amount_original": "70公克（去皮）"
+   },
+   {
+    "name": "百合",
+    "amount": "2公克（乾百合）",
+    "name_original": "百合",
+    "amount_original": "2公克（乾百合）"
+   },
+   {
+    "name": "酸菜梗",
+    "amount": "15公克",
+    "name_original": "酸菜梗",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "1200cc",
+    "name_original": "水",
+    "amount_original": "1200cc"
+   },
+   {
+    "name": "米酒",
+    "amount": "4茶匙",
+    "name_original": "米酒",
+    "amount_original": "4茶匙"
+   }
+  ],
+  "steps": [
+   "金針、百合洗淨浸泡15分，魚頭切塊汆燙去血水，酸菜洗淨切塊狀。",
+   "鍋內放水1200cc，將第1步的所有食材，加薑片一起用小火煮40分鐘，最後加入米酒即可完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第67頁。魚頭不在200項主食材名單內；原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
