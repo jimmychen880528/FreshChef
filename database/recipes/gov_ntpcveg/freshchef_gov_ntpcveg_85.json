@@ -6203,5 +6203,287 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-083",
+  "name_zh": "五色鮮蔬",
+  "name_original": "五色鮮蔬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤",
+  "description": "黑橄欖和三種椒切片，小番茄和洋菇對切，絲瓜切片，紫山藥去皮切厚片，羅勒葉切碎；全部放鋼盆加海鹽和黑胡椒拌勻，倒入烤盤以 200°C 烤 10 分鐘。",
+  "main_ingredient": "甜椒",
+  "ingredients": [
+   {
+    "name": "洋菇",
+    "amount": "10朵",
+    "name_original": "洋菇",
+    "amount_original": "10朵"
+   },
+   {
+    "name": "青椒",
+    "amount": "50公克",
+    "name_original": "青椒",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "絲瓜",
+    "amount": "50公克",
+    "name_original": "絲瓜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "黃甜椒",
+    "amount": "50公克",
+    "name_original": "黃甜椒",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "50公克",
+    "name_original": "紅甜椒",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "紫山藥",
+    "amount": "50公克",
+    "name_original": "紫山藥",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "小番茄",
+    "amount": "50公克",
+    "name_original": "小番茄",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "黑橄欖",
+    "amount": "30公克",
+    "name_original": "黑橄欖",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "羅勒葉",
+    "amount": "2株",
+    "name_original": "羅勒葉",
+    "amount_original": "2株"
+   },
+   {
+    "name": "海鹽",
+    "amount": "1茶匙",
+    "name_original": "海鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "1茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "黑橄欖及三椒洗淨切片、小番茄及洋菇洗淨對切、絲瓜切片洗淨備用。",
+   "紫山藥去皮切厚片、羅勒葉切碎。",
+   "將所有食材放入鋼盆中，加入海鹽及黑胡椒拌均入味，再倒入烤盤放進烤箱以200℃烤10分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第49頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg",
+  "image_author": "Kham Tran",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg",
+  "image_match": "代替圖（甜椒照片）"
+ },
+ {
+  "id": "gov-ntpcveg-084",
+  "name_zh": "番茄高麗菜黃豆芽湯",
+  "name_original": "番茄高麗菜黃豆芽湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "芹菜切末，番茄切小塊，高麗菜剝葉切片，豆腐切塊；水滾後放番茄、高麗菜和黃豆芽煮滾，轉小火約 20 分鐘，加豆腐再煮 5 分鐘，加鹽，撒芹菜末。",
+  "main_ingredient": "黃豆芽",
+  "ingredients": [
+   {
+    "name": "番茄",
+    "amount": "80公克",
+    "name_original": "番茄",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "120公克",
+    "name_original": "高麗菜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "豆腐",
+    "amount": "200公克",
+    "name_original": "豆腐",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "黃豆芽",
+    "amount": "200公克",
+    "name_original": "黃豆芽",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "20公克",
+    "name_original": "芹菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "芹菜切末、番茄切小塊、高麗菜剝開葉片、豆腐切塊、黃豆芽洗淨備用。",
+   "起水鍋，水滾加入番茄、高麗菜及黃豆芽一同滾煮，再轉小火煮約20分鐘後，加入豆腐再烹煮5分鐘。",
+   "起鍋前，加鹽調味，最後撒上芹菜末即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第49頁。原書名為黃豆芽湯，因資料庫已有同名但主食材不同的版本，依食材改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-085",
+  "name_zh": "香芋子排煲",
+  "name_original": "香芋子排煲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燉・蔬菜",
+  "description": "芋頭切塊、油條切段、薑切片，鳳眼果去殼、乾香菇泡發；芋頭和油條用 160°C 油炸到金黃；另起油鍋爆香香菇和薑片，加素蠔油、糖和水 200cc，放入其他材料蓋鍋燜約 5 分鐘，加椰漿。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭",
+    "amount": "400公克（原書寫去皮芋頭）",
+    "name_original": "芋頭",
+    "amount_original": "400公克（原書寫去皮芋頭）"
+   },
+   {
+    "name": "油條",
+    "amount": "1條",
+    "name_original": "油條",
+    "amount_original": "1條"
+   },
+   {
+    "name": "薑",
+    "amount": "30公克",
+    "name_original": "薑",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "20公克",
+    "name_original": "乾香菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鳳眼果",
+    "amount": "80公克",
+    "name_original": "鳳眼果",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "200cc",
+    "name_original": "水",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "椰漿",
+    "amount": "1湯匙",
+    "name_original": "椰漿",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "薑切片、芋頭洗淨切塊、油條切段備用。",
+   "鳳眼果去殼洗淨、乾香菇泡發備用。",
+   "起油鍋，加熱至160℃，放入芋頭和油條炸至金黃後，撈起瀝乾備用。",
+   "另起油鍋，爆香香菇、薑片，加入素蠔油、糖及水200cc拌勻後，加入其他食材，蓋上鍋蓋燜煮約5分鐘，最後加入椰漿即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第49頁。炸芋頭和油條的油量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/TaroAKL.jpg",
+  "image_author": "Kahuroa",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
+  "image_match": "代替圖（芋頭照片）"
  }
 ]

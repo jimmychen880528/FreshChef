@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（82 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（85 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -79,6 +79,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（82 �
 - 蔬菜飯（第47頁）：主食
 - 清心小米粥（第48頁）：主食
 - 鳳梨（第48頁）：水果
+- 百菇飯（第49頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -164,3 +165,6 @@ gov-ntpcveg-079 蠔皇鮑魚菇｜沒有圖片
 gov-ntpcveg-080 美乃拌雙蔬｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
 gov-ntpcveg-081 香滷豆輪｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
 gov-ntpcveg-082 樹籽炒山蘇｜沒有圖片
+gov-ntpcveg-083 五色鮮蔬｜代替圖（甜椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-084 番茄高麗菜黃豆芽湯｜沒有圖片
+gov-ntpcveg-085 香芋子排煲｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
