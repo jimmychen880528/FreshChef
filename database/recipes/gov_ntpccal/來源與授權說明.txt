@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（142 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（147 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -181,6 +181,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 紫菜肉泥捲（第90頁）：原書作法把生的瘦絞肉、小魚乾、蝦米拌成泥直接塗在紫菜上捲起，沒有寫加熱步驟；不能確定肉泥怎麼弄熟，為了安全先不收
 - 火龍果（第90頁）：水果
 - 芝麻飯（第90頁）：主食
+- 芝麻湯圓（第91頁）：市售湯圓煮熟
+- 草莓優格（第92頁）：市售飲品
+- 鮪魚飯糰（第92頁）：原書寫買現成
+- 芝麻飯（第92頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -326,3 +330,8 @@ gov-ntpccal-139 回鍋肉｜沒有圖片
 gov-ntpccal-140 塔香甜不辣｜沒有圖片
 gov-ntpccal-141 黃豆芽豆皮湯｜沒有圖片
 gov-ntpccal-142 滷茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpccal-143 優酪養生地瓜泥｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpccal-144 素炒四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpccal-145 枸杞山藥湯｜沒有圖片
+gov-ntpccal-146 山藥起司蛋｜沒有圖片
+gov-ntpccal-147 麻醬燙菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
