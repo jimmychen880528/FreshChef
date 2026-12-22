@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（26 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（30 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -27,6 +27,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（26 �
 - 杏仁燕麥奶（第21頁）：飲品
 - 香菇筍丁飯（第22頁）：主食（炒飯）
 - 青江菜飯（第22頁）：主食（炒飯）
+- 炒地瓜葉（第23頁）：資料庫已有同名同主食材的一道
+- 蘋果（第23頁）：水果
+- 香芋燕麥粥（第24頁）：主食（粥）
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -56,3 +59,7 @@ gov-ntpcveg-023 甜豆燒豆腐｜沒有圖片
 gov-ntpcveg-024 芝麻拌海帶芽｜沒有圖片
 gov-ntpcveg-025 四色食蔬｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
 gov-ntpcveg-026 紫菜豆包湯｜沒有圖片
+gov-ntpcveg-027 素食苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-028 和風杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-029 黃豆芽炒豆干｜沒有圖片
+gov-ntpcveg-030 雙色大豆苗｜沒有圖片
