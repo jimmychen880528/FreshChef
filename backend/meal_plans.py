@@ -9,6 +9,7 @@ from .recipes import restrictions_for
 from .prices import get_offers
 from .shopping import merge_pending,shopping_list
 from .shopping_schemas import ConfirmedItems
+from .weekly import router as weekly_router
 from .meal_plan_schemas import MealPlanInput
 from .meal_plan_rules import build_plan,NoFeasiblePlan
 
@@ -52,3 +53,5 @@ def to_shopping(id:Ident,data:ConfirmedItems,claims:Member):
         if any((i.name,i.unit) not in valid for i in data.items):invalid("項目不在本計畫採買清單")
         merge_pending(s,u.id,data.items)
         return ok(shopping_list(s,u.id))
+
+router.include_router(weekly_router)

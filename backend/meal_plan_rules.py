@@ -7,6 +7,12 @@ from .shopping_rules import select_quotes
 
 class NoFeasiblePlan(ValueError): pass
 
+class BudgetShortfall(NoFeasiblePlan):
+    def __init__(self, minimum):
+        self.minimum = minimum
+        super().__init__(f"預算不足，最低需 NT${minimum:,.2f}")
+
+
 # 取自 V1.3.5 展示版 market.js；每人原始份量，不按預算縮減。
 POOL = [
  ('番茄雞蛋豆腐飯','炒鍋',[('白米',90,'克'),('牛番茄',120,'克'),('雞蛋',2,'顆'),('板豆腐',150,'克'),('青花菜',100,'克')],['用炒鍋加水煮飯。','番茄、豆腐與蛋炒熟，青花菜汆燙搭配。']),
@@ -18,7 +24,7 @@ POOL = [
  ('番茄蔬菜豆腐飯','炒鍋',[('白米',90,'克'),('板豆腐',220,'克'),('牛番茄',120,'克'),('紅蘿蔔',80,'克'),('高麗菜',100,'克')],['用炒鍋加水煮飯。','豆腐及蔬菜炒熟後搭配。'])
 ]
 
-def build_plan(budget, people, tools, restrictions, offers):
+def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=7):
     """枚舉七餐組合，先最大化種類數，再最小化總整包成本。"""
     pool=[]
     quotes=defaultdict(list)
@@ -29,11 +35,12 @@ def build_plan(budget, people, tools, restrictions, offers):
         needs=[*needs,('食用油',10,'毫升'),('鹽',1,'克')]
         if tool in tools and not conflict([title,*steps,*[n for n,_,_ in needs]],restrictions) and all((n,u) in quotes for n,_,u in needs):
             pool.append((title,tool,needs,steps))
+    minimum=None
     best=None
     cache={}
-    for combo in combinations_with_replacement(range(len(pool)),7):
+    for combo in combinations_with_replacement(range(len(pool)),count):
         diversity=len(set(combo))
-        if best and diversity < -best[0][0]: continue
+        if not urgent and best and diversity < -best[0][1]: continue
         amounts=Counter()
         for i in combo:
             for name,q,unit in pool[i][2]:
@@ -46,14 +53,21 @@ def build_plan(budget, people, tools, restrictions, offers):
                 cache[key]=select_quotes(quotes[(name,unit)],name,qty,unit)[0]
             quote=cache[key]
             total+=quote['total']
-            if total>budget: break
+            if total>budget and minimum is not None and total>=minimum: break
             purchases.append(dict(name=name,quantity=qty,unit=unit,offer=quote['offer'],packs=quote['packs'],total=float(quote['total'])))
         else:
-            rank=(-diversity,total,combo)
+            minimum = total if minimum is None else min(minimum,total)
+            if total > budget:
+                continue
+            used = {name for name, _ in amounts}
+            priority = tuple(name not in used for name in urgent)
+            rank=(priority,-diversity,total,combo)
             if best is None or rank<best[0]:
                 best=(rank,purchases)
+    if best is None and minimum is not None:
+        raise BudgetShortfall(minimum)
     if best is None: raise NoFeasiblePlan('目前沒有符合預算、廚具、忌口及完整報價的七餐方案')
-    (_,total,combo),purchases=best
+    (_,_,total,combo),purchases=best
     remaining=Counter(combo)
     days=[]
     while remaining:

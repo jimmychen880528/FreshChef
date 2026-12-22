@@ -36,6 +36,7 @@ def test_weekly_plan_workflow(monkeypatch):
         call("POST",path,422,{"budget":1,"people":2},u)
         # 只用有據的既有合成 seed；至少有全套報價才可計畫。
         call("POST","/ingredients",201,{"name":"雞蛋","storage":"refrigerated"},u)
+        verify_w2(client, call, u, v, request, monkeypatch, emails[0])
         before=call("GET","/ingredients",token=u)
         p=call("POST",path,201,request,u)
         ident=p["id"];route=f"{path}/{ident}"
@@ -68,3 +69,53 @@ def test_weekly_plan_workflow(monkeypatch):
                 for table in ("family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
                     s.execute(text(f"DELETE FROM {table} WHERE user_id=:uid"),{"uid":uid})
                 s.execute(text("DELETE FROM users WHERE id=:uid"),{"uid":uid})
+
+def verify_w2(client, call, u, v, request, monkeypatch, email):
+    from datetime import date, timedelta
+    monkeypatch.setenv("OLLAMA_MODEL", "")
+    start = date.today() + timedelta(days=7-date.today().weekday())
+    week = start.isoformat()
+    route = "/meal-plans/week/" + week
+    draft = "/meal-plans/draft"
+    confirm = "/meal-plans/confirm"
+    data = dict(request, week_start=week)
+    call("POST", draft, 400, {"week_start": week, "people": 2}, u)
+    with transaction() as s:
+        uid = s.scalar(text("SELECT id FROM users WHERE email=:email"), {"email": email})
+        s.execute(text("UPDATE ingredients SET name='地瓜', expiry_date=:day WHERE user_id=:uid"),
+                  {"day": start, "uid": uid})
+    response = client.post("/api/v1"+draft, json=dict(data, budget=100),
+                           headers={"Authorization": "Bearer "+u})
+    assert response.status_code == 422 and "預算不足，最低需 NT$" in response.text
+    result = call("POST", draft, data=data, token=u)
+    days = result["plan"]["days"]
+    assert len(days) == 7 and "地瓜" in days[0]["fresh"]
+    assert call("GET", route, token=u)["id"] is None
+    with transaction() as s:
+        assert not s.scalar(text("SELECT count(*) FROM weekly_meal_plans WHERE user_id=:uid"), {"uid": uid})
+    body = {k: result[k] for k in ("signature", "snapshot")}
+    call("POST", confirm, 400, body, v)
+    call("POST", confirm, 400, dict(body, snapshot=body["snapshot"]+" "), u)
+    from sqlalchemy import event
+    from backend.models import WeeklyMealDay
+
+    def reject_detail(mapper, connection, target):
+        if target.day == 4:
+            raise RuntimeError("simulated daily insert failure")
+
+    event.listen(WeeklyMealDay, "before_insert", reject_detail)
+    try:
+        with TestClient(create_app(), raise_server_exceptions=False) as failing:
+            response = failing.post("/api/v1"+confirm, json=body,
+                                    headers={"Authorization": "Bearer "+u})
+            assert response.status_code == 500
+    finally:
+        event.remove(WeeklyMealDay, "before_insert", reject_detail)
+    assert call("GET", route, token=u)["id"] is None
+    ident = call("POST", confirm, 201, body, u)["id"]
+    assert call("POST", confirm, 201, body, u)["id"] == ident
+    assert call("GET", route, token=u)["id"] == ident
+    assert call("GET", route, token=v)["id"] is None
+    assert call("GET", f"/meal-plans/{ident}", token=u)["days"] == days
+    with transaction() as s:
+        assert s.scalar(text("SELECT count(*) FROM weekly_meal_plan_days WHERE plan_id=:id"), {"id": ident}) == 7

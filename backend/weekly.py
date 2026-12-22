@@ -1,0 +1,160 @@
+"""W2 drafts are signed snapshots. Only confirmation writes a plan."""
+from datetime import date, timedelta
+import hashlib
+import hmac
+import json
+import time
+
+from fastapi import APIRouter
+from pydantic import Field, field_validator
+from sqlalchemy import select
+
+from .auth import ok
+from .ingredients import Member
+from .inventory_rules import today_tw
+from .inventory_schemas import StrictBody
+from .llm_client import get_llm_client, LLMError
+from .meal_plan_rules import build_plan, BudgetShortfall, NoFeasiblePlan
+from .meal_plan_schemas import MealPlanInput
+from .models import Ingredient, Kitchenware, UserKitchenware, WeeklyMealDay, WeeklyMealPlan
+from .prices import get_offers
+from .recipes import restrictions_for
+from .security import authorized, fail, key
+
+router = APIRouter()
+GROUPS = {
+    "蔬菜": {"青花菜", "牛番茄", "高麗菜", "紅蘿蔔"},
+    "蛋白質": {"雞胸肉", "板豆腐", "雞蛋"},
+    "主食": {"地瓜", "白米"},
+}
+
+
+class Draft(MealPlanInput):
+    week_start: str
+    exclude: bool = False
+    preferences: bool = False
+
+    @field_validator("week_start")
+    @classmethod
+    def monday(cls, value):
+        start = date.fromisoformat(value)
+        if start.weekday() or start > date.max - timedelta(days=6):
+            raise ValueError("請選擇週一")
+        return start.isoformat()
+
+
+class Confirmation(StrictBody):
+    snapshot: str = Field(max_length=100000)
+    signature: str = Field(pattern="^[0-9a-f]{64}$")
+
+
+def signature(snapshot):
+    return hmac.new(key().encode(), b"m6-draft:"+snapshot.encode(), hashlib.sha256).hexdigest()
+
+
+def preference_summary(session, user_id):
+    # M5 adapter. No inferred preferences until the provider is available.
+    return None
+
+
+def arrange(days, urgent, preferences, client):
+    mode = "規則排程"
+    if client:
+        try:
+            result = client.chat_json(
+                '安排七晚晚餐，優先使用即期食材。只回傳 JSON {"order":[0,1,2,3,4,5,6]}，每個索引一次。',
+                {"meals": [d["title"] for d in days], "expiring": urgent, "preferences": preferences})
+            order = result.get("order")
+            if (isinstance(order, list) and all(type(i) is int for i in order)
+                    and sorted(order) == list(range(7))):
+                days = [days[i] for i in order]
+                mode = "AI 排程"
+        except LLMError:
+            pass
+    remaining = list(days)
+    result = []
+    pending = list(urgent)
+    while remaining:
+        def rank(meal):
+            names = {item["name"] for item in meal["ingredients"]}
+            return tuple(name not in names for name in pending)
+        day = min(remaining, key=rank)
+        remaining.remove(day)
+        names = {item["name"] for item in day["ingredients"]}
+        day["fresh"] = [name for name in pending if name in names]
+        pending = [name for name in pending if name not in names]
+        day["missing_groups"] = [k for k, group in GROUPS.items() if not names & group]
+        day["day"] = len(result)+1
+        result.append(day)
+    return result, mode
+
+
+@router.post("/meal-plans/draft")
+def draft(data: Draft, claims: Member):
+    start = date.fromisoformat(data.week_start)
+    with authorized(claims) as (s, user, _):
+        uid = user.id
+        tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
+                              .where(UserKitchenware.user_id == uid, Kitchenware.active.is_(True))))
+        restrictions = restrictions_for(s, uid) if data.exclude else []
+        preferences = preference_summary(s, uid) if data.preferences else None
+        urgent = list(dict.fromkeys(s.scalars(select(Ingredient.name).where(
+            Ingredient.user_id == uid, Ingredient.deleted_at.is_(None),
+            Ingredient.stock_status == "remaining",
+            Ingredient.expiry_date.between(max(start, today_tw()), start+timedelta(days=6))
+        ).order_by(Ingredient.expiry_date, Ingredient.id))))
+        offers = get_offers(s)
+    args = data.budget, data.people, tools, restrictions, offers
+    try:
+        total, days, purchases = build_plan(*args, urgent=urgent)
+    except BudgetShortfall as error:
+        for count in range(6, 0, -1):
+            try:
+                build_plan(*args, count=count)
+                break
+            except NoFeasiblePlan:
+                continue
+        else:
+            count = 0
+        fail(422, "LOW_BUDGET", f"{error}。目前預算可安排 {count} 天。")
+    except NoFeasiblePlan as error:
+        fail(422, "NO_FEASIBLE_PLAN", str(error))
+    days, mode = arrange(days, urgent, preferences, get_llm_client())
+    plan = dict(user_id=uid, week_start=data.week_start, people=data.people,
+                budget=float(data.budget), estimated_total=float(total), scope="dinner",
+                days=days, purchases=purchases)
+    snapshot = json.dumps({"expires": int(time.time())+1800, "plan": plan}, ensure_ascii=False)
+    return ok(dict(plan=plan, mode=mode, preference_available=preferences is not None,
+                   snapshot=snapshot, signature=signature(snapshot)))
+
+
+@router.post("/meal-plans/confirm", status_code=201)
+def confirm(data: Confirmation, claims: Member):
+    if not hmac.compare_digest(signature(data.snapshot), data.signature):
+        fail(400, "INVALID_DRAFT", "草稿無效，請重新排週")
+    payload = json.loads(data.snapshot)
+    plan = payload["plan"]
+    with authorized(claims) as (s, user, _):
+        if plan["user_id"] != user.id or payload["expires"] <= time.time():
+            fail(400, "INVALID_DRAFT", "草稿已失效，請重新排週")
+        plan["week_start"] = date.fromisoformat(plan["week_start"])
+        # authorized holds the user row lock through commit, including retries.
+        existing = s.scalar(select(WeeklyMealPlan.id).where(
+            WeeklyMealPlan.user_id == user.id, WeeklyMealPlan.draft_signature == data.signature))
+        if existing is not None:
+            return ok({"id": existing})
+        row = WeeklyMealPlan(**plan, draft_signature=data.signature)
+        s.add(row)
+        s.flush()
+        s.add_all(WeeklyMealDay(plan_id=row.id, day=d["day"], meal=d) for d in row.days)
+        s.flush()
+        return ok({"id": row.id})
+
+
+@router.get("/meal-plans/week/{start}")
+def by_week(start: date, claims: Member):
+    with authorized(claims) as (s, user, _):
+        ident = s.scalar(select(WeeklyMealPlan.id).where(
+            WeeklyMealPlan.user_id == user.id, WeeklyMealPlan.week_start == start
+        ).order_by(WeeklyMealPlan.id.desc()).limit(1))
+        return ok({"id": ident})
