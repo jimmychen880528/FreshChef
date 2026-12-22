@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（82 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（85 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -112,6 +112,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 五穀飯（第54頁）：主食
 - 山粉圓湯（第55頁）：甜湯
 - 白飯（第55頁）：主食
+- 玫瑰桃（第56頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -197,3 +198,6 @@ gov-ntpcdm-079 薑絲龍鬚菜｜沒有圖片
 gov-ntpcdm-080 鐵板雞柳｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
 gov-ntpcdm-081 海帶大骨湯｜沒有圖片
 gov-ntpcdm-082 梅子燒排骨｜沒有圖片
+gov-ntpcdm-083 蠔油大陸妹｜沒有圖片
+gov-ntpcdm-084 黃瓜炒木耳｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcdm-085 豆腐味噌湯｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
