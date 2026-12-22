@@ -2755,5 +2755,303 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
   "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-036",
+  "name_zh": "芹菜炒海參",
+  "name_original": "芹菜炒海參",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "黑木耳絲、紅蘿蔔絲、海參絲略炒，再放芹菜段、鹽和水炒3到5分鐘。",
+  "main_ingredient": "芹菜",
+  "ingredients": [
+   {
+    "name": "芹菜",
+    "amount": "100公克",
+    "name_original": "芹菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "海參",
+    "amount": "50公克",
+    "name_original": "海參",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "10公克",
+    "name_original": "黑木耳",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "50cc",
+    "name_original": "水",
+    "amount_original": "50cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "芹菜去葉洗淨切段，海參洗去內臟切絲狀，紅蘿蔔去皮切絲，黑木耳切絲備用。",
+   "起油鍋，先下黑木耳、紅蘿蔔、海參略炒一下，再下芹菜、鹽和50cc的水，炒約3–5分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Snijselderij_Apium_graveolens.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijselderij_Apium_graveolens.jpg",
+  "image_match": "代替圖（芹菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-037",
+  "name_zh": "塔香茄子",
+  "name_original": "塔香茄子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "蒜末爆香，放茄子、蠔油、鹽和水，中小火燜到熟爛收汁，放九層塔拌勻。",
+  "main_ingredient": "茄子",
+  "ingredients": [
+   {
+    "name": "茄子",
+    "amount": "180公克",
+    "name_original": "茄子",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "20公克",
+    "name_original": "九層塔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10公克（原書寫蒜頭）",
+    "name_original": "大蒜",
+    "amount_original": "10公克（原書寫蒜頭）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1茶匙",
+    "name_original": "蠔油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "茄子洗淨切滾刀塊，九層塔取葉去粗枝，蒜頭去皮切末備用。",
+   "鍋內放入沙拉油，待油熱放入蒜末爆香，再放入茄子、蠔油、鹽和100cc水，以中小火悶煮至熟爛將收汁，放入九層塔拌炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
+ },
+ {
+  "id": "gov-ntpcyang-038",
+  "name_zh": "蘆筍炒蝦仁",
+  "name_original": "蘆筍炒蝦仁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "蝦仁先快炒1分鐘起鍋，餘油炒香菇、蘆筍加鹽和水3分鐘，倒回蝦仁再炒1分鐘。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "蘆筍",
+    "amount": "120公克",
+    "name_original": "蘆筍",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "40公克",
+    "name_original": "蝦仁",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "15公克（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "15公克（鮮香菇）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "30cc",
+    "name_original": "水",
+    "amount_original": "30cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蘆筍去粗纖維切段，蝦仁洗淨瀝乾，香菇切絲備用。",
+   "起油鍋，待油熱先下蝦仁快炒1分鐘後起鍋，餘油放入香菇、蘆筍、鹽和30cc水快炒3分鐘，倒回蝦仁再炒1分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-039",
+  "name_zh": "黑白木耳蓮子湯",
+  "name_original": "黑白木耳蓮子湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "甜湯",
+  "description": "黑木耳、白木耳和蓮子泡熱水1小時，加水煮到軟爛，加冰糖，冷熱都可以吃。",
+  "main_ingredient": "黑木耳",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "15公克",
+    "name_original": "黑木耳",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "白木耳",
+    "amount": "30公克",
+    "name_original": "白木耳",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "蓮子",
+    "amount": "50公克",
+    "name_original": "蓮子",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "冰糖",
+    "amount": "20公克",
+    "name_original": "冰糖",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "水",
+    "amount": "800cc",
+    "name_original": "水",
+    "amount_original": "800cc"
+   }
+  ],
+  "steps": [
+   "黑木耳、白木耳、蓮子洗淨後用熱水浸泡1小時。",
+   "將材料加水800cc煮至食材軟爛（可依個人口感調整），加入冰糖即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。原書說冷熱皆宜。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Wood_ear_mushroom_farm.jpg",
+  "image_author": "트리오구",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg",
+  "image_match": "代替圖（黑木耳照片）"
  }
 ]
