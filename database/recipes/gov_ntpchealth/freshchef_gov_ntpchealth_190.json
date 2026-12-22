@@ -14766,7 +14766,7 @@
   "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
   "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
   "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
-  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第99頁。原書第6步沒寫肉絲放回的時機，成品照片有肉絲。未經實際試做，使用前請試做確認。",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第99頁。原書第6步沒寫肉絲放回的時機。未經實際試做，使用前請試做確認。",
   "amount_check": "單一官方來源",
   "reference_pages": [
    {
@@ -14852,5 +14852,407 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
   "image_match": "代替圖（芥菜照片）"
+ },
+ {
+  "id": "gov-ntpchealth-186",
+  "name_zh": "蒜香甜豆莢",
+  "name_original": "蒜香甜豆莢",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜末炒香後放甜豆莢和紅甜椒片，加少許水炒熟，加鹽。",
+  "main_ingredient": "甜豆",
+  "ingredients": [
+   {
+    "name": "甜豆莢",
+    "amount": "300公克",
+    "name_original": "甜豆莢",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "100公克",
+    "name_original": "紅甜椒",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "蒜末",
+    "amount": "3公克",
+    "name_original": "蒜末",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "甜豆莢洗淨去蒂頭及粗絲備用。",
+   "紅甜椒洗淨去籽，切片大小同豆莢。",
+   "炒鍋放入植物油1茶匙後放入蒜末炒香後放入豆莢及甜椒。",
+   "加入少許清水拌炒至待熟後調味即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第100頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-187",
+  "name_zh": "乾烤午仔魚",
+  "name_original": "乾烤午仔魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・魚類",
+  "description": "午仔魚劃花刀抹醃料放15分鐘，150°C烤15分鐘。",
+  "main_ingredient": "午仔魚",
+  "ingredients": [
+   {
+    "name": "午仔魚",
+    "amount": "1尾",
+    "name_original": "午仔魚",
+    "amount_original": "1尾"
+   },
+   {
+    "name": "蒜末",
+    "amount": "1茶匙",
+    "name_original": "蒜末",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "薑泥",
+    "amount": "1/4茶匙",
+    "name_original": "薑泥",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1/4茶匙",
+    "name_original": "米酒",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將所有醃料混合拌勻備用。",
+   "午仔魚洗淨後劃上花刀，並塗上醃料放置15分鐘。",
+   "烤箱預熱，150°C烤15分鐘後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第100頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Eleutheronema_tetradactylum%28Shaw%2C_1804%29.jpg",
+  "image_author": "BEDO (Thailand)",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg",
+  "image_match": "代替圖（午仔魚照片）"
+ },
+ {
+  "id": "gov-ntpchealth-188",
+  "name_zh": "腰果玉米排骨湯",
+  "name_original": "玉米排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "排骨燙過，水滾後放薑片、腰果和排骨煮沸，再放玉米塊煮熟，調味撒芹菜末。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "100公克",
+    "name_original": "排骨",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "玉米",
+    "amount": "2根（約300公克）",
+    "name_original": "玉米",
+    "amount_original": "2根（約300公克）"
+   },
+   {
+    "name": "腰果",
+    "amount": "7顆",
+    "name_original": "腰果",
+    "amount_original": "7顆"
+   },
+   {
+    "name": "芹菜",
+    "amount": "少許（芹菜末）",
+    "name_original": "芹菜",
+    "amount_original": "少許（芹菜末）"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "水",
+    "amount": "6杯",
+    "name_original": "水",
+    "amount_original": "6杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "排骨洗淨用水燙過後備用。",
+   "玉米洗淨切塊備用。",
+   "鍋中放入6杯水，水滾後放入薑片、腰果及排骨，煮沸後再放入玉米。",
+   "煮熟後加鹽調味後加上芹菜末，熄火即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第101頁。原書菜名是「玉米排骨湯」；資料庫已有同名但材料不同的一道，所以我加上腰果區分。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-189",
+  "name_zh": "烤白菜",
+  "name_original": "烤白菜",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋",
+   "烤箱"
+  ],
+  "category": "烤・蔬菜",
+  "description": "白菜燙軟，和炒香的香菇絲一起燜5分鐘，拌入麵糊後倒進烤盤鋪起司絲，180°C烤約15分鐘到金黃。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "600公克",
+    "name_original": "大白菜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2朵（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "2朵（鮮香菇）"
+   },
+   {
+    "name": "起司絲",
+    "amount": "100公克",
+    "name_original": "起司絲",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "植物油",
+    "amount": "2茶匙",
+    "name_original": "植物油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "麵粉",
+    "amount": "3湯匙（麵糊）",
+    "name_original": "麵粉",
+    "amount_original": "3湯匙（麵糊）"
+   },
+   {
+    "name": "奶水",
+    "amount": "1/2杯（麵糊）",
+    "name_original": "奶水",
+    "amount_original": "1/2杯（麵糊）"
+   },
+   {
+    "name": "高湯",
+    "amount": "1杯（麵糊）",
+    "name_original": "高湯",
+    "amount_original": "1杯（麵糊）"
+   }
+  ],
+  "steps": [
+   "白菜洗淨後切片，放入滾水中煮軟後撈出。",
+   "香菇洗淨切絲備用。",
+   "熱鍋，放入香菇炒香後再放入大白菜一同拌炒燜5分鐘備用。",
+   "將麵粉與奶水及高湯一同拌勻後倒入白菜中，並用鍋鏟稍拌勻。",
+   "將白菜倒出放置於容器中，鋪上起司絲，入烤箱以攝氏180°C烘烤至起司呈金黃色即可取出食用（約15分鐘）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第102頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-ntpchealth-190",
+  "name_zh": "義式烤雞腿",
+  "name_original": "義式烤雞腿",
+  "cuisine": "義式",
+  "cuisine_w2": "義式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・雞肉",
+  "description": "去骨雞腿用義式香料、蒜末、海鹽、紅酒醋和蜂蜜醃30分鐘，200°C烤約15分鐘到金黃。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "4隻（去骨雞腿）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "4隻（去骨雞腿）"
+   },
+   {
+    "name": "義式香料",
+    "amount": "2湯匙",
+    "name_original": "義式香料",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "巴西利",
+    "amount": "1茶匙",
+    "name_original": "巴西利",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "蒜末",
+    "amount": "2湯匙",
+    "name_original": "蒜末",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "海鹽",
+    "amount": "2匙",
+    "name_original": "海鹽",
+    "amount_original": "2匙"
+   },
+   {
+    "name": "紅酒醋",
+    "amount": "1茶匙",
+    "name_original": "紅酒醋",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "蜂蜜",
+    "amount": "2茶匙",
+    "name_original": "蜂蜜",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "將去骨雞腿洗淨，用醃料同醃約30分鐘。",
+   "烤箱預熱攝氏200°C 20分鐘，放入醃漬好的雞腿烤約15分鐘至表面呈金黃色即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第102頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
  }
 ]

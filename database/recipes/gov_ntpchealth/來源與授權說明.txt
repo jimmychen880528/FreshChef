@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（185 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（190 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -128,6 +128,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燕麥飯（第97頁）：主食
 - 鮮奶茶（第98頁）：飲品
 - 香蕉（第98頁）：水果
+- 紅豆芋圓湯（第100頁）：甜湯
+- 魚香茄子（第100頁）：資料庫已有同名同主食材的一道
+- 芝麻飯（第101頁）：主食
+- 橘子（第101頁）：水果
+- 枸杞高麗（第101頁）：資料庫已有同名同主食材的一道
+- 養生飯糰（第102頁）：主食
+- 杏仁茶（第102頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -316,3 +323,8 @@ gov-ntpchealth-182 清炒山茼蒿｜沒有圖片
 gov-ntpchealth-183 蛋沙拉三明治｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpchealth-184 炒烏龍麵｜沒有圖片
 gov-ntpchealth-185 蛤蠣芥菜雞湯｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpchealth-186 蒜香甜豆莢｜沒有圖片
+gov-ntpchealth-187 乾烤午仔魚｜代替圖（午仔魚照片）｜作者：BEDO (Thailand)｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg
+gov-ntpchealth-188 腰果玉米排骨湯｜沒有圖片
+gov-ntpchealth-189 烤白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpchealth-190 義式烤雞腿｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
