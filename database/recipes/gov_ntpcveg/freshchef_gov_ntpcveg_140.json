@@ -10474,5 +10474,225 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
   "image_match": "代替圖（秋葵照片）"
+ },
+ {
+  "id": "gov-ntpcveg-139",
+  "name_zh": "素食關東煮",
+  "name_original": "素食關東煮",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "先用香菇頭、玉米、黃豆芽、牛蒡和昆布熬高湯；高麗菜燙軟攤開包素肉捲起，紅白蘿蔔去皮切塊；高湯大火煮滾後放高麗菜捲、蘿蔔和其他料煮透，吃前淋素蠔油、甜辣醬和沙茶醬調的醬。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "紅蘿蔔",
+    "amount": "120公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "120公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "150公克",
+    "name_original": "香菇",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "30公克",
+    "name_original": "香菜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紫米糕",
+    "amount": "100公克",
+    "name_original": "紫米糕",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "油豆腐",
+    "amount": "150公克",
+    "name_original": "油豆腐",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "甜不辣",
+    "amount": "160公克",
+    "name_original": "甜不辣",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "80公克",
+    "name_original": "高麗菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "素肉",
+    "amount": "80公克",
+    "name_original": "素肉",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "香菇頭",
+    "amount": "50公克（高湯用）",
+    "name_original": "香菇頭",
+    "amount_original": "50公克（高湯用）"
+   },
+   {
+    "name": "玉米",
+    "amount": "50公克（高湯用）",
+    "name_original": "玉米",
+    "amount_original": "50公克（高湯用）"
+   },
+   {
+    "name": "黃豆芽",
+    "amount": "50公克（高湯用）",
+    "name_original": "黃豆芽",
+    "amount_original": "50公克（高湯用）"
+   },
+   {
+    "name": "牛蒡",
+    "amount": "50公克（高湯用）",
+    "name_original": "牛蒡",
+    "amount_original": "50公克（高湯用）"
+   },
+   {
+    "name": "昆布",
+    "amount": "30公克（高湯用）",
+    "name_original": "昆布",
+    "amount_original": "30公克（高湯用）"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1茶匙",
+    "name_original": "素蠔油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "甜辣醬",
+    "amount": "1茶匙",
+    "name_original": "甜辣醬",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1茶匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "起水鍋，水滾後加入高湯材料熬煮成高湯。",
+   "先將高麗菜洗淨汆燙後攤開，將素肉以高麗菜包覆捲起，製高麗菜捲備用。",
+   "紅白蘿蔔去皮切塊備用。",
+   "將素蠔油、甜辣醬及沙茶醬混合拌勻，製成醬料。",
+   "將關東煮高湯以大火煮沸，放入高麗菜捲、紅白蘿蔔等所有食料放入，高湯中烹煮至熟透。",
+   "食用前取出淋上醬料。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第76頁。原書名為關東煮，因資料庫已有同名但主食材不同的版本，依食材改名；甜不辣、紫米糕是市售品；沙茶醬原書沒寫是否為素食版。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpcveg-140",
+  "name_zh": "番茄豆包",
+  "name_original": "番茄豆包",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆腐",
+  "description": "番茄和豆包切小塊，下油鍋炒熟，加糖、醬油和鹽拌勻，煮到湯汁收乾。",
+  "main_ingredient": "番茄",
+  "ingredients": [
+   {
+    "name": "番茄",
+    "amount": "2顆",
+    "name_original": "番茄",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "豆包",
+    "amount": "70公克",
+    "name_original": "豆包",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "秋葵",
+    "amount": "160公克",
+    "name_original": "秋葵",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4湯匙",
+    "name_original": "糖",
+    "amount_original": "1/4湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "番茄與豆包洗淨切小塊備用。",
+   "起油鍋，將番茄及豆包入鍋拌炒至熟，加入調味料拌入味後，煮至湯汁收乾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第76頁。原書材料列了秋葵 160 公克，但作法沒有寫秋葵怎麼用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
