@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（12 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（15 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -22,6 +22,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 蕃薯飯（第16頁）：主食
 - 潤肺川貝枇杷雪梨湯（第17頁）：用到川貝、白果等中藥材，主料是水果
 - 蜂蜜酪梨牛奶（第17頁）：飲料
+- 白吐司＋黑豆漿（第18頁）：主食和飲料
+- 去濕清肝蛤蠣菜心湯（第18頁）：用到蒼朮、茯苓、黨參、柴胡等中藥材
+- 四物滷雙併（第18頁）：用到當歸、川芎、熟地等中藥材
+- 山藥黃豆飯（第19頁）：主食
+- 蘆根石斛什錦白菜湯（第19頁）：用到蘆竹根、石斛、天花粉等中藥材
+- 桃子（第19頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -37,3 +43,6 @@ gov-ntpcyang-009 豆腐紅白配｜沒有圖片
 gov-ntpcyang-010 素腰花炒三色椒｜代替圖（甜椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
 gov-ntpcyang-011 咖哩馬鈴薯燒麵腸｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
 gov-ntpcyang-012 蒜炒紅莧菜｜沒有圖片
+gov-ntpcyang-013 什錦炒粄條｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcyang-014 豆豉蒸魩仔魚｜沒有圖片
+gov-ntpcyang-015 開陽小白菜｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg

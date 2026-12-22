@@ -946,5 +946,265 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-013",
+  "name_zh": "什錦炒粄條",
+  "name_original": "什錦炒粄條",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・麵食",
+  "description": "香菇和蝦米爆香，下高麗菜、紅蘿蔔炒軟，加調味料和水，放入粄條炒5分鐘，最後加豆芽菜和韭菜炒1分鐘。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "粄條",
+    "amount": "150公克",
+    "name_original": "粄條",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "40公克",
+    "name_original": "高麗菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "10公克",
+    "name_original": "香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "30公克（原書寫豆芽菜）",
+    "name_original": "綠豆芽",
+    "amount_original": "30公克（原書寫豆芽菜）"
+   },
+   {
+    "name": "韭菜",
+    "amount": "20公克",
+    "name_original": "韭菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克",
+    "name_original": "蝦米",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "200cc",
+    "name_original": "水",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1湯匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "粄條切一公分寬條狀，高麗菜洗淨切絲，香菇泡軟切絲，韭菜切段，豆芽菜、蝦米洗淨備用。",
+   "起油鍋，待油熱後下香菇、蝦米爆香後下高麗菜、紅蘿蔔炒軟後加入鹽、醬油、胡椒粉和水200cc拌勻一下後放入粄條炒5分鐘，最後放入豆芽菜、韭菜炒一分鐘後即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。原書豆芽菜沒說是綠豆芽還是黃豆芽，配圖看起來是黃豆芽，我記綠豆芽並在這裡說明；胡椒粉1湯匙量偏多，照原書抄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-014",
+  "name_zh": "豆豉蒸魩仔魚",
+  "name_original": "豆豉蒸魩仔魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "蔥薑切末，拌黑豆豉、米酒、香油、水和糖，淋在魩仔魚上蒸5分鐘。",
+  "main_ingredient": "吻仔魚",
+  "ingredients": [
+   {
+    "name": "吻仔魚",
+    "amount": "100公克（原書寫魩仔魚）",
+    "name_original": "吻仔魚",
+    "amount_original": "100公克（原書寫魩仔魚）"
+   },
+   {
+    "name": "黑豆豉",
+    "amount": "10公克",
+    "name_original": "黑豆豉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克（原書寫蔥）",
+    "name_original": "青蔥",
+    "amount_original": "10公克（原書寫蔥）"
+   },
+   {
+    "name": "薑",
+    "amount": "8公克",
+    "name_original": "薑",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "水",
+    "amount": "10cc",
+    "name_original": "水",
+    "amount_original": "10cc"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "將蔥和薑洗淨切末，並加入黑豆豉、米酒、香油和10cc水、糖拌勻。",
+   "將魩仔魚放盤中，淋入第1步的材料，鍋內放入水，待滾了後放入蒸5分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。原書沒說用什麼鍋蒸，我標蒸籠。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-015",
+  "name_zh": "開陽小白菜",
+  "name_original": "開陽小白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蝦米泡軟，蒜末和蝦米爆香，放入小白菜和鹽炒熟。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "小白菜",
+    "amount": "200公克",
+    "name_original": "小白菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克",
+    "name_original": "蝦米",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10公克（原書寫蒜頭）",
+    "name_original": "大蒜",
+    "amount_original": "10公克（原書寫蒜頭）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蝦米洗淨加水浸泡10分鐘，蒜頭去外皮切末，小白菜洗淨切段。",
+   "起油鍋，待油熱放入蝦米、蒜末爆香，再放入小白菜、鹽炒熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）"
  }
 ]
