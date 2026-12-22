@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（87 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（92 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -103,6 +103,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 香瓜（第55頁）：水果
 - 蘋果、香蕉（第55頁）：水果
 - 牛蒡茶凍（第55頁）：甜點
+- 黃金杏麥飲（第56頁）：飲品
+- 糙米飯（第56頁）：主食
+- 四季豆雞肉絲（第57頁）：原書作法只印了一半，為求準確先不收
+- 香蕉（第57頁）：水果
+- 南瓜飯（第57頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -193,3 +198,8 @@ gov-ntpclipid-084 和風烤鴨肉片｜沒有圖片
 gov-ntpclipid-085 海鮮燉芋頭｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
 gov-ntpclipid-086 薑絲菱角冬瓜湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
 gov-ntpclipid-087 滿漢全瓜揪片｜沒有圖片
+gov-ntpclipid-088 蒜拍涼拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpclipid-089 蒜蓉明蝦｜沒有圖片
+gov-ntpclipid-090 豬肝湯｜沒有圖片
+gov-ntpclipid-091 青豆拌蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpclipid-092 核桃雞片｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg

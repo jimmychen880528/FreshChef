@@ -6579,5 +6579,337 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-088",
+  "name_zh": "蒜拍涼拌小黃瓜",
+  "name_original": "涼拌小黃瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [],
+  "category": "涼拌・蔬菜",
+  "description": "小黃瓜用刀背拍碎切段加糖醃，倒掉醃汁後拌醬油、香油和蒜末，冷藏。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "400公克",
+    "name_original": "小黃瓜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "蒜末",
+    "amount": "少許",
+    "name_original": "蒜末",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "糖",
+    "amount": "少許（砂糖）",
+    "name_original": "糖",
+    "amount_original": "少許（砂糖）"
+   },
+   {
+    "name": "香油",
+    "amount": "4茶匙",
+    "name_original": "香油",
+    "amount_original": "4茶匙"
+   }
+  ],
+  "steps": [
+   "小黃瓜去頭尾，以刀背拍碎再切段，加入糖醃漬。",
+   "倒去醃汁，再加入醬油、香油及蒜末拌勻，加蓋後置入冰箱冷藏。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。原書菜名是「涼拌小黃瓜」；資料庫已有同名但加紅蘿蔔的一道，所以我照做法改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-089",
+  "name_zh": "蒜蓉明蝦",
+  "name_original": "蒜蓉明蝦",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・海鮮",
+  "description": "草蝦剖半拌鹽，蒜頭、醬油、橄欖油和糖打成醬汁淋上，大火蒸90秒，撒蔥絲。",
+  "main_ingredient": "草蝦",
+  "ingredients": [
+   {
+    "name": "草蝦",
+    "amount": "240公克",
+    "name_original": "草蝦",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "200公克（青蔥）",
+    "name_original": "蔥",
+    "amount_original": "200公克（青蔥）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "200公克",
+    "name_original": "蒜頭",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "4茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "蝦去頭、清腸泥後切對半，加入少許鹽拌勻，青蔥切絲。",
+   "以果汁機將蒜頭、醬油、橄欖油、糖打成醬汁。",
+   "將作法2之醬汁淋於蝦上，以大火蒸煮90秒後取出，最後放上少許蔥絲。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-090",
+  "name_zh": "豬肝湯",
+  "name_original": "豬肝湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "豬肝片、青蔥段和薑絲一起下水滾煮20分鐘，加鹽和少許橄欖油。",
+  "main_ingredient": "豬肝",
+  "ingredients": [
+   {
+    "name": "豬肝",
+    "amount": "60公克",
+    "name_original": "豬肝",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "5公克（青蔥）",
+    "name_original": "蔥",
+    "amount_original": "5公克（青蔥）"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑絲）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑絲）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "少許",
+    "name_original": "橄欖油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "豬肝洗淨切片、蔥切段。",
+   "起水鍋，加入所有食材後滾煮20分鐘，最後加少許鹽及橄欖油調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-091",
+  "name_zh": "青豆拌蝦仁",
+  "name_original": "青豆拌蝦仁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "青豆仁退冰，和蝦仁一起炒勻，撒鹽和白醋。",
+  "main_ingredient": "蝦仁",
+  "ingredients": [
+   {
+    "name": "蝦仁",
+    "amount": "90公克",
+    "name_original": "蝦仁",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "青豆",
+    "amount": "100公克",
+    "name_original": "青豆",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "少許",
+    "name_original": "白醋",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蝦仁洗淨、青豆仁退冰洗淨。",
+   "起油鍋，將蝦仁及青豆仁拌炒均勻後，撒少許鹽及白醋調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Garnelen_im_Verkauf_%28fcm%29.jpg",
+  "image_author": "Frank C. Müller",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg",
+  "image_match": "代替圖（蝦仁照片）"
+ },
+ {
+  "id": "gov-ntpclipid-092",
+  "name_zh": "核桃雞片",
+  "name_original": "核桃雞片",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・雞肉",
+  "description": "去骨雞腿肉攤開拍鬆，抹黑胡椒鹽醃30分鐘，兩面沾蛋白裹核桃丁，進預熱烤箱烤約20分鐘。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "80公克",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "核桃",
+    "amount": "28公克",
+    "name_original": "核桃",
+    "amount_original": "28公克"
+   },
+   {
+    "name": "蛋白",
+    "amount": "少許",
+    "name_original": "蛋白",
+    "amount_original": "少許"
+   },
+   {
+    "name": "黑胡椒鹽",
+    "amount": "少許",
+    "name_original": "黑胡椒鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將雞腿肉攤開成片狀，以刀背或肉槌輕輕敲打肉面，抹上黑胡椒鹽醃30分鐘。",
+   "核桃切丁備用。",
+   "醃好的肉片沾上蛋白後，兩面沾裹核桃丁，排放於烤盤上再放入已預熱的烤箱中，烤約20分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第57頁。原書沒寫烤箱溫度。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
  }
 ]
