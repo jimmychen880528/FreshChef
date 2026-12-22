@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（46 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（48 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -79,6 +79,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 首烏黑豆番茄排骨湯（第40頁）：用到何首烏
 - 仙草蜜（第41頁）：市售仙草加蜂蜜
 - 清腦蒜泥蒸蝦（第41頁）：用到川芎、菊花等中藥材
+- 綜合穀飯（第42頁）：主食
+- 健胃固腎紅燒肉（第42頁）：用到杜仲（中藥材）
+- 涼拌茄子（第42頁）：資料庫已有同名同主料兩道
+- 明目雞肝羹（第43頁）：用到谷精、蒙花等中藥材，主料是雞肝和鴨血
+- 養心豆腐日月蒸（第43頁）：用到紅參、柏子仁
+- 哈蜜瓜（第43頁）：水果
+- 健脾養胃四神湯（第43頁）：用到茯苓、當歸等中藥材
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -128,3 +135,5 @@ gov-ntpcyang-043 雙色豆芽菜｜代替圖（綠豆芽照片）｜作者：국
 gov-ntpcyang-044 百合西芹炒軟絲｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpcyang-045 白果雞肉燜綠竹筍｜沒有圖片
 gov-ntpcyang-046 紅麴雙菇燴豆腐｜沒有圖片
+gov-ntpcyang-047 三色餅｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcyang-048 紫蘇豆豉蒸鯛魚｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
