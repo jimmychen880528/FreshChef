@@ -9,7 +9,7 @@
 ### GET /api/v1/recipe-catalog
 
 - 會員登入後讀取共用的匯入食譜（`recipe_catalog`，不綁定會員），供食譜資料庫頁與 AI 未設定時的推薦使用。
-- 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～1000，預設 100；W2 起食譜庫超過 800 道，上限由 200 調高），依 `id` 排序。
+- 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～1000，預設 100；W2 起食譜庫超過 800 道，上限由 200 調高）、`offset`（選填，預設 0，分批讀取用），依 `id` 排序。
 - 回應：`data` 為陣列，每筆含 `id`、`title`、`cuisine_tag`、`tags`、`ingredients`、`steps`、`source_text`、`required_kitchenware`、`servings`、`minutes`、`difficulty`、`source`、`source_url`、`source_license`。
 
 ## POST /api/v1/recipes/recommendations：AI 未設定時改由食譜資料庫推薦

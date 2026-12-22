@@ -10,7 +10,7 @@ from .models import (Kitchenware,UserKitchenware,FamilyMember,MemberFoodRestrict
     Recommendation,Recipe,RecipeIngredient,RecipeStep,RecipeKitchenware,CookingHistory,RecipeCatalog)
 from .recipe_schemas import RecipeRequest,ChatRequest,CompleteRecipe
 from .recipe_rules import (is_staple,is_aromatic,norm,conflict,rank_recipes,completion_hash,missing_ingredients,usable_tools,kitchenware_note,
-    catalog_recipes,rank_group,by_group,spread,CATALOG_MODEL,CATALOG_VERSION,TO_TASTE,LIBRARY_SOURCE,LIBRARY_NOTE)
+    catalog_recipes,rank_group,by_group,spread,CATALOG_MODEL,CATALOG_VERSION,TO_TASTE,catalog_note)
 from .clock import Clock,get_clock
 from .llm_client import LLMClient,get_llm_client
 from .llm_rerank import choose,rule_reason,days_left,PROMPT_VERSION,RULE_MODEL
@@ -70,7 +70,7 @@ def catalog_rows(s):
              "steps":r.steps,"required_kitchenware":r.required_kitchenware,"tags":r.tags,"cuisine_tag":r.cuisine_tag,
              # 之前上網找到、存進來的：照樣標示是網路食譜並附來源。
              **({"source":SAVED_SOURCE,"source_url":r.source_url,"note":WEB_NOTE} if r.source==WEB_SOURCE else
-                {"note":LIBRARY_NOTE if r.source==LIBRARY_SOURCE else None})}
+                {"note":catalog_note(r.source,r.source_license,r.tags)})}
             for r in s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
 
 def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True,lead=(),avoid=()):
@@ -374,12 +374,12 @@ def owned_recipe(s,uid,ident,lock=False):
     return r
 
 @router.get("/recipe-catalog",operation_id="get_recipe_catalog")
-def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=1, le=1000)):
+def catalog(claims:Member, cuisine: str|None = None, limit: int = Query(100, ge=1, le=1000), offset: int = Query(0, ge=0)):
     """讀取不綁定會員的匯入食譜，供推薦器與練習頁使用。"""
     with authorized(claims) as (s,_,_):
         q=select(RecipeCatalog).order_by(RecipeCatalog.id)
         if cuisine: q=q.where(RecipeCatalog.cuisine_tag==cuisine)
-        rows=s.scalars(q.limit(limit))
+        rows=s.scalars(q.limit(limit).offset(offset))
         return ok([{"id":r.id,"title":r.title,"cuisine_tag":r.cuisine_tag,"tags":r.tags,
                     "ingredients":r.ingredients,"steps":r.steps,"source_text":r.source_text,
                     "required_kitchenware":r.required_kitchenware,
