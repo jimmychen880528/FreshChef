@@ -9602,5 +9602,312 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
   "image_match": "代替圖（芥菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-117",
+  "name_zh": "海帶炒干絲",
+  "name_original": "海帶炒干絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燜・豆製品",
+  "description": "海帶絲和干絲燙過切段，和紅蘿蔔絲下鍋，加鹽、醬油和水燜15分鐘，再放芹菜和辣椒拌炒2分鐘。",
+  "main_ingredient": "豆干絲",
+  "ingredients": [
+   {
+    "name": "豆干絲",
+    "amount": "80公克（原書寫干絲）",
+    "name_original": "豆干絲",
+    "amount_original": "80公克（原書寫干絲）"
+   },
+   {
+    "name": "海帶",
+    "amount": "100公克（海帶絲）",
+    "name_original": "海帶",
+    "amount_original": "100公克（海帶絲）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "20公克",
+    "name_original": "芹菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "10公克",
+    "name_original": "紅辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "150cc",
+    "name_original": "水",
+    "amount_original": "150cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "海帶、干絲用開水燙一下，漂冷切段，紅蘿蔔去皮切絲，芹菜去葉切段，辣椒去籽切絲。",
+   "起油鍋，將海帶、干絲、紅蘿蔔一起下鍋，加入鹽、醬油和150cc水燜煮15分鐘，再下芹菜、辣椒拌炒2分鐘即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第88頁。海帶不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-118",
+  "name_zh": "腐皮蔬菜捲",
+  "name_original": "腐皮蔬菜捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "平底鍋"
+  ],
+  "category": "煎・豆製品",
+  "description": "豆芽菜、韭菜、黑木耳、紅蘿蔔燙3分鐘瀝乾，和小黃瓜絲一起用腐皮捲起，麵糊封口，煎到金黃，淋蒜泥醬油膏。",
+  "main_ingredient": "豆皮",
+  "ingredients": [
+   {
+    "name": "豆皮",
+    "amount": "二張（原書寫腐皮）",
+    "name_original": "豆皮",
+    "amount_original": "二張（原書寫腐皮）"
+   },
+   {
+    "name": "麵粉",
+    "amount": "10公克",
+    "name_original": "麵粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "80公克（原書寫豆芽菜）",
+    "name_original": "綠豆芽",
+    "amount_original": "80公克（原書寫豆芽菜）"
+   },
+   {
+    "name": "韭菜",
+    "amount": "20公克",
+    "name_original": "韭菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "30公克",
+    "name_original": "黑木耳",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "20公克",
+    "name_original": "小黃瓜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10公克（原書寫蒜頭）",
+    "name_original": "大蒜",
+    "amount_original": "10公克（原書寫蒜頭）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "豆芽菜去頭尾，韭菜洗淨切段，黑木耳、小黃瓜洗淨切絲，紅蘿蔔去皮切絲。",
+   "將豆芽菜、韭菜、黑木耳、紅蘿蔔用開水汆燙3分鐘，瀝乾水分備用。",
+   "麵粉調成糊狀備用，蒜頭去皮切泥和油膏、糖拌勻。",
+   "將腐皮一切為二，將豆芽菜、韭菜、黑木耳、紅蘿蔔、小黃瓜取適量捲起來，用麵粉泥封口。",
+   "鍋內放入沙拉油，待油熱將腐皮捲放入煎至皮金黃，再淋上蒜泥油膏醬即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第89頁。腐皮是豆皮的一種，我記豆皮。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Tofu_skin.png",
+  "image_author": "Andrea Nguyen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tofu_skin.png",
+  "image_match": "代替圖（豆皮照片）"
+ },
+ {
+  "id": "gov-ntpcyang-119",
+  "name_zh": "扁魚白菜滷",
+  "name_original": "扁魚白菜滷",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "蝦米、扁魚、香菇爆香，下大白菜、豆皮、紅蘿蔔拌炒，加鹽和醬油，加水中火燜到熟爛，撒香菜。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "500公克",
+    "name_original": "大白菜",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "扁魚",
+    "amount": "20公克",
+    "name_original": "扁魚",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "10公克",
+    "name_original": "香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "20公克",
+    "name_original": "金針菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克",
+    "name_original": "蝦米",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "豆皮",
+    "amount": "15公克",
+    "name_original": "豆皮",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "10公克",
+    "name_original": "香菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "300cc",
+    "name_original": "水",
+    "amount_original": "300cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "香菇泡軟切塊，紅蘿蔔去皮切片，香菜洗淨切末，大白菜洗淨切大塊狀，蝦米、扁魚切碎洗淨。",
+   "鍋內放入沙拉油，將蝦米、扁魚、香菇下鍋爆香，再下大白菜、豆皮、紅蘿蔔拌炒，加入鹽、醬油調味，再加入300cc水，以中火燜到熟爛起鍋，撒上香菜即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第89頁。原書菜名是「扁魚白菜滷」，資料庫已有兩道白菜滷，這道名字本來就不同。作法沒寫金針菇何時放。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
  }
 ]

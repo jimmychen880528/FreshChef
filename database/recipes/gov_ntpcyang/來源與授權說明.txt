@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（116 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（119 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -181,6 +181,16 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 桂圓紅棗粥（第86頁）：甜粥，主料是糯米和龍眼肉
 - 安心海參燴烤麩（第86頁）：用到丹參、川七、浮小麥
 - 明目紅燒馬鈴薯（第86頁）：用到谷精、蒙花、決明子
+- 美味三明治＋牛奶（第87頁）：主料是吐司和起司，市售品
+- 白飯（第87頁）：主食
+- 麻香紅鳳菜（第87頁）：和本書第033道同名同主料
+- 寧心安神菜心湯（第87頁）：用到浮小麥、甘草
+- 孝心菜－紅燒元氣丸（第88頁）：用到粉光參
+- 葡萄（第88頁）：水果
+- 綜合穀飯（第88頁）：主食
+- 益智螵蛸南瓜濃湯（第88頁）：用到益智仁、桑螵蛸
+- 健骨海苔魚肉捲（第89頁）：用到龜鹿二仙膠
+- 山楂洛神花寒天凍（第89頁）：甜點，用到山楂、甘草
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -300,3 +310,6 @@ gov-ntpcyang-113 紫山藥糙米飯｜沒有圖片
 gov-ntpcyang-114 紅燒洋蔥百頁｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
 gov-ntpcyang-115 素炒綜合丁｜沒有圖片
 gov-ntpcyang-116 雞翅芥菜地瓜湯｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpcyang-117 海帶炒干絲｜沒有圖片
+gov-ntpcyang-118 腐皮蔬菜捲｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcyang-119 扁魚白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
