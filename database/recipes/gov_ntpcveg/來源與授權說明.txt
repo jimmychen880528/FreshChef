@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（151 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（153 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -149,6 +149,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（151 
 - 聖女番茄（第79頁）：水果
 - 黑豆飯（第80頁）：主食
 - 花生芋圓球（第80頁）：甜湯
+- 三鮮素肉粥（第81頁）：主食
+- 低脂優格（第81頁）：乳品
+- 油條（第81頁）：市售品
+- 鴛鴦飯（第81頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -303,3 +307,5 @@ gov-ntpcveg-148 塔香百頁豆腐｜沒有圖片
 gov-ntpcveg-149 炒百合蘆筍｜沒有圖片
 gov-ntpcveg-150 彩椒素腰花｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
 gov-ntpcveg-151 白菜鮮菇湯｜沒有圖片
+gov-ntpcveg-152 福菜黃豆芽｜沒有圖片
+gov-ntpcveg-153 黑胡椒鐵板豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG

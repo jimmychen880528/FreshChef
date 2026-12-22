@@ -11480,5 +11480,162 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-152",
+  "name_zh": "福菜黃豆芽",
+  "name_original": "福菜黃豆芽",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "福菜和黃豆芽洗淨切好，一起下鍋和調味料拌炒。",
+  "main_ingredient": "黃豆芽",
+  "ingredients": [
+   {
+    "name": "福菜",
+    "amount": "85公克",
+    "name_original": "福菜",
+    "amount_original": "85公克"
+   },
+   {
+    "name": "黃豆芽",
+    "amount": "120公克",
+    "name_original": "黃豆芽",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "所有材料洗淨分割備用。",
+   "熱鍋將材料下鍋並和調味料拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第81頁。原書作法沒寫要炒到熟，這裡照原書記錄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-153",
+  "name_zh": "黑胡椒鐵板豆腐",
+  "name_original": "黑胡椒鐵板豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "豆腐、木耳、紅蘿蔔和洋菇切片，豆腐先煎到兩面金黃，再放其他配料拌炒，加醬油、黑胡椒和糖燒透。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "豆腐",
+    "amount": "170公克",
+    "name_original": "豆腐",
+    "amount_original": "170公克"
+   },
+   {
+    "name": "木耳",
+    "amount": "30公克",
+    "name_original": "木耳",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "洋菇",
+    "amount": "50公克",
+    "name_original": "洋菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "1/4茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "細糖",
+    "amount": "1/4茶匙",
+    "name_original": "細糖",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "豆腐、木耳、紅蘿蔔及洋菇洗淨切片。",
+   "起油鍋，將豆腐放上略煎兩面金黃，加入所有配料拌炒。",
+   "最後加入調味料燒透即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第81頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
  }
 ]
