@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（156 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（159 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -203,6 +203,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燙地瓜葉（第97頁）：資料庫已有同名同主料（高纖食譜）
 - 海藻沙拉（第98頁）：主料是海藻和紫菜，不在名單內
 - 芝麻飯（第98頁）：主食
+- 滷海帶（第99頁）：主料是海帶，不在名單內
+- 紅柚（第99頁）：水果
+- 芝麻飯（第99頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -362,3 +365,6 @@ gov-ntpccal-153 馬鈴薯山藥蒸肉片｜沒有圖片
 gov-ntpccal-154 拌三絲｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpccal-155 香菇粥｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
 gov-ntpccal-156 鮮蔬肉串｜沒有圖片
+gov-ntpccal-157 豆皮炒肉絲｜沒有圖片
+gov-ntpccal-158 奶香南瓜湯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpccal-159 醬烤柳葉魚｜沒有圖片
