@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（129 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（142 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -99,6 +99,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 翠綠豆漿（第73頁）：飲品
 - 清炒A菜（第73頁）：本書春季已收做法相同的蒜炒A菜
 - 紅蘿蔔飯（第74頁）：主食
+- 柚子（第75頁）：水果
+- 餛飩麵線（第76頁）：主要是市售餛飩和麵線
+- 什錦甜湯（第77頁）：甜湯
+- 雜糧飯（第78頁）：主食
+- 梨子（第78頁）：水果
+- 亞麻蘋果漿（第79頁）：飲品
+- 清炒地瓜葉（第79頁）：本書夏季已收同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -231,3 +238,16 @@ gov-ntpchealth-126 南瓜米粉｜代替圖（南瓜照片）｜作者：Juan Em
 gov-ntpchealth-127 醋蜜番茄｜沒有圖片
 gov-ntpchealth-128 赤肉羹｜沒有圖片
 gov-ntpchealth-129 蔥油雞｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpchealth-130 冬瓜銀耳湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-ntpchealth-131 馬鈴薯燉肉｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpchealth-132 涼拌四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
+gov-ntpchealth-133 麻油拌川七｜沒有圖片
+gov-ntpchealth-134 韓式牛肉拌飯｜沒有圖片
+gov-ntpchealth-135 日式蔬菜煮｜沒有圖片
+gov-ntpchealth-136 鮮蔬干貝｜沒有圖片
+gov-ntpchealth-137 泰式雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpchealth-138 豆酥鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
+gov-ntpchealth-139 雙色高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpchealth-140 洋蔥番茄湯｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
+gov-ntpchealth-141 咖哩吐司披薩｜沒有圖片
+gov-ntpchealth-142 酪梨沙拉｜沒有圖片
