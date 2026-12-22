@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（125 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（129 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -160,6 +160,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 櫻花蝦炒飯（第79頁）：和本書第031道重複
 - 燙大陸妹（第79頁）：資料庫已有同名同主料（高纖食譜）
 - 蘋果牛奶（第79頁）：飲料
+- 鮮奶饅頭起司（第80頁）：市售饅頭夾起司
+- 木瓜牛奶（第80頁）：飲料
+- 芝麻飯（第80頁）：主食
+- 開陽高麗（第81頁）：和本書第028道重複
+- 火龍果（第81頁）：水果
+- 芝麻飯（第81頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -288,3 +294,7 @@ gov-ntpccal-122 牛奶金菇｜沒有圖片
 gov-ntpccal-123 筍片木耳炒嫩豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-ntpccal-124 滷豆干海帶｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-ntpccal-125 香菇雞湯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpccal-126 烤松阪豬肉片｜沒有圖片
+gov-ntpccal-127 高鈣滷味｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpccal-128 莧菜魩仔魚湯｜沒有圖片
+gov-ntpccal-129 咖哩雞｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
