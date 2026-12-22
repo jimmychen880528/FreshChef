@@ -9909,5 +9909,365 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
   "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-120",
+  "name_zh": "高麗菜炒米粉",
+  "name_original": "炒米粉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・麵食",
+  "description": "米粉泡軟，香菇絲爆香，下素肉絲、紅蘿蔔、高麗菜拌炒，加調味料和水炒3分鐘，放米粉炒到快收汁，最後加韭菜。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "米粉",
+    "amount": "150公克",
+    "name_original": "米粉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "150公克",
+    "name_original": "高麗菜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "韭菜",
+    "amount": "20公克",
+    "name_original": "韭菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "8公克",
+    "name_original": "香菇",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "素肉絲",
+    "amount": "15公克",
+    "name_original": "素肉絲",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "500cc",
+    "name_original": "水",
+    "amount_original": "500cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "2茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "米粉以水泡軟，香菇泡軟切絲，高麗菜、紅蘿蔔洗淨切絲，韭菜洗淨切段。",
+   "起油鍋，先下香菇爆香，再下素肉絲、紅蘿蔔、高麗菜拌炒，加入鹽、醬油、胡椒粉和500cc水炒3分鐘，將米粉放入炒至將收汁時，最後放入韭菜炒勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第90頁。原書菜名是「炒米粉」，我加上主料讓名字好分辨。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-121",
+  "name_zh": "起司洋蔥炒蛋",
+  "name_original": "起司洋蔥炒蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蛋",
+  "description": "起司弄碎和蛋打勻，先煎到七分熟盛起，蔥段爆香後炒洋蔥絲，加鹽、糖和水燜熟，倒回蛋拌勻。",
+  "main_ingredient": "洋蔥",
+  "ingredients": [
+   {
+    "name": "洋蔥",
+    "amount": "150公克",
+    "name_original": "洋蔥",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "120公克（2顆）",
+    "name_original": "雞蛋",
+    "amount_original": "120公克（2顆）"
+   },
+   {
+    "name": "起司",
+    "amount": "10公克",
+    "name_original": "起司",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "50cc",
+    "name_original": "水",
+    "amount_original": "50cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "將起司弄碎和蛋打在一起。",
+   "洋蔥洗淨切粗絲狀，蔥洗淨切段。",
+   "起油鍋，先下蛋液煎至七分熟，盛放盤內，餘油下蔥段爆香，再下洋蔥、鹽、糖和水50cc燜炒熟，最後將蛋放入拌炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第90頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg",
+  "image_author": "Colin",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+  "image_match": "代替圖（洋蔥照片）"
+ },
+ {
+  "id": "gov-ntpcyang-122",
+  "name_zh": "蒜苗炒蘑菇",
+  "name_original": "蒜苗炒蘑菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・菇類",
+  "description": "蘑菇切片略炒，再放紅蘿蔔片、蒜苗片、鹽和水翻炒到熟。",
+  "main_ingredient": "蘑菇",
+  "ingredients": [
+   {
+    "name": "蘑菇",
+    "amount": "150公克",
+    "name_original": "蘑菇",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "蒜苗",
+    "amount": "100公克",
+    "name_original": "蒜苗",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "50cc",
+    "name_original": "水",
+    "amount_original": "50cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蒜苗去頭及部份葉片洗淨斜切片，蘑菇洗淨切片，紅蘿蔔去皮切片。",
+   "起油鍋，先下蘑菇略炒，再下紅蘿蔔、蒜苗、鹽及50cc水翻炒至熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第90頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-123",
+  "name_zh": "雙冬燴栗子",
+  "name_original": "雙冬燴栗子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燴・蔬菜",
+  "description": "冬筍煮熟切滾刀塊，冬菇和栗子泡軟；冬菇小火爆香，加冬筍、栗子、黑棗和調味料加水，大火煮滾轉小火煮到收汁，撒香菜。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "250公克（原書寫冬筍）",
+    "name_original": "竹筍",
+    "amount_original": "250公克（原書寫冬筍）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "50公克（原書寫冬菇）",
+    "name_original": "乾香菇",
+    "amount_original": "50公克（原書寫冬菇）"
+   },
+   {
+    "name": "栗子",
+    "amount": "50公克",
+    "name_original": "栗子",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "黑棗",
+    "amount": "20公克",
+    "name_original": "黑棗",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "5公克",
+    "name_original": "香菜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "200cc",
+    "name_original": "水",
+    "amount_original": "200cc"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "冬筍去殼及粗纖維，先煮熟再切滾刀塊，冬菇、栗子泡軟備用。",
+   "鍋內放入沙拉油，先下冬菇以小火爆香，再將冬筍、栗子、黑棗和所有調味料加水200cc以大火煮滾，再以小火煮至收汁，起鍋撒上香菜即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第91頁。冬筍是冬天的竹筍，我記竹筍。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
  }
 ]
