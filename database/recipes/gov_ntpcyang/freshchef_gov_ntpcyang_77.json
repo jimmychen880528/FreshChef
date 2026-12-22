@@ -5934,5 +5934,375 @@
   "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
   "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-074",
+  "name_zh": "芋頭西米露",
+  "name_original": "芋頭西米露",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "湯鍋"
+  ],
+  "category": "甜湯",
+  "description": "芋頭切丁蒸熟放涼，西貢米煮熟泡開水漂涼，一起放進鮮奶加果糖。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭",
+    "amount": "150公克",
+    "name_original": "芋頭",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "西谷米",
+    "amount": "20公克（原書寫西貢米）",
+    "name_original": "西谷米",
+    "amount_original": "20公克（原書寫西貢米）"
+   },
+   {
+    "name": "牛奶",
+    "amount": "800cc（鮮奶）",
+    "name_original": "牛奶",
+    "amount_original": "800cc（鮮奶）"
+   },
+   {
+    "name": "果糖",
+    "amount": "50cc",
+    "name_original": "果糖",
+    "amount_original": "50cc"
+   }
+  ],
+  "steps": [
+   "芋頭切丁狀蒸熟放涼，西貢米煮熟撈出浸泡開水中漂涼撈起備用。",
+   "將第1步的材料放入鮮奶中，加入果糖即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。原書沒說芋頭用什麼蒸，我標電鍋。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/TaroAKL.jpg",
+  "image_author": "Kahuroa",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
+  "image_match": "代替圖（芋頭照片）"
+ },
+ {
+  "id": "gov-ntpcyang-075",
+  "name_zh": "筍片燴海參",
+  "name_original": "筍片燴海參",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燴・海鮮",
+  "description": "薑片爆香，放竹筍片、紅蘿蔔片、黃椒、青椒和蔥加水燜3分鐘，再加海參、米酒和鹽拌炒3分鐘，勾芡。",
+  "main_ingredient": "綠竹筍",
+  "ingredients": [
+   {
+    "name": "綠竹筍",
+    "amount": "200公克",
+    "name_original": "綠竹筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "海參",
+    "amount": "200公克",
+    "name_original": "海參",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "20公克（原書寫黃椒）",
+    "name_original": "甜椒",
+    "amount_original": "20公克（原書寫黃椒）"
+   },
+   {
+    "name": "青椒",
+    "amount": "20公克",
+    "name_original": "青椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（生薑）",
+    "name_original": "薑",
+    "amount_original": "10公克（生薑）"
+   },
+   {
+    "name": "水",
+    "amount": "150cc",
+    "name_original": "水",
+    "amount_original": "150cc"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "2茶匙",
+    "name_original": "太白粉",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "4茶匙",
+    "name_original": "米酒",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "綠竹筍去殼及外面粗纖維切小片，紅蘿蔔去皮切小片，黃椒、青椒去籽切塊狀，生薑切片後備用。",
+   "海參洗去內臟泥後切塊狀，再汆燙後瀝乾備用。",
+   "鍋內放入沙拉油，放入薑片爆香，再放入第1步的所有食材，加水150cc燜煮3分鐘，再加入海參、米酒、鹽拌炒3分鐘，最後用太白粉勾芡即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第62頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-076",
+  "name_zh": "炒什錦米苔目",
+  "name_original": "炒什錦米苔目",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・麵食",
+  "description": "香菇絲和蝦米爆香，下豬肉絲、紅蘿蔔、高麗菜略炒，加醬油、胡椒粉、水和鹽，放米苔目一起燜炒到熟。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "米苔目",
+    "amount": "150公克",
+    "name_original": "米苔目",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "80公克",
+    "name_original": "高麗菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "10公克",
+    "name_original": "香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "6公克",
+    "name_original": "蝦米",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "豬里肌",
+    "amount": "30公克（原書寫豬里肌肉）",
+    "name_original": "豬里肌",
+    "amount_original": "30公克（原書寫豬里肌肉）"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "30公克",
+    "name_original": "蝦仁",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "3湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "4茶匙",
+    "name_original": "醬油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "將紅蘿蔔、高麗菜、豬肉洗淨切絲，香菇洗淨切絲，和蝦米浸泡10分鐘。",
+   "起油鍋，下香菇絲、蝦米爆香，再下豬肉絲、紅蘿蔔、高麗菜略炒後，加入醬油、胡椒粉、水、鹽和米苔目，一起燜炒至熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第63頁。材料有蝦仁30公克，作法沒寫什麼時候放；作法另寫雞粉，調味料沒列，我沒加。水量沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-077",
+  "name_zh": "開陽軟絲瓠瓜",
+  "name_original": "開陽軟絲葫瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・海鮮",
+  "description": "軟絲用胡椒粉、米酒、鹽和太白粉醃10分鐘；蝦米爆香，下瓠瓜絲加水燜煮8分鐘，加鹽，最後放軟絲拌炒約2分鐘。",
+  "main_ingredient": "瓠瓜",
+  "ingredients": [
+   {
+    "name": "瓠瓜",
+    "amount": "200公克（原書寫葫瓜）",
+    "name_original": "瓠瓜",
+    "amount_original": "200公克（原書寫葫瓜）"
+   },
+   {
+    "name": "軟絲",
+    "amount": "50公克",
+    "name_original": "軟絲",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克（原書寫開陽）",
+    "name_original": "蝦米",
+    "amount_original": "10公克（原書寫開陽）"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "太白粉",
+    "amount": "半茶匙",
+    "name_original": "太白粉",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "2茶匙",
+    "name_original": "米酒",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "開陽洗淨，用水浸泡10分鐘，葫瓜去皮切粗絲條備用。",
+   "軟絲用胡椒粉、米酒少許、鹽、太白粉醃10分鐘。",
+   "起油鍋，下開陽爆香後，將葫瓜絲放入100cc水燜煮8分鐘，加入鹽調味，最後將軟絲加入拌炒均勻，約2分鐘即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第63頁。原書菜名是「開陽軟絲葫瓜」，葫瓜就是瓠瓜，我用常見寫法；油量沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
