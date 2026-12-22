@@ -1448,5 +1448,326 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
   "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-022",
+  "name_zh": "紫蘇小番茄",
+  "name_original": "紫蘇小番茄",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [],
+  "category": "涼拌・蔬菜",
+  "description": "小番茄洗淨，沾紫蘇醬吃。",
+  "main_ingredient": "小番茄",
+  "ingredients": [
+   {
+    "name": "小番茄",
+    "amount": "250公克",
+    "name_original": "小番茄",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "紫蘇醬",
+    "amount": "20公克",
+    "name_original": "紫蘇醬",
+    "amount_original": "20公克"
+   }
+  ],
+  "steps": [
+   "將番茄洗淨，沾取紫蘇醬食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第21頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-023",
+  "name_zh": "甜豆燒豆腐",
+  "name_original": "甜豆燒豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "甜豆和豆腐切塊燙熟，水煮滾後加調味料和材料即可。",
+  "main_ingredient": "甜豆",
+  "ingredients": [
+   {
+    "name": "甜豆",
+    "amount": "50公克",
+    "name_original": "甜豆",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "200公克（原書寫豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "200公克（原書寫豆腐）"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2茶匙",
+    "name_original": "香油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "甜豆及豆腐切塊後燙熟。",
+   "水煮滾加入調味料及材料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第21頁。原書沒寫水量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-024",
+  "name_zh": "芝麻拌海帶芽",
+  "name_original": "芝麻拌海帶芽",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "海帶芽燙熟拌鹽、糖、香油，撒熟芝麻。",
+  "main_ingredient": "海帶芽",
+  "ingredients": [
+   {
+    "name": "芝麻",
+    "amount": "20公克（熟）",
+    "name_original": "芝麻",
+    "amount_original": "20公克（熟）"
+   },
+   {
+    "name": "海帶芽",
+    "amount": "100公克",
+    "name_original": "海帶芽",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將海帶芽洗淨備用。",
+   "海帶燙熟拌入調味料，再撒上熟芝麻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第21頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-025",
+  "name_zh": "四色食蔬",
+  "name_original": "四色食蔬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・素食",
+  "description": "紅蘿蔔、素火腿、竹筍切丁，和青豆仁一起燙熟，下炒鍋拌炒，加調味料。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "50公克",
+    "name_original": "青豆仁",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "50公克",
+    "name_original": "素火腿",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "竹筍",
+    "amount": "80公克",
+    "name_original": "竹筍",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "20公克",
+    "name_original": "薑絲",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將紅蘿蔔、素火腿、竹筍洗淨切丁，汆燙熟後放入炒鍋拌炒，加入調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第22頁。原書沒列油，也沒寫薑絲的用法。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-ntpcveg-026",
+  "name_zh": "紫菜豆包湯",
+  "name_original": "紫菜豆包湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "紫菜和豆包切絲，高湯煮滾後放紫菜、豆包和調味料。",
+  "main_ingredient": "豆包",
+  "ingredients": [
+   {
+    "name": "紫菜",
+    "amount": "10公克",
+    "name_original": "紫菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "豆包",
+    "amount": "100公克",
+    "name_original": "豆包",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "600cc",
+    "name_original": "高湯",
+    "amount_original": "600cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將紫菜及豆包洗淨切絲備用。",
+   "起水鍋，加入高湯煮滾後，加入紫菜、豆包及調味料完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第22頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
