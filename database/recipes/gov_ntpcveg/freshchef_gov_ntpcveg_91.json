@@ -6715,5 +6715,240 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
   "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpcveg-089",
+  "name_zh": "炒花椰菜",
+  "name_original": "炒花椰菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "白、綠花椰菜去老梗切小朵汆燙，再下油鍋和鹽、黑胡椒拌炒。",
+  "main_ingredient": "白花椰菜",
+  "ingredients": [
+   {
+    "name": "白花椰菜",
+    "amount": "150公克",
+    "name_original": "白花椰菜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "綠花椰菜",
+    "amount": "150公克",
+    "name_original": "綠花椰菜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "白綠花椰菜洗淨去老梗切小朵後，熱水汆燙備用。",
+   "起油鍋，加入花椰菜及調味料拌炒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第51頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-090",
+  "name_zh": "涼拌美人腿",
+  "name_original": "涼拌美人腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "茭白筍去老硬梗切滾刀塊，紅蘿蔔去皮切條，青花菜去梗切小朵，分別汆燙後冰鎮，和調味料拌勻擺盤。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "400公克",
+    "name_original": "茭白筍",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "200公克",
+    "name_original": "青花菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "2茶匙",
+    "name_original": "鹽",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "七味粉",
+    "amount": "少許",
+    "name_original": "七味粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "茭白筍切除老硬梗切滾刀塊、紅蘿蔔去皮切條，青花菜去梗切成小朵。",
+   "起水鍋，水滾分別汆燙上述食材後，冰鎮備用。",
+   "將所有食材與調味料混合拌均擺盤即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第52頁。美人腿是茭白筍。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-ntpcveg-091",
+  "name_zh": "蘆筍炒腰花",
+  "name_original": "蘆筍炒腰花",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "素腰花和蘆筍分別汆燙，薑片爆香後放紅黃甜椒、素腰花和蘆筍快炒，起鍋前加調味料拌勻。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "素腰花",
+    "amount": "200公克",
+    "name_original": "素腰花",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "100公克",
+    "name_original": "蘆筍",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "黃甜椒",
+    "amount": "20公克",
+    "name_original": "黃甜椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "20公克",
+    "name_original": "紅甜椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑片",
+    "amount": "10公克",
+    "name_original": "薑片",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "白胡椒",
+    "amount": "1/2匙",
+    "name_original": "白胡椒",
+    "amount_original": "1/2匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "素腰花、蘆筍分別汆燙備用。",
+   "起油鍋，爆香薑片，加紅黃甜椒、素腰花及蘆筍入鍋快炒，起鍋前加入所有調味料拌均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第52頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
