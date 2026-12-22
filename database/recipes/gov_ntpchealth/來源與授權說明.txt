@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（84 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（99 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -72,6 +72,17 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 開陽小白菜（第52頁）：資料庫已有同名同主食材的一道
 - 芭樂（第52頁）：水果
 - 低脂牛奶（第53頁）：市售飲品
+- 竹筍排骨湯（第54頁）：資料庫已有同名同主食材的一道
+- 梅子凍（第54頁）：甜點
+- 奇異果（第55頁）：水果
+- 荷包蛋（第56頁）：只有雞蛋，沒有主食材
+- 迷迭香茶（第57頁）：飲品
+- 肉桂烤香蘋（第57頁）：甜點
+- 紅豆飯（第57頁）：主食
+- 燙青花菜（第58頁）：本書前面已收同名同主食材的一道
+- 哈密瓜（第58頁）：水果
+- 低糖優酪乳（第59頁）：市售飲品
+- 雜糧粥（第59頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -159,3 +170,18 @@ gov-ntpchealth-081 莧菜羹｜沒有圖片
 gov-ntpchealth-082 鮪魚美生菜三明治｜沒有圖片
 gov-ntpchealth-083 栗子燒雞｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpchealth-084 香菇高麗菜飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpchealth-085 芥味素鮑｜沒有圖片
+gov-ntpchealth-086 雜炒豆芽｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpchealth-087 番茄羅曼義大利麵｜沒有圖片
+gov-ntpchealth-088 柚香肉串｜沒有圖片
+gov-ntpchealth-089 高麗菜豆腐湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpchealth-090 彩虹沙拉｜沒有圖片
+gov-ntpchealth-091 芋香瘦肉粥｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpchealth-092 蔬菜起司貝果｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpchealth-093 法式香烤鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpchealth-094 涼拌西芹｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpchealth-095 椒鹽拌毛豆｜代替圖（毛豆照片）｜作者：Tammy Green (aka Zesmerelda)｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg
+gov-ntpchealth-096 甜椒炒雞｜沒有圖片
+gov-ntpchealth-097 黃瓜湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpchealth-098 養生豆苗捲｜沒有圖片
+gov-ntpchealth-099 筍塊燉雞翅｜沒有圖片
