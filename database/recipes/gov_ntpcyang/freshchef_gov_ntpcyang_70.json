@@ -5529,5 +5529,161 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
   "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-ntpcyang-069",
+  "name_zh": "鳳爪玉米湯",
+  "name_original": "美顏鳳爪玉米湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "雞腳切段加水煮30分鐘，再放玉米和番茄煮5分鐘，最後下西洋芹煮2分鐘，加鹽。",
+  "main_ingredient": "雞腳",
+  "ingredients": [
+   {
+    "name": "雞腳",
+    "amount": "70公克（原書寫雞腳／鳳爪）",
+    "name_original": "雞腳",
+    "amount_original": "70公克（原書寫雞腳／鳳爪）"
+   },
+   {
+    "name": "玉米",
+    "amount": "100公克",
+    "name_original": "玉米",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "番茄",
+    "amount": "80公克",
+    "name_original": "番茄",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "西洋芹",
+    "amount": "40公克",
+    "name_original": "西洋芹",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "水",
+    "amount": "300cc",
+    "name_original": "水",
+    "amount_original": "300cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "鳳爪洗淨，切成二段，玉米洗淨切四塊，番茄一切成四，西洋芹去粗纖維切成約4公分段狀備用。",
+   "鳳爪加水300cc煮約30分鐘，再加入玉米、番茄煮5分鐘，再下西洋芹煮2分鐘後，加入鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。原書菜名是「美顏鳳爪玉米湯」，菜名帶保健說法，我拿掉「美顏」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-070",
+  "name_zh": "鳳梨醬蒸小管",
+  "name_original": "鳳梨醬蒸小管",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・海鮮",
+  "description": "鳳梨醬加米酒和水調勻；小黃瓜片墊底，鋪上小管和薑絲，淋醬汁撒蔥花，蒸8分鐘後淋香油。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "100公克",
+    "name_original": "小黃瓜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "透抽",
+    "amount": "60公克（原書寫小管）",
+    "name_original": "透抽",
+    "amount_original": "60公克（原書寫小管）"
+   },
+   {
+    "name": "鳳梨醬",
+    "amount": "1茶匙",
+    "name_original": "鳳梨醬",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "嫩薑",
+    "amount": "15公克（嫩薑絲）",
+    "name_original": "嫩薑",
+    "amount_original": "15公克（嫩薑絲）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "10公克（蔥花）"
+   },
+   {
+    "name": "水",
+    "amount": "30cc",
+    "name_original": "水",
+    "amount_original": "30cc"
+   },
+   {
+    "name": "米酒",
+    "amount": "4茶匙",
+    "name_original": "米酒",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "鳳梨醬加入米酒和30cc水。",
+   "將小黃瓜切片墊底，小管鋪於盤中，放上薑絲，再淋上第1步的醬汁，撒上蔥花，入鍋蒸8分鐘後，起鍋淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第56頁。小管和透抽是同一類，我記透抽；原書沒說用什麼鍋蒸。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
  }
 ]

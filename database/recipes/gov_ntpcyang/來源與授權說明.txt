@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（68 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（70 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -119,6 +119,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 二白一紅涼拌小黃瓜（第55頁）：用到白芨、白茯苓
 - 木瓜（第55頁）：水果
 - 綠豆燕麥糙米飯（第55頁）：主食
+- 養氣雙參雞（第56頁）：用到人參鬚、黨參
+- 杏仁露（第56頁）：甜點，用市售杏仁豆腐和水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -190,3 +192,5 @@ gov-ntpcyang-065 芋頭飯｜代替圖（芋頭照片）｜作者：Kahuroa｜�
 gov-ntpcyang-066 黃豆山藥苦瓜湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpcyang-067 韭黃牛肉絲｜沒有圖片
 gov-ntpcyang-068 炒竹筍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcyang-069 鳳爪玉米湯｜沒有圖片
+gov-ntpcyang-070 鳳梨醬蒸小管｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
