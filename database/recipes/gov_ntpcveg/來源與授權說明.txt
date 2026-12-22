@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（30 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（35 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -30,6 +30,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（30 �
 - 炒地瓜葉（第23頁）：資料庫已有同名同主食材的一道
 - 蘋果（第23頁）：水果
 - 香芋燕麥粥（第24頁）：主食（粥）
+- 芝麻素魚乾（第25頁）：主料豆皮麵糊加工品，不是一般家常菜
+- 白飯（第26頁）：主食
+- 彩椒鴻喜菇（第26頁）：資料庫已有同名同主食材的一道
+- 牛番茄（第26頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -63,3 +67,8 @@ gov-ntpcveg-027 素食苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：a
 gov-ntpcveg-028 和風杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
 gov-ntpcveg-029 黃豆芽炒豆干｜沒有圖片
 gov-ntpcveg-030 雙色大豆苗｜沒有圖片
+gov-ntpcveg-031 沙茶百頁豆腐｜沒有圖片
+gov-ntpcveg-032 日式蕎麥冷麵｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcveg-033 糖醋馬鈴薯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-034 薑汁A菜｜沒有圖片
+gov-ntpcveg-035 黃瓜丸子湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
