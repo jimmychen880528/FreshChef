@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（66 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（71 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -80,6 +80,15 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 天然十穀飯（第44頁）：主食
 - 涼拌茄子（第45頁）：資料庫已有同名同主食材的一道
 - 哈蜜瓜、荔枝（第45頁）：水果
+- 養生紫米粥（第46頁）：甜粥
+- 葡萄（第46頁）：水果
+- 全麥吐司（第47頁）：市售品
+- 水煮蛋（第47頁）：只有雞蛋，沒有主食材
+- 低脂牛奶（第47頁）：市售飲品
+- 地瓜飯（第47頁）：資料庫已有同名同主食材的一道
+- 蒟蒻炒絲瓜（第48頁）：用到草決明、火麻仁（中藥材）
+- 人蔘枸杞土雞湯（第48頁）：用到人蔘（中藥材）
+- 芭樂、火龍果（第48頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -149,3 +158,8 @@ gov-ntpclipid-063 蛤蠣蒸蛋｜代替圖（蛤蜊照片）｜作者：（Commo
 gov-ntpclipid-064 宮保蝦球｜沒有圖片
 gov-ntpclipid-065 蝦米香菇南瓜飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-ntpclipid-066 醬瓜瘦肉蒸｜沒有圖片
+gov-ntpclipid-067 紅麴燴三菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpclipid-068 碧綠鮮貝湯｜沒有圖片
+gov-ntpclipid-069 蒜蓉地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpclipid-070 檸檬秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg
+gov-ntpclipid-071 綠竹筍炒肉絲｜沒有圖片
