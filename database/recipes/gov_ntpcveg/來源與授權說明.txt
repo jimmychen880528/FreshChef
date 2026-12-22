@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（57 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（60 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -55,6 +55,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（57 �
 - 燕麥糙米飯（第37頁）：主食
 - 綠豆地瓜湯（第37頁）：甜湯
 - 紅糟麵腸（第37頁）：主角是麵腸，不在 200 項清單內，小黃瓜只是盤飾
+- 堅果黑豆飯（第38頁）：主食
+- 火龍果（第38頁）：水果
+- 青木瓜湯（第39頁）：材料是青木瓜、白木耳、紅棗、蜜棗和枸杞，沒有清單內的主食材
+- 小紫蘇（羅勒籽）（第39頁）：飲品
+- 金針菇炒黃瓜（第39頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -115,3 +120,6 @@ gov-ntpcveg-054 草菇燴菜心｜沒有圖片
 gov-ntpcveg-055 素烤茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
 gov-ntpcveg-056 枸杞地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
 gov-ntpcveg-057 鹹蛋燜豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-058 彩椒炒百合｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-059 糖醋杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-060 涼拌蘆筍｜沒有圖片
