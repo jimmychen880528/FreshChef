@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（49 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（53 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -72,6 +72,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 雜糧饅頭（第39頁）：市售主食
 - 無糖豆漿（第39頁）：飲品
 - 蔬菜拌飯（第39頁）：主食
+- 蓮藕大骨湯（第40頁）：資料庫已有同名同主食材的一道
+- 高纖蘋果牛奶（第40頁）：飲品
+- 糙米飯（第40頁）：主食
+- 紫菜蛋花湯（第41頁）：只有蛋和紫菜
+- 杏水梨（第41頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -124,3 +129,7 @@ gov-ntpcdm-046 雞骨高麗菜羅宋湯｜代替圖（高麗菜照片）｜作�
 gov-ntpcdm-047 蘋果咖哩雞｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpcdm-048 蘆筍炒山藥｜沒有圖片
 gov-ntpcdm-049 香煎鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpcdm-050 苦瓜炒肉片｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcdm-051 香菇蘿蔔燉肉｜沒有圖片
+gov-ntpcdm-052 珊瑚草拌雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcdm-053 蒜味地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg

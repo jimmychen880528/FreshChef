@@ -3690,5 +3690,308 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
   "image_match": "代替圖（鮭魚照片）"
+ },
+ {
+  "id": "gov-ntpcdm-050",
+  "name_zh": "苦瓜炒肉片",
+  "name_original": "苦瓜炒肉片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "肉片用白胡椒和醬油醃，蔥白爆香後炒苦瓜，加少量水煮軟，再放肉片炒熟，起鍋前加蔥段。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "280公克",
+    "name_original": "苦瓜",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "瘦肉片",
+    "amount": "70公克",
+    "name_original": "瘦肉片",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "苦瓜去籽，蔥切段備用。",
+   "肉片加少許白胡椒、醬油醃入味。",
+   "起油鍋將蔥白爆香，加入苦瓜拌炒，加少量水煮軟。",
+   "加入肉片炒熟，起鍋前加入蔥段並調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第40頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-051",
+  "name_zh": "香菇蘿蔔燉肉",
+  "name_original": "香菇蘿蔔燉肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燉・豬肉",
+  "description": "豬後腿肉切塊，紅蘿蔔切丁，香菇泡軟，蒜頭、蔥爆香後炒豬肉、紅蘿蔔、香菇，加醬油、香菇水、代糖和水燉到軟爛。",
+  "main_ingredient": "豬後腿肉",
+  "ingredients": [
+   {
+    "name": "豬後腿瘦肉",
+    "amount": "140公克",
+    "name_original": "豬後腿瘦肉",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "160公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "6公克",
+    "name_original": "乾香菇",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "20公克",
+    "name_original": "蒜頭",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "代糖",
+    "amount": "5公克",
+    "name_original": "代糖",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "豬後腿肉切塊，紅蘿蔔切丁，蔥切段，乾香菇泡軟備用。",
+   "起油鍋將蒜頭、蔥爆香，加入豬肉塊、紅蘿蔔丁、香菇丁拌炒。",
+   "加入醬油、香菇水、代糖及可覆蓋過食材的水量燉煮。",
+   "食材燉煮至軟爛即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第40頁。原書備註：代糖需選購可烹調的種類。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-052",
+  "name_zh": "珊瑚草拌雞絲",
+  "name_original": "珊瑚草拌雞絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・雞肉",
+  "description": "雞胸肉燙熟剝絲，小黃瓜切絲，珊瑚草泡軟切段，花生醬加醬油、蒜泥和少量開水調勻，淋在食材上。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "100公克",
+    "name_original": "雞胸肉",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "120公克",
+    "name_original": "小黃瓜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "珊瑚草",
+    "amount": "120公克（濕）",
+    "name_original": "珊瑚草",
+    "amount_original": "120公克（濕）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "花生醬",
+    "amount": "30公克",
+    "name_original": "花生醬",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "將雞胸肉燙熟，剝絲備用。",
+   "小黃瓜切絲、珊瑚草泡軟洗淨後切段、蒜頭磨泥備用。",
+   "將花生醬加入醬油、蒜泥少量開水調勻，淋於食材上即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第41頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntpcdm-053",
+  "name_zh": "蒜味地瓜葉",
+  "name_original": "蒜味地瓜葉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "地瓜葉去絲挑洗，熱油爆香蒜末，放地瓜葉炒軟，加鹽。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "360公克",
+    "name_original": "地瓜葉",
+    "amount_original": "360公克"
+   },
+   {
+    "name": "蒜末",
+    "amount": "10公克",
+    "name_original": "蒜末",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "地瓜葉去絲，挑成適當大小洗淨備用。",
+   "起油鍋熱油後，放入蒜末爆香，再放進地瓜葉炒軟後調味即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第41頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）"
  }
 ]
