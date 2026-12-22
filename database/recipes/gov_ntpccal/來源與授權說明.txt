@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（68 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（73 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -80,6 +80,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 開陽白菜（第46頁）：高纖食譜已收同名同主料
 - 聖女番茄（第46頁）：水果，不是料理
 - 低脂牛奶（第46頁）：飲料
+- 熱鮮奶、蒸蘿蔔糕（第47頁）：市售成品
+- 芝麻飯（第47頁）：主食
+- 燙A菜（第48頁）：高纖食譜已收同名同主料
+- 皮蛋豆腐（第48頁）：高纖食譜已收同名；這頁寫買現成
+- 西瓜牛奶（第48頁）：飲料
+- 芝麻飯（第48頁）：主食
+- 薑絲炒川七（第49頁）：川七不在主檔
+- 芝麻藕粉羹（第49頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -151,3 +159,8 @@ gov-ntpccal-065 蒸茄子｜代替圖（茄子照片）｜作者：Joydeep｜授
 gov-ntpccal-066 滷蘭花干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-ntpccal-067 關東煮湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpccal-068 起司杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpccal-069 肉絲海芽｜沒有圖片
+gov-ntpccal-070 羅宋燉肉｜沒有圖片
+gov-ntpccal-071 銀芽燉小魚湯｜沒有圖片
+gov-ntpccal-072 檸檬鯖魚｜代替圖（鯖魚照片）｜作者：Titus Tscharntke｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg
+gov-ntpccal-073 蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
