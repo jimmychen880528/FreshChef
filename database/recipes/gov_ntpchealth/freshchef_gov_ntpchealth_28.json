@@ -2005,5 +2005,240 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-026",
+  "name_zh": "地瓜麥片粥",
+  "name_original": "地瓜麥片粥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "粥品",
+  "description": "糯米和麥片泡水1小時，開水煮滾放地瓜丁和糯米，滾後燜10分鐘，再加麥片煮20分鐘，加鹽。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "100公克（地瓜丁）",
+    "name_original": "地瓜",
+    "amount_original": "100公克（地瓜丁）"
+   },
+   {
+    "name": "糯米",
+    "amount": "60公克",
+    "name_original": "糯米",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "麥片",
+    "amount": "60公克",
+    "name_original": "麥片",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "水",
+    "amount": "4杯（開水）",
+    "name_original": "水",
+    "amount_original": "4杯（開水）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將糯米、麥片洗淨後泡水1小時。",
+   "將開水煮開及地瓜丁及糯米一同放入，煮滾後燜10分鐘後，加麥片煮20分鐘。",
+   "最後加入調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第23頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-ntpchealth-027",
+  "name_zh": "乳酪沙拉",
+  "name_original": "乳酪沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "西洋芹去粗纖維切段燙過泡冰水，小黃瓜切片泡冰水，起司片和小番茄切半，排盤淋沙拉醬。",
+  "main_ingredient": "西洋芹",
+  "ingredients": [
+   {
+    "name": "西洋芹",
+    "amount": "1.5支",
+    "name_original": "西洋芹",
+    "amount_original": "1.5支"
+   },
+   {
+    "name": "起司片",
+    "amount": "2片",
+    "name_original": "起司片",
+    "amount_original": "2片"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "1/2條",
+    "name_original": "小黃瓜",
+    "amount_original": "1/2條"
+   },
+   {
+    "name": "小番茄",
+    "amount": "2個",
+    "name_original": "小番茄",
+    "amount_original": "2個"
+   },
+   {
+    "name": "沙拉醬",
+    "amount": "1湯匙",
+    "name_original": "沙拉醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "西洋芹削除外皮粗纖維，切成6片，放入滾水中汆燙過，再放入冰開水泡涼。",
+   "小黃瓜切片泡冰開水，起司片一切二，小番茄一切二。",
+   "全部食材排好，淋上沙拉醬即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第23頁。原書沒寫鹽在哪一步加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Celery_1.jpg",
+  "image_author": "Lombroso",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Celery_1.jpg",
+  "image_match": "代替圖（西洋芹照片）"
+ },
+ {
+  "id": "gov-ntpchealth-028",
+  "name_zh": "滷牛腱肉",
+  "name_original": "滷牛腱肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "滷・牛肉",
+  "description": "薑片、洋蔥、番茄加水和醬料燒開，放牛腱肉和滷包，加一碗水燒開後小火滷，取出切片。",
+  "main_ingredient": "牛腱",
+  "ingredients": [
+   {
+    "name": "牛腱",
+    "amount": "400公克（一顆）",
+    "name_original": "牛腱",
+    "amount_original": "400公克（一顆）"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "100公克",
+    "name_original": "牛番茄",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "250公克",
+    "name_original": "洋蔥",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "滷包",
+    "amount": "1個",
+    "name_original": "滷包",
+    "amount_original": "1個"
+   },
+   {
+    "name": "醬油",
+    "amount": "4湯匙",
+    "name_original": "醬油",
+    "amount_original": "4湯匙"
+   },
+   {
+    "name": "豆瓣醬",
+    "amount": "1茶匙",
+    "name_original": "豆瓣醬",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "甜麵醬",
+    "amount": "1茶匙",
+    "name_original": "甜麵醬",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "300cc＋一碗",
+    "name_original": "水",
+    "amount_original": "300cc＋一碗"
+   }
+  ],
+  "steps": [
+   "牛腱肉洗淨後備用。",
+   "牛番茄洗淨削皮後切成塊狀，洋蔥頭剝皮清洗切成塊狀備用。",
+   "湯鍋燒熱放入薑片、洋蔥及番茄，水約300cc，再放入牛腱肉及滷包。",
+   "後放入一碗水燒開後改小火後熄火即可。",
+   "食用時取出牛腱肉切片。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第23頁。原書第4步寫「燒開後改小火後熄火」，沒寫要滷多久；醬油、豆瓣醬、甜麵醬沒寫何時加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]

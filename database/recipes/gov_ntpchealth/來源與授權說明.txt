@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（25 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（28 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -23,6 +23,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 青椒鑲肉（第20頁）：資料庫已有同名同主料（高鈣食譜）
 - 花生仁粥（第21頁）：甜粥，主料是花生和糯米
 - 蓮霧（第22頁）：水果
+- 薏仁堅果飯（第23頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -51,3 +52,6 @@ gov-ntpchealth-022 紫蘇魚條｜代替圖（鯛魚照片）｜作者：Bjørn 
 gov-ntpchealth-023 蔥燒豆腐｜沒有圖片
 gov-ntpchealth-024 薑絲蠔油芥蘭｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
 gov-ntpchealth-025 菇菇排骨湯｜沒有圖片
+gov-ntpchealth-026 地瓜麥片粥｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpchealth-027 乳酪沙拉｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpchealth-028 滷牛腱肉｜沒有圖片
