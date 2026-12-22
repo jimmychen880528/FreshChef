@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（140 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（148 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -165,6 +165,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 紅豆飯（第81頁）：主食
 - 菱角湯（第82頁）：主料菱角不在主食材名單內，只有菱角加鹽
 - 芭樂（第82頁）：水果
+- 水煮蛋（第86頁）：只有蛋
+- 山藥粥（第86頁）：主食（粥）
+- 麥角飯（第87頁）：主食
+- 紫米桂圓粥（第87頁）：甜點／主食
+- 炒青江菜（第87頁）：資料庫已有同名同主食材的一道
+- 豌豆苗炒蝦仁（第87頁）：資料庫已有「豆苗炒蝦仁」，主食材相同
+- 糙米飯（第88頁）：主食
+- 香蕉（第88頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -308,3 +316,11 @@ gov-ntpclipid-137 蔥爆豬肉絲｜沒有圖片
 gov-ntpclipid-138 香菇炒絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
 gov-ntpclipid-139 秋葵玉米筍涼拌｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
 gov-ntpclipid-140 清燉番茄湯｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpclipid-141 醬滷蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpclipid-142 肉丁紅燒豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpclipid-143 蝦米炒大黃瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpclipid-144 炒包心白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpclipid-145 蠔油雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpclipid-146 玉米小排湯｜沒有圖片
+gov-ntpclipid-147 照燒鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpclipid-148 茭白筍雞湯｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
