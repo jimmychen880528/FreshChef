@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（18 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（23 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -30,6 +30,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 五穀飯（第20頁）：主食
 - 炒油菜（第21頁）：資料庫已有同名同主食材的一道
 - 蓮霧（第21頁）：水果
+- 蛋餅（第22頁）：主食（蛋餅皮）
+- 低脂鮮奶（第22頁）：飲品
+- 香蕉（第22頁）：水果
+- 香鬆飯（第22頁）：主食
+- 炒青江菜（第22頁）：資料庫已有同名同主食材的一道
+- 糙米飯（第23頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -51,3 +57,8 @@ gov-ntpcdm-015 香菇高麗菜｜代替圖（高麗菜照片）｜作者：Coyau
 gov-ntpcdm-016 小黃瓜炒肉絲｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpcdm-017 黃豆芽蛤蠣泡菜湯｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
 gov-ntpcdm-018 栗子紅蘿蔔燒雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcdm-019 香芋蒸排骨｜沒有圖片
+gov-ntpcdm-020 涼拌海帶絲｜沒有圖片
+gov-ntpcdm-021 洋菇豆腐湯｜沒有圖片
+gov-ntpcdm-022 梅汁番茄｜沒有圖片
+gov-ntpcdm-023 咖哩燒魚｜沒有圖片
