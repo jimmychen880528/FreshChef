@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（162 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（165 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -212,6 +212,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 杏仁牛奶（第101頁）：飲料
 - 芝麻飯（第101頁）：主食
 - 開陽白菜（第101頁）：資料庫已有同名同主料（高纖食譜）
+- 奶焗干貝（第102頁）：主料是干貝，不在名單內
+- 味噌魚湯（第102頁）：主料是丁香魚和海帶芽，不在名單內
+- 香蕉（第102頁）：水果
+- 高麗菜炒豆皮（第103頁）：資料庫已有同名同主料
+- 蘋果牛奶（第103頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -377,3 +382,6 @@ gov-ntpccal-159 醬烤柳葉魚｜沒有圖片
 gov-ntpccal-160 九層塔蛋｜沒有圖片
 gov-ntpccal-161 蒜泥燙紅莧菜｜沒有圖片
 gov-ntpccal-162 黃豆燒雞｜代替圖（黃豆照片）｜作者：USDA（說明頁沒列個人作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Soybean.USDA.jpg
+gov-ntpccal-163 起司蔬菜燉飯｜沒有圖片
+gov-ntpccal-164 青椒鑲肉｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpccal-165 奶香菇湯｜沒有圖片
