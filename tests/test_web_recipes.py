@@ -181,7 +181,7 @@ class FakeLocal:
 
 LOCAL={"title":"番茄炒蛋","minutes":15,"difficulty":"easy","cuisine":"台式","kitchenware":["炒鍋"],
        "ingredients":["雞蛋|3|顆","番茄2顆","鹽"],"steps":[{"step":"番茄切塊。"},"下鍋炒熟。"]}
-PAGE={"url":URL,"title":"番茄炒蛋","content":"食材：雞蛋 3 顆、番茄2顆、鹽、蝦米。做法：…"}
+PAGE={"url":URL,"title":"番茄炒蛋","content":"食材：雞蛋 3 顆、番茄2顆、鹽、蝦米。做法：番茄切塊，下鍋和蛋一起炒熟。"}
 
 class LocalFallback(unittest.TestCase):
     """Gemini 不能用時由本機 Qwen 整理網頁。"""
@@ -220,6 +220,7 @@ class LocalFallback(unittest.TestCase):
         self.assertEqual((r["steps"],r["source_url"]),(["番茄切塊。","下鍋炒熟。"],URL))
         self.assertIsNone(local_row({**LOCAL,"ingredients":["鮑魚|1|顆","魚翅|1|份","雞蛋|1|顆"]},PAGE))   # 網頁裡沒有：自己編的
         self.assertIsNone(local_row({"title":""},PAGE))
+        self.assertIsNone(local_row({**LOCAL,"steps":["將菠菜清洗乾淨。","加入適量的水，蓋上鍋蓋小火煮十分鐘。"]},PAGE))   # 步驟是自己編的
 
     def test_omitted_allergen_is_still_blocked(self):
         # 小模型漏寫網頁裡的蝦米：忌口檢查照樣擋得到；存進食譜庫後（沒有原文）也一樣

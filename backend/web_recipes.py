@@ -39,6 +39,7 @@ LOCAL_PAGES=2         # 本機 Qwen 整理出幾道就停（實測 3B 每頁約 
 LOCAL_CHARS=3000      # 每頁給 Qwen 的字數，避免超過它的上下文
 LOCAL_TIMEOUT=40.0    # 一頁最多等多久；總共等超過 LOCAL_BUDGET 秒就不再開始下一頁
 LOCAL_BUDGET=30.0
+STEPS_FROM_PAGE=0.6
 MODEL_NAME=re.compile(r"^[a-z0-9][a-z0-9.\-]{0,63}$")
 # 網頁常寫「鹽 少許」：這類不是數量的單位一律當「適量」（不換算、不顯示「1少許」）。
 TO_TASTE_UNITS=("適量","少許","酌量","些許","少量","依喜好","隨意")
@@ -176,9 +177,16 @@ def split_ingredient(x):
     parts=[re.split("[（(]",p)[0].strip() for p in x.split("|")]
     return (*parts,"","")[:3]
 
+def from_page(steps,text):
+    """步驟有多少（0～1）真的出自網頁：比對相鄰兩個中文字。實測照網頁整理的約 0.8～0.9，自己編的多在 0.4 以下。"""
+    def pairs(t):
+        t=re.sub("[^\u4e00-\u9fff]","",norm(t));return {t[i:i+2] for i in range(len(t)-1)}
+    have=pairs(text);said=[pairs(s) for s in steps if isinstance(s,str)]
+    return sum(len(p&have) for p in said)/(sum(map(len,said)) or 1)
+
 def local_row(r,page):
     """本機 Qwen 的回答 → recipe_catalog 格式。網址由程式填（一次只給一頁）；網頁裡沒出現的食材代表它自己編，
-    超過三分之一就整道丟掉，其餘只拿掉那幾樣。"""
+    超過三分之一就整道丟掉，其餘只拿掉那幾樣。步驟大多不是出自網頁（自己編的）也整道丟掉。"""
     if not isinstance(r,dict): return None
     text=norm(page["title"]+"\n"+page["content"]);items=[];made_up=0
     for x in r["ingredients"] if isinstance(r.get("ingredients"),list) else []:
@@ -191,6 +199,7 @@ def local_row(r,page):
     if made_up*2>len(items): return None
     # 小模型有時把步驟寫成 {"step":"…"}：取出裡面的文字。
     steps=[next((v for v in s.values() if isinstance(v,str)),"") if isinstance(s,dict) else s for s in r["steps"]] if isinstance(r.get("steps"),list) else []
+    if from_page(steps,text)<STEPS_FROM_PAGE: return None
     row=to_row({**r,"ingredients":items,"steps":steps,"source_url":page["url"]},{page["url"]})
     if row is not None:
         page_text=page["title"]+"\n"+page["content"];listed={i["name"] for i in items}
