@@ -7884,5 +7884,241 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-097",
+  "name_zh": "三色炒飯",
+  "name_original": "三色炒飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒飯・海鮮",
+  "description": "蛋炒碎，依序加白飯、魩仔魚、青江菜丁、枸杞、鹽和胡椒粉炒勻。",
+  "main_ingredient": "青江菜",
+  "ingredients": [
+   {
+    "name": "白飯",
+    "amount": "300公克",
+    "name_original": "白飯",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "吻仔魚",
+    "amount": "20公克（原書寫魩仔魚）",
+    "name_original": "吻仔魚",
+    "amount_original": "20公克（原書寫魩仔魚）"
+   },
+   {
+    "name": "青江菜",
+    "amount": "60公克",
+    "name_original": "青江菜",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "20公克",
+    "name_original": "枸杞",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆",
+    "name_original": "雞蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "青江菜洗淨切丁。",
+   "鍋內放入油，待油熱下雞蛋炒碎，依序將白飯、魩仔魚、青江菜、枸杞、鹽、胡椒粉陸續加入拌炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第72頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Bok_Choy_%2849553125456%29.jpg",
+  "image_author": "spurekar",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg",
+  "image_match": "代替圖（青江菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-098",
+  "name_zh": "起司火腿芝麻蛋",
+  "name_original": "起司火腿芝麻蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "蛋打散加火腿絲、黑芝麻和起司絲拌勻，平底鍋煎到兩面金黃，或炒成碎蛋。",
+  "main_ingredient": "火腿",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "3顆",
+    "name_original": "雞蛋",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "火腿",
+    "amount": "30公克（火腿絲）",
+    "name_original": "火腿",
+    "amount_original": "30公克（火腿絲）"
+   },
+   {
+    "name": "起司絲",
+    "amount": "10公克",
+    "name_original": "起司絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "黑芝麻",
+    "amount": "10公克",
+    "name_original": "黑芝麻",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "備一容器，將蛋打入容器中，加入火腿絲和黑芝麻、起司絲拌勻。",
+   "平底鍋放入油，待油熱後倒入蛋液煎至兩面金黃色，或炒成碎蛋狀均可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第72頁。火腿不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-099",
+  "name_zh": "枸杞洋芋玉米濃湯",
+  "name_original": "明目洋芋玉米濃湯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "馬鈴薯和紅蘿蔔切片煮熟，和高湯、枸杞一起打成稀泥，加玉米粒小火煮滾，調味後勾芡。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "200公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "玉米粒",
+    "amount": "80公克（原書寫玉米）",
+    "name_original": "玉米粒",
+    "amount_original": "80公克（原書寫玉米）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "10公克",
+    "name_original": "枸杞",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "800cc",
+    "name_original": "高湯",
+    "amount_original": "800cc"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "半茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "馬鈴薯、紅蘿蔔去皮切片煮熟備用。",
+   "將燙熟的馬鈴薯、紅蘿蔔加入800cc高湯和枸杞一起用果汁機打成稀泥狀，倒入容器中，加入玉米粒，用小火煮滾後加入鹽、胡椒粉調味，再以太白粉水勾芡即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第73頁。原書菜名是「明目洋芋玉米濃湯」，菜名帶保健說法，我照材料改名。高湯種類沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
  }
 ]

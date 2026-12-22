@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（96 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（99 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -148,6 +148,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 蘋果天麻燒山藥（第70頁）：用到天麻、遠志
 - 蜆仔保肝湯（第71頁）：用到柴胡
 - 參汁咖哩麵腸（第71頁）：用到黨參
+- 茶油麵線（第72頁）：主食，只有麵線和調味
+- 石斛紫蘇鱈魚湯（第72頁）：用到石斛
+- 腐乳空心菜（第72頁）：資料庫已有同名同主料兩道
+- 四物三杯杏鮑菇（第73頁）：用到當歸、川芎、白芍、熟地
+- 火龍果（第73頁）：水果
+- 山藥綜合穀飯（第73頁）：主食，用到乾山藥
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -247,3 +253,6 @@ gov-ntpcyang-093 瓠瓜蝦仁水餃｜沒有圖片
 gov-ntpcyang-094 綿密白菜豆腐煲｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
 gov-ntpcyang-095 三色圓湯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
 gov-ntpcyang-096 清炒莧菜｜沒有圖片
+gov-ntpcyang-097 三色炒飯｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
+gov-ntpcyang-098 起司火腿芝麻蛋｜沒有圖片
+gov-ntpcyang-099 枸杞洋芋玉米濃湯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
