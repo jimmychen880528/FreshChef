@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（48 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（52 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -43,6 +43,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（48 �
 - 鳳梨（第29頁）：水果
 - 香菇粥（第30頁）：主食
 - 蘋果（第30頁）：水果
+- 麻油麵線（第31頁）：主食
+- 愛玉山粉圓（第31頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -94,3 +96,7 @@ gov-ntpcveg-045 炒龍鬚菜｜沒有圖片
 gov-ntpcveg-046 炒紅蘿蔔豆包絲｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
 gov-ntpcveg-047 糯米椒炒豆干｜沒有圖片
 gov-ntpcveg-048 涼拌黃豆芽｜沒有圖片
+gov-ntpcveg-049 百合炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-050 清炒大豆苗｜沒有圖片
+gov-ntpcveg-051 紅燒杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-052 薑絲鮑魚菇湯｜沒有圖片
