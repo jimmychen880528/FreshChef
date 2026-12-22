@@ -1,0 +1,576 @@
+[
+ {
+  "id": "gov-ntpcveg-001",
+  "name_zh": "豆豉苦瓜",
+  "name_original": "豆豉苦瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "豆豉沖洗，素肉絲泡水，苦瓜切塊先燙熟，薑絲爆香後炒苦瓜、豆豉和素肉絲，加醬油和糖。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "豆豉",
+    "amount": "20公克",
+    "name_original": "豆豉",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "苦瓜",
+    "amount": "100公克",
+    "name_original": "苦瓜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "素肉絲",
+    "amount": "50公克",
+    "name_original": "素肉絲",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/4茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "豆豉沖洗、素肉絲泡水備用。",
+   "苦瓜洗淨切塊，先以滾水燙熟。",
+   "起油鍋，爆香薑絲，加入苦瓜、豆豉、素肉絲拌炒，最後加入醬油及糖調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第12頁。原書是4人份一日素食菜單。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-002",
+  "name_zh": "木耳紅蘿蔔炒高麗菜",
+  "name_original": "木耳紅蘿蔔炒高麗菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "木耳、紅蘿蔔、高麗菜切絲先燙熟，下鍋拌炒，加鹽、糖、醬油。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "50公克（原書寫木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "50公克（原書寫木耳）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "200公克",
+    "name_original": "高麗菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "木耳、紅蘿蔔、高麗菜洗淨切絲。",
+   "將所有食材先入水鍋燙熟。",
+   "起油鍋，加入已燙熟的木耳、紅蘿蔔、高麗菜，再加入調味料拌炒入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第12頁。原書這道沒印菜名，我照材料取名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-003",
+  "name_zh": "滷海龍",
+  "name_original": "滷海龍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・素食",
+  "description": "海龍切段，九層塔取嫩葉，熱鍋炒海龍和九層塔葉到熟，加素蠔油和香油炒入味。",
+  "main_ingredient": "九層塔",
+  "ingredients": [
+   {
+    "name": "海龍",
+    "amount": "200公克",
+    "name_original": "海龍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "30公克",
+    "name_original": "九層塔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1/2茶匙",
+    "name_original": "素蠔油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將海龍洗淨切段、九層塔洗淨取嫩葉備用。",
+   "熱炒鍋，加入海龍及九層塔葉拌炒熟後，再加入調味料拌炒入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第13頁。海龍是素食加工品。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-004",
+  "name_zh": "咖哩炒麵",
+  "name_original": "咖哩炒麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "麵食・素食",
+  "description": "紅蘿蔔、木耳切絲，麵條燙熟撈起，起油鍋放麵條、紅蘿蔔絲、木耳絲和少許水拌炒，加調味料炒入味。",
+  "main_ingredient": "紅蘿蔔",
+  "ingredients": [
+   {
+    "name": "麵條",
+    "amount": "240公克",
+    "name_original": "麵條",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "50公克（原書寫木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "50公克（原書寫木耳）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "1茶匙",
+    "name_original": "咖哩粉",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "將紅蘿蔔、木耳洗淨切絲備用。",
+   "麵條先入水鍋燙熟後撈起。",
+   "起油鍋，加入麵條、紅蘿蔔絲、木耳絲及少許水拌炒，最後加入調味料炒至入味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第13頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_match": "代替圖（紅蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpcveg-005",
+  "name_zh": "什錦鮮菇",
+  "name_original": "什錦鮮菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "鮮香菇和芹菜切絲，鮑魚菇切小塊，全部燙熟，拌鹽、糖、香油和薑絲。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "100公克（原書寫鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "100公克（原書寫鮮香菇）"
+   },
+   {
+    "name": "鮑魚菇",
+    "amount": "100公克",
+    "name_original": "鮑魚菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "50公克",
+    "name_original": "芹菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將鮮香菇及芹菜洗淨切絲，鮑魚菇切小塊備用。",
+   "將切好的食材燙熟，加入調味料拌入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第13頁。原書沒寫薑絲的用法。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg",
+  "image_author": "frankenstoen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+  "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-ntpcveg-006",
+  "name_zh": "芹菜炒皮絲",
+  "name_original": "芹菜炒皮絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・素食",
+  "description": "芹菜和皮絲切絲燙過，下鍋拌炒，加鹽和糖。",
+  "main_ingredient": "芹菜",
+  "ingredients": [
+   {
+    "name": "芹菜",
+    "amount": "100公克",
+    "name_original": "芹菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "皮絲",
+    "amount": "200公克",
+    "name_original": "皮絲",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將芹菜及皮絲洗淨切絲，汆燙撈起備用。",
+   "起油鍋，加入芹菜及皮絲拌炒，再加入調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第14頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Snijselderij_Apium_graveolens.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijselderij_Apium_graveolens.jpg",
+  "image_match": "代替圖（芹菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-007",
+  "name_zh": "紫菜味噌湯",
+  "name_original": "紫菜味噌湯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "紫菜切段，水滾後放紫菜、薑絲和調味料煮熟。",
+  "main_ingredient": "紫菜",
+  "ingredients": [
+   {
+    "name": "紫菜",
+    "amount": "10公克",
+    "name_original": "紫菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "20公克",
+    "name_original": "薑絲",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "水",
+    "amount": "600cc",
+    "name_original": "水",
+    "amount_original": "600cc"
+   },
+   {
+    "name": "味噌",
+    "amount": "30公克",
+    "name_original": "味噌",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "紫菜洗淨切段。",
+   "起水鍋，水滾加入紫菜、薑絲及調味料煮熟完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第14頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-008",
+  "name_zh": "山藥沙拉",
+  "name_original": "山藥沙拉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "山藥去皮切塊蒸三分鐘，放涼或冰鎮後淋沙拉醬。",
+  "main_ingredient": "山藥",
+  "ingredients": [
+   {
+    "name": "山藥",
+    "amount": "200公克",
+    "name_original": "山藥",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "沙拉醬",
+    "amount": "50公克",
+    "name_original": "沙拉醬",
+    "amount_original": "50公克"
+   }
+  ],
+  "steps": [
+   "山藥洗淨去皮切塊，放入蒸籠蒸3分鐘後，置涼處或冰箱待冷卻後，加入沙拉即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第14頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
