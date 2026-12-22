@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（8 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（19 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -14,6 +14,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 黃豆飯（第15頁）：主食
 - 洋蔥炒蛋（第16頁）：資料庫已有同名同主食材的一道
 - 芭樂（第16頁）：水果
+- 高纖豆漿（第17頁）：飲品
+- 薏仁飯（第17頁）：主食
+- 清炒豆苗（第18頁）：資料庫已有同名同主食材的一道
+- 仙草奶凍（第18頁）：甜點
+- 糙米飯（第18頁）：主食
+- 麻婆豆腐（第19頁）：資料庫已有同名同主食材的一道
+- 小番茄（第19頁）：水果
+- 養生黑豆漿（第20頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -25,3 +33,14 @@ gov-ntpclipid-005 雞蛋玉米濃湯｜沒有圖片
 gov-ntpclipid-006 香煎秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg
 gov-ntpclipid-007 蔥花味噌豆腐湯｜沒有圖片
 gov-ntpclipid-008 蝦米紅蘿蔔開陽白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpclipid-009 全麥鮪魚三明治｜沒有圖片
+gov-ntpclipid-010 清蒸鮭魚｜代替圖（鮭魚照片）｜作者：Knepp, Timothy｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg
+gov-ntpclipid-011 芹菜炒豆皮｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpclipid-012 黃瓜排骨湯｜沒有圖片
+gov-ntpclipid-013 白灼肉片｜沒有圖片
+gov-ntpclipid-014 山藥雞湯｜沒有圖片
+gov-ntpclipid-015 柴魚韭菜｜代替圖（韭菜照片）｜作者：Krzysztof Ziarnek, Kenraiz｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg
+gov-ntpclipid-016 烤番薯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpclipid-017 陽光南瓜飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpclipid-018 彩椒炒豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpclipid-019 香滷雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
