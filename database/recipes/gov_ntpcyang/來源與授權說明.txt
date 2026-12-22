@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（123 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（128 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -196,6 +196,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 蠔油芥蘭菜（第91頁）：和本書第023道同名同主料
 - 葡萄（第91頁）：水果
 - 燕麥薏仁糙米飯（第91頁）：主食
+- 羊肉補血湯（第92頁）：用到當歸、川芎、桂皮、熟地
+- 核桃木瓜奶露（第92頁）：飲品，主料不在名單內
+- 清粥小菜（第93頁）：一道裡有稀飯、醃小黃瓜、菜脯蛋、炒小白菜四樣，調味料共用，分不出各自份量
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -322,3 +325,8 @@ gov-ntpcyang-120 高麗菜炒米粉｜代替圖（高麗菜照片）｜作者：
 gov-ntpcyang-121 起司洋蔥炒蛋｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
 gov-ntpcyang-122 蒜苗炒蘑菇｜沒有圖片
 gov-ntpcyang-123 雙冬燴栗子｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcyang-124 清炒青江菜｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
+gov-ntpcyang-125 黑胡椒素炒五色｜沒有圖片
+gov-ntpcyang-126 高麗菜蓮子飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcyang-127 沙茶白菜什錦湯｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcyang-128 麻油松阪豬｜沒有圖片
