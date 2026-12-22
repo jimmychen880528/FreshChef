@@ -892,5 +892,272 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-014",
+  "name_zh": "麻醬菠菜麵",
+  "name_original": "麻醬菠菜麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "麵食・素食",
+  "description": "菠菜切段燙過，麵條煮熟，加菠菜、鹽、糖和麻醬拌勻。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "100公克",
+    "name_original": "菠菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "麵條",
+    "amount": "320公克",
+    "name_original": "麵條",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "麻醬",
+    "amount": "1湯匙",
+    "name_original": "麻醬",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "菠菜洗淨切段，汆燙備用。",
+   "起水鍋，水滾放入麵條煮熟備用。",
+   "熟麵條加入菠菜及調味料拌勻完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第17頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-015",
+  "name_zh": "青椒炒豆包",
+  "name_original": "青椒炒豆包",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆製品",
+  "description": "青椒去籽切絲，豆包先過油切絲，下鍋拌炒熟後加鹽和糖。",
+  "main_ingredient": "青椒",
+  "ingredients": [
+   {
+    "name": "青椒",
+    "amount": "200公克",
+    "name_original": "青椒",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豆包",
+    "amount": "100公克",
+    "name_original": "豆包",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1/2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將青椒洗淨去籽切絲，豆包先過油切絲，備用。",
+   "起油鍋，加入青椒絲及豆包絲拌炒熟後，加入調味料完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第17頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg",
+  "image_author": "Kham Tran",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg",
+  "image_match": "代替圖（青椒照片）"
+ },
+ {
+  "id": "gov-ntpcveg-016",
+  "name_zh": "香椿煎豆包",
+  "name_original": "香椿煎豆包",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豆製品",
+  "description": "豆包切長方形，香椿加醬油和香油用果汁機打成香椿醬，豆包兩面煎到金黃，淋香椿醬。",
+  "main_ingredient": "豆包",
+  "ingredients": [
+   {
+    "name": "豆包",
+    "amount": "300公克",
+    "name_original": "豆包",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1/2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香椿",
+    "amount": "20公克",
+    "name_original": "香椿",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "豆包切成長方形備用。",
+   "將香椿放入果汁機，加入醬油及香油一同攪打成香椿醬備用。",
+   "起油鍋，將豆包兩面煎至金黃色後盛盤，淋上香椿醬料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第17頁。要用果汁機打香椿醬。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-017",
+  "name_zh": "清蒸素鱈魚",
+  "name_original": "清蒸素鱈魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "電鍋"
+  ],
+  "category": "蒸・素食",
+  "description": "素鱈魚兩面稍微乾煎，高湯煮滾後加薑末和調味料，淋在素鱈魚上放電鍋蒸。",
+  "main_ingredient": "素鱈魚",
+  "ingredients": [
+   {
+    "name": "素鱈魚",
+    "amount": "4塊",
+    "name_original": "素鱈魚",
+    "amount_original": "4塊"
+   },
+   {
+    "name": "薑末",
+    "amount": "10公克",
+    "name_original": "薑末",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "2湯匙",
+    "name_original": "高湯",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將素鱈魚兩面稍微乾煎，備用。",
+   "將高湯煮滾後加入薑末及調味料拌勻後，淋在素鱈魚上，入電鍋蒸即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第18頁。素鱈魚是素食加工品；原書沒寫蒸多久。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]

@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（13 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（17 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -15,6 +15,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（13 �
 - 山東饅頭（第15頁）：市售主食
 - 地瓜胚芽飯（第15頁）：主食
 - 紅燒茄子（第16頁）：資料庫已有同名同主食材的一道
+- 奇異果（第17頁）：水果
+- 全麥三明治（第18頁）：主食
+- 低糖米漿（第18頁）：飲品
+- 核桃蒟蒻（第18頁）：主料蒟蒻和核桃都不在主食材名單內
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -31,3 +35,7 @@ gov-ntpcveg-010 蒸南瓜｜代替圖（南瓜照片）｜作者：Juan Emilio P
 gov-ntpcveg-011 素麻婆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
 gov-ntpcveg-012 沙茶空心金針菇｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
 gov-ntpcveg-013 素火腿玉米濃湯｜沒有圖片
+gov-ntpcveg-014 麻醬菠菜麵｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpcveg-015 青椒炒豆包｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-016 香椿煎豆包｜沒有圖片
+gov-ntpcveg-017 清蒸素鱈魚｜沒有圖片
