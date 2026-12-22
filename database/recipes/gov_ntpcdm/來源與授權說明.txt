@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（124 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（128 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -154,6 +154,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 南瓜飯（第75頁）：主食
 - 紅豆蒟蒻（第76頁）：甜點
 - 胚芽米飯（第76頁）：主食
+- 香蕉（第77頁）：水果
+- 鮮蔬捲（第78頁）：主食（潤餅）
+- 低脂鮮奶（第78頁）：飲品
+- 五穀飯（第78頁）：主食
+- 柴魚蒸蛋（第78頁）：只有蛋
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -280,4 +285,8 @@ gov-ntpcdm-121 白木耳燴雙菇｜沒有圖片
 gov-ntpcdm-122 香蔥鯛魚片｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
 gov-ntpcdm-123 腐乳秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
 gov-ntpcdm-124 黑豆排骨湯｜沒有圖片
-gov-ntpcdm-125 茭白筍炒三絲｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcdm-125 茭白筍木耳炒三絲｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcdm-126 青木瓜肉片湯｜沒有圖片
+gov-ntpcdm-127 蝦仁炒豌豆｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpcdm-128 甜椒番茄燉雞｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcdm-129 泡菜炒肉片｜沒有圖片
