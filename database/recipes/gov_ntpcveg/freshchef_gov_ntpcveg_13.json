@@ -572,5 +572,325 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-009",
+  "name_zh": "和風紅蘿蔔蘆筍",
+  "name_original": "和風蘆筍",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "蘆筍、紅蘿蔔燙熟，放涼或冰鎮後拌和風醬。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "蘆筍",
+    "amount": "200公克",
+    "name_original": "蘆筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "100公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "和風醬",
+    "amount": "50公克",
+    "name_original": "和風醬",
+    "amount_original": "50公克"
+   }
+  ],
+  "steps": [
+   "將蘆筍、紅蘿蔔洗淨燙熟，置涼處或冰箱待冷卻，拌入和風醬完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第15頁。原書菜名是「和風蘆筍」；資料庫已有同名但用洋蔥的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-010",
+  "name_zh": "蒸南瓜",
+  "name_original": "蒸南瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・蔬菜",
+  "description": "南瓜切塊加鹽，放蒸籠蒸約八分鐘到熟透。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "200公克",
+    "name_original": "南瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4匙",
+    "name_original": "鹽",
+    "amount_original": "1/4匙"
+   }
+  ],
+  "steps": [
+   "南瓜洗淨切塊備用。",
+   "南瓜塊加入鹽巴，放進蒸籠約蒸8分鐘至熟透即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第15頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-011",
+  "name_zh": "素麻婆豆腐",
+  "name_original": "素麻婆豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・素食",
+  "description": "豆腐和素火腿切塊，紅蘿蔔去皮切絲，先炒紅蘿蔔絲和素火腿，再放豆腐，加糖和番茄醬。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "300公克（原書寫豆腐）",
+    "name_original": "板豆腐",
+    "amount_original": "300公克（原書寫豆腐）"
+   },
+   {
+    "name": "素火腿",
+    "amount": "50公克",
+    "name_original": "素火腿",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "1/2茶匙",
+    "name_original": "番茄醬",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將豆腐及素火腿切塊，紅蘿蔔去皮切絲，備用。",
+   "起油鍋，加入紅蘿蔔絲及火腿拌炒後，再加入豆腐，最後加入調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第15頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcveg-012",
+  "name_zh": "沙茶空心金針菇",
+  "name_original": "沙茶空心金針菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "金針菇和空心菜切段汆燙，下鍋拌炒，加沙茶醬和鹽。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "金針菇",
+    "amount": "100公克",
+    "name_original": "金針菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "空心菜",
+    "amount": "200公克",
+    "name_original": "空心菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1/2茶匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將金針菇及空心菜洗淨切段，汆燙熟備用。",
+   "起油鍋，加入金針菇及空心菜拌炒，再加入調味料拌入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第16頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/N_Ipoa_D1600.JPG",
+  "image_author": "Eric Guinther",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG",
+  "image_match": "代替圖（空心菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-013",
+  "name_zh": "素火腿玉米濃湯",
+  "name_original": "玉米濃湯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "素火腿切丁，水滾後放玉米粒和火腿丁煮熟，再加牛奶和調味料。",
+  "main_ingredient": "玉米",
+  "ingredients": [
+   {
+    "name": "玉米",
+    "amount": "100公克（原書寫玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "100公克（原書寫玉米粒）"
+   },
+   {
+    "name": "素火腿",
+    "amount": "50公克",
+    "name_original": "素火腿",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "牛奶",
+    "amount": "50cc",
+    "name_original": "牛奶",
+    "amount_original": "50cc"
+   },
+   {
+    "name": "水",
+    "amount": "500cc",
+    "name_original": "水",
+    "amount_original": "500cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/2茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將火腿切丁備用。",
+   "起水鍋，水滾加入玉米粒及火腿丁煮熟，再加入牛奶及調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第16頁。原書菜名是「玉米濃湯」；資料庫已有同名但材料不同的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
