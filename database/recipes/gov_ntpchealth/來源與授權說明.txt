@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（117 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（129 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -93,6 +93,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 養生地瓜粥（第69頁）：資料庫已有地瓜粥，主食材相同
 - 蠔油芥蘭菜（第69頁）：資料庫已有同名同主食材的一道
 - 薑黃飯（第69頁）：主食
+- 紅棗養生甜粥（第70頁）：甜品
+- 燕麥飯（第71頁）：主食
+- 龍眼（第72頁）：水果
+- 翠綠豆漿（第73頁）：飲品
+- 清炒A菜（第73頁）：本書春季已收做法相同的蒜炒A菜
+- 紅蘿蔔飯（第74頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -213,3 +219,15 @@ gov-ntpchealth-114 清炒小白菜｜代替圖（小白菜照片）｜作者：H
 gov-ntpchealth-115 筍片花菇肉片湯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
 gov-ntpchealth-116 豆腐燒｜沒有圖片
 gov-ntpchealth-117 雜炒三蔬｜沒有圖片
+gov-ntpchealth-118 醬筍虱目魚｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg
+gov-ntpchealth-119 涼拌什錦菇｜沒有圖片
+gov-ntpchealth-120 海帶排骨湯｜沒有圖片
+gov-ntpchealth-121 紅燒豆腐｜沒有圖片
+gov-ntpchealth-122 荷葉粉蒸排骨｜沒有圖片
+gov-ntpchealth-123 炒青花菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpchealth-124 墨西哥白豆湯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpchealth-125 蔥味豆渣餅｜沒有圖片
+gov-ntpchealth-126 南瓜米粉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpchealth-127 醋蜜番茄｜沒有圖片
+gov-ntpchealth-128 赤肉羹｜沒有圖片
+gov-ntpchealth-129 蔥油雞｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
