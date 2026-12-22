@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（100 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（104 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -114,6 +114,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 滷豆干（第63頁）：資料庫已有同名同主食材的一道
 - 蘋果（第63頁）：水果
 - 糙米飯（第63頁）：主食
+- 番薯芋圓湯（第64頁）：甜湯
+- 柿子（第64頁）：水果
+- 豆漿（第65頁）：市售飲品
+- 白饅頭（第65頁）：市售品
+- 小米粥（第65頁）：甜粥
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -217,3 +222,7 @@ gov-ntpclipid-097 花椰菜炒蛋｜沒有圖片
 gov-ntpclipid-098 韭黃銀芽木須肉絲｜沒有圖片
 gov-ntpclipid-099 雪菜燒黃魚｜沒有圖片
 gov-ntpclipid-100 蠔油芥蘭｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
+gov-ntpclipid-101 醬爆高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpclipid-102 牛肋高麗菜羅宋湯｜沒有圖片
+gov-ntpclipid-103 蔥爆肉片｜沒有圖片
+gov-ntpclipid-104 蔥花銀芽雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
