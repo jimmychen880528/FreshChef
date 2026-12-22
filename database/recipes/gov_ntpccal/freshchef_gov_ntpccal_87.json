@@ -5784,5 +5784,213 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
   "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-ntpccal-085",
+  "name_zh": "枸杞絲瓜",
+  "name_original": "枸杞絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "絲瓜去皮切小，放進鍋中加水燜熟，起鍋前加枸杞和鹽。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "280公克",
+    "name_original": "絲瓜",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "40公克",
+    "name_original": "枸杞",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "絲瓜去皮並切小，放入鍋中並加入水燜熟，起鍋前加入枸杞、鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第54頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntpccal-086",
+  "name_zh": "嫩豆腐燴三鮮",
+  "name_original": "家常豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆腐",
+  "description": "筍、紅蘿蔔和木耳切片下鍋拌炒，加嫩豆腐和鹽。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "嫩豆腐",
+    "amount": "280公克",
+    "name_original": "嫩豆腐",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "竹筍",
+    "amount": "40公克（原書寫筍）",
+    "name_original": "竹筍",
+    "amount_original": "40公克（原書寫筍）"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "40公克（原書寫木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "40公克（原書寫木耳）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "筍、紅蘿蔔、木耳洗淨並切片放入鍋中拌炒並加入嫩豆腐，調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第54頁。原書菜名是「家常豆腐」，和高纖食譜的家常豆腐材料不同，所以改名區分。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
+ },
+ {
+  "id": "gov-ntpccal-087",
+  "name_zh": "泡菜肉絲湯",
+  "name_original": "泡菜肉絲湯",
+  "cuisine": "韓式",
+  "cuisine_w2": "韓式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・豬肉",
+  "description": "小白菜切小，高湯塊放進水中煮滾，加肉絲、小白菜和泡菜一起煮。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "豬肉絲",
+    "amount": "140公克（原書寫肉絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "140公克（原書寫肉絲）"
+   },
+   {
+    "name": "小白菜",
+    "amount": "100公克",
+    "name_original": "小白菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "泡菜",
+    "amount": "200公克",
+    "name_original": "泡菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "高湯塊",
+    "amount": "1塊",
+    "name_original": "高湯塊",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "小白菜洗後切小。",
+   "高湯塊放入鍋中煮水到滾後，加入所有食材一起熬煮。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第54頁。原書第一步寫「小白菜洗後削皮切丁」，小白菜不需削皮，這裡寫成切小。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）"
  }
 ]
