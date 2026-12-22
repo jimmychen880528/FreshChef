@@ -65,7 +65,7 @@ class LlmOnlyRanks(unittest.TestCase):
 
     def test_prompt_no_longer_asks_for_reason(self):
         self.assertNotIn("reason",SYSTEM);self.assertNotIn("理由",SYSTEM)
-        self.assertEqual(PROMPT_VERSION,"rerank-v2")
+        self.assertEqual(PROMPT_VERSION,"rerank-v3")
 
 class RefreshRecomputesReason(unittest.TestCase):
     def test_reason_uses_inventory_after_wait(self):
@@ -142,9 +142,9 @@ class RestrictionsSkipExternal(unittest.TestCase):
             with self.subTest(r=r): self.assertFalse(use_external([r]))
 
     def test_why_allergy_must_block(self):
-        # 自由輸入的過敏「豬肉」：英文 Bacon 翻成培根，中文比對與 11 類關鍵字都擋不到
+        # 自由輸入的過敏「豬肉」：英文 Chorizo 翻成西班牙臘腸，中文比對與 11 類關鍵字都擋不到
         from backend.recipe_rules import catalog_recipes
-        row=meal_to_row(meal(("Eggs","2"),("Bacon","4 slices")))
+        row=meal_to_row(meal(("Eggs","2"),("Chorizo","4 slices")))
         foods_=[{"id":1,"name":"雞蛋","expiry_date":TODAY}]
         self.assertEqual(len(catalog_recipes([row],DATA,foods_,[],[{"kind":"allergen","name":"豬肉"}])),1)
 

@@ -12,11 +12,12 @@ from e2e.postgres_server import safe_env, assert_target, TARGET
 
 
 def test_e2e_env_disregards_production_values(monkeypatch,tmp_path):
-    for name in ("POSTGRES_DB","POSTGRES_HOST","POSTGRES_PASSWORD","AI_API_KEY","SMTP_PASSWORD"):
+    for name in ("POSTGRES_DB","POSTGRES_HOST","POSTGRES_PASSWORD","AI_API_KEY","SMTP_PASSWORD","GEMINI_API_KEY","TAVILY_API_KEY"):
         monkeypatch.setenv(name,"not-e2e")
     env=safe_env("isolated-test",tmp_path)
     assert (env["POSTGRES_HOST"],int(env["POSTGRES_PORT"]),env["POSTGRES_DB"],env["POSTGRES_USER"])==TARGET
     assert env["AI_ENABLED"]=="0" and env["AI_API_KEY"]==env["SMTP_PASSWORD"]==""
+    assert env["WEB_RECIPES_ENABLED"]==env["MEALDB_ENABLED"]==env["GEMINI_LLM_ENABLED"]=="0" and env["GEMINI_API_KEY"]==env["TAVILY_API_KEY"]==""
     assert env["AVATAR_DIRECTORY"]==str(tmp_path) and len(env["JWT_SECRET_KEY"])>=32
     assert env["POSTGRES_PASSWORD"]=="isolated-test" and env["PYTHON_DOTENV_DISABLED"]=="1"
 

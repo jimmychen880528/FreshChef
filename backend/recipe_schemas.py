@@ -7,6 +7,7 @@ from .inventory_schemas import StrictBody,ID,FoodName,Stock
 
 Difficulty=Literal["easy","medium","hard"]
 IDs=Annotated[list[ID],Field(max_length=1000)]
+MAX_COUNT=10   # 推薦道數上限（B-M4-2）
 class RecipeRequest(StrictBody):
     ingredient_ids: IDs|None=None
     primary_ingredient_id: ID|None=None
@@ -17,8 +18,11 @@ class RecipeRequest(StrictBody):
     allow_missing: bool=True
     prioritize_expiring: bool=True
     low_oil_low_salt: bool=False
-    count: Annotated[int,Field(ge=1,le=5)]=3
+    count: Annotated[int,Field(ge=1,le=MAX_COUNT)]=3
+    apply_preferences: bool=False   # 套用偏好（B-M4-3）：喜歡的菜系與 4–5 星優先、1–2 星不出現；預設不套用
     difficulty: Literal["all","easy","medium","hard"]="all"
+    # 換一批：這幾輪已經看過的菜名。先給沒看過的；真的沒有了才回頭用看過的，並在理由註明。
+    exclude_titles: Annotated[list[Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=200)]],Field(max_length=200)]=[]
 
     @field_validator("ingredient_ids","kitchenware_ids","member_ids")
     @classmethod

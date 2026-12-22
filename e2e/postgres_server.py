@@ -29,7 +29,8 @@ def safe_env(password, avatar_directory):
                 JWT_SECRET_KEY=secrets.token_hex(32), AI_ENABLED="0", AI_BASE_URL="", AI_API_KEY="",
                 AI_TEXT_MODEL="", AI_VISION_MODEL="", AI_TIMEOUT_SECONDS="30", AI_MAX_OUTPUT_TOKENS="4096",
                 AI_TOKEN_LIMIT_FIELD="max_tokens", AI_JSON_MODE="0",
-                OLLAMA_BASE_URL="", OLLAMA_MODEL="", MEALDB_ENABLED="0",
+                OLLAMA_BASE_URL="", OLLAMA_MODEL="", MEALDB_ENABLED="0", WEB_RECIPES_ENABLED="0",
+                TAVILY_API_KEY="", GEMINI_API_KEY="", GEMINI_LLM_ENABLED="0",
                 SMTP_HOST="", SMTP_FROM="", SMTP_PORT="587", SMTP_SECURITY="starttls", SMTP_USER="", SMTP_PASSWORD="",
                 AVATAR_DIRECTORY=str(avatar_directory), AVATAR_PUBLIC_BASE_URL="http://127.0.0.1:8000",
                 FRESHCHEF_PG_TEST="0", PYTHON_DOTENV_DISABLED="1")
