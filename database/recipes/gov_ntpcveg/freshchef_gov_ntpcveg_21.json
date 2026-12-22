@@ -1159,5 +1159,294 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-018",
+  "name_zh": "絲瓜炒素火腿",
+  "name_original": "絲瓜炒素火腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・素食",
+  "description": "絲瓜去皮切塊，薑絲爆香後放絲瓜和素火腿，加鹽和糖。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "100公克",
+    "name_original": "絲瓜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "50公克",
+    "name_original": "素火腿",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "絲瓜洗淨去皮切塊，備用。",
+   "起炒鍋，爆香薑絲後，加入絲瓜及素火腿，最後加入調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第19頁。原書沒列油。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-019",
+  "name_zh": "番茄起司",
+  "name_original": "番茄起司",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・蔬菜",
+  "description": "番茄對切撒鹽和糖，鋪上起司，放進預熱好的烤箱烤5到10分鐘。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "250公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "250公克（原書寫番茄）"
+   },
+   {
+    "name": "起司",
+    "amount": "20公克",
+    "name_original": "起司",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將番茄洗淨對切。",
+   "番茄均勻撒上調味料，鋪上起司，放進已預熱好的烤箱烤5~10分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第19頁。原書沒寫烤箱溫度。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
+ },
+ {
+  "id": "gov-ntpcveg-020",
+  "name_zh": "炒荷蘭豆",
+  "name_original": "炒荷蘭豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "荷蘭豆挑去粗絲，紅蘿蔔切片，兩樣汆燙撈起，薑絲爆香後放荷蘭豆和紅蘿蔔拌炒，加調味料。",
+  "main_ingredient": "荷蘭豆",
+  "ingredients": [
+   {
+    "name": "荷蘭豆",
+    "amount": "200公克",
+    "name_original": "荷蘭豆",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將荷蘭豆挑去粗絲後洗淨，紅蘿蔔洗淨切片備用。",
+   "荷蘭豆及紅蘿蔔汆燙撈起。",
+   "起油鍋，爆香薑絲，加入荷蘭豆及紅蘿蔔拌炒，最後加調味料入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第20頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-021",
+  "name_zh": "全麥高麗菜煎餅",
+  "name_original": "全麥煎餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・素食",
+  "description": "紅蘿蔔和高麗菜切絲，麵粉加水拌勻後加入菜絲和調味料，平底鍋舀一瓢兩面煎熟。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "全麥麵粉",
+    "amount": "120公克",
+    "name_original": "全麥麵粉",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "100公克",
+    "name_original": "高麗菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1/4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "將紅蘿蔔及高麗菜洗淨切絲，備用。",
+   "麵粉與水拌勻後，加入紅蘿蔔絲及高麗菜絲持續攪拌，再加入調味料。",
+   "起油鍋，取1瓢倒入平底鍋兩面煎熟即可完成。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第20頁。原書菜名是「全麥煎餅」，我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
  }
 ]
