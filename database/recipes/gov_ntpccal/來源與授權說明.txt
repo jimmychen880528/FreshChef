@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（64 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（68 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -74,6 +74,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 低脂優酪乳（第43頁）：飲品
 - 旗魚鬆、黑胡椒毛豆（第44頁）：原書寫買現成
 - 芝麻飯（第44頁）：主食
+- 蒸肉丸（第45頁）：原書寫買冷凍肉丸
+- 鳳梨（第45頁）：水果，不是料理
+- 芝麻飯（第45頁）：主食
+- 開陽白菜（第46頁）：高纖食譜已收同名同主料
+- 聖女番茄（第46頁）：水果，不是料理
+- 低脂牛奶（第46頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -141,3 +147,7 @@ gov-ntpccal-061 燙紅鳳菜｜沒有圖片
 gov-ntpccal-062 肉絲炒大黃瓜｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpccal-063 魩仔魚蔬菜粥｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
 gov-ntpccal-064 奶香咖哩蔬菜｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpccal-065 蒸茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpccal-066 滷蘭花干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpccal-067 關東煮湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpccal-068 起司杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
