@@ -3114,5 +3114,196 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-040",
+  "name_zh": "小豆苗豆腐湯",
+  "name_original": "小豆苗豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "開水和薑絲煮滾，放豆腐丁，滾後放小豆苗，再滾後調味。",
+  "main_ingredient": "豆苗",
+  "ingredients": [
+   {
+    "name": "豆苗",
+    "amount": "80公克（原書寫小豆苗）",
+    "name_original": "豆苗",
+    "amount_original": "80公克（原書寫小豆苗）"
+   },
+   {
+    "name": "豆腐",
+    "amount": "120公克",
+    "name_original": "豆腐",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑絲）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑絲）"
+   },
+   {
+    "name": "水",
+    "amount": "1000cc",
+    "name_original": "水",
+    "amount_original": "1000cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "小豆苗洗淨後備用。",
+   "豆腐洗淨後切小丁備用（1×1×2公分）。",
+   "湯鍋放入開水約1000cc，放入薑絲一同煮至水滾。",
+   "水滾後放入豆腐，煮滾後放入小豆苗。",
+   "待水滾後放入調味料後即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第29頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-041",
+  "name_zh": "洋蔥炒豬柳",
+  "name_original": "洋蔥炒豬柳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "豬柳用蛋液、醬油、玉米粉、高湯和少許油抓醃，蔥段、蒜苗、洋蔥炒香後放肉絲拌炒，最後加蠔油、醬油、香油。",
+  "main_ingredient": "洋蔥",
+  "ingredients": [
+   {
+    "name": "洋蔥",
+    "amount": "300公克",
+    "name_original": "洋蔥",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "豬里肌",
+    "amount": "150公克（原書寫里肌肉柳）",
+    "name_original": "豬里肌",
+    "amount_original": "150公克（原書寫里肌肉柳）"
+   },
+   {
+    "name": "蒜苗",
+    "amount": "1支",
+    "name_original": "蒜苗",
+    "amount_original": "1支"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克（薑片）",
+    "name_original": "薑",
+    "amount_original": "20公克（薑片）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "40公克＋蔥段20公克",
+    "name_original": "青蔥",
+    "amount_original": "40公克＋蔥段20公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆（用1/4）",
+    "name_original": "雞蛋",
+    "amount_original": "1顆（用1/4）"
+   },
+   {
+    "name": "玉米粉",
+    "amount": "1湯匙",
+    "name_original": "玉米粉",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "高湯",
+    "amount": "50cc",
+    "name_original": "高湯",
+    "amount_original": "50cc"
+   },
+   {
+    "name": "植物油",
+    "amount": "1湯匙",
+    "name_original": "植物油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1湯匙",
+    "name_original": "蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "蒜苗切斜刀片備用，青蔥洗淨後切段備用。",
+   "豬柳加1/4全蛋液、醬油、玉米粉、高湯和少許植物油拌勻抓醃，備用。",
+   "熱鍋放入少量的油，放入蔥段、蒜苗及洋蔥炒香，接著放入肉絲拌炒。",
+   "最後加適量蠔油、醬油、香油調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第29頁。原書材料列了薑片和米酒，作法沒寫怎麼用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg",
+  "image_author": "Colin",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+  "image_match": "代替圖（洋蔥照片）"
  }
 ]
