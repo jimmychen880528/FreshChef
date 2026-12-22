@@ -8028,5 +8028,360 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-111",
+  "name_zh": "蔬菜豆腐湯",
+  "name_original": "蔬菜豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "洋蔥、紅蘿蔔、香菇、火鍋豆腐都切丁，高湯加熱後放蔬菜熬二十分鐘，再放豆腐，加鹽。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "火鍋豆腐",
+    "amount": "140公克",
+    "name_original": "火鍋豆腐",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "40公克",
+    "name_original": "洋蔥",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "40公克（原書寫新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "40公克（原書寫新鮮香菇）"
+   },
+   {
+    "name": "去油高湯",
+    "amount": "1000cc",
+    "name_original": "去油高湯",
+    "amount_original": "1000cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "洋蔥、紅蘿蔔、新鮮香菇、火鍋豆腐均切成丁狀。",
+   "高湯加熱後加入蔬菜熬煮20分鐘。",
+   "加入豆腐後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第71頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcdm-112",
+  "name_zh": "麻油紅鳳菜",
+  "name_original": "麻油紅鳳菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "薑切絲，紅鳳菜挑葉洗淨，爆香薑絲後放紅鳳菜拌炒，加麻油和鹽。",
+  "main_ingredient": "紅鳳菜",
+  "ingredients": [
+   {
+    "name": "紅鳳菜",
+    "amount": "400公克",
+    "name_original": "紅鳳菜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "麻油",
+    "amount": "4茶匙",
+    "name_original": "麻油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "薑切絲，紅鳳菜挑菜葉洗淨備用。",
+   "起油鍋爆香薑絲，加入紅鳳菜拌炒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第71頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-113",
+  "name_zh": "小黃瓜拌花生",
+  "name_original": "小黃瓜拌花生",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "小黃瓜切丁，香菜、蒜頭切末，紅蘿蔔切丁燙熟，全部加水煮花生、香油和鹽拌勻。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "160公克",
+    "name_original": "小黃瓜",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "花生",
+    "amount": "60公克（水煮）",
+    "name_original": "花生",
+    "amount_original": "60公克（水煮）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "80公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "10公克",
+    "name_original": "香菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "香油",
+    "amount": "2茶匙",
+    "name_original": "香油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "小黃瓜洗淨切丁，香菜、蒜頭切末。",
+   "紅蘿蔔切丁燙熟備用。",
+   "將所有食材加入調味料拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第71頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-114",
+  "name_zh": "豆皮雞絲捲",
+  "name_original": "豆皮雞絲捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・豆製品",
+  "description": "雞胸肉切條，金針菇、龍鬚菜切成和豆包一樣長，生豆包用手撥開，捲入雞肉、金針菇、龍鬚菜成春捲狀，淋香菇肉燥醬蒸十分鐘。",
+  "main_ingredient": "豆包",
+  "ingredients": [
+   {
+    "name": "生豆包",
+    "amount": "2片",
+    "name_original": "生豆包",
+    "amount_original": "2片"
+   },
+   {
+    "name": "雞胸肉",
+    "amount": "70公克",
+    "name_original": "雞胸肉",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "80公克",
+    "name_original": "金針菇",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "龍鬚菜",
+    "amount": "120公克",
+    "name_original": "龍鬚菜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "香菇肉燥醬",
+    "amount": "2湯匙",
+    "name_original": "香菇肉燥醬",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "雞胸肉切條，金針菇、龍鬚菜切段與豆包長度相同。",
+   "將生豆包用手撥開，捲入雞肉、金針菇、龍鬚菜成春捲狀。",
+   "淋上香菇肉燥醬後放入蒸鍋蒸10分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第72頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcdm-115",
+  "name_zh": "麻婆蘿蔔",
+  "name_original": "麻婆蘿蔔",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "白蘿蔔切丁，絞肉煸香後加薑末、蔥白和豆瓣醬炒香，放白蘿蔔加少許水燜煮，起鍋前撒蔥花。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "320公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "50公克",
+    "name_original": "豬絞肉",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "豆瓣醬",
+    "amount": "1湯匙",
+    "name_original": "豆瓣醬",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "白蘿蔔切丁、薑切末、蔥切蔥花備用。",
+   "起油鍋煸香豬絞肉，加入薑末、蔥白與豆瓣醬炒香。",
+   "放入白蘿蔔，加少許水燜煮。",
+   "起鍋前加入蔥花即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第72頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
  }
 ]

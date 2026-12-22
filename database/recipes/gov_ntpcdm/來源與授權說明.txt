@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（109 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（114 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -141,6 +141,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 綜合果汁（第70頁）：飲品
 - 白飯（第70頁）：主食
 - 豆豉蒸鱈魚（第70頁）：資料庫已有同名同主食材的一道
+- 櫻桃（第71頁）：水果
+- 菜包（第72頁）：市售主食
+- 無糖豆漿（第72頁）：飲品
+- 五穀飯（第72頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -253,3 +257,8 @@ gov-ntpcdm-107 軟煎小里肌｜沒有圖片
 gov-ntpcdm-108 蒜蓉茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
 gov-ntpcdm-109 XO醬炒雙筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
 gov-ntpcdm-110 紅棗山藥雞腿湯｜沒有圖片
+gov-ntpcdm-111 蔬菜豆腐湯｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcdm-112 麻油紅鳳菜｜沒有圖片
+gov-ntpcdm-113 小黃瓜拌花生｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcdm-114 豆皮雞絲捲｜沒有圖片
+gov-ntpcdm-115 麻婆蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
