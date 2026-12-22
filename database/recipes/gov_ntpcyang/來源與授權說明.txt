@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（54 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（58 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -97,6 +97,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 三色堅果炒飯（第46頁）：主食，主料是白飯和堅果，不在名單內
 - 美膚綜合水果沙拉（第47頁）：主料是水果，又用到珍珠粉
 - 黑糖檸檬愛玉（第47頁）：甜點
+- 鮮奶（第48頁）：飲料
+- 黑白雙色飯（第48頁）：主食
+- 刺五加虱目魚肚湯（第48頁）：用到刺五加、黨參
+- 竹葉白皮封雙味（第49頁）：用到甘草、桑白皮等中藥材
+- 香蕉（第49頁）：水果
+- 補腦益智牛蒡湯（第49頁）：用到天麻、遠志、石菖蒲
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -154,3 +160,7 @@ gov-ntpcyang-051 乾煎白帶魚｜代替圖（白帶魚照片）｜作者：Tot
 gov-ntpcyang-052 玉米雞翅金針湯｜沒有圖片
 gov-ntpcyang-053 軟硬兼施魚蝦豆腐｜沒有圖片
 gov-ntpcyang-054 胡椒腐乳燒肉｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
+gov-ntpcyang-055 南瓜糕｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcyang-056 牛肉丸｜沒有圖片
+gov-ntpcyang-057 韭花肉末｜沒有圖片
+gov-ntpcyang-058 炒什錦麵｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
