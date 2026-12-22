@@ -20,7 +20,7 @@ from .ai_provider import NoRedirect,strict_json
 from .llm_client import LLMClient,LLMError,get_ollama_client,is_cooling,cool
 from .master_lists import KITCHENWARE,CUISINES
 from .allergen_tags import allergen_tags
-from .synonyms import norm
+from .synonyms import norm,same_food
 from . import ingredient_master
 
 log=logging.getLogger(__name__)
@@ -197,7 +197,7 @@ def local_row(r,page):
         row["safety_text"]=page_text
         # 存進食譜庫後就沒有網頁原文了：把網頁提到、但沒列在食材裡的東西記成標記，忌口檢查照樣擋得到。
         row["tags"]=list(dict.fromkeys([*row["tags"],*allergen_tags([page_text]),
-            *(MAYBE_TAG+n for n in sorted(ingredient_master.names()) if n in page_text and n not in listed)]))
+            *(MAYBE_TAG+n for n in sorted(ingredient_master.names()) if n in page_text and not any(same_food(n,x) for x in listed))]))
     return row
 
 class WebSource(Protocol):
