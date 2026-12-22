@@ -5685,5 +5685,254 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
   "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-071",
+  "name_zh": "開陽絲瓜",
+  "name_original": "開陽絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "蝦米泡水5分鐘（水留著），蝦米和蔥段爆香，下絲瓜略炒，倒入泡蝦米的水和清水，中小火燜到絲瓜熟透，加鹽。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "200公克",
+    "name_original": "絲瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克（原書寫開陽）",
+    "name_original": "蝦米",
+    "amount_original": "10公克（原書寫開陽）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "150cc",
+    "name_original": "水",
+    "amount_original": "150cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "絲瓜去皮切方塊狀，蔥切段。",
+   "開陽洗淨用水泡5分鐘（浸泡後的水不用倒掉）。",
+   "鍋內放入沙拉油，下蝦米、蔥段爆香，下絲瓜略炒，將泡蝦米的水倒入再加清水150cc，用中小火燜煮至絲瓜熟透，起鍋前加入鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第60頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-072",
+  "name_zh": "韭菜花炒黑木耳",
+  "name_original": "韭菜花炒黑木耳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "韭菜花切段、黑木耳和紅蘿蔔切絲，加水拌炒3到5分鐘，加鹽。",
+  "main_ingredient": "韭菜花",
+  "ingredients": [
+   {
+    "name": "韭菜花",
+    "amount": "250公克",
+    "name_original": "韭菜花",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "40公克",
+    "name_original": "黑木耳",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "30cc",
+    "name_original": "水",
+    "amount_original": "30cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "韭菜花去粗梗洗淨切段，黑木耳洗淨切絲，紅蘿蔔去皮切絲。",
+   "起油鍋，將第1步的材料下鍋，加水30cc拌炒3–5分鐘，加入鹽拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第61頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-073",
+  "name_zh": "銀芽南瓜炒米粉",
+  "name_original": "銀芽南瓜炒米粉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・麵食",
+  "description": "米粉泡軟剪段；香菇和蝦米爆香，下南瓜絲、醬油、鹽炒勻，加水煮5分鐘，放米粉燜炒8分鐘，最後拌入銀芽、胡椒粉和芹菜。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "米粉",
+    "amount": "150公克",
+    "name_original": "米粉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "南瓜",
+    "amount": "120公克",
+    "name_original": "南瓜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "80公克（原書寫銀芽）",
+    "name_original": "綠豆芽",
+    "amount_original": "80公克（原書寫銀芽）"
+   },
+   {
+    "name": "香菇",
+    "amount": "10公克",
+    "name_original": "香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克",
+    "name_original": "蝦米",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "15公克",
+    "name_original": "芹菜",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "水",
+    "amount": "300cc",
+    "name_original": "水",
+    "amount_original": "300cc"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "半湯匙",
+    "name_original": "鹽",
+    "amount_original": "半湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "米粉泡軟，剪長段，南瓜去皮去籽切絲，香菇泡軟切絲，蝦米洗淨。",
+   "起油鍋，下香菇、蝦米爆香，再下南瓜、醬油、鹽拌炒均勻，加水300cc先煮5分鐘，再下米粉燜炒8分鐘，最後加入銀芽、胡椒粉、鹽、芹菜拌勻1分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第61頁。銀芽是去頭尾的綠豆芽。鹽寫半湯匙，作法分兩次加，原書沒寫各加多少。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
  }
 ]

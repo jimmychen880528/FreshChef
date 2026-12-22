@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（70 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（73 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -121,6 +121,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 綠豆燕麥糙米飯（第55頁）：主食
 - 養氣雙參雞（第56頁）：用到人參鬚、黨參
 - 杏仁露（第56頁）：甜點，用市售杏仁豆腐和水果
+- 香蕉糕（第60頁）：主料是香蕉和再來米粉，不在名單內
+- 白飯（第60頁）：主食
+- 菊花川芎魚肉湯（第60頁）：用到菊花、川芎
+- 健脾益胃瓜仔肉（第61頁）：用到乾山藥（藥材）
+- 葡萄、水梨（第61頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -194,3 +199,6 @@ gov-ntpcyang-067 韭黃牛肉絲｜沒有圖片
 gov-ntpcyang-068 炒竹筍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
 gov-ntpcyang-069 鳳爪玉米湯｜沒有圖片
 gov-ntpcyang-070 鳳梨醬蒸小管｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcyang-071 開陽絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcyang-072 韭菜花炒黑木耳｜沒有圖片
+gov-ntpcyang-073 銀芽南瓜炒米粉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
