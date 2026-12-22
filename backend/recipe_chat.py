@@ -247,6 +247,29 @@ def prefer(recipe,wish:Wish):
     """組內排序鍵（小的在前）：有時間上限時，有標時間的排在沒標的前面；再來是命中的關鍵字與口味多的。"""
     return (wish.max_minutes is not None and recipe.get("minutes") is None,-score(recipe,wish))
 
+# 「用我冰箱有的食材煮」：這次只給食材齊全的菜。由程式認，不靠模型。「冰箱有番茄」「冰箱沒有的」「有的時候」都不算。
+_THINGS=r"(?:食材|材料|東西|菜|料)"
+_PLACE=r"(?:冰箱|廚房|手邊|手上|家裡|家中|我家|家)(?:裡面|裡|內|中)?(?:目前|現在|還|已經|現)*"
+STOCK_ONLY=re.compile(r"(?:只|就|盡量)?(?:能|想|要|可以)?(?:用|拿|靠)?(?:我們?|目前|現在|的)*(?:"
+    +_PLACE+r"(?:有|剩)(?:下|著)?(?:的(?!時候|人)|什麼|甚麼|哪些)"+_THINGS+"?"
+    r"|(?:我們?|目前|現在|現|已)有的?"+_THINGS+r"|(?:食材|材料)(?:都)?(?:要)?齊全的?"
+    r"|不(?:用|要|想|必)(?:再|另外|出門|出去)*買(?:東西|食材|材料|菜)?|不(?:要|能|可以)缺(?:料|食材|材料|東西)?的?)")
+MAY_BUY=re.compile(r"可以(?:再|另外|去)*買|(?:沒有的|缺(?:料|食材|一點|一兩樣|幾樣)?)(?:也)?(?:沒關係|可以|行|好|無所謂)|不一定要")
+
+def stock_only(message:str,history=())->bool:
+    """這次是不是只要食材齊全的菜；以最後一次提到的為準，之後沒再提就延續（換一批會重送同一句話）。"""
+    for said in (message,*reversed(history)):
+        said=traditional(said)
+        if MAY_BUY.search(said): return False
+        if STOCK_ONLY.search(said): return True
+    return False
+
+def without_stock_words(text:str)->str:
+    """把「用冰箱有的食材」拿掉再解析，免得模型把它當成菜名，或把庫存一樣樣列成關鍵字。只剩語助詞時回空字串。"""
+    if not STOCK_ONLY.search(traditional(text)): return text
+    rest=STOCK_ONLY.sub(" ",traditional(text)).strip(" ，,。.！!？?、；;")
+    return rest if FILLER.sub("",rest) else ""
+
 def understood(wish:Wish):
     """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。"""
     return "、".join([*wish.keywords_zh,*wish.styles,*([f"{wish.max_minutes} 分鐘內"] if wish.max_minutes else []),

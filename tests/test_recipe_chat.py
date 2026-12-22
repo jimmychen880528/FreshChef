@@ -2,7 +2,7 @@
 import unittest
 from pydantic import ValidationError
 from backend.llm_client import LLMError
-from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,SYSTEM,CHAT_PROMPT_VERSION
+from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,stock_only,without_stock_words,SYSTEM,CHAT_PROMPT_VERSION
 from backend.recipe_schemas import ChatRequest
 from backend.recipe_sources import MealDbRecipeSource,SOURCE
 from tests.test_llm_recommend import FakeLLM
@@ -181,6 +181,22 @@ class RepairQwen(unittest.TestCase):
                 ("今天想煮飯",{"keywords_zh":[]},[],[]),("我只有湯鍋，想吃豆腐",{"keywords_zh":["豆腐"]},["豆腐"],[])):
             with self.subTest(message=message,reply=reply):
                 w=self.ask(message,**reply);self.assertEqual((w.keywords_zh,w.avoid),(words,avoid))
+
+class StockOnly(unittest.TestCase):
+    def test_phrases(self):
+        for m in ("用我冰箱有的食材煮","用冰箱裡現有的食材","冰箱剩下的可以煮什麼","家裡有什麼可以煮","只用現有食材","我不想再買東西","用现有的食材煮汤",
+                  "不要缺料的","食材齊全的菜","用我目前有的食材","冰箱還有什麼可以煮"):
+            with self.subTest(m=m): self.assertTrue(stock_only(m))
+        for m in ("冰箱有番茄，可以做什麼","冰箱沒有的也可以","我有的時候想吃辣","想喝湯","番茄可以做什麼","現在有什麼湯","不一定要用冰箱有的食材","有沒有湯"):
+            with self.subTest(m=m): self.assertFalse(stock_only(m))
+    def test_latest_mention_wins(self):
+        self.assertTrue(stock_only("想喝湯",["用冰箱有的食材"]))
+        self.assertFalse(stock_only("可以買一點",["用冰箱有的食材"]))
+        self.assertFalse(stock_only("想喝湯",["用冰箱有的食材","缺料也沒關係"]))
+    def test_words_are_not_searched_as_a_dish(self):
+        self.assertEqual(without_stock_words("用我冰箱有的食材煮"),"")
+        self.assertEqual(without_stock_words("用冰箱有的食材煮湯"),"煮湯")
+        self.assertEqual(without_stock_words("番茄可以做什麼"),"番茄可以做什麼")
 
 if __name__=="__main__":
     unittest.main()

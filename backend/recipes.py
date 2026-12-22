@@ -18,7 +18,7 @@ from .recipe_sources import RecipeSource,get_recipe_source,SOURCE
 from .web_recipes import WebSource,get_web_recipe_source,fits,SOURCE as WEB_SOURCE
 from .preferences import PreferenceReader,get_preference_reader,dish_key
 from .chat_settings import asks_settings,settings,describe
-from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit
+from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,Wish,stock_only,without_stock_words
 from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
 
@@ -224,8 +224,13 @@ def chat(body:ChatRequest,claims:Member,
         foods,tools,_,restrictions=snapshot(s,u.id,data,clock.today())
     now=settings(data,[f["name"] for f in foods] if "ingredient_ids" in data else [],
                  [t["name"] for t in tools if t["id"] in (data.get("kitchenware_ids") or ())])
+    only=stock_only(body.message,body.history)
+    if only: data["allow_missing"]=False   # 說了「用冰箱有的食材」：這次只給食材齊全的菜，即使畫面勾著「允許缺少食材」
     def reply(result,said,note):
         items,model,state=result
+        if said!=SETTINGS_SAID and not data["allow_missing"]:
+            if not items: note=note.replace("以下是一般推薦","食材齊全的菜一道也沒有")
+            elif len(items)<data["count"]: note+="；只列食材齊全的菜"
         return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model),"preferences":state})
     def general():
         return run(claims,data,llm if wish is not None else None,clock,
@@ -235,14 +240,15 @@ def chat(body:ChatRequest,claims:Member,
             return candidates_for(s,u.id,data,clock.today(),rows,wish,reader)[0]
     answer=([],RULE_MODEL,"off")
     if asks_settings(body.message): return reply(answer,SETTINGS_SAID,describe(now))   # 不必等 AI
-    wish=parse(llm,body.message,body.history,now)
+    message=without_stock_words(body.message)
+    wish=parse(llm,message,[h for h in map(without_stock_words,body.history) if h],now) if message else Wish()
     if wish is not None and asks_settings(body.message,wish.intent): return reply(answer,SETTINGS_SAID,describe(now))
     prefix=""
     if wish is None:   # AI 沒設定或失敗：認得出食材就用關鍵字比對，否則一般推薦；都不再等 LLM，橫幅與 note 一致顯示「依規則」
-        keyword=rule_wish(body.message)
+        keyword=rule_wish(message)
         if keyword is None: return reply(general(),"","AI 暫時無法使用，以下是一般推薦")
         wish,llm,prefix=keyword,None,"AI 暫時無法使用，改用關鍵字比對；"
-    said=understood(wish)
+    said="、".join(filter(None,[understood(wish),"只用現有食材"*only]))
     external=[];blocked=False
     hits=hits_for([])
     if unseen(hits)<data["count"] and wish.keywords_en and source is not None:

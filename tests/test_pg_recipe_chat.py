@@ -141,6 +141,20 @@ def test_recipe_chat(monkeypatch):
             assert out["note"].startswith("AI 暫時無法使用，改用關鍵字比對；") and out["understood"]=="湯" and out["ranked_by"]=="rule"
             assert all(r["ranked_by"]=="rule" for r in out["recipes"])
 
+        # 7b. 「用冰箱有的食材」：勾著允許缺料也不列缺料的菜，換一批也一樣；取消勾選時一般說法也不列
+        egg_only={"炒蛋","蒸蛋","蛋花湯"}
+        full=lambda out:all(i["available"] for r in out["recipes"] for i in r["ingredients"])
+        out,titles=ask("用我冰箱有的食材煮",{"keywords_zh":["豆腐"]},count=10,allow_missing=True)
+        assert full(out) and egg_only<=set(titles) and "豆腐煲" not in titles and out["understood"]=="只用現有食材" and not llm[0].parsed
+        assert out["note"].endswith("；只列食材齊全的菜")
+        out,titles=ask("用我冰箱有的食材煮",{},count=10,exclude_titles=[r["title"] for r in out["recipes"]][:2])
+        assert full(out) and "豆腐煲" not in titles
+        out,titles=ask("用冰箱有的食材煮豆腐煲",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"]})
+        assert full(out) and "豆腐煲" not in titles
+        out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"]},allow_missing=False)
+        assert full(out) and "豆腐煲" not in titles
+
+
         # 8. 長度限制：沿用既有契約 400 VALIDATION_ERROR
         base={"servings":2,"message":"湯"}
         for bad in ({"message":"湯"*201},{"message":""},{"history":["湯"]*6},{"history":["湯"*201]},{"reply":"x"}):
