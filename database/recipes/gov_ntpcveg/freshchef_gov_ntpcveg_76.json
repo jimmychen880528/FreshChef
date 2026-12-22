@@ -5453,5 +5453,271 @@
   "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
   "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-ntpcveg-074",
+  "name_zh": "樹籽燜茄子",
+  "name_original": "樹籽燜茄子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "茄子切段、薑切末、香菇切片，爆香薑末後放茄子和樹籽拌炒，加調味料快炒，再加水燜煮約 5 分鐘。",
+  "main_ingredient": "茄子",
+  "ingredients": [
+   {
+    "name": "茄子",
+    "amount": "500公克",
+    "name_original": "茄子",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克（切末）",
+    "name_original": "薑",
+    "amount_original": "20公克（切末）"
+   },
+   {
+    "name": "樹籽",
+    "amount": "20公克",
+    "name_original": "樹籽",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2朵（原書寫新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "2朵（原書寫新鮮香菇）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "茄子洗淨切段、薑切末、香菇切片備用。",
+   "起油鍋，爆香薑末，再加入茄子和樹籽拌炒，加入調味料快炒均勻後，加水燜煮約5分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第46頁。原書作法沒寫香菇片何時下鍋。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
+ },
+ {
+  "id": "gov-ntpcveg-075",
+  "name_zh": "五彩時蔬湯",
+  "name_original": "五彩時蔬湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "金針菇去蒂頭，紅蘿蔔、紫地瓜和玉米筍切小塊，大陸妹切段，鳳眼果去殼，薑和香菇切片；大陸妹以外的材料放入 2000cc 水煮滾，轉小火煮 10 分鐘，加鹽，最後放大陸妹。",
+  "main_ingredient": "大陸妹",
+  "ingredients": [
+   {
+    "name": "大陸妹",
+    "amount": "50公克",
+    "name_original": "大陸妹",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "30公克",
+    "name_original": "金針菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鳳眼果",
+    "amount": "40公克",
+    "name_original": "鳳眼果",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紫地瓜",
+    "amount": "30公克",
+    "name_original": "紫地瓜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "30公克",
+    "name_original": "香菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "50公克",
+    "name_original": "玉米筍",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "2000cc",
+    "name_original": "水",
+    "amount_original": "2000cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "2茶匙",
+    "name_original": "鹽",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "金針菇去蒂頭，紅蘿蔔、紫地瓜及玉米筍切小塊，大陸妹切段，鳳眼果去殼，薑及香菇切片。",
+   "除了大陸妹以外，將所有作法1食材加入2000cc的湯鍋中，煮滾後轉小火煮10分鐘，加入鹽調味，最後再加入大陸妹即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第46頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-076",
+  "name_zh": "素味小炒",
+  "name_original": "素味小炒",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "豆干和黑木耳切片，芹菜切段，辣椒和碧玉筍切斜片；辣椒和豆干爆炒後加黃豆醬、素蠔油、糖和少許水拌勻，再放黑木耳、芹菜和碧玉筍快炒收汁。",
+  "main_ingredient": "豆干",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "50公克",
+    "name_original": "黑木耳",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "60公克",
+    "name_original": "芹菜",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "豆干",
+    "amount": "120公克",
+    "name_original": "豆干",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "10公克",
+    "name_original": "辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "碧玉筍",
+    "amount": "2條",
+    "name_original": "碧玉筍",
+    "amount_original": "2條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黃豆醬",
+    "amount": "1湯匙",
+    "name_original": "黃豆醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "豆干及黑木耳切片，芹菜切段，辣椒及碧玉筍切斜片備用。",
+   "起油鍋，爆炒辣椒及豆干，加入黃豆醬、素蠔油、糖及少許水拌炒均勻，再加入黑木耳、芹菜段及碧玉筍片快炒收汁即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第46頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%E8%B1%86%E5%B9%B2.jpg",
+  "image_author": "EHALAM BorG 600M",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
+  "image_match": "代替圖（豆干照片）"
  }
 ]
