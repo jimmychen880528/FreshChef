@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（137 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（139 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -212,6 +212,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 香蕉（第97頁）：水果
 - 白飯（第97頁）：主食
 - 薑汁珍珠黑豆花（第98頁）：市售甜點
+- 雜糧麵包＋優酪乳（第99頁）：市售品
+- 元氣蛋餅＋牛奶（第99頁）：用到黃耆、黨參、靈芝
+- 紅麴薏仁飯（第99頁）：主食
+- 祛寒健胃羊肉湯（第99頁）：用到杜仲、狗脊、桂皮
+- 安神青江梗彩椒炒蘋果（第100頁）：用到浮小麥、甘草
+- 橘子（第100頁）：水果
+- 白飯（第100頁）：主食
+- 首烏黑豆瑤柱山藥湯（第100頁）：用到何首烏
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -352,3 +360,5 @@ gov-ntpcyang-134 魩仔魚紫菜魚板味噌湯｜沒有圖片
 gov-ntpcyang-135 開陽高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpcyang-136 桔汁韭黃炒粉絲｜沒有圖片
 gov-ntpcyang-137 什菇燴芥菜心｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpcyang-138 雙筍拌鹹蛋｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcyang-139 羅漢高麗菜煮麵筋｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
