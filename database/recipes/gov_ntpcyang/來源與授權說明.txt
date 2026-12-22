@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（44 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（46 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -77,6 +77,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 奇異果（第40頁）：水果
 - 糙米飯（第40頁）：主食
 - 首烏黑豆番茄排骨湯（第40頁）：用到何首烏
+- 仙草蜜（第41頁）：市售仙草加蜂蜜
+- 清腦蒜泥蒸蝦（第41頁）：用到川芎、菊花等中藥材
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -124,3 +126,5 @@ gov-ntpcyang-041 枸杞蝦仁烘蛋｜代替圖（蝦仁照片）｜作者：Fra
 gov-ntpcyang-042 涼拌四喜｜沒有圖片
 gov-ntpcyang-043 雙色豆芽菜｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
 gov-ntpcyang-044 百合西芹炒軟絲｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpcyang-045 白果雞肉燜綠竹筍｜沒有圖片
+gov-ntpcyang-046 紅麴雙菇燴豆腐｜沒有圖片
