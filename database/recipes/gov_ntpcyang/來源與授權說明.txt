@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（130 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（133 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -202,6 +202,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 二冬橙汁蘋果炒花椰菜（第94頁）：用到天門冬、麥門冬
 - 葡萄（第94頁）：水果
 - 寧神益智虱目魚肚湯（第94頁）：用到遠志、石菖蒲、柏子仁、川芎
+- 胡麻三絲牛蒡（第95頁）：用到決明子、玫瑰花
+- 龍眼芝麻糊（第95頁）：甜點，市售芝麻粉
+- 元氣蛋餅＋牛奶（第96頁）：用到黃耆、黨參、靈芝
+- 五彩明目飯（第96頁）：主食
+- 補血麻油雞湯（第96頁）：用到當歸、川芎
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -335,3 +340,6 @@ gov-ntpcyang-127 沙茶白菜什錦湯｜代替圖（大白菜照片）｜作者
 gov-ntpcyang-128 麻油松阪豬｜沒有圖片
 gov-ntpcyang-129 涼拌海蜇皮｜沒有圖片
 gov-ntpcyang-130 地瓜糙米飯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpcyang-131 紅燒豆瓣芥菜梗｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpcyang-132 韭菜花炒麵腸｜沒有圖片
+gov-ntpcyang-133 柚香金沙豆腐｜沒有圖片

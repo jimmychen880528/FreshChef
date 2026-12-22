@@ -10880,5 +10880,237 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
   "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-131",
+  "name_zh": "紅燒豆瓣芥菜梗",
+  "name_original": "紅燒豆瓣芥菜梗",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "整粒蒜頭小火慢炒到金黃，下豆瓣醬、醬油膏、糖炒香，放芥菜梗和柳松菇加水中火慢煮到收汁。",
+  "main_ingredient": "芥菜",
+  "ingredients": [
+   {
+    "name": "芥菜",
+    "amount": "300公克（原書寫芥菜梗）",
+    "name_original": "芥菜",
+    "amount_original": "300公克（原書寫芥菜梗）"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "30公克（原書寫柳松菇）",
+    "name_original": "鴻喜菇",
+    "amount_original": "30公克（原書寫柳松菇）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "20公克（原書寫蒜頭，整粒不切）",
+    "name_original": "大蒜",
+    "amount_original": "20公克（原書寫蒜頭，整粒不切）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "300cc",
+    "name_original": "水",
+    "amount_original": "300cc"
+   },
+   {
+    "name": "豆瓣醬",
+    "amount": "1湯匙",
+    "name_original": "豆瓣醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1茶匙",
+    "name_original": "醬油膏",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "芥菜梗洗淨切塊狀，柳松菇洗淨，蒜頭去皮不用切。",
+   "鍋內放入沙拉油，下蒜頭以中小火將蒜頭慢慢炒至金黃色，再下豆瓣醬、醬油膏、糖炒香，放入芥菜梗、柳松菇，同時放入300cc的水，用中火慢慢煮至收汁即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第95頁。柳松菇（柳松茸）和鴻喜菇不同，主食材名單沒有柳松菇，我暫記鴻喜菇。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Brassica_juncea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-168.jpg",
+  "image_author": "Walther Otto Müller",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
+  "image_match": "代替圖（芥菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-132",
+  "name_zh": "韭菜花炒麵腸",
+  "name_original": "韭菜花炒麵腸",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "麵腸斜切薄片煎一下，再下韭菜花段、紅蘿蔔片、鹽和胡椒粉，加水拌炒到熟。",
+  "main_ingredient": "韭菜花",
+  "ingredients": [
+   {
+    "name": "韭菜花",
+    "amount": "150公克",
+    "name_original": "韭菜花",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "麵腸",
+    "amount": "100公克",
+    "name_original": "麵腸",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "50cc",
+    "name_original": "水",
+    "amount_original": "50cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "半茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "韭菜花去粗梗部份洗淨切段，麵腸洗淨斜切薄片，紅蘿蔔去皮切片。",
+   "鍋內放入沙拉油，待油熱放入麵腸煎一下，再下韭菜花、紅蘿蔔、鹽、胡椒粉，並加入50cc水拌炒至熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第95頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-133",
+  "name_zh": "柚香金沙豆腐",
+  "name_original": "柚香金沙豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豆腐",
+  "description": "豆腐切方塊煎到金黃撈起，餘油小火把鹹蛋黃壓碎炒成泥，放回豆腐和柚子肉拌勻，撒蔥花淋香油。",
+  "main_ingredient": "豆腐",
+  "ingredients": [
+   {
+    "name": "豆腐",
+    "amount": "150公克",
+    "name_original": "豆腐",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "柚子",
+    "amount": "30公克（柚子肉）",
+    "name_original": "柚子",
+    "amount_original": "30公克（柚子肉）"
+   },
+   {
+    "name": "鹹蛋黃",
+    "amount": "15公克",
+    "name_original": "鹹蛋黃",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "柚子肉剝成小塊狀，豆腐洗淨切方塊狀，蔥洗淨切末。",
+   "鍋內放入沙拉油，待油熱將豆腐煎成金黃色後先撈起，餘油改小火將鹹蛋黃壓碎炒成泥狀，再將豆腐、柚子肉下鍋拌勻，起鍋前撒入蔥花、淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第96頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
