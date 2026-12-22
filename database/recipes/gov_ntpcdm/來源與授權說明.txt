@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（105 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（109 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -135,6 +135,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 水果優格（第67頁）：水果點心
 - 五穀飯（第67頁）：主食
 - 木瓜（第68頁）：水果
+- 魩仔魚糙米粥（第69頁）：主食（粥）
+- 低脂鮮奶（第69頁）：飲品
+- 地瓜飯（第69頁）：主食
+- 綜合果汁（第70頁）：飲品
+- 白飯（第70頁）：主食
+- 豆豉蒸鱈魚（第70頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -243,3 +249,7 @@ gov-ntpcdm-103 青椒牛肉｜沒有圖片
 gov-ntpcdm-104 蔬菜雞肉捲｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpcdm-105 蝦米香菇白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
 gov-ntpcdm-106 番茄洋蔥湯｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpcdm-107 軟煎小里肌｜沒有圖片
+gov-ntpcdm-108 蒜蓉茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcdm-109 XO醬炒雙筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcdm-110 紅棗山藥雞腿湯｜沒有圖片
