@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（73 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（78 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -88,6 +88,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 芝麻飯（第48頁）：主食
 - 薑絲炒川七（第49頁）：川七不在主檔
 - 芝麻藕粉羹（第49頁）：甜點
+- 烤芝麻吐司（第50頁）：沒有主檔食材
+- 熱豆漿（第50頁）：飲料
+- 芝麻飯（第50頁）：主食
+- 魩仔魚豆腐蓋飯（第51頁）：和第41頁同名同主料
+- 蘋果汁（第51頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -164,3 +169,8 @@ gov-ntpccal-070 羅宋燉肉｜沒有圖片
 gov-ntpccal-071 銀芽燉小魚湯｜沒有圖片
 gov-ntpccal-072 檸檬鯖魚｜代替圖（鯖魚照片）｜作者：Titus Tscharntke｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg
 gov-ntpccal-073 蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpccal-074 奶焗鮮蔬豆腐｜沒有圖片
+gov-ntpccal-075 芝麻炒莧菜｜沒有圖片
+gov-ntpccal-076 紅燒肉｜沒有圖片
+gov-ntpccal-077 冬瓜大骨湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-ntpccal-078 金菇炒肉絲｜沒有圖片

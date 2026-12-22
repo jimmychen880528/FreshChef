@@ -5024,5 +5024,363 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
   "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpccal-074",
+  "name_zh": "奶焗鮮蔬豆腐",
+  "name_original": "奶焗鮮蔬豆腐",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燉・豆腐",
+  "description": "馬鈴薯和紅蘿蔔切塊，綠花椰菜切小朵；豆腐先煮熟，加紅蘿蔔、馬鈴薯和蘑菇一起煮，倒入牛奶拌勻燉煮，起鍋前加綠花椰菜。",
+  "main_ingredient": "豆腐",
+  "ingredients": [
+   {
+    "name": "牛奶",
+    "amount": "480cc（或奶粉）",
+    "name_original": "牛奶",
+    "amount_original": "480cc（或奶粉）"
+   },
+   {
+    "name": "豆腐",
+    "amount": "160公克",
+    "name_original": "豆腐",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "180公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "80公克（原書寫綠花椰菜）",
+    "name_original": "青花菜",
+    "amount_original": "80公克（原書寫綠花椰菜）"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "40公克（蘑菇片）",
+    "name_original": "蘑菇",
+    "amount_original": "40公克（蘑菇片）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "馬鈴薯、紅蘿蔔切塊、綠花椰菜切小朵。",
+   "先將豆腐煮熟，再加入紅蘿蔔、馬鈴薯、蘑菇一起煮。",
+   "牛奶倒入且拌勻一起燉煮，起鍋前加入綠花椰菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第50頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-075",
+  "name_zh": "芝麻炒莧菜",
+  "name_original": "芝麻炒莧菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "莧菜切小，和蝦米下鍋炒熟，淋適量芝麻醬。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "200公克",
+    "name_original": "莧菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "芝麻醬",
+    "amount": "20公克",
+    "name_original": "芝麻醬",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "10公克",
+    "name_original": "蝦米",
+    "amount_original": "10公克"
+   }
+  ],
+  "steps": [
+   "莧菜洗淨後切小，將莧菜及蝦米放入鍋中炒熟，並淋上適量芝麻醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第50頁。炒的油原書材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-076",
+  "name_zh": "紅燒肉",
+  "name_original": "紅燒肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燉・豬肉",
+  "description": "豬肉切丁，紅白蘿蔔去皮切丁，一起放進鍋中燉煮，加醬油、糖、蔥和鹽。",
+  "main_ingredient": "豬後腿肉",
+  "ingredients": [
+   {
+    "name": "豬後腿肉",
+    "amount": "280公克（原書寫豬肉丁）",
+    "name_original": "豬後腿肉",
+    "amount_original": "280公克（原書寫豬肉丁）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克（紅蘿蔔丁）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克（紅蘿蔔丁）"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "80公克（白蘿蔔丁）",
+    "name_original": "白蘿蔔",
+    "amount_original": "80公克（白蘿蔔丁）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "10公克",
+    "name_original": "青蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1湯匙",
+    "name_original": "糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "豬肉切成丁。",
+   "蘿蔔去皮並切成丁，和豬肉丁一起放入鍋中燉煮並加醬油、糖及蔥、鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第50頁。原書材料把紅蘿蔔丁40公克印了兩次，這裡只列一次；豬肉沒寫部位，先歸到豬後腿肉。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-077",
+  "name_zh": "冬瓜大骨湯",
+  "name_original": "冬瓜大骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・豬肉",
+  "description": "冬瓜去皮切丁，和豬大骨一起放進水中煮滾，加鹽和薑絲。",
+  "main_ingredient": "冬瓜",
+  "ingredients": [
+   {
+    "name": "冬瓜",
+    "amount": "120公克",
+    "name_original": "冬瓜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "豬大骨",
+    "amount": "120公克（原書寫大骨）",
+    "name_original": "豬大骨",
+    "amount_original": "120公克（原書寫大骨）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "薑",
+    "amount": "適量（薑絲）",
+    "name_original": "薑",
+    "amount_original": "適量（薑絲）"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "冬瓜去皮並切成丁與大骨一起放入水中煮滾後加入鹽及薑絲。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第51頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Benincasa_hispida_compose.jpg",
+  "image_author": "Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg",
+  "image_match": "代替圖（冬瓜照片）"
+ },
+ {
+  "id": "gov-ntpccal-078",
+  "name_zh": "金菇炒肉絲",
+  "name_original": "金菇炒肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "金針菇、黑木耳切絲，和肉絲加醬油和鹽調味後下油鍋拌炒，起鍋前加醋和鹽。",
+  "main_ingredient": "金針菇",
+  "ingredients": [
+   {
+    "name": "金針菇",
+    "amount": "200公克",
+    "name_original": "金針菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "40公克",
+    "name_original": "黑木耳",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "40公克（原書寫肉絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "40公克（原書寫肉絲）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙（原書寫油）",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙（原書寫油）"
+   },
+   {
+    "name": "醋",
+    "amount": "適量",
+    "name_original": "醋",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "金針菇、黑木耳切絲、肉絲加入醬油及鹽調味後，加入油一起拌炒，起鍋前加入醋與鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第51頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
