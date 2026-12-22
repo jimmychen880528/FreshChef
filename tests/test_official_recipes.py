@@ -5,7 +5,7 @@ from backend.master_lists import KITCHENWARE
 from backend.recipe_rules import (CATALOG_NOTE,CHECK_AMOUNT_NOTE,CHECK_AMOUNT_TAG,LIBRARY_NOTE,LIBRARY_SOURCE,OFFICIAL_SOURCE,
     catalog_note,catalog_recipes,is_staple)
 from backend.synonyms import same_food
-from scripts.import_official_recipes import convert,dish,existing_files,load,split_duplicates,too_much,validate
+from scripts.import_official_recipes import convert,dish,existing_files,in_master_only,load,outside_master,split_duplicates,too_much,validate
 
 RECIPES=load()
 TOOLS=[{"id":i,"name":n} for i,n in enumerate(KITCHENWARE,1)]
@@ -29,6 +29,11 @@ def test_duplicates_with_existing_recipes_are_skipped():
     assert "番茄炒蛋" in {r["title"] for r in skipped}
     known={dish(r) for r in existing_files()}
     assert not known&{dish(r) for r in keep} and len({dish(r) for r in keep})==len(keep)
+
+def test_default_import_only_uses_master_ingredients():
+    keep,_=split_duplicates(in_master_only(RECIPES),existing_files())
+    assert len(keep)==1011 and not [n for r in keep for n in outside_master(r)]
+    assert outside_master(recipe(ingredients=[item("白米"),item("蒜末"),item("植物油"),item("雞蛋")]))==["白米"]
 
 def test_dish_ignores_aromatics_seasonings_and_cut_names():
     a=recipe(ingredients=[item("板豆腐"),item("蒜末"),item("植物油")]);b=recipe(ingredients=[item("豆腐"),item("青蔥")])

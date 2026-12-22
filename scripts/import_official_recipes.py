@@ -1,10 +1,11 @@
-"""匯入官方食譜庫（data/recipes/official_recipes.json，1,723 道）。
+"""匯入官方食譜庫（data/recipes/official_recipes.json，共 1,723 道，預設只匯入食材都在主檔 200 樣內的）。
 
 資料檔原封不動取自 recipes-db 分支的 database/recipes/catalog/freshchef_catalog.json；要更新時換掉那個檔、重跑即可。
 大多照政府機關（農業部、衛福部、新北市衛生局等）的教材整理，另有客委會開放資料、TheMealDB 與 AI 撰寫的，畫面會依來源標示。
 預設只檢查不寫入；確認後加 --apply 才會寫進 recipe_catalog。不會刪除或修改其他來源的食譜。
   uv run python scripts/import_official_recipes.py            # 檢查，列出和現有食譜重複的菜
   uv run python scripts/import_official_recipes.py --apply    # 寫入（重跑只更新，不會重複）
+  加上 --all：連用到主檔以外食材（白米、檸檬、起司…）的也匯入，那些食材會列在「還缺」
 
 匯入時做的轉換（原文的食材與份量都保留在 source_text）：
 - 食材名稱去掉「（可省略）」這類說明；切法與別名（蒜末、薑片）由 backend/synonyms.py 認得，不改名。
@@ -47,8 +48,12 @@ def in_master(name: str) -> bool:
 
 
 def outside_master(recipe) -> list[str]:
-    """不在主檔、也不是調味料或蛋：可以匯入，但使用者的庫存通常沒有，會列在「還缺」。"""
+    """不在主檔、也不是調味料或蛋：使用者的庫存通常沒有，會一直列在「還缺」，所以預設不匯入。"""
     return [i["name"] for i in recipe["ingredients"] if not is_staple(i["name"]) and not in_master(i["name"])]
+
+
+def in_master_only(recipes) -> list[dict]:
+    return [r for r in recipes if not outside_master(r)]
 
 
 def dish(recipe):
@@ -137,8 +142,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--file", type=Path, default=DEFAULT)
     ap.add_argument("--apply", action="store_true", help="實際寫入資料庫")
+    ap.add_argument("--all", action="store_true", help="連用到主檔 200 樣以外食材的食譜也匯入")
     args = ap.parse_args()
-    recipes = load(args.file)
+    everything = load(args.file)
+    recipes = everything if args.all else in_master_only(everything)
     errors = validate(recipes)
     if errors:
         print("\n".join(errors)); sys.exit(1)
@@ -146,11 +153,11 @@ def main():
         print(write(recipes)); return
     keep, skipped = split_duplicates(recipes, existing_files())
     titles = {norm(r["title"]) for r in existing_files()}
-    print(f"共 {len(recipes)} 道，可匯入 {len(keep)} 道；菜系：{dict(Counter(r['cuisine_tag'] for r in keep))}")
+    print(f"共 {len(everything)} 道，其中 {len(everything) - len(recipes)} 道用到主檔 200 樣以外的食材，不匯入（加 --all 才會）")
+    print(f"可匯入 {len(keep)} 道；菜系：{dict(Counter(r['cuisine_tag'] for r in keep))}")
     print(f"和現有食譜重複、不匯入 {len(skipped)} 道：{'、'.join(r['title'] for r in skipped)}")
     print(f"同名但食材不同、照樣匯入：{sum(norm(r['title']) in titles for r in keep)} 道")
-    print(f"有主檔 200 樣以外的食材（會列在「還缺」）：{sum(bool(outside_master(r)) for r in keep)} 道；"
-          f"份量待確認：{sum(CHECK_AMOUNT_TAG in r['tags'] for r in keep)} 道")
+    print(f"份量待確認：{sum(CHECK_AMOUNT_TAG in r['tags'] for r in keep)} 道")
     print("檢查通過（未寫入）。加 --apply 匯入。")
 
 
