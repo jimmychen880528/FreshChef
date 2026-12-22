@@ -6485,5 +6485,235 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
   "image_match": "代替圖（芋頭照片）"
+ },
+ {
+  "id": "gov-ntpcveg-086",
+  "name_zh": "茭白筍炒荷蘭豆",
+  "name_original": "茭白筍炒荷蘭豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "荷蘭豆撕去兩邊粗絲，薑、紅蘿蔔和茭白筍切小片，薑片爆香後放紅蘿蔔和茭白筍拌炒，再放荷蘭豆大火快炒，加鹽。",
+  "main_ingredient": "荷蘭豆",
+  "ingredients": [
+   {
+    "name": "荷蘭豆",
+    "amount": "200公克",
+    "name_original": "荷蘭豆",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "100公克",
+    "name_original": "茭白筍",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "荷蘭豆去豆莢二邊的粗絲，洗淨備用。",
+   "薑、紅蘿蔔及茭白筍洗淨切小片。",
+   "起油鍋，爆香薑片，加入紅蘿蔔及茭白筍拌炒，再放入荷蘭豆以大火快炒，最後加鹽入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第50頁。原書名為脆炒荷蘭豆，因資料庫已有同名但主食材不同的版本，依食材改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-087",
+  "name_zh": "木耳白菜",
+  "name_original": "木耳白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "娃娃菜剖成 4 片，木耳切片，紅蘿蔔和薑切片；薑片爆香後放黑木耳、娃娃菜、紅蘿蔔和少許水炒熟，加鹽和糖。",
+  "main_ingredient": "娃娃菜",
+  "ingredients": [
+   {
+    "name": "娃娃菜",
+    "amount": "400公克",
+    "name_original": "娃娃菜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "100公克",
+    "name_original": "黑木耳",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "娃娃菜洗淨剖成4片備用。",
+   "木耳洗淨切片，紅蘿蔔及薑切片。",
+   "熱鍋，加入橄欖油，爆香薑片，加入黑木耳、娃娃菜、紅蘿蔔片及少許水拌炒熟後，起鍋前加入鹽及砂糖調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第50頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-088",
+  "name_zh": "鍋巴辣味菇",
+  "name_original": "鍋巴辣味菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炸・蔬菜",
+  "description": "中筋麵粉加水和少許鹽調成麵糊，杏鮑菇切塊沾麵糊用 160°C 油炸到金黃，鍋巴另外炸酥捏碎；乾辣椒、辣椒醬、砂糖和豆酥炒香，再放杏鮑菇和鍋巴翻炒。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "400公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "豆酥",
+    "amount": "150公克",
+    "name_original": "豆酥",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "30公克",
+    "name_original": "乾辣椒",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鍋巴",
+    "amount": "50公克",
+    "name_original": "鍋巴",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "中筋麵粉",
+    "amount": "50公克",
+    "name_original": "中筋麵粉",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "水",
+    "amount": "40cc",
+    "name_original": "水",
+    "amount_original": "40cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "取鋼盆加入中筋麵粉、水及少許鹽拌勻製麵糊。",
+   "杏鮑菇洗淨切塊，沾上作法1麵糊，放入160℃的油鍋中炸至金黃色撈起瀝乾。",
+   "鍋巴另炸酥瀝乾油，捏碎備用。",
+   "另取炒鍋，加入乾辣椒、辣椒醬、砂糖及豆酥拌炒，再加入杏鮑菇及鍋巴翻炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第50頁。原書作法用到辣椒醬和砂糖，但材料表沒列份量；炸油量也沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
  }
 ]
