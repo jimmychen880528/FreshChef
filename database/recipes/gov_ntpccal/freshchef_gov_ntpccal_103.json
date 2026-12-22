@@ -6891,5 +6891,198 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg",
   "image_match": "代替圖（黑木耳照片）"
+ },
+ {
+  "id": "gov-ntpccal-101",
+  "name_zh": "芝麻炒A菜",
+  "name_original": "芝麻炒A菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "A菜切小放進鍋中炒熟，淋上芝麻醬加鹽。",
+  "main_ingredient": "A菜",
+  "ingredients": [
+   {
+    "name": "A菜",
+    "amount": "240公克",
+    "name_original": "A菜",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "芝麻醬",
+    "amount": "20公克",
+    "name_original": "芝麻醬",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "A菜洗淨後切小，放入鍋中炒熟，並淋上適量芝麻醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第66頁。炒的油原書材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-102",
+  "name_zh": "紅滷花枝",
+  "name_original": "紅滷花枝",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "滷・海鮮",
+  "description": "花枝切小，加醬油和滷包滷到入味。",
+  "main_ingredient": "花枝",
+  "ingredients": [
+   {
+    "name": "花枝",
+    "amount": "240公克",
+    "name_original": "花枝",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "滷包",
+    "amount": "1包",
+    "name_original": "滷包",
+    "amount_original": "1包"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "花枝洗淨後切小加入醬油及滷包滷至入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第66頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sepia_com%C3%BAn_%28Sepia_officinalis%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2020-07-21%2C_DD_62.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg",
+  "image_match": "代替圖（花枝照片）"
+ },
+ {
+  "id": "gov-ntpccal-103",
+  "name_zh": "黃豆燒肉",
+  "name_original": "黃豆燒肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "滷・豬肉",
+  "description": "黃豆先泡數小時，紅蘿蔔和馬鈴薯去皮切丁，所有食材放進鍋中加滷包滷到入味。",
+  "main_ingredient": "黃豆",
+  "ingredients": [
+   {
+    "name": "黃豆",
+    "amount": "80公克",
+    "name_original": "黃豆",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "豬後腿肉",
+    "amount": "72公克（原書寫肉丁）",
+    "name_original": "豬後腿肉",
+    "amount_original": "72公克（原書寫肉丁）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "100公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "180公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "滷包",
+    "amount": "1包",
+    "name_original": "滷包",
+    "amount_original": "1包"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "黃豆洗淨後先泡數小時備用。",
+   "紅蘿蔔、馬鈴薯洗淨後去皮並切丁。",
+   "將所有食材放入鍋中加入滷包滷至入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第67頁。原書寫肉丁，沒寫部位，先歸到豬後腿肉。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Soybean.USDA.jpg",
+  "image_author": "USDA（說明頁沒列個人作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Soybean.USDA.jpg",
+  "image_match": "代替圖（黃豆照片）"
  }
 ]
