@@ -24,7 +24,7 @@ POOL = [
  ('番茄蔬菜豆腐飯','炒鍋',[('白米',90,'克'),('板豆腐',220,'克'),('牛番茄',120,'克'),('紅蘿蔔',80,'克'),('高麗菜',100,'克')],['用炒鍋加水煮飯。','豆腐及蔬菜炒熟後搭配。'])
 ]
 
-def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=7):
+def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=7, fixed=(), skip=None):
     """枚舉七餐組合，先最大化種類數，再最小化總整包成本。"""
     pool=[]
     quotes=defaultdict(list)
@@ -38,7 +38,16 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
     minimum=None
     best=None
     cache={}
-    for combo in combinations_with_replacement(range(len(pool)),count):
+    if fixed:
+        # Lock six dinners by title and reprice their combined packages with each alternative.
+        titles = [meal[0] for meal in pool]
+        if any(name not in titles for name in fixed):
+            raise NoFeasiblePlan("原菜單條件已變更，請重新排週")
+        locked = tuple(titles.index(name) for name in fixed)
+        combos = (locked+(i,) for i, name in enumerate(titles) if name != skip)
+    else:
+        combos = combinations_with_replacement(range(len(pool)),count)
+    for combo in combos:
         diversity=len(set(combo))
         if not urgent and best and diversity < -best[0][1]: continue
         amounts=Counter()
@@ -68,6 +77,7 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
         raise BudgetShortfall(minimum)
     if best is None: raise NoFeasiblePlan('目前沒有符合預算、廚具、忌口及完整報價的七餐方案')
     (_,_,total,combo),purchases=best
+    replacement = pool[combo[-1]][0] if fixed else None
     remaining=Counter(combo)
     days=[]
     while remaining:
@@ -78,5 +88,7 @@ def build_plan(budget, people, tools, restrictions, offers, *, urgent=(), count=
                 steps=[*steps,'使用食用油與鹽適量調味；食材與調味料須人工核對過敏原，肉品及蛋務必煮熟。']))
             remaining[i]-=1
             if remaining[i]==0: del remaining[i]
+    if fixed:
+        days = [next(d for d in days if d["title"] == replacement)]
     return total,days,purchases
 

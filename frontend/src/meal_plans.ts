@@ -74,6 +74,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
     return '<section class="card"><h2>'+title+'</h2><p>顯示週 '+E(week)+'</p>'+summary(p)+
        (draft?'':link('17/'+p.id,'確認一週食材採買'))+
        '<div class="grid market-grid">'+p.days.map(d=>'<article class="card"><h3>第 '+E(d.day)+' 天 · '+E(d.title)+'</h3>'+
+       (draft?'<button type="button" data-swap="'+E(d.day)+'">換週'+'一二三四五六日'[d.day-1]+'的菜</button>':'')+
        (d.fresh?.length?'<strong>優先使用 '+E(d.fresh.join('、'))+'</strong>':'')+
        (d.missing_groups?'<p>'+E(d.missing_groups.length?'建議補充 '+d.missing_groups.join('、'):'含主食、蔬菜及蛋白質')+'</p>':'')+
        '<p>廚具：'+E(d.tool)+'</p><ul>'+d.ingredients.map(x=>'<li>'+E(x.name)+' '+E(x.quantity)+' '+E(x.unit)+'</li>').join('')+'</ul><ol>'+d.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol></article>').join('')+'</div></section>';
@@ -111,15 +112,37 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
         pending=true;
         try{
           type Draft={plan:MealPlan;mode:string;preference_available:boolean;snapshot:string;signature:string};
-          const d=await api<Draft>('member','/meal-plans/draft',{method:'POST',data});
+          const first=await api<Draft>('member','/meal-plans/draft',{method:'POST',data});
           if(version!==revision||!alive()||g!==generation||t!==token('member'))return;
-          preview.innerHTML='<p>'+E(d.mode)+(data.preferences&&!d.preference_available?' · 偏好服務尚未接通，本次未套用':'')+'</p>'+
+          const renderDraft=(d:Draft,notice='')=>{
+          preview.innerHTML='<p role="status">'+E(notice)+'</p><p>'+E(d.mode)+(data.preferences&&!d.preference_available?' · 偏好服務尚未接通，本次未套用':'')+'</p>'+
             displayPlan(d.plan,true)+'<form id="confirm-plan" class="card form">'+errorBlock+
             '<p>草稿保留 30 分鐘。確認後儲存至 '+E(target)+' 當週。</p><button type="submit" class="primary">確認並儲存計畫</button></form>';
+          for(const button of preview.querySelectorAll<HTMLButtonElement>('[data-swap]')){
+            button.onclick=async()=>{
+              const controls=preview.querySelectorAll('button');
+              controls.forEach(b=>b.disabled=true);
+              const day=Number(button.dataset.swap);
+              const status=preview.querySelector<HTMLElement>('[role=status]')!;
+              status.textContent='正在重新計算七餐預算…';
+              try{
+                const next=await api<Draft>('member','/meal-plans/swap',{method:'POST',
+                  data:{signature:d.signature,snapshot:d.snapshot,day}});
+                if(!alive()||version!==revision||!button.isConnected)return;
+                const message='已換成 '+next.plan.days[day-1].title+'，整週估價 '+money(next.plan.estimated_total);
+                renderDraft(next,message);
+                toast(message);
+                preview.querySelector<HTMLButtonElement>('[data-swap="'+day+'"]')?.focus();
+              }catch(e){status.textContent=errorText(e);toast(errorText(e));}
+              finally{controls.forEach(b=>b.disabled=false);}
+            };
+          }
           bindForm('confirm-plan',async(_,current)=>{
             const saved=await api<{id:number}>('member','/meal-plans/confirm',{method:'POST',data:{signature:d.signature,snapshot:d.snapshot}});
             if(current()){toast('已保存計畫 #'+saved.id);go(16);}
           });
+          };
+          renderDraft(first);
           preview.scrollIntoView({block:'start'});
         }catch(e){
           preview.textContent='';

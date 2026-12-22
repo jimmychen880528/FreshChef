@@ -43,6 +43,13 @@ class PlanRules(unittest.TestCase):
             self.assertEqual(x["offer"],select_quotes(self.offers,x["name"],x["quantity"],x["unit"])[0]["offer"])
             self.assertGreaterEqual(Decimal(str(x["offer"]["package_quantity"]))*x["packs"],x["quantity"])
             self.assertEqual(x["offer"]["source_type"],"demo")
+    def test_swap_over_budget(self):
+        from backend.meal_plan_rules import BudgetShortfall
+        with self.assertRaises(BudgetShortfall) as caught:
+            build_plan(Decimal(1), 2, self.tools, (), self.offers,
+                       fixed=[meal[0] for meal in POOL[:6]], skip=POOL[6][0])
+        self.assertGreater(caught.exception.minimum, 1)
+
     def test_budget_no_plan(self):
         with self.assertRaises(NoFeasiblePlan):self.create(1)
     def test_tool_and_restriction(self):

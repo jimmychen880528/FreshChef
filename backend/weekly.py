@@ -1,5 +1,6 @@
 """W2 drafts are signed snapshots. Only confirmation writes a plan."""
 from datetime import date, timedelta
+from decimal import Decimal
 import hashlib
 import hmac
 import json
@@ -123,21 +124,58 @@ def draft(data: Draft, claims: Member):
     plan = dict(user_id=uid, week_start=data.week_start, people=data.people,
                 budget=float(data.budget), estimated_total=float(total), scope="dinner",
                 days=days, purchases=purchases)
-    snapshot = json.dumps({"expires": int(time.time())+1800, "plan": plan}, ensure_ascii=False)
-    return ok(dict(plan=plan, mode=mode, preference_available=preferences is not None,
+    return preview(plan, mode, data.exclude, preferences is not None)
+
+
+def preview(plan, mode, exclude, available):
+    snapshot = json.dumps({"expires": int(time.time())+1800, "plan": plan, "mode": mode,
+                           "exclude": exclude, "available": available}, ensure_ascii=False)
+    return ok(dict(plan=plan, mode=mode, preference_available=available,
                    snapshot=snapshot, signature=signature(snapshot)))
+
+
+def verified(data, uid):
+    if not hmac.compare_digest(signature(data.snapshot), data.signature):
+        fail(400, "INVALID_DRAFT", "草稿無效，請重新排週")
+    payload = json.loads(data.snapshot)
+    if payload["plan"]["user_id"] != uid or payload["expires"] <= time.time():
+        fail(400, "INVALID_DRAFT", "草稿已失效，請重新排週")
+    return payload
+
+
+class Swap(Confirmation):
+    day: int = Field(ge=1, le=7)
+
+
+@router.post("/meal-plans/swap")
+def swap(data: Swap, claims: Member):
+    with authorized(claims) as (s, user, _):
+        payload = verified(data, user.id)
+        plan = payload["plan"]
+        tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
+                              .where(UserKitchenware.user_id == user.id, Kitchenware.active.is_(True))))
+        restrictions = restrictions_for(s, user.id) if payload["exclude"] else []
+        offers = get_offers(s)
+    days = plan["days"]
+    old = days[data.day-1]
+    fixed = [d["title"] for d in days if d["day"] != data.day]
+    try:
+        total, choices, purchases = build_plan(
+            Decimal(str(plan["budget"])), plan["people"], tools, restrictions, offers,
+            fixed=fixed, skip=old["title"], urgent=old["fresh"])
+    except NoFeasiblePlan as error:
+        fail(422, "NO_SWAP", f"換菜失敗，保留原草稿。{error}")
+    replacement = arrange(choices, old["fresh"], None, None)[0][0]
+    replacement["day"] = data.day
+    days[data.day-1] = replacement
+    plan.update(estimated_total=float(total), purchases=purchases)
+    return preview(plan, payload["mode"], payload["exclude"], payload["available"])
 
 
 @router.post("/meal-plans/confirm", status_code=201)
 def confirm(data: Confirmation, claims: Member):
-    if not hmac.compare_digest(signature(data.snapshot), data.signature):
-        fail(400, "INVALID_DRAFT", "草稿無效，請重新排週")
-    payload = json.loads(data.snapshot)
-    plan = payload["plan"]
     with authorized(claims) as (s, user, _):
-        if plan["user_id"] != user.id or payload["expires"] <= time.time():
-            fail(400, "INVALID_DRAFT", "草稿已失效，請重新排週")
-        plan["week_start"] = date.fromisoformat(plan["week_start"])
+        plan = verified(data, user.id)["plan"]
         # authorized holds the user row lock through commit, including retries.
         existing = s.scalar(select(WeeklyMealPlan.id).where(
             WeeklyMealPlan.user_id == user.id, WeeklyMealPlan.draft_signature == data.signature))

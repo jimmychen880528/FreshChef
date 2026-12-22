@@ -94,6 +94,18 @@ def verify_w2(client, call, u, v, request, monkeypatch, email):
     with transaction() as s:
         assert not s.scalar(text("SELECT count(*) FROM weekly_meal_plans WHERE user_id=:uid"), {"uid": uid})
     body = {k: result[k] for k in ("signature", "snapshot")}
+    swap = "/meal-plans/swap"
+    call("POST", swap, 400, dict(body, day=3), v)
+    call("POST", swap, 400, dict(body, day=8), u)
+    changed = call("POST", swap, 200, dict(body, day=3), u)
+    revised = changed["plan"]
+    assert revised["days"][2]["title"] != days[2]["title"]
+    assert revised["days"][:2]+revised["days"][3:] == days[:2]+days[3:]
+    assert sum(x["total"] for x in revised["purchases"]) == pytest.approx(revised["estimated_total"])
+    assert revised["estimated_total"] <= request["budget"]
+    assert call("GET", route, token=u)["id"] is None
+    body = {k: changed[k] for k in ("signature", "snapshot")}
+    days = revised["days"]
     call("POST", confirm, 400, body, v)
     call("POST", confirm, 400, dict(body, snapshot=body["snapshot"]+" "), u)
     from sqlalchemy import event
