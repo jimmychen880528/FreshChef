@@ -9425,5 +9425,324 @@
   "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
   "image_match": "代替圖（去骨雞腿肉照片）"
+ },
+ {
+  "id": "gov-ntpclipid-130",
+  "name_zh": "涼拌芝麻牛蒡絲",
+  "name_original": "涼拌芝麻牛蒡絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "牛蒡絲滾水煮5分鐘撈起瀝乾，拌芝麻、鹽、醋和糖。",
+  "main_ingredient": "牛蒡",
+  "ingredients": [
+   {
+    "name": "牛蒡",
+    "amount": "400公克",
+    "name_original": "牛蒡",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "芝麻",
+    "amount": "32公克",
+    "name_original": "芝麻",
+    "amount_original": "32公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醋",
+    "amount": "1湯匙",
+    "name_original": "醋",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "牛蒡去皮切絲。",
+   "起水鍋待水沸騰，將牛蒡絲煮約5分鐘，撈起瀝乾，以容器盛裝備用。",
+   "將芝麻及調味料加入牛蒡絲裡拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第78頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-131",
+  "name_zh": "絲瓜湯",
+  "name_original": "絲瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "絲瓜條和薑絲下水，加少許鹽煮熟。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "200公克",
+    "name_original": "絲瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑",
+    "amount": "50公克（薑絲）",
+    "name_original": "薑",
+    "amount_original": "50公克（薑絲）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "絲瓜去皮洗淨後切條狀、薑切絲備用。",
+   "起水鍋，加入薑絲、絲瓜及少許鹽烹煮即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第78頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-132",
+  "name_zh": "糖醋魚",
+  "name_original": "糖醋魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炸・魚類",
+  "description": "鯛魚條大火稍微炸熟，調味料煮滾勾芡，洋蔥爆香後放青椒、鳳梨和魚略炒，淋上糖醋汁。",
+  "main_ingredient": "鯛魚",
+  "ingredients": [
+   {
+    "name": "鯛魚",
+    "amount": "180公克",
+    "name_original": "鯛魚",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "鳳梨",
+    "amount": "180公克",
+    "name_original": "鳳梨",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "青椒",
+    "amount": "100公克",
+    "name_original": "青椒",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "100公克",
+    "name_original": "洋蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "8茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "8茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "適量",
+    "name_original": "糖",
+    "amount_original": "適量"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "2湯匙",
+    "name_original": "番茄醬",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "鯛魚洗淨瀝乾後切長條塊狀、鳳梨切片、青椒洗淨切片、洋蔥去皮切片備用。",
+   "熱油鍋後放入魚以大火稍微炸熟，撈起瀝油備用。",
+   "除了太白粉，其餘調味料混合拌勻，倒入鍋中煮至滾後，再加入太白粉勾芡。",
+   "另起鍋，加入少許油放入洋蔥片爆香，再放入青椒、鳳梨和炸好的魚略炒均勻後即可盛盤，最後淋上調味料。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第78頁。鳳梨不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Oreochromis-niloticus-Nairobi.JPG",
+  "image_author": "Bjørn Christian Tørrissen",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
+  "image_match": "代替圖（鯛魚照片）"
+ },
+ {
+  "id": "gov-ntpclipid-133",
+  "name_zh": "火腿炒蘆筍",
+  "name_original": "火腿炒蘆筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蘆筍段和火腿片大火一起拌炒，中途加少許鹽，炒熟盛盤。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "蘆筍",
+    "amount": "300公克",
+    "name_original": "蘆筍",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "火腿",
+    "amount": "90公克",
+    "name_original": "火腿",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "4茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "火腿切片，蘆筍洗淨切段。",
+   "熱油鍋，大火將蘆筍及火腿放入鍋中一起拌炒，中途加入少許鹽調味，炒至熟即可盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第79頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-134",
+  "name_zh": "海帶湯",
+  "name_original": "海帶湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "海帶條、薑絲和少許鹽下水，小火煮滾。",
+  "main_ingredient": "海帶",
+  "ingredients": [
+   {
+    "name": "海帶",
+    "amount": "200公克",
+    "name_original": "海帶",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑",
+    "amount": "少許（薑絲）",
+    "name_original": "薑",
+    "amount_original": "少許（薑絲）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "海帶洗淨切條狀、薑切絲備用。",
+   "將鍋子放入適量水，將海帶、薑絲、少許鹽放入鍋中，小火煮滾即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第79頁。海帶不在200項主食材名單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
