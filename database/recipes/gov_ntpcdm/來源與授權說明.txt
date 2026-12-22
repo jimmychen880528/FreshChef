@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（150 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（155 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -186,6 +186,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 高纖水果茶（第90頁）：飲品
 - 五穀飯（第90頁）：主食
 - 西洋梨（第91頁）：水果
+- 起司三明治（第92頁）：主食
+- 無糖豆漿（第92頁）：飲品
+- 地瓜飯（第92頁）：主食
+- 草莓牛奶（第93頁）：飲品
+- 白飯（第93頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -339,3 +344,8 @@ gov-ntpcdm-148 杏鮑菇三杯雞｜代替圖（雞胸肉照片）｜作者：Mr
 gov-ntpcdm-149 蝦皮大白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
 gov-ntpcdm-150 薑絲蘆筍炒蝦仁｜沒有圖片
 gov-ntpcdm-151 鱈魚丸湯｜代替圖（芹菜照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijselderij_Apium_graveolens.jpg
+gov-ntpcdm-152 番茄燉肉｜沒有圖片
+gov-ntpcdm-153 鮑魚菇炒青花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpcdm-154 鱸魚薑湯｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-ntpcdm-155 西芹炒豆包｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpcdm-156 紅燒鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
