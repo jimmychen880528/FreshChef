@@ -4717,5 +4717,333 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
   "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-059",
+  "name_zh": "開陽瓠瓜",
+  "name_original": "開陽葫瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・蔬菜",
+  "description": "蝦米泡軟爆香，放瓠瓜絲加水和鹽中火燜熟，起鍋前勾薄芡。",
+  "main_ingredient": "瓠瓜",
+  "ingredients": [
+   {
+    "name": "瓠瓜",
+    "amount": "200公克（原書寫葫瓜）",
+    "name_original": "瓠瓜",
+    "amount_original": "200公克（原書寫葫瓜）"
+   },
+   {
+    "name": "蝦米",
+    "amount": "20公克",
+    "name_original": "蝦米",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "150cc",
+    "name_original": "水",
+    "amount_original": "150cc"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "將蝦米洗淨、泡軟，葫瓜去皮切成絲狀。",
+   "鍋內放入沙拉油下蝦米爆香，再將葫瓜絲放入，加水150cc、鹽以中火燜熟。",
+   "起鍋前以太白粉水勾薄芡即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第50頁。原書菜名是「開陽葫瓜」，葫瓜就是瓠瓜（蒲仔），我用常見寫法。作法還寫了雞粉，調味料沒列，我沒加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-060",
+  "name_zh": "豆腐鮮蚵",
+  "name_original": "豆腐鮮蚵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燜・海鮮",
+  "description": "薑和蒜末爆香，下豆醬炒過，放豆腐丁加水燜2到3分鐘，再下鮮蚵、米酒和糖，煮滾後勾芡。",
+  "main_ingredient": "豆腐",
+  "ingredients": [
+   {
+    "name": "豆腐",
+    "amount": "180公克",
+    "name_original": "豆腐",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "牡蠣",
+    "amount": "60公克（原書寫鮮蚵）",
+    "name_original": "牡蠣",
+    "amount_original": "60公克（原書寫鮮蚵）"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（薑末）",
+    "name_original": "薑",
+    "amount_original": "10公克（薑末）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "10公克",
+    "name_original": "沙拉油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "30公克（原書寫蒜）",
+    "name_original": "大蒜",
+    "amount_original": "30公克（原書寫蒜）"
+   },
+   {
+    "name": "豆醬",
+    "amount": "15公克",
+    "name_original": "豆醬",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "2茶匙",
+    "name_original": "米酒",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "鮮蚵洗淨瀝乾，豆腐切成2公分正方形狀備用。",
+   "鍋內放沙拉油，油熱後下薑、蒜末爆香，再下豆醬略炒後，加入豆腐、水100cc燜煮2–3分鐘後，再下鮮蚵、米酒、糖煮滾後以太白粉勾芡即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第50頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-061",
+  "name_zh": "枸杞蔥油餅",
+  "name_original": "枸杞蔥油餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・麵食",
+  "description": "麵粉加蛋、枸杞、蔥花和鹽調成糊，熱油後倒入煎到兩面金黃。",
+  "main_ingredient": "青蔥",
+  "ingredients": [
+   {
+    "name": "麵粉",
+    "amount": "320公克",
+    "name_original": "麵粉",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "60公克",
+    "name_original": "雞蛋",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "10公克",
+    "name_original": "枸杞",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量（原書材料沒列量）",
+    "name_original": "青蔥",
+    "amount_original": "適量（原書材料沒列量）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蔥切成細蔥花備用。",
+   "麵粉置碗中加入蛋、枸杞、蔥花、鹽調成糊狀。",
+   "起油鍋，待油熱後倒入第2步的麵糊，煎至兩面金黃即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第51頁。原書材料沒列蔥和水的量，作法有用到蔥花。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-062",
+  "name_zh": "三色涼拌四季豆",
+  "name_original": "三色涼拌四季豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "四季豆切段、紅黃椒切條，燙熟泡冰水，淋上糖醋芝麻醬，撒白芝麻。",
+  "main_ingredient": "四季豆",
+  "ingredients": [
+   {
+    "name": "四季豆",
+    "amount": "80公克",
+    "name_original": "四季豆",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "400公克（原書寫紅椒、黃椒各200公克）",
+    "name_original": "甜椒",
+    "amount_original": "400公克（原書寫紅椒、黃椒各200公克）"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "10公克",
+    "name_original": "白芝麻",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "芝麻醬",
+    "amount": "20公克",
+    "name_original": "芝麻醬",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "4茶匙",
+    "name_original": "白醋",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "2茶匙",
+    "name_original": "香油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "將四季豆切成段狀，紅、黃椒切成條狀，放入滾水中燙熟後，浸泡冰水中，待涼後撈起備用。",
+   "將白芝麻外的所有調味料放入碗中拌勻，淋在四季豆上拌勻，再撒上白芝麻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第51頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_match": "代替圖（四季豆照片）"
  }
 ]
