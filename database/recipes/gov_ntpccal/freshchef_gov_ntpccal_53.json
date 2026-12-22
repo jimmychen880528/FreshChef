@@ -3130,5 +3130,403 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-048",
+  "name_zh": "地瓜稀飯",
+  "name_original": "地瓜稀飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "粥・根莖",
+  "description": "地瓜切小塊，和白米一起放進電鍋蒸。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "220公克（1條）",
+    "name_original": "地瓜",
+    "amount_original": "220公克（1條）"
+   },
+   {
+    "name": "白米",
+    "amount": "160公克",
+    "name_original": "白米",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "地瓜、白米洗淨，地瓜切小塊後和米一起放入電鍋中蒸。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第38頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-ntpccal-049",
+  "name_zh": "五彩蒸蛋",
+  "name_original": "五彩蒸蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・蛋",
+  "description": "雞蛋和香菇絲、冷凍蔬菜、鹽攪勻，加約蛋量兩倍的牛奶，蒸到半固體後鋪紅蘿蔔絲和魩仔魚再蒸到全熟。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "牛奶",
+    "amount": "480公克",
+    "name_original": "牛奶",
+    "amount_original": "480公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "200公克",
+    "name_original": "雞蛋",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "60公克（香菇絲）",
+    "name_original": "香菇",
+    "amount_original": "60公克（香菇絲）"
+   },
+   {
+    "name": "冷凍蔬菜",
+    "amount": "20公克",
+    "name_original": "冷凍蔬菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "60公克（紅蘿蔔絲）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "60公克（紅蘿蔔絲）"
+   },
+   {
+    "name": "吻仔魚",
+    "amount": "30公克（原書寫魩仔魚）",
+    "name_original": "吻仔魚",
+    "amount_original": "30公克（原書寫魩仔魚）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "將雞蛋與香菇絲、冷凍蔬菜及適量鹽攪拌均勻。",
+   "加入牛奶（約雞蛋量的兩倍）。",
+   "放入蒸箱中蒸到半固體後，將蘿蔔絲及魩仔魚放於蒸蛋上，再蒸到全熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第38頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg",
+  "image_author": "frankenstoen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+  "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-ntpccal-050",
+  "name_zh": "檸檬魚",
+  "name_original": "檸檬魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・魚",
+  "description": "鮭魚加薑絲、米酒和鹽放電鍋蒸熟，再滴幾滴檸檬。",
+  "main_ingredient": "鮭魚",
+  "ingredients": [
+   {
+    "name": "鮭魚",
+    "amount": "280公克",
+    "name_original": "鮭魚",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "檸檬",
+    "amount": "1/4片",
+    "name_original": "檸檬",
+    "amount_original": "1/4片"
+   },
+   {
+    "name": "薑",
+    "amount": "適量（薑絲）",
+    "name_original": "薑",
+    "amount_original": "適量（薑絲）"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "鮭魚洗淨後加適量薑絲、酒及鹽，放入電鍋中煮熟後，再滴幾滴檸檬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第38頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
+ },
+ {
+  "id": "gov-ntpccal-051",
+  "name_zh": "滷桂竹筍",
+  "name_original": "滷桂竹筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "滷・蔬菜",
+  "description": "桂竹筍切小，放進滷包和滾水中燙數秒，加糖和鹽拌勻。",
+  "main_ingredient": "桂竹筍",
+  "ingredients": [
+   {
+    "name": "桂竹筍",
+    "amount": "240公克",
+    "name_original": "桂竹筍",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "糖",
+    "amount": "適量",
+    "name_original": "糖",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "滷包",
+    "amount": "1包",
+    "name_original": "滷包",
+    "amount_original": "1包"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "洗淨後切小，放入滷包及滾水中燙數秒即可入調味料，拌勻，便可盛盤上桌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-052",
+  "name_zh": "味噌豆腐湯",
+  "name_original": "味噌豆腐湯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・豆腐",
+  "description": "水煮滾後加豆腐、魩仔魚、味噌和鹽。",
+  "main_ingredient": "豆腐",
+  "ingredients": [
+   {
+    "name": "吻仔魚",
+    "amount": "40公克（原書寫魩仔魚）",
+    "name_original": "吻仔魚",
+    "amount_original": "40公克（原書寫魩仔魚）"
+   },
+   {
+    "name": "豆腐",
+    "amount": "160公克",
+    "name_original": "豆腐",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "味噌",
+    "amount": "適量",
+    "name_original": "味噌",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "水煮滾後，加入豆腐、魩仔魚及味噌、鹽即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-053",
+  "name_zh": "絲瓜蛤蜊",
+  "name_original": "絲瓜蛤蠣",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "煮・海鮮",
+  "description": "蛤蜊泡水吐沙洗淨，絲瓜削皮切塊，生薑切絲，市售高湯煮滾後放所有食材煮滾。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "200公克",
+    "name_original": "絲瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "120公克（原書寫蛤蠣）",
+    "name_original": "蛤蜊",
+    "amount_original": "120公克（原書寫蛤蠣）"
+   },
+   {
+    "name": "薑",
+    "amount": "適量（薑絲）",
+    "name_original": "薑",
+    "amount_original": "適量（薑絲）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量（市售）",
+    "name_original": "高湯",
+    "amount_original": "適量（市售）"
+   }
+  ],
+  "steps": [
+   "蛤蠣用水洗淨泡水吐沙後用水洗淨。",
+   "絲瓜削皮切塊，生薑切絲。",
+   "買現成的高湯底煮滾後，放入所有食材下去煮滾即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第39頁。原書菜名是「絲瓜蛤蠣」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
  }
 ]
