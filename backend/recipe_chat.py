@@ -8,11 +8,11 @@ import logging,re
 from functools import lru_cache
 from typing import Annotated,Literal
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
-from .llm_client import LLMClient,LLMError
+from .llm_client import LLMClient,LLMError,SCHEMAS
 from .recipe_rules import norm
 from .synonyms import group,canonical,SYNONYMS
 from .recipe_sources import SOURCE
-from .food_match import mentions,plain_food,processed_of
+from .food_match import OTHER_EGGS,WHOLE_NAMES,mentions,plain_food,processed_of
 from .allergen_supplement import SPECIES_EXTRA
 from . import ingredient_master
 
@@ -49,6 +49,8 @@ class Wish(BaseModel):
     keywords_en:Annotated[list[EnWord],Field(max_length=3)]=[]
     max_minutes:Annotated[int,Field(ge=1,le=600,strict=True)]|None=None
     avoid:Annotated[list[ZhWord],Field(max_length=5)]=[]
+
+SCHEMAS[SYSTEM]=Wish.model_json_schema()
 
 def parse(llm:LLMClient|None,message:str,history:list[str],settings:dict|None=None):
     """回傳 Wish；沒設定 LLM 或回答不合格回 None（呼叫端改用關鍵字比對或一般推薦）。settings 是目前勾選的設定。"""
@@ -96,8 +98,12 @@ def repair(wish:Wish,message:str,history=()):
     message=traditional(message);said="\n".join([*(f"{h}\n{traditional(h)}" for h in history),message])   # 使用者自己打簡體也對得上
     now=rule_wish("，".join(c for c in re.split("[，,。；;\n]",message) if not PAST.search(c)))   # 程式自己從這次的話認出來的
     sure=now.keywords_zh if now else []
-    plain=[plain_food(traditional(w),said) for w in wish.keywords_zh]
+    named=[re.sub("(?<=..)(?:料理|菜色|食譜)$","",traditional(w)) for w in wish.keywords_zh]   # 「牛奶料理」→ 牛奶：食譜不會寫「料理」
+    plain=[plain_food(w,said) for w in named]
     words=list(dict.fromkeys(p for w in plain for p in split_form(w)))
+    # 反過來，使用者說「辣椒醬」「地瓜葉」、模型只寫「辣椒」「地瓜」：換回使用者說的完整名稱。
+    full=lambda w:[] if mentions(said,w) or norm(w) not in norm(said) else [x for x in sure if norm(w) in norm(x) and x!=w]
+    words=list(dict.fromkeys(p for w in words for p in (full(w) or [w])))
     foods=[w for w in words if is_food(w)];real=[w for w in foods if said_food(w,said)]
     if not history and sure and all(w in DISH_FORMS for w in sure): added=[w for w in words if norm(w) not in norm(said) and not any(f in w for f in sure)]   # 只說「想喝湯」：和湯無關的菜名也不能多加
     else: added=[w for w in foods if w not in real] if real else []   # 說的食材一樣都認不出來時不刪：可能是同義詞表沒有收
@@ -116,7 +122,7 @@ def repair(wish:Wish,message:str,history=()):
     missing=[w for w in sure if w in DISH_FORMS and w!="飯" and not any(k.endswith(w) for k in words)]
     words=[*words[:5-len(missing)],*missing]
     styles=[w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
-    english=[] if added else wish.keywords_en if plain==[traditional(w) for w in wish.keywords_zh] else [w for w in wish.keywords_en if not KETCHUP.search(w)]
+    english=[] if added else wish.keywords_en if plain==named else [w for w in wish.keywords_en if not KETCHUP.search(w)]
     # 實測換菜（佛跳牆 → 番茄湯）時，模型會把先前想吃的菜寫成「不要佛跳牆」：整段對話都沒說「不要」時拿掉。
     wanted="" if REFUSE.search(said) else traditional("\n".join(history))
     avoid=[w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure and w not in wanted]
@@ -145,7 +151,7 @@ def said_food(word:str,said:str)->bool:
 @lru_cache(maxsize=1)
 def food_names():
     """認得的食材名稱（食材主檔 200 樣＋同義詞），長的在前，兩個字以上。"""
-    names={*ingredient_master.names(),*SYNONYMS,*(a for v in SYNONYMS.values() for a in v),*FOOD_CLASSES,"雞肉","豬肉","牛肉","羊肉"}
+    names={*ingredient_master.names(),*WHOLE_NAMES,*SYNONYMS,*(a for v in SYNONYMS.values() for a in v),*FOOD_CLASSES,"雞肉","豬肉","牛肉","羊肉"}
     return sorted((n for n in names if len(n)>=2),key=lambda n:(-len(n),n))
 
 # 「有沒有湯」「要不要喝湯」是在問，不是不要；「不要蝦、蟹跟花枝」三樣都不要；「不要辣的湯」只有辣是不要的。
@@ -210,6 +216,7 @@ CURED=("香腸","培根","火腿","臘肉","午餐肉","貢丸","肉鬆","豬肝
 def contains(texts,word):
     """任一段文字提到這個食材或菜名（food_match.mentions：番茄醬不算番茄、雞蛋不算雞）。"""
     keys=food_keys(word)
+    if norm(word)=="雞蛋": texts=[OTHER_EGGS.sub(" ",t) for t in texts]
     return any(mentions(t,k) for t in texts for k in keys)
 
 def short_texts(r):

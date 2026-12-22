@@ -65,7 +65,8 @@ def blocked(name):
     否則補充的「豬油」會讓名稱是「油」的食用油被豬肉忌口誤擋。"""
     names=(name,*ALLERGEN_CATEGORIES.get(name,()))
     keys=frozenset(t for n in names for t in terms(n) if t)
-    extra=frozenset(norm(x) for n in names for x in allergen_supplement.extra(n) or allergen_supplement.extra(canonical(n)))
+    # 補充品項的同義詞也要擋：豆干／豆乾、牡蠣／蚵仔。
+    extra=frozenset(g for n in names for x in allergen_supplement.extra(n) or allergen_supplement.extra(canonical(n)) for g in group(x))
     return keys,extra-keys
 
 def conflict(texts,restrictions,kind=None):

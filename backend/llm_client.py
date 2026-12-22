@@ -25,6 +25,9 @@ class LLMClient(Protocol):
         """送出 system 與 user（會轉成 JSON 字串），回傳模型輸出的 JSON 物件；失敗丟 LLMError。"""
         ...
 
+# 系統提示詞 → 回答的 JSON 結構。Ollama 照結構產生，小模型就不會把同一個欄位寫兩次（實測「X 可以做什麼」約三成因此被 strict_json 擋下）。
+SCHEMAS:dict[str,dict]={}
+
 class OllamaLLMClient:
     """呼叫 Ollama 的 /api/chat，並用 format=json 要求模型只回 JSON。"""
     def __init__(self,base_url:str,model:str,timeout:float=20.0):
@@ -39,7 +42,7 @@ class OllamaLLMClient:
 
     def chat_json(self,system:str,user:dict)->dict:
         # keep_alive：模型留在顯示卡 30 分鐘；第一次載入（冷啟動）可能超過逾時，見 .env.example 的預熱說明。
-        payload={"model":self.model,"stream":False,"format":"json","keep_alive":"30m",
+        payload={"model":self.model,"stream":False,"format":SCHEMAS.get(system,"json"),"keep_alive":"30m",
                  "options":{"temperature":0.2},
                  "messages":[{"role":"system","content":system},
                              {"role":"user","content":json.dumps(user,ensure_ascii=False)}]}

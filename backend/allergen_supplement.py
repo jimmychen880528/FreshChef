@@ -8,6 +8,7 @@
 負責人不同意某一項時，直接從這裡刪掉即可，不必改其他程式。
 """
 from .ingredient_master import categories
+from .master_lists import ALLERGEN_CATEGORIES
 
 # 11 類之一 → 補充品項
 CATEGORY_EXTRA={
@@ -30,6 +31,7 @@ CATEGORY_EXTRA={
 # 名稱本身就含這個字的（例：蝦 → 白蝦）用包含比對就擋得到，不必列。
 SPECIES_EXTRA={
     "蟹":("紅蟳","蟳","沙公","沙母"),
+    "螃蟹":("蟹","紅蟳","蟳","沙公","沙母"),
     "起司":("乳酪","奶油乳酪"),
     "豬肉":("排骨","豬腳","二層肉","松阪豬","豬大腸","豬肝","豬肚","豬蹄膀","豬油","豬梅花","豬腰內肉","豬後腿肉",
           "香腸","培根","火腿","臘肉","午餐肉","貢丸","肉鬆"),
@@ -39,6 +41,16 @@ SPECIES_EXTRA={
     "海鮮":(*categories()["海鮮"],"蝦","蟹","魚"),   # 使用者自己填「海鮮」時，主檔的海鮮全部要擋
 }
 
+# 名稱就寫明是那種過敏原、但清單因為「調味料不比對」而沒列的（Jimmy 2026-12-22：該擋的不能漏）。只用來擋，不影響「過敏原:」標記。
+NAMED_SEASONINGS={"芝麻":("胡麻",),"魚類":("柴魚","魚露")}
+
+# 會員可以自己打字：這些說法等於某一類，要擋的和選整類一樣多。
+SAME_AS_CATEGORY={**dict.fromkeys(("堅果","堅果類食物"),"堅果類"),**dict.fromkeys(("甲殼","帶殼海鮮","有殼海鮮"),"甲殼類"),
+    **dict.fromkeys(("牛奶","鮮奶","鮮乳","牛乳","乳品","乳製品","奶製品","奶類"),"牛奶羊奶"),**dict.fromkeys(("雞蛋","蛋類"),"蛋"),
+    **dict.fromkeys(("麩質","小麥","麵粉","麵食"),"含麩質穀物"),"黃豆":"大豆","魚":"魚類"}
+
 def extra(name:str)->tuple[str,...]:
     """選了 name（類別或品種）時，還要一起擋的補充品項。"""
-    return (*CATEGORY_EXTRA.get(name,()),*SPECIES_EXTRA.get(name,()))
+    category=SAME_AS_CATEGORY.get(name,name)
+    species=ALLERGEN_CATEGORIES[category] if category!=name else ()
+    return (*species,*CATEGORY_EXTRA.get(category,()),*NAMED_SEASONINGS.get(category,()),*SPECIES_EXTRA.get(name,()))
