@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（92 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（95 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -108,6 +108,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 四季豆雞肉絲（第57頁）：原書作法只印了一半，為求準確先不收
 - 香蕉（第57頁）：水果
 - 南瓜飯（第57頁）：資料庫已有同名同主食材的一道
+- 木瓜（第58頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -203,3 +204,6 @@ gov-ntpclipid-089 蒜蓉明蝦｜沒有圖片
 gov-ntpclipid-090 豬肝湯｜沒有圖片
 gov-ntpclipid-091 青豆拌蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
 gov-ntpclipid-092 核桃雞片｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpclipid-093 元寶牛蒡清湯｜沒有圖片
+gov-ntpclipid-094 醬醋綠竹筍｜沒有圖片
+gov-ntpclipid-095 什錦米苔目｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
