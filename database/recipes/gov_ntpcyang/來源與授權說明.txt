@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（52 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（54 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -95,6 +95,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 火龍果（第46頁）：水果
 - 健胃培根捲（第46頁）：用到洛神花、麥芽等中藥材
 - 三色堅果炒飯（第46頁）：主食，主料是白飯和堅果，不在名單內
+- 美膚綜合水果沙拉（第47頁）：主料是水果，又用到珍珠粉
+- 黑糖檸檬愛玉（第47頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -150,3 +152,5 @@ gov-ntpcyang-049 小黃瓜燴三菇｜代替圖（小黃瓜照片）｜作者：
 gov-ntpcyang-050 竹筍鹹粥｜沒有圖片
 gov-ntpcyang-051 乾煎白帶魚｜代替圖（白帶魚照片）｜作者：Totti｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_Umitamago.jpg
 gov-ntpcyang-052 玉米雞翅金針湯｜沒有圖片
+gov-ntpcyang-053 軟硬兼施魚蝦豆腐｜沒有圖片
+gov-ntpcyang-054 胡椒腐乳燒肉｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
