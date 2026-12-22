@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（173 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（176 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -203,6 +203,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 蘿蔔排骨湯（第100頁）：資料庫已有同名同主食材的一道
 - 葡萄（第100頁）：水果
 - 玉米雞肉粥（第100頁）：主食（粥）
+- 粉蒸排骨（第101頁）：資料庫已有同名同主食材的一道
+- 山藥粥（第102頁）：主食（粥）
+- 蓮藕糊（第102頁）：甜點，只有蓮藕粉
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -379,3 +382,6 @@ gov-ntpclipid-170 木須肉絲湯｜代替圖（黑木耳照片）｜作者：�
 gov-ntpclipid-171 蒜香鮮菇油菜｜沒有圖片
 gov-ntpclipid-172 酸甜小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpclipid-173 破布子蒸魚｜沒有圖片
+gov-ntpclipid-174 麻醬蘆筍｜沒有圖片
+gov-ntpclipid-175 椒香豆芽｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpclipid-176 什錦白菜羹｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
