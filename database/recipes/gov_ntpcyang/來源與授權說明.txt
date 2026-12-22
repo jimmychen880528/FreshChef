@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（25 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（28 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -39,6 +39,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燒餅油條＋米漿（第24頁）：市售品
 - 甘麥百合小麥飯（第24頁）：主食，用到甘草
 - 首烏芝麻拌牛肉（第24頁）：用到何首烏
+- 鳳梨（第25頁）：水果
+- 白飯（第25頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -67,3 +69,6 @@ gov-ntpcyang-022 韭黃黑木耳炒乾絲｜沒有圖片
 gov-ntpcyang-023 蠔油芥蘭菜｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
 gov-ntpcyang-024 小黃瓜炒雙百｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpcyang-025 魩仔魚莧菜湯｜沒有圖片
+gov-ntpcyang-026 瑤柱清蒸白蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcyang-027 竹筍蓮子紅棗燒蒟蒻｜沒有圖片
+gov-ntpcyang-028 芋頭堅果雞翅湯｜沒有圖片
