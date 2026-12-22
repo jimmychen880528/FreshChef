@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（108 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（112 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -104,6 +104,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（108 
 - 芋頭薏仁粥（第59頁）：主食
 - 涼拌四季豆（第59頁）：資料庫已有同名同主食材的一道
 - 葡萄（第59頁）：水果
+- 養生紫米飯（第60頁）：主食，且用中藥材桂圓
+- 冷筍沙拉（第61頁）：資料庫已有同名同主食材的一道
+- 芒果（第61頁）：水果
+- 蔬菜煎餅（第61頁）：主食（全麥餅皮和麵糊）
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -215,3 +219,7 @@ gov-ntpcveg-105 蘆筍百合｜沒有圖片
 gov-ntpcveg-106 牛蒡湯｜沒有圖片
 gov-ntpcveg-107 黃瓜燴雙菇｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpcveg-108 沙茶炒空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcveg-109 薑絲炒水蓮｜沒有圖片
+gov-ntpcveg-110 紅燒素牛腩｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-111 素肉末魚香茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcveg-112 薑絲拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg

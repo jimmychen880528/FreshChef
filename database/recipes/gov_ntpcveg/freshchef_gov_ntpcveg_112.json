@@ -8296,5 +8296,310 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG",
   "image_match": "代替圖（空心菜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-109",
+  "name_zh": "薑絲炒水蓮",
+  "name_original": "薑絲炒水蓮",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "水蓮洗淨切段，薑切絲，薑絲爆香後放水蓮炒熟，加鹽。",
+  "main_ingredient": "水蓮",
+  "ingredients": [
+   {
+    "name": "水蓮",
+    "amount": "300公克",
+    "name_original": "水蓮",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "10公克",
+    "name_original": "紅辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "水蓮洗淨後切段，薑切絲備用。",
+   "先熱油，爆香薑絲，再加入水蓮翻炒熟。",
+   "最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第60頁。水蓮不在 200 項清單內；原書作法沒寫紅辣椒何時下鍋。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-110",
+  "name_zh": "紅燒素牛腩",
+  "name_original": "紅燒素牛腩",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "紅、白蘿蔔去皮切塊，香菇泡水切塊；薑末和香菇爆香後依序放紅蘿蔔、白蘿蔔、素肉塊和醬油膏快炒，加水燜煮約 25 分鐘。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "紅蘿蔔",
+    "amount": "100公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "100公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "100公克",
+    "name_original": "香菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "素肉塊",
+    "amount": "50公克",
+    "name_original": "素肉塊",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑",
+    "amount": "15公克（切末）",
+    "name_original": "薑",
+    "amount_original": "15公克（切末）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "紅蘿蔔、白蘿蔔去皮切塊，香菇泡水切塊備用。",
+   "取鍋倒入油加熱，爆香薑末、香菇，再依序加入紅蘿蔔、白蘿蔔、素肉塊及調味料快炒均勻，最後加水燜煮約25分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第60頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpcveg-111",
+  "name_zh": "素肉末魚香茄子",
+  "name_original": "素肉末魚香茄子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "茄子切段過油撈起，乾香菇泡水切末；餘油爆香薑末、香菇末和素肉末，加調味料拌勻，再放茄子翻炒入味。",
+  "main_ingredient": "茄子",
+  "ingredients": [
+   {
+    "name": "茄子",
+    "amount": "300公克",
+    "name_original": "茄子",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "素肉末",
+    "amount": "20公克",
+    "name_original": "素肉末",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "10公克",
+    "name_original": "乾香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克（切末）",
+    "name_original": "薑",
+    "amount_original": "20公克（切末）"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "少許",
+    "name_original": "白芝麻",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "紅辣椒醬",
+    "amount": "1/2茶匙",
+    "name_original": "紅辣椒醬",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "紅辣油",
+    "amount": "1/2茶匙",
+    "name_original": "紅辣油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "淡色醬油",
+    "amount": "1/2茶匙",
+    "name_original": "淡色醬油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "茄子切段，素肉末洗淨，乾香菇泡水切末備用。",
+   "熱油鍋，將茄子過油後撈起備用。",
+   "餘油爆香薑末、香菇末及素肉末，加入所有調味料拌勻。",
+   "最後加入茄子翻炒入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第61頁。原書名為魚香茄子，因資料庫已有同名但主食材不同的版本，依食材改名；原書作法沒寫白芝麻何時用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
+ },
+ {
+  "id": "gov-ntpcveg-112",
+  "name_zh": "薑絲拌小黃瓜",
+  "name_original": "薑絲拌小黃瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [],
+  "category": "涼拌",
+  "description": "小黃瓜用刀背拍碎，加少許鹽靜置 10 分鐘瀝乾，再和紅辣椒絲、薑絲、鹽和香油拌勻。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "300公克",
+    "name_original": "小黃瓜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "10公克（切絲）",
+    "name_original": "紅辣椒",
+    "amount_original": "10公克（切絲）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "1湯匙",
+    "name_original": "薑絲",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "小黃瓜洗淨，用刀背拍碎後，加入少許鹽靜置10分鐘後，瀝乾水分。",
+   "將小黃瓜加入紅辣椒絲及薑絲，再加入鹽及香油混合攪拌至入味，即可盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第61頁。原書名為涼拌小黃瓜，因資料庫已有同名但主食材不同的版本，依食材改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
  }
 ]
