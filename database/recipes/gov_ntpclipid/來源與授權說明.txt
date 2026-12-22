@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（47 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（51 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -55,6 +55,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 柴魚昆布湯（第33頁）：主料昆布不在主食材名單內
 - 紅豆湯（第33頁）：甜湯
 - 香Q白飯（第33頁）：主食
+- 葡萄（第34頁）：水果
+- 脫脂牛奶（第38頁）：市售飲品
+- 地瓜飯（第38頁）：資料庫已有同名同主食材的一道
+- 青蔥蛋（第38頁）：主料是蛋和青蔥，沒有主食材
+- 紅棗栗子雞（第38頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -105,3 +110,7 @@ gov-ntpclipid-044 洋蔥豬排｜沒有圖片
 gov-ntpclipid-045 銀芽干絲｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
 gov-ntpclipid-046 涼拌牛蒡絲｜沒有圖片
 gov-ntpclipid-047 香煎白帶魚｜代替圖（白帶魚照片）｜作者：Totti｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_Umitamago.jpg
+gov-ntpclipid-048 青椒炒肉絲｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpclipid-049 清炒花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpclipid-050 鮮香菇雞腿湯｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpclipid-051 鮪魚吐司｜沒有圖片
