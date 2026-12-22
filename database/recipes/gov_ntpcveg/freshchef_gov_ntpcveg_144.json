@@ -10694,5 +10694,281 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-141",
+  "name_zh": "九香紫茄",
+  "name_original": "九香紫茄",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "茄子洗淨切開，下油鍋略煎，加調味料拌勻入味，起鍋前放九層塔拌勻。",
+  "main_ingredient": "茄子",
+  "ingredients": [
+   {
+    "name": "茄子",
+    "amount": "200公克",
+    "name_original": "茄子",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "30公克",
+    "name_original": "九層塔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4湯匙",
+    "name_original": "鹽",
+    "amount_original": "1/4湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "茄子洗淨分割備用。",
+   "起油鍋，將茄子略煎，加調味料拌入味，起鍋前下九層塔拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第77頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
+ },
+ {
+  "id": "gov-ntpcveg-142",
+  "name_zh": "紫菜鮮菇湯",
+  "name_original": "紫菜鮮菇湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "蘑菇、香菇和金針菇洗淨切段，水滾後放所有材料煮熟，加糖和鹽。",
+  "main_ingredient": "金針菇",
+  "ingredients": [
+   {
+    "name": "紫菜",
+    "amount": "100公克",
+    "name_original": "紫菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "30公克",
+    "name_original": "蘑菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "30公克",
+    "name_original": "香菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "30公克",
+    "name_original": "金針菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4湯匙",
+    "name_original": "糖",
+    "amount_original": "1/4湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4湯匙",
+    "name_original": "鹽",
+    "amount_original": "1/4湯匙"
+   }
+  ],
+  "steps": [
+   "蘑菇、香菇、金針菇分別洗淨切段備用。",
+   "起水鍋，水滾加入所有食材煮至熟後，再加入糖及鹽拌勻入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第77頁。原書紫菜寫 100 公克，乾紫菜這個量偏多，照原書記錄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-143",
+  "name_zh": "白菜魚翅絲",
+  "name_original": "白菜魚翅絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "白菜和素魚翅絲洗淨，白菜下油鍋炒熟，再放素魚翅絲，加鹽、糖和少許水，煮到收汁。",
+  "main_ingredient": "白菜",
+  "ingredients": [
+   {
+    "name": "白菜",
+    "amount": "100公克",
+    "name_original": "白菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "素魚翅絲",
+    "amount": "90公克",
+    "name_original": "素魚翅絲",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/6茶匙",
+    "name_original": "糖",
+    "amount_original": "1/6茶匙"
+   }
+  ],
+  "steps": [
+   "白菜、素魚翅絲洗淨備用。",
+   "起油鍋，將白菜炒熟，加入素魚翅絲，再加鹽、糖及少許水拌勻，煮至收汁入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第77頁。原書只寫「白菜」，資料庫規則把白菜算成大白菜。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-144",
+  "name_zh": "雪菜炒干絲",
+  "name_original": "雪菜炒干絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆腐",
+  "description": "雪菜和豆干洗淨切小段，下油鍋拌炒至熟，加鹽和糖拌勻。",
+  "main_ingredient": "豆干",
+  "ingredients": [
+   {
+    "name": "雪菜",
+    "amount": "90公克",
+    "name_original": "雪菜",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "豆干",
+    "amount": "120公克",
+    "name_original": "豆干",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "雪菜、豆干洗淨切小段，備用。",
+   "起油鍋，加入雪菜及豆干拌炒至熟後，加入鹽及糖調味拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第78頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%E8%B1%86%E5%B9%B2.jpg",
+  "image_author": "EHALAM BorG 600M",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
+  "image_match": "代替圖（豆干照片）"
  }
 ]
