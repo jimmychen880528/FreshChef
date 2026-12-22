@@ -8902,5 +8902,318 @@
   "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Tofu_skin.png",
   "image_match": "代替圖（豆皮照片）"
+ },
+ {
+  "id": "gov-ntpcveg-117",
+  "name_zh": "蚵白菜",
+  "name_original": "蚵白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蚵白菜洗淨切段，薑絲爆香後放蚵白菜翻炒，加鹽和糖炒熟。",
+  "main_ingredient": "蚵白菜",
+  "ingredients": [
+   {
+    "name": "蚵白菜",
+    "amount": "200公克",
+    "name_original": "蚵白菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將蚵白菜洗淨切段。",
+   "起油鍋，爆香薑絲，加入蚵白菜翻炒，再加鹽及糖炒熟入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第67頁。蚵白菜不在 200 項清單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-118",
+  "name_zh": "味噌蘿蔔湯",
+  "name_original": "味噌蘿蔔湯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "紅白蘿蔔去皮切約 1 公分厚片，500cc 水滾後放所有食材煮熟，加鹽、糖和味噌拌勻。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "400公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "80公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "500cc",
+    "name_original": "水",
+    "amount_original": "500cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "味噌",
+    "amount": "1/2茶匙",
+    "name_original": "味噌",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "白紅蘿蔔去皮，切約1公分厚片。",
+   "起水鍋，加入500cc水，水滾加入所有食材煮熟後，加入調味料拌勻入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第67頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpcveg-119",
+  "name_zh": "香菇苦瓜鑲豆腐",
+  "name_original": "香菇苦瓜鑲豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・蔬菜",
+  "description": "豆腐壓成碎泥，乾香菇泡軟和素火腿、薑切末，和豆腐、調味料拌勻；苦瓜去籽橫切 6~7 塊，填入豆腐餡，放電鍋蒸熟，起鍋前加些醬油。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "200公克",
+    "name_original": "苦瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豆腐",
+    "amount": "70公克",
+    "name_original": "豆腐",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "20公克",
+    "name_original": "乾香菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "30公克",
+    "name_original": "素火腿",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "豆腐以刀面壓成碎泥備用。",
+   "乾香菇泡水後，與素火腿、薑全部切末備用。",
+   "將切末配料與豆腐拌勻，加入所有調味料攪拌入味。",
+   "苦瓜去籽，橫切成6~7塊，取作法2豆腐填充入苦瓜中。",
+   "最後，鑲好的苦瓜放進電鍋內蒸熟，起鍋前加些醬油調味，即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第67頁。原書名為苦瓜鑲豆腐，因資料庫已有同名但主食材不同的版本，依食材改名；原書步驟 4 寫「取作法 2 豆腐」，應是作法 3 拌好的餡。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-120",
+  "name_zh": "塔香山菇",
+  "name_original": "塔香山菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "山菇去蒂對切，紅蘿蔔去皮切小塊，九層塔取嫩葉；油鍋放糖和鹽拌勻，再放山菇和紅蘿蔔拌炒，起鍋前放九層塔快炒。",
+  "main_ingredient": "紅蘿蔔",
+  "ingredients": [
+   {
+    "name": "山菇",
+    "amount": "200公克",
+    "name_original": "山菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "80公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "40公克",
+    "name_original": "九層塔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4茶匙",
+    "name_original": "糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "山菇洗淨去蒂對切，紅蘿蔔去皮切小塊，九層塔去梗取嫩葉洗淨備用。",
+   "熱鍋倒入油，加入糖及鹽拌勻，再加入山菇、紅蘿蔔拌炒，起鍋前下九層塔快速拌炒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第67頁。山菇不在 200 項清單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "image_match": "代替圖（紅蘿蔔照片）"
  }
 ]

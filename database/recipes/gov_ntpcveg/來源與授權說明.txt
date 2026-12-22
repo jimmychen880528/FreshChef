@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（116 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（120 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -114,6 +114,7 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（116 
 - 豆漿（第66頁）：飲品
 - 香菇飯（第66頁）：主食
 - 酸菜麵腸（第66頁）：主角是麵腸和酸菜，不在 200 項清單內
+- 甜柿（第67頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -233,3 +234,7 @@ gov-ntpcveg-113 紅椒燴洋菇｜沒有圖片
 gov-ntpcveg-114 清炒西洋芹｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpcveg-115 木耳炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
 gov-ntpcveg-116 三杯豆皮｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcveg-117 蚵白菜｜沒有圖片
+gov-ntpcveg-118 味噌蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-119 香菇苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-120 塔香山菇｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
