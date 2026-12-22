@@ -3701,5 +3701,244 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-055",
+  "name_zh": "素烤茄子",
+  "name_original": "素烤茄子",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "炒鍋",
+   "烤箱"
+  ],
+  "category": "烤",
+  "description": "茄子切長條，牛番茄切小塊、九層塔切碎，先炒香番茄和九層塔並加調味料，鋪在茄子上，放進烤箱 210°C 烤到表面上色、茄子變軟。",
+  "main_ingredient": "茄子",
+  "ingredients": [
+   {
+    "name": "茄子",
+    "amount": "250公克",
+    "name_original": "茄子",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "50公克",
+    "name_original": "牛番茄",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "10公克",
+    "name_original": "九層塔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將茄子切成條狀備用。",
+   "牛番茄切小塊，九層塔切碎備用。",
+   "起油鍋，加入牛番茄及九層塔炒香，再加入所有調味料。",
+   "將茄子放入烤盤中，加入作法3食材，一同放入烤箱中以210°C烤至表面上色茄子軟化即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第36頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
+ },
+ {
+  "id": "gov-ntpcveg-056",
+  "name_zh": "枸杞地瓜葉",
+  "name_original": "枸杞地瓜葉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "地瓜葉去梗洗淨燙熟瀝乾盛盤，薑切末用苦茶油爆香，加壺底蔭油和枸杞煮熟，淋在地瓜葉上。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "600公克",
+    "name_original": "地瓜葉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "5公克",
+    "name_original": "枸杞",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（切末）",
+    "name_original": "薑",
+    "amount_original": "10公克（切末）"
+   },
+   {
+    "name": "苦茶油",
+    "amount": "1茶匙",
+    "name_original": "苦茶油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "壺底蔭油",
+    "amount": "2湯匙",
+    "name_original": "壺底蔭油",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "將地瓜葉去梗洗淨、薑切末備用。",
+   "取一鍋水煮沸，地瓜葉燙熟後，瀝乾盛入盤中。",
+   "取炒鍋，加入苦茶油，爆香薑末，加入壺底蔭油和枸杞煮熟，淋上地瓜葉即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第36頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）"
+ },
+ {
+  "id": "gov-ntpcveg-057",
+  "name_zh": "鹹蛋燜豆腐",
+  "name_original": "鹹蛋燜豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "豆腐切丁，熟鹹蛋去殼切碎，薑末和鹹蛋先炒香，加少許水和調味料，再放紅蘿蔔、豆腐和青豆仁，小火燜煮約 5 分鐘。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "嫩豆腐",
+    "amount": "1盒",
+    "name_original": "嫩豆腐",
+    "amount_original": "1盒"
+   },
+   {
+    "name": "熟鹹蛋",
+    "amount": "1顆",
+    "name_original": "熟鹹蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "10公克",
+    "name_original": "青豆仁",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克（切丁）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克（切丁）"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（切末）",
+    "name_original": "薑",
+    "amount_original": "10公克（切末）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "香菇素蠔油",
+    "amount": "4茶匙",
+    "name_original": "香菇素蠔油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "2茶匙",
+    "name_original": "冰糖",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "豆腐切成丁、熟鹹蛋去殼切碎。",
+   "起油鍋，放入薑末及鹹蛋炒香，加入少許水與所有調味料拌勻後，再加入紅蘿蔔、豆腐丁、青豆仁，以小火燜煮約5分鐘即可盛盤上桌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第37頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
  }
 ]
