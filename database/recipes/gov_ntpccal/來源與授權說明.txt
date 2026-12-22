@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（21 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（30 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -25,6 +25,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 芝麻飯（第20頁）：主食
 - 低脂牛奶（第20頁）：飲料
 - 香蕉（第21頁）：水果，不是料理
+- 草莓優格（第22頁）：飲品
+- 芝麻飯（第23頁）：主食
+- 奶香茶碗蒸（第23頁）：只有蛋和沒寫明的混合蔬菜
+- 起司雞排（第23頁）：原料寫起司雞排400公克，像市售半成品，沒寫雞肉部位和作法細節
+- 燙地瓜葉（第24頁）：高纖食譜已收同名同主料
+- 芝麻飯（第24頁）：主食
+- 奇異果（第24頁）：水果，不是料理
+- 味噌海芽湯（第25頁）：海帶芽不在主檔
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -49,3 +57,12 @@ gov-ntpccal-018 滷蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi�
 gov-ntpccal-019 焗烤蘑菇飯｜沒有圖片
 gov-ntpccal-020 蒜香四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
 gov-ntpccal-021 黑糖木耳湯｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-ntpccal-022 豆干炒三色｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpccal-023 田園羅宋湯｜沒有圖片
+gov-ntpccal-024 田園蔬菜粥｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-ntpccal-025 烤杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpccal-026 泡菜豬肉｜沒有圖片
+gov-ntpccal-027 金針湯｜代替圖（金針花照片）｜作者：Citron｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hemerocallis_citrina_hémérocalle.jpg
+gov-ntpccal-028 開陽高麗｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpccal-029 芋頭蓮子湯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpccal-030 豆瓣龍鬚菜｜沒有圖片
