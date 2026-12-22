@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（99 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（103 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -154,6 +154,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 四物三杯杏鮑菇（第73頁）：用到當歸、川芎、白芍、熟地
 - 火龍果（第73頁）：水果
 - 山藥綜合穀飯（第73頁）：主食，用到乾山藥
+- 丁香苦瓜（第74頁）：用到柴胡、茵陳
+- 百合白木耳蓮子湯（第74頁）：甜湯，主料不在名單內
+- 紅麴燕麥粥（第75頁）：沖泡即食
+- 小米松子飯（第75頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -256,3 +260,7 @@ gov-ntpcyang-096 清炒莧菜｜沒有圖片
 gov-ntpcyang-097 三色炒飯｜代替圖（青江菜照片）｜作者：spurekar｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg
 gov-ntpcyang-098 起司火腿芝麻蛋｜沒有圖片
 gov-ntpcyang-099 枸杞洋芋玉米濃湯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcyang-100 三色洋蔥牛肉片｜沒有圖片
+gov-ntpcyang-101 瑤柱薏仁燒冬瓜｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-ntpcyang-102 九層塔葡萄乾煎蛋｜沒有圖片
+gov-ntpcyang-103 大蒜白菇湯｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
