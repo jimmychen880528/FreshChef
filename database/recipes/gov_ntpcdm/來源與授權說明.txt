@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（70 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（74 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -100,6 +100,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 番茄炒豆腐（第49頁）：資料庫已有同名同主食材的一道
 - 糙米飯（第49頁）：主食
 - 奇異果（第49頁）：水果
+- 低脂鮮奶（第50頁）：飲品
+- 南瓜飯（第50頁）：主食
+- 三杯杏鮑菇（第50頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -173,3 +176,7 @@ gov-ntpcdm-067 葫瓜餃｜沒有圖片
 gov-ntpcdm-068 三絲湯｜沒有圖片
 gov-ntpcdm-069 樹子蒸鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
 gov-ntpcdm-070 仙草雞湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcdm-071 絲瓜鮮蚵麵線｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcdm-072 烤鯖魚｜代替圖（鯖魚照片）｜作者：Titus Tscharntke｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg
+gov-ntpcdm-073 彩椒豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcdm-074 大黃瓜肉片湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
