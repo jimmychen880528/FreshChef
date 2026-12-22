@@ -10249,5 +10249,158 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
   "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-ntpccal-148",
+  "name_zh": "雞絲鮮蔬",
+  "name_original": "雞絲鮮蔬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・雞肉",
+  "description": "雞肉煮熟剝絲加鹽，拌入小黃瓜絲和紅蘿蔔絲。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "280公克",
+    "name_original": "小黃瓜",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "雞肉",
+    "amount": "120公克（原書寫雞絲）",
+    "name_original": "雞肉",
+    "amount_original": "120公克（原書寫雞絲）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "80公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "小黃瓜、紅蘿蔔洗淨後切絲備用。",
+   "雞丁煮熟剝絲加鹽調味後，加入小黃瓜絲、紅蘿蔔絲拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第93頁。材料寫雞絲，作法寫雞丁煮熟剝絲，沒寫雞肉部位。紅蘿蔔是生的切絲直接拌，原書沒寫要燙。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpccal-149",
+  "name_zh": "琵琶豆腐",
+  "name_original": "琵琶豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "蒸・豆腐",
+  "description": "嫩豆腐壓泥拌鹽和太白粉，加彩椒絲、香菇絲蒸熟，淋薄芡，旁邊放炒熟的豆苗。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "嫩豆腐",
+    "amount": "280公克",
+    "name_original": "嫩豆腐",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "40公克",
+    "name_original": "香菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "豆苗",
+    "amount": "120公克",
+    "name_original": "豆苗",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（原書寫彩椒）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（原書寫彩椒）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1湯匙",
+    "name_original": "太白粉",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1湯匙",
+    "name_original": "鹽",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "半杯",
+    "name_original": "水",
+    "amount_original": "半杯"
+   }
+  ],
+  "steps": [
+   "將嫩豆腐壓成泥狀，加入鹽及太白粉拌勻。",
+   "彩椒切成細絲，香菇泡軟去蒂切絲，豆苗撿除硬梗洗淨。",
+   "放入電鍋中蒸熟。",
+   "水半杯煮開，加入太白粉水勾成薄汁，淋在豆腐上。",
+   "豆苗用油炒熟，加鹽調味後將湯汁瀝乾，盛入盤中即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第94頁。原書沒寫彩椒絲、香菇絲是拌進豆腐泥還是鋪在上面，配圖看起來是拌在豆腐泥裡。鹽寫1湯匙，量偏多，我照原書抄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
  }
 ]

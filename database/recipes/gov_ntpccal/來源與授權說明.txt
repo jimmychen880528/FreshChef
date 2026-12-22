@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（147 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（149 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -185,6 +185,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 草莓優格（第92頁）：市售飲品
 - 鮪魚飯糰（第92頁）：原書寫買現成
 - 芝麻飯（第92頁）：主食
+- 紅燒花枝丸（第93頁）：市售花枝丸加九層塔滷，主料是加工品
+- 菜心湯（第93頁）：本書第047道同名同主料；這道多了蛋，但作法沒寫蛋怎麼加
+- 香蕉牛奶（第93頁）：飲料
+- 芝麻飯（第93頁）：主食
+- 紫菜湯（第94頁）：主料是紫菜，不在名單內
+- 開陽白菜（第94頁）：資料庫已有同名同主料（高纖食譜）
+- 木瓜（第94頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -335,3 +342,5 @@ gov-ntpccal-144 素炒四季豆｜代替圖（四季豆照片）｜作者：Rasb
 gov-ntpccal-145 枸杞山藥湯｜沒有圖片
 gov-ntpccal-146 山藥起司蛋｜沒有圖片
 gov-ntpccal-147 麻醬燙菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpccal-148 雞絲鮮蔬｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpccal-149 琵琶豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
