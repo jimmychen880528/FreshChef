@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（63 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（69 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -64,6 +64,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（63 �
 - 荔枝（第41頁）：水果
 - 什錦飯（第41頁）：主食
 - 藥膳食補湯（第41頁）：用中藥材人蔘鬚、淮山、蓮子
+- 蘋果（第42頁）：水果
+- 栗香飯（第43頁）：主食
+- 炒地瓜葉（第43頁）：資料庫已有同名同主食材的一道
+- 檸檬愛玉（第43頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -130,3 +134,9 @@ gov-ntpcveg-060 涼拌蘆筍｜沒有圖片
 gov-ntpcveg-061 烤洋芋片｜沒有圖片
 gov-ntpcveg-062 什錦小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
 gov-ntpcveg-063 豆醬燒百頁｜沒有圖片
+gov-ntpcveg-064 宮保素魷魚｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-065 醋椒洋芋絲｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-066 西芹炒美人腿｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcveg-067 咖哩燉洋芋｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-068 蘆筍炒雪白菇｜沒有圖片
+gov-ntpcveg-069 什錦蔬菜湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg

@@ -4487,5 +4487,565 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-064",
+  "name_zh": "宮保素魷魚",
+  "name_original": "宮保素魷魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒟蒻切十字花刀再切小片，汆燙瀝乾；小黃瓜切片；薑片、乾辣椒、花椒和小黃瓜爆香，加調味料炒香，最後放蒟蒻拌炒。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "蒟蒻",
+    "amount": "200公克",
+    "name_original": "蒟蒻",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "薑片",
+    "amount": "20公克",
+    "name_original": "薑片",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "30公克",
+    "name_original": "乾辣椒",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "花椒",
+    "amount": "3公克",
+    "name_original": "花椒",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "100公克",
+    "name_original": "小黃瓜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1湯匙",
+    "name_original": "太白粉",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1/2茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "1茶匙",
+    "name_original": "白醋",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "蒟蒻先切十字花刀，再切成小片狀，放入滾水中略汆燙，撈起瀝乾備用。",
+   "小黃瓜切片。",
+   "起油鍋，爆香薑片、乾辣椒、花椒及小黃瓜片，再加入所有調味料炒香，最後加入蒟蒻片拌炒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第42頁。「素魷魚」是用蒟蒻做的。原書材料有太白粉，作法沒寫何時用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-065",
+  "name_zh": "醋椒洋芋絲",
+  "name_original": "醋椒洋芋絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "青椒、紅椒、黃椒去籽切絲，馬鈴薯去皮切絲，用香油炒香馬鈴薯絲，再放三椒和調味料炒勻。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "50公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "青椒",
+    "amount": "20公克",
+    "name_original": "青椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "20公克（原書寫紅椒）",
+    "name_original": "紅甜椒",
+    "amount_original": "20公克（原書寫紅椒）"
+   },
+   {
+    "name": "黃甜椒",
+    "amount": "20公克（原書寫黃椒）",
+    "name_original": "黃甜椒",
+    "amount_original": "20公克（原書寫黃椒）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "2湯匙",
+    "name_original": "白醋",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "將三椒洗淨去籽切絲，馬鈴薯去皮切絲備用。",
+   "熱鍋，加入香油炒香馬鈴薯絲，再加入三椒，最後加入調味料拌炒入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第42頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-ntpcveg-066",
+  "name_zh": "西芹炒美人腿",
+  "name_original": "西芹炒美人腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "香菇、紅蘿蔔和薑切片，茭白筍切滾刀塊，西洋芹去粗絲切片；茭白筍和西洋芹分別汆燙，薑片、香菇和紅蘿蔔用香油爆香後放入拌炒，加水、鹽和糖調味。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "2朵（原書寫新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "2朵（原書寫新鮮香菇）"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "200公克",
+    "name_original": "茭白筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "西洋芹",
+    "amount": "150公克",
+    "name_original": "西洋芹",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "香菇、紅蘿蔔、薑切片，茭白筍切滾刀塊，西洋芹去粗絲後切片，備用。",
+   "起水鍋，水滾將茭白筍及西洋芹分別汆燙後，撈起瀝乾水。",
+   "起油鍋，加入香油爆炒薑片、香菇片、紅蘿蔔片，再加入汆燙過的茭白筍及西洋芹拌炒。",
+   "起鍋前，加入少許水、鹽及砂糖調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第42頁。美人腿是茭白筍。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-ntpcveg-067",
+  "name_zh": "咖哩燉洋芋",
+  "name_original": "咖哩燉洋芋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燉・蔬菜",
+  "description": "馬鈴薯和紅蘿蔔去皮切塊，小火炒香咖哩粉，加水和馬鈴薯燉煮，再放紅蘿蔔煮透，最後加青豆仁和其餘調味料。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "180公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "180公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "80公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "20公克",
+    "name_original": "青豆仁",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "4茶匙",
+    "name_original": "太白粉",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "4茶匙",
+    "name_original": "鹽",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "3湯匙（或咖哩塊 3~5 塊）",
+    "name_original": "咖哩粉",
+    "amount_original": "3湯匙（或咖哩塊 3~5 塊）"
+   }
+  ],
+  "steps": [
+   "馬鈴薯、紅蘿蔔去皮洗淨切塊備用。",
+   "起炒鍋，以小火炒香咖哩粉後，加入適量的水及馬鈴薯塊燉煮，水淹過馬鈴薯，以中火煮至滾沸，再轉小火燉煮。",
+   "接著放入紅蘿蔔塊，煮至熟透後，再放入青豆仁及所有調味料，即可盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第42頁。原書鹽寫 4 茶匙，照原書記錄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-ntpcveg-068",
+  "name_zh": "蘆筍炒雪白菇",
+  "name_original": "蘆筍炒雪白菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "牛番茄切丁，蘆筍、芹菜和美白菇切段，薑末爆香後放番茄、美白菇和蘆筍拌炒，加少許水和調味料，最後放芹菜段翻炒。",
+  "main_ingredient": "蘆筍",
+  "ingredients": [
+   {
+    "name": "美白菇",
+    "amount": "200公克",
+    "name_original": "美白菇",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "50公克",
+    "name_original": "蘆筍",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "30公克",
+    "name_original": "芹菜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克（切末）",
+    "name_original": "薑",
+    "amount_original": "5公克（切末）"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "40公克",
+    "name_original": "牛番茄",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "牛番茄切丁，蘆筍、芹菜及美白菇切段，備用。",
+   "熱鍋加入橄欖油，爆香薑末，加入牛番茄丁、美白菇及蘆筍拌炒，加入少許水及所有調味料略炒後，再加入芹菜段翻炒一下即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第43頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-069",
+  "name_zh": "什錦蔬菜湯",
+  "name_original": "什錦蔬菜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "高麗菜、香菇和櫛瓜切片，蘆筍和玉米筍切段，白蘿蔔、南瓜和牛番茄切塊，花椰菜切小朵，全部放入水鍋燉煮 30 分鐘，起鍋前加鹽和香菇粉。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "60公克",
+    "name_original": "高麗菜",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2朵（原書寫鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "2朵（原書寫鮮香菇）"
+   },
+   {
+    "name": "南瓜",
+    "amount": "50公克",
+    "name_original": "南瓜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "50公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "櫛瓜",
+    "amount": "50公克",
+    "name_original": "櫛瓜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "50公克",
+    "name_original": "玉米筍",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "60公克",
+    "name_original": "牛番茄",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "綠花椰菜",
+    "amount": "50公克",
+    "name_original": "綠花椰菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "50公克",
+    "name_original": "白花椰菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "水",
+    "amount": "2000cc",
+    "name_original": "水",
+    "amount_original": "2000cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "2茶匙",
+    "name_original": "鹽",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "香菇粉",
+    "amount": "1茶匙",
+    "name_original": "香菇粉",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "高麗菜、香菇及櫛瓜洗淨切片，蘆筍、玉米筍洗淨切段，白蘿蔔、南瓜及牛番茄切塊，綠白花椰菜切小朵，備用。",
+   "起水鍋，加入作法1所有食材，燉煮30分鐘，起鍋前加入鹽及香菇粉調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第43頁。原書作法有提到蘆筍，但材料表沒有列蘆筍和份量，這裡照材料表不列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
  }
 ]
