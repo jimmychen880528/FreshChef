@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（165 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（168 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -217,6 +217,14 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 香蕉（第102頁）：水果
 - 高麗菜炒豆皮（第103頁）：資料庫已有同名同主料
 - 蘋果牛奶（第103頁）：飲料
+- 起司蛋餅（第104頁）：市售蛋餅
+- 熱黑豆漿（第104頁）：飲料
+- 燙大陸妹（第104頁）：資料庫已有同名同主料
+- 涼拌黑豆（第104頁）：只有黑豆，沒有作法
+- 薑絲奶酪（第105頁）：甜點，主料是奶粉和洋菜
+- 金針湯（第105頁）：和本書第027道重複
+- 火龍果（第105頁）：水果
+- 芝麻飯（第105頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -385,3 +393,6 @@ gov-ntpccal-162 黃豆燒雞｜代替圖（黃豆照片）｜作者：USDA（說
 gov-ntpccal-163 起司蔬菜燉飯｜沒有圖片
 gov-ntpccal-164 青椒鑲肉｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
 gov-ntpccal-165 奶香菇湯｜沒有圖片
+gov-ntpccal-166 高麗菜香菇櫻花蝦炒飯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpccal-167 番茄燒肉｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpccal-168 魩仔魚蒸蛋｜沒有圖片
