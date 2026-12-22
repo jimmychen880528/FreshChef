@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（110 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（117 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -138,6 +138,18 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 低脂牛奶（第70頁）：飲料
 - 豆腐乳（第71頁）：市售成品
 - 芝麻飯（第71頁）：主食
+- 味噌湯（第72頁）：主料只有小魚乾和豆腐，和第39頁味噌豆腐湯接近
+- 奇異果（第72頁）：水果，不是料理
+- 芝麻飯（第72頁）：主食
+- 草莓優格（第73頁）：市售優酪乳，不是料理
+- 吐司夾起司（第74頁）：主食，只有吐司和起司
+- 鮮奶茶（第74頁）：飲料
+- 芝麻飯（第74頁）：主食
+- 蒜泥白肉（第74頁）：資料庫已有同名同主料的蒜泥白肉；材料「紅絲」看不出是什麼，不猜
+- 開陽雙花菜（第74頁）：和本書第056道重複
+- 田園羅宋湯（第75頁）：和本書第023道重複
+- 柚子（第75頁）：水果
+- 芝麻飯（第75頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -251,3 +263,10 @@ gov-ntpccal-107 瘦肉粥｜代替圖（高麗菜照片）｜作者：Coyau｜�
 gov-ntpccal-108 奶魩仔魚蒸蛋｜沒有圖片
 gov-ntpccal-109 栗子香菇蒸肉｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
 gov-ntpccal-110 蒜蓉燙菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpccal-111 紅燒茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpccal-112 迷迭香起司雞腿排｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpccal-113 燙莧菜｜沒有圖片
+gov-ntpccal-114 魚香茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpccal-115 髮菜湯｜沒有圖片
+gov-ntpccal-116 苦瓜鹹蛋｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpccal-117 奶香魚排｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
