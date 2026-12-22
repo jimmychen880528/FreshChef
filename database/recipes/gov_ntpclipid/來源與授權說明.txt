@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（157 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（159 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -182,6 +182,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 五穀飯（第91頁）：主食
 - 小番茄（第91頁）：水果
 - 茭白筍鹹稀飯（第92頁）：主食（粥）
+- 香甜南瓜飯（第93頁）：主食
+- 紫菜蛋花湯（第93頁）：只有蛋和紫菜，紫菜不在主食材名單內
+- 桂圓地瓜湯（第93頁）：甜湯
+- 美白薏仁飯（第93頁）：主食
+- 魚香茄子（第94頁）：資料庫已有同名同主食材的一道
+- 薑絲蛤蠣湯（第94頁）：資料庫已有「薑絲蛤蜊湯」，同一道菜
+- 椪柑（第94頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -342,3 +349,5 @@ gov-ntpclipid-154 韓味泡菜炒肉片｜沒有圖片
 gov-ntpclipid-155 芥味杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
 gov-ntpclipid-156 脆炒三蔬｜代替圖（花枝照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg
 gov-ntpclipid-157 腐乳蒸軟排骨｜沒有圖片
+gov-ntpclipid-158 彩椒炒牛肉｜沒有圖片
+gov-ntpclipid-159 蘑菇炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
