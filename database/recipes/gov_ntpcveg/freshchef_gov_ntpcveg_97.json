@@ -7218,5 +7218,247 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-095",
+  "name_zh": "涼拌過貓菜",
+  "name_original": "涼拌過貓菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "過貓菜去老梗切段，汆燙後冰鎮，擺盤後淋素美乃滋，撒花生粉和葡萄乾。",
+  "main_ingredient": "過貓菜",
+  "ingredients": [
+   {
+    "name": "過貓菜",
+    "amount": "400公克",
+    "name_original": "過貓菜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "花生粉",
+    "amount": "10公克",
+    "name_original": "花生粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "葡萄乾",
+    "amount": "20公克",
+    "name_original": "葡萄乾",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "素美乃滋",
+    "amount": "50公克",
+    "name_original": "素美乃滋",
+    "amount_original": "50公克"
+   }
+  ],
+  "steps": [
+   "過貓菜去除老梗切段，汆燙後冰鎮。",
+   "將冰鎮後的過貓擺入盤中，食用前淋上美乃滋，再撒入花生粉及葡萄乾即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第54頁。過貓不在 200 項清單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-096",
+  "name_zh": "塔香海龍",
+  "name_original": "塔香海龍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "海龍洗淨汆燙 3 分鐘瀝乾，九層塔取嫩葉、薑切絲；薑絲和辣椒絲爆香後放黃豆醬和海龍拌炒，加適量水和其他調味料，起鍋前放九層塔翻炒。",
+  "main_ingredient": "九層塔",
+  "ingredients": [
+   {
+    "name": "海龍",
+    "amount": "300公克",
+    "name_original": "海龍",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "80公克",
+    "name_original": "九層塔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "10公克",
+    "name_original": "紅辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克",
+    "name_original": "薑",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "1湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "黃豆醬",
+    "amount": "1湯匙",
+    "name_original": "黃豆醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黑醋",
+    "amount": "1茶匙",
+    "name_original": "黑醋",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "海龍洗淨後，汆燙3分鐘撈出瀝乾。",
+   "九層塔去梗取嫩葉，薑切絲備用。",
+   "起油鍋，爆香薑絲及辣椒絲，加入黃豆醬及海龍拌炒，再加入適量的水及其他調味料拌炒入味。",
+   "起鍋前，加入九層塔翻炒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第54頁。海龍是加工素料，不在 200 項清單內；原書材料沒列炒菜用油。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-097",
+  "name_zh": "味噌醬烤美人腿",
+  "name_original": "味噌醬烤美人腿",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤",
+  "description": "茭白筍去外殼，紅黃甜椒切片，香菜切末；味噌、米酒、糖、香油、黑胡椒和鹽拌勻後拌入香菜，淋在茭白筍和甜椒上，以 200°C 烤約 10 分鐘到上色。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "200公克",
+    "name_original": "茭白筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "黃甜椒",
+    "amount": "80公克",
+    "name_original": "黃甜椒",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "80公克",
+    "name_original": "紅甜椒",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "10公克",
+    "name_original": "香菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "味噌",
+    "amount": "2湯匙",
+    "name_original": "味噌",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1湯匙",
+    "name_original": "砂糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "茭白筍去外殼洗淨、紅黃甜椒切片備用、香菜切末。",
+   "將所有調味料混合拌均勻，並拌入香菜末，調製味噌醬備用。",
+   "將作法1食料放在烤盤中，淋上作法2醬料，再放入烤箱以200℃烤約10分鐘，烤至上色即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第55頁。美人腿是茭白筍。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
  }
 ]

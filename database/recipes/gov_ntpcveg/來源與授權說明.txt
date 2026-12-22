@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（94 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（97 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -89,6 +89,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（94 �
 - 燙空心菜（第52頁）：資料庫已有同名同主食材的一道
 - 香瓜（第52頁）：水果
 - 什錦蔬菜炒麵（第53頁）：主食
+- 蜂蜜火龍果汁（第54頁）：飲品
+- 養生紫米飯（第54頁）：主食，且用中藥材桂圓
+- 山藥枸杞絲瓜（第55頁）：資料庫已有同名同主食材的一道
+- 蜂蜜檸檬（第55頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -186,3 +190,6 @@ gov-ntpcveg-091 蘆筍炒腰花｜沒有圖片
 gov-ntpcveg-092 大黃瓜海帶豆腐湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
 gov-ntpcveg-093 香烤野菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
 gov-ntpcveg-094 福菜滷桂竹筍｜沒有圖片
+gov-ntpcveg-095 涼拌過貓菜｜沒有圖片
+gov-ntpcveg-096 塔香海龍｜沒有圖片
+gov-ntpcveg-097 味噌醬烤美人腿｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
