@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（143 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（146 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -224,6 +224,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 薏仁龍眼粥（第101頁）：甜粥，主料不在名單內
 - 素燒烤麩（第102頁）：用到草決明、蒙花
 - 參貝雪梨牛蛙湯（第102頁）：用到花旗參、川貝
+- 開陽小白菜（第103頁）：和本書第015道同名同主料
+- 麻香紅鳳菜（第103頁）：和本書第033道同名同主料
+- 木瓜（第103頁）：水果
+- 天麻堅果紅白蘿蔔湯（第103頁）：用到天麻
+- 起司二地燜南瓜（第104頁）：用到熟地黃、生地黃
+- 五色豆湯（第104頁）：甜湯，用到陳皮，主料都是豆類
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -370,3 +376,6 @@ gov-ntpcyang-140 芹菜炒雙菇｜代替圖（芹菜照片）｜作者：Rasbak
 gov-ntpcyang-141 青蒜炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
 gov-ntpcyang-142 魩仔魚燕麥粥｜沒有圖片
 gov-ntpcyang-143 山藥芋頭飯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcyang-144 什錦炒麵｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcyang-145 乾煎鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
+gov-ntpcyang-146 薑絲地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
