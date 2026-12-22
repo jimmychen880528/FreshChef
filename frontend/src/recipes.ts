@@ -319,7 +319,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       if(!active(n))return;
       if(completed&&completedRecipe===id){
         root.innerHTML=heading(11,'料理完成')+'<div class="card"><h2>已保存料理紀錄 #'+E(completed.cooking_id)+'</h2>'+completed.updated_ingredients.map(x=>'<p>'+E(x.name)+'：'+(x.stock_status==='depleted'?'已用完':'有剩餘')+'</p>').join('')+link(21,'查看料理日記')+'<button id="another" type="button">開始另一次料理</button></div>';
-        el('another').onclick=()=>{completed=null;completedRecipe='';go('11/'+id);};return;
+        el('another').onclick=()=>{completed=null;completedRecipe='';go(8);};return;
       }
       const pending=readPending(id);
       const submit=async(body:Complete,alive:()=>boolean)=>{

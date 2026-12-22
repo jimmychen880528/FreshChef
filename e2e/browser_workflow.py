@@ -190,6 +190,10 @@ def run(browser, base, tag, password, admin_name, report):
             a.get_by_role("link",name="查看料理日記",exact=True).click()
             expect(a.get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
             assert direct(a,"GET","/ingredients",200)==[]
+            goto(a,f"11/{recipe_id}")
+            a.get_by_role("button",name="開始另一次料理",exact=True).click()
+            expect(a.locator("#recipe-form")).to_be_visible()   # 回到智慧料理推薦，不是同一道菜的確認頁
+            assert urlsplit(a.url).fragment=="8"
         step("E2E-08 料理完成、已用完與料理日記",cooking)
 
         def nutrition():
