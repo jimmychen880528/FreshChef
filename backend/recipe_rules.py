@@ -7,6 +7,7 @@ from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
 from .synonyms import norm,same_food,group,canonical
+from .food_match import mentions
 from . import allergen_supplement
 from .health_rules import is_low_oil_low_salt
 from .master_lists import ALLERGEN_CATEGORIES
@@ -38,6 +39,10 @@ ALIASES={
 }
 # 一般食用油可能是花生油或芝麻油，但標示不出來：不排除食譜，只在家庭成員對花生或芝麻過敏時提醒。
 GENERIC_OILS={"食用油","油","沙拉油","植物油","調和油","蔬菜油"}
+
+# 提味用的辛香料：缺了照樣列在「還缺」，但不因此把整道菜排到後面（Jimmy 2026-12-22 決定）。值是出現在菜名時的寫法。
+AROMATICS={"青蔥":"蔥","珠蔥":"蔥","大蒜":"蒜","蒜苗":"蒜","老薑":"薑","嫩薑":"薑","辣椒":"辣","香菜":"香菜","九層塔":"塔","紅蔥頭":"紅蔥"}
+AROMATIC_KEYS={norm(x):word for name,word in AROMATICS.items() for x in (name,*group(name))}
 
 STAPLE_KEYS=frozenset(norm(x) for x in STAPLES|EGGS)
 def is_staple(name):
@@ -212,9 +217,16 @@ def oil_allergy_note(names,restrictions):
     kinds=[f"{x}油" for x in ("花生","芝麻") if conflict([x],restrictions,{"allergen"})]
     return f"家庭成員有{'、'.join(x[:-1] for x in kinds)}過敏：請確認食用油不是{'／'.join(kinds)}。" if kinds else None
 
+def is_aromatic(name,title):
+    """這道菜裡只是提味的辛香料。菜名就寫著的（蔥爆牛肉的蔥、薑絲湯的薑）是主角，不算。"""
+    word=AROMATIC_KEYS.get(norm(name))
+    return word is not None and not mentions(title,word)
+
 def rank_group(r,usable):
-    """四組的組別鍵：(缺食材, 缺廚具)；False 排前面，所以 (F,F)<(F,T)<(T,F)<(T,T) 就是第 1～4 組。"""
-    return (bool(missing_ingredients(r["ingredients"])),usable is not None and not set(r["tool_ids"])<=usable)
+    """組別鍵：(缺主要食材, 缺廚具, 缺任何食材)；False 排前面。前兩個值是四組，(F,F)<(F,T)<(T,F)<(T,T)；
+    第三個值讓同一組裡完全齊全的排在只缺蔥薑蒜的前面，LLM 也不能改變。"""
+    missing=missing_ingredients(r["ingredients"])
+    return (any(not is_aromatic(n,r.get("title","")) for n in missing),usable is not None and not set(r["tool_ids"])<=usable,bool(missing))
 
 def by_group(recipes):
     """依 finish() 標好的 group 做穩定排序：組別照四組，組內保留原順序（例如 LLM 挑的順序）。"""
@@ -223,14 +235,14 @@ def by_group(recipes):
 def rank_recipes(recipes,data,foods,today,usable=None):
     """四組，食材優先於廚具：1) 食材齊全且廚具齊全 2) 食材齊全但缺廚具 3) 部分食材且廚具齊全 4) 部分食材且缺廚具。
 
-    「食材齊全」＝除常備調味料外都有庫存；「廚具齊全」＝需要的廚具都在 usable（可用廚具，見 usable_tools）。
-    usable 為 None 時不判斷廚具。組內依序：非調味料（也不含蛋，見 EGGS）的已有食材比例（高→低）→ 勾選 prioritize_expiring 時的
+    「食材齊全」＝除常備調味料與提味的蔥薑蒜等（is_aromatic）外都有庫存；「廚具齊全」＝需要的廚具都在 usable（可用廚具，見 usable_tools）。
+    usable 為 None 時不判斷廚具。組內依序：完全不缺的在前 → 主要食材（不含調味料、蛋與提味的辛香料）的已有食材比例（高→低）→ 勾選 prioritize_expiring 時的
     即期食材數 → 非調味料的已有食材數 → 用到的庫存數（含蛋）→ 難度。同分維持原順序（穩定排序）。
     """
     urgent={r["id"] for r in foods if r["expiry_date"]<=today+timedelta(days=3)}
     difficulty_order={"easy":0,"medium":1,"hard":2}
     def key(r):
-        main=[i for i in r["ingredients"] if not is_staple(i["name"])]
+        main=[i for i in r["ingredients"] if not is_staple(i["name"]) and not is_aromatic(i["name"],r.get("title",""))]
         have=sum(1 for i in main if i["available"])
         ratio=Fraction(have,len(main)) if main else Fraction(1)
         expiring=sum(i["ingredient_id"] in urgent for i in r["ingredients"]) if data["prioritize_expiring"] else 0
@@ -239,16 +251,16 @@ def rank_recipes(recipes,data,foods,today,usable=None):
     recipes.sort(key=key)
     return recipes[:data["count"]]
 
-def spread(recipes,together=2):
+def spread(recipes,together=2,tier=lambda r:r["group"]):
     """食譜庫裡同一種做法有很多道（照燒雞腿排、照燒豆腐、照燒里肌…）：同一組內，菜名開頭或結尾相同的
-    每滿 together 道，後面的就往後排，讓前幾道的做法不要都一樣。不同組的先後不變。"""
+    每滿 together 道，後面的就往後排，讓前幾道的做法不要都一樣。不同組（tier）的先後不變。"""
     seen={};out=[]
     for r in recipes:
         title=r["title"]
-        keys=[(r["group"],0,title[:4] if title[1:2]=="式" else title[:2]),(r["group"],1,title[-2:])]
+        keys=[(tier(r),0,title[:4] if title[1:2]=="式" else title[:2]),(tier(r),1,title[-2:])]
         out.append((max(seen.get(k,0) for k in keys)//together,r))
         for k in keys: seen[k]=seen.get(k,0)+1
-    return [r for n,r in sorted(out,key=lambda x:(x[1]["group"],x[0]))]
+    return [r for n,r in sorted(out,key=lambda x:(tier(x[1]),x[0]))]
 
 def completion_hash(data:CompleteRecipe,ident:int):
     changes={r.ingredient_id:r.stock_status for r in data.consumptions}

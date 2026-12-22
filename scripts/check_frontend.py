@@ -22,7 +22,7 @@ const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,pushHistory,chatBubble,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -93,6 +93,11 @@ assert.equal(chatBubble({role:'bot',understood:'清淡<湯>',note:'沒有 & 辣'
 assert.equal(chatBubble({role:'bot',understood:'',note:'',count:0}),'<div class="bubble bot"><p>沒有找到符合的食譜，可以換個說法，或調整推薦設定</p></div>');
 assert.equal(chatBubble({role:'bot',understood:'你想知道目前的設定',note:'你目前勾了：排除忌口。',count:0}),'<div class="bubble bot"><p>我理解為：你想知道目前的設定</p><p>你目前勾了：排除忌口。</p></div>');
 assert.ok(!chatBubble({role:'bot',understood:null,note:undefined,count:1}).includes('null'));
+assert.deepEqual(nextShown([],['a','b']),['a','b']);assert.deepEqual(nextShown(['a','b'],['b','c']),['a','b','c']);
+assert.deepEqual(nextShown(['a','b','c'],['b','a']),['b','a']);assert.equal(nextShown(Array.from({length:200},(_,i)=>'n'+i),['x']).length,200);
+for(const m of ['換一批','再換一批！','幫我換別的','換一些菜吧'])assert.ok(asksMore(m),m);
+for(const m of ['','想喝湯','雞肉換成豆腐','換成豆腐可以嗎'])assert.ok(!asksMore(m),m);
+console.log('PASS 換一批：記住看過的菜、認得說法');
 console.log('PASS 對話推薦：訊息長度、同意、最近 5 則、泡泡跳脫');
 assert.equal(externalTag({}),'');
 assert.ok(externalTag({source:'web_search',source_url:'https://a.example/1'}).includes('AI 上網找到'));assert.ok(!externalTag({source:'web_search',source_url:'javascript:alert(1)'}).includes('href'));

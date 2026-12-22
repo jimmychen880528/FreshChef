@@ -135,10 +135,10 @@ def test_recipe_chat(monkeypatch):
         out,_=ask("怪菜",{"keywords_zh":["不存在-"+tag]})
         assert out["note"]==f"找不到符合「不存在-{tag}」的食譜，以下是一般推薦" and out["understood"]==f"不存在-{tag}"
 
-        # 7. Qwen 解析失敗（自由文字、逾時）→ 一般推薦，依規則排序
+        # 7. Qwen 解析失敗（自由文字、逾時）→ 改用關鍵字比對，依規則排序
         for wish in ({"reply":"我推薦你煮湯！"},LLMError("timeout")):
             out,_=ask("湯",wish)
-            assert out["note"]=="AI 暫時無法使用，以下是一般推薦" and out["understood"]=="" and out["ranked_by"]=="rule"
+            assert out["note"].startswith("AI 暫時無法使用，改用關鍵字比對；") and out["understood"]=="湯" and out["ranked_by"]=="rule"
             assert all(r["ranked_by"]=="rule" for r in out["recipes"])
 
         # 8. 長度限制：沿用既有契約 400 VALIDATION_ERROR

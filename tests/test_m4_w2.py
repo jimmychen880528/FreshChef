@@ -9,7 +9,7 @@ from backend.llm_rerank import LLMPicks,choose,rule_reason
 from backend.master_lists import ALLERGEN_CATEGORIES
 from backend.preferences import NoPreferences,Preferences,dish_key,get_preference_reader
 from backend.recipe_chat import Wish,chooser,hit,parse,prefer,rule_wish,SYSTEM
-from backend.recipe_rules import conflict,catalog_recipes,missing_ingredients,rank_recipes
+from backend.recipe_rules import conflict,catalog_recipes,missing_ingredients,rank_group,rank_recipes
 from backend.recipe_schemas import RecipeRequest
 from backend.recipes import candidate_limit,finish,preference_state,refresh
 from tests.test_llm_recommend import FakeLLM
@@ -112,8 +112,42 @@ class RuleWish(unittest.TestCase):
                           ("冰箱還有高麗菜跟紅蘿蔔",(["紅蘿蔔","高麗菜"],[],None)),("想吃咖哩",(["咖哩"],[],None))):
             w=rule_wish(said)
             with self.subTest(said=said):self.assertEqual((sorted(w.keywords_zh),w.avoid,w.max_minutes),(sorted(want[0]),want[1],want[2]))
-        for said in ("湯","隨便","今天晚餐吃什麼"):
+        for said in ("隨便","今天晚餐吃什麼","晚飯吃什麼","飯後呢"):
             with self.subTest(said=said):self.assertIsNone(rule_wish(said))
+    def test_single_character_words(self):
+        for said,foods,styles,avoid in (
+            ("想喝湯",["湯"],[],[]),("有什麼蝦料理",["蝦"],[],[]),("有沒有蛋料理",["蛋"],[],[]),("想吃飯",["飯"],[],[]),
+            ("雞湯",["雞","湯"],[],[]),("咖哩飯",["飯","咖哩"],[],[]),("牛肉麵",["牛肉","麵"],[],[]),
+            ("想喝清淡的湯",["湯"],["清淡"],[]),("想吃蒸的",["蒸"],[],[]),("用烤箱可以做什麼",["烤箱"],[],[]),
+            ("不要辣的湯",["湯"],[],["辣"]),("不太辣的魚",["魚"],[],["辣"]),("不要蝦、蟹和花枝",[],[],["蝦","蟹","花枝"]),
+            ("我家小孩想吃蝦",["蝦"],[],[]),("魚香茄子",["茄子"],[],[])):
+            w=rule_wish(said)
+            with self.subTest(said=said):self.assertEqual((w.keywords_zh,w.styles,w.avoid),(foods,styles,avoid))
+    def test_soup_is_not_a_soup_pot_or_stock(self):
+        stew=row("滷肉","豬五花","高湯",tags=("鍋具:湯鍋",));soup=row("番茄蛋花","牛番茄",tags=("料理方式:湯",))
+        self.assertFalse(hit(stew,"湯"));self.assertTrue(hit(soup,"湯"))
+        self.assertEqual([r["title"] for r in chooser(Wish(avoid=["湯"]))([stew,soup])],["滷肉"])
+        self.assertFalse(hit(row("燙青菜",tags=("鍋具:炒鍋",)),"炒"))
+    def test_form_and_food_must_both_match(self):
+        rows=[row("番茄湯","牛番茄"),row("炒番茄","牛番茄"),row("玉米湯","玉米")]
+        self.assertEqual([r["title"] for r in chooser(Wish(keywords_zh=["番茄","湯"]))(rows)],["番茄湯"])
+        self.assertEqual(len(chooser(Wish(keywords_zh=["番茄","麵"]))(rows)),2)   # 沒有麵：只看番茄
+
+class Aromatics(unittest.TestCase):
+    FOODS=[{"id":1,"name":"牛番茄","expiry_date":TODAY+timedelta(days=5)},{"id":2,"name":"牛肉片","expiry_date":TODAY+timedelta(days=9)}]
+    def order(self,*rows):
+        tools=[{"id":1,"name":"炒鍋"},{"id":2,"name":"烤箱"}]
+        valid=catalog_recipes(list(rows),DATA,self.FOODS,tools,[])
+        return [(r["title"],missing_ingredients(r["ingredients"])) for r in finish(valid,{**DATA,"count":9},self.FOODS,{1},TODAY)]
+    def test_missing_garlic_does_not_push_a_dish_back(self):
+        out=self.order(row("烤番茄","牛番茄",tools=("烤箱",)),row("家常番茄","牛番茄","大蒜",tools=("炒鍋",)),
+                       row("涼番茄","牛番茄"),row("番茄雞","牛番茄","雞腿",tools=("炒鍋",)))
+        # 完全齊全 → 只缺大蒜但有廚具 → 齊全但沒有烤箱 → 缺雞腿；大蒜仍照實列在「還缺」。
+        self.assertEqual(out,[("涼番茄",[]),("家常番茄",["大蒜"]),("烤番茄",[]),("番茄雞",["雞腿"])])
+    def test_aromatic_in_the_title_is_a_main_ingredient(self):
+        out=self.order(row("蔥爆牛肉","牛肉片","青蔥"),row("洋蔥牛肉","牛肉片","青蔥"))
+        self.assertEqual([t for t,_ in out],["洋蔥牛肉","蔥爆牛肉"])
+        self.assertTrue(rank_group({"title":"蔥爆牛肉","ingredients":[{"name":"青蔥","available":False}],"tool_ids":[]},None)[0])
 
 class Settings(unittest.TestCase):
     def test_recognises_the_question(self):

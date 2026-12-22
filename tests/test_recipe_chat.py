@@ -66,8 +66,8 @@ class Match(unittest.TestCase):
 
     def test_score_prefers_more_matches(self):
         w=Wish(keywords_zh=["豆腐"],styles=["清淡"])
-        self.assertEqual(score({"title":"清淡豆腐湯","ingredients":[],"steps":[]},w),2)
-        self.assertEqual(score({"title":"麻婆豆腐","ingredients":[],"steps":[]},w),1)
+        self.assertEqual(score({"title":"清淡豆腐湯","ingredients":[],"steps":[]},w),2.5)   # 兩個都命中，菜名就寫著豆腐再加一點
+        self.assertEqual(score({"title":"麻婆豆腐","ingredients":[],"steps":[]},w),1.25)
 
     def test_max_minutes_unknown_time_passes(self):
         # 主管決定：食譜庫只有 34/94 標了時間，沒標的算符合（排序排在有標的後面）

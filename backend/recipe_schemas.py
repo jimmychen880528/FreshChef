@@ -21,6 +21,8 @@ class RecipeRequest(StrictBody):
     count: Annotated[int,Field(ge=1,le=MAX_COUNT)]=3
     apply_preferences: bool=False   # 套用偏好（B-M4-3）：喜歡的菜系與 4–5 星優先、1–2 星不出現；預設不套用
     difficulty: Literal["all","easy","medium","hard"]="all"
+    # 換一批：這幾輪已經看過的菜名。先給沒看過的；真的沒有了才回頭用看過的，並在理由註明。
+    exclude_titles: Annotated[list[Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=200)]],Field(max_length=200)]=[]
 
     @field_validator("ingredient_ids","kitchenware_ids","member_ids")
     @classmethod

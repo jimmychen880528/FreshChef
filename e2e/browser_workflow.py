@@ -156,7 +156,11 @@ def run(browser, base, tag, password, admin_name, report):
             rid = rows[0]["id"]
             assert rows[0]["title"]==RECIPE_NAME and any(not i["available"] for i in rows[0]["ingredients"])
             expect(a.get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
-            a.get_by_role("link",name="查看料理",exact=True).click()
+            again = action(a,"POST","/recipes/recommendations",200,lambda:a.locator("[data-more]").click())
+            assert again and all(r["title"]!=RECIPE_NAME or "剛才推薦過" in r.get("reason","") or not r.get("reason") for r in again)
+            expect(a.locator("[data-more]")).to_be_enabled()
+            rid = next((r["id"] for r in again if r["title"]==RECIPE_NAME),rid)
+            a.get_by_role("link",name="查看料理",exact=True).first.click()
             expect(a.locator("#recipe-shopping")).to_be_visible()
             assert direct(a,"GET",f"/ingredients/{ingredient_id}",200)["stock_status"]=="remaining"
             return rid

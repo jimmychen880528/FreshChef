@@ -74,31 +74,55 @@ def food_names():
     names={*ingredient_master.names(),*SYNONYMS,*(a for v in SYNONYMS.values() for a in v),*FOOD_CLASSES,"雞肉","豬肉","牛肉","羊肉"}
     return sorted((n for n in names if len(n)>=2),key=lambda n:(-len(n),n))
 
-NEGATIVE=re.compile(r"(?:不要|不吃|不想吃|別放|不加|不含|沒有)(?:放|加|有|太)?([^，,。；;、\s]{1,6})")
+# 「有沒有湯」「要不要喝湯」是在問，不是不要；「不要蝦、蟹跟花枝」三樣都不要；「不要辣的湯」只有辣是不要的。
+_UNWANTED=r"(?:(?!的|想|但|可以|料理|食譜)[^，,。；;、\s和跟與或及]){1,6}"
+NEGATIVE=re.compile(r"(?:(?<!要)不要|不吃|不想吃|別放|不加|不含|(?<!有)沒有|不太?(?=辣))(?:放|加|有|太)?("
+                    +_UNWANTED+r"(?:[、和跟與或及]"+_UNWANTED+")*)")
 MINUTES=re.compile(r"(\d{1,3})\s*分鐘")
 FILLER=re.compile(r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
                   r"怎麼|如何|料理|食譜|菜色|今天|今晚|晚餐|午餐|早餐|冰箱|剩下|還有|裡|的|了|嗎|呢|吧|啊|用|跟|和|與|或|家裡|簡單|以內|內|好|隨便|都|[\s，,。.！!？?、；;：:]")
 
+# 只有一個字也認得的說法（AI 不能用時）。只用在對話，不進同義詞表：過敏是包含比對，單字別名會誤擋。
+DISH_FORMS=("湯","粥","麵","飯","羹")                                  # 菜的形式：和食材一起說時兩個都要符合（雞湯）
+SHORT_FOODS=("雞","鴨","鵝","豬","牛","羊","魚","蝦","蟹","蛋","菇")
+STYLE_WORDS=("清淡","重口味","下飯","開胃","涼拌","辣","蒸","炸","烤","滷","燉","煎","炒")   # 有說菜或食材時只影響排序
+MEALTIME=re.compile(r"[早午晚中]飯|(?<!想)吃飯|飯[前後]")                 # 這裡的「飯」是一餐，不是想吃飯
+
+def short_words(rest):
+    """句子裡的單字食材與菜的形式，連同黏在旁邊的字（三杯雞 → 雞、三杯；咖哩飯 → 飯、咖哩）。"""
+    found=[w for w in (*SHORT_FOODS,*DISH_FORMS) if mentions(rest,w)]
+    if not found: return ["肉"] if mentions(rest,"肉") else []
+    beside=[p for token in FILLER.sub(" ",rest).split() if any(w in token for w in found)
+            for p in re.split("|".join(found),token) if 2<=len(p)<=8]
+    return [*found,*beside]
+
 def rule_wish(message:str):
-    """AI 不能用時的替代：從句子裡認出食材、「不要…」與分鐘數；都認不出來回 None。"""
-    avoid=[m.group(1) for m in NEGATIVE.finditer(message)][:5]
+    """AI 不能用時的替代：從句子裡認出食材（單字也可以）、口味做法、「不要…」與分鐘數；都認不出來回 None。"""
+    avoid=[w for m in NEGATIVE.finditer(message) for w in re.split("[、和跟與或及]",m.group(1))][:5]
     rest=NEGATIVE.sub(" ",message)
     minutes=MINUTES.search(rest)
     if minutes: rest=rest.replace(minutes.group(0)," ")
     found=[]
     for name in food_names():
         if name in rest and mentions(rest,name): found.append(name);rest=rest.replace(name," ")
+    rest=MEALTIME.sub(" ",rest)
+    styles=[]
+    for w in STYLE_WORDS:
+        if mentions(rest,w): styles.append(w);rest=rest.replace(w," ")
+    if found: found+=[w for w in (*SHORT_FOODS,*DISH_FORMS) if mentions(rest,w)]
+    else: found=short_words(rest)
+    if not found: found,styles=styles,[]   # 只說口味或做法（想吃辣的、蒸的）：就用它找
     if not found:   # 不是認得的食材：把語助詞拿掉，剩下像菜名的字（咖哩、麻婆…）
         found=[w for w in FILLER.sub(" ",rest).split() if 2<=len(w)<=8]
     limit=int(minutes.group(1)) if minutes else None
     if not found and not (limit or avoid): return None
-    return Wish(keywords_zh=found[:5],avoid=avoid,max_minutes=limit if limit and limit<=600 else None)
+    return Wish(keywords_zh=found[:5],styles=styles[:3],avoid=avoid,max_minutes=limit if limit and limit<=600 else None)
 
 # 使用者會用一個大類的說法：展開成食材主檔裡的名稱。
 _LEAFY=22   # 主檔「蔬菜」的前 22 樣是葉菜
 FOOD_CLASSES={"海鮮":ingredient_master.categories()["海鮮"],"蔬菜":ingredient_master.categories()["蔬菜"],
               "青菜":ingredient_master.categories()["蔬菜"][:_LEAFY],"菇類":("香菇","乾香菇","鴻喜菇","金針菇","杏鮑菇","秀珍菇","蘑菇","草菇","鮑魚菇"),
-              "豆製品":ingredient_master.categories()["豆"]}
+              "豆製品":ingredient_master.categories()["豆"],"肉":ingredient_master.categories()["肉類"]}
 
 @lru_cache(maxsize=512)
 def food_keys(word):
@@ -148,13 +172,18 @@ def chooser(wish:Wish):
         if not wish.keywords_zh: return rows
         own=[r for r in rows if r.get("source")!=SOURCE]
         hard=[k for k in wish.keywords_zh if any(hit(r,k) for r in own)]
-        return [r for r in rows if r.get("source")==SOURCE or any(hit(r,k) for k in hard)]
+        # 「番茄湯」「牛肉麵」：形式和食材都有找得到的菜時，兩個都要符合，不能拿炒番茄或玉米湯充數。
+        forms=[k for k in hard if k in DISH_FORMS];others=[k for k in hard if k not in DISH_FORMS]
+        both=lambda r:any(hit(r,k) for k in forms) and any(hit(r,k) for k in others)
+        want=both if any(both(r) for r in own) else lambda r:any(hit(r,k) for k in hard)
+        return [r for r in rows if r.get("source")==SOURCE or want(r)]
     return narrow
 
 def score(recipe,wish:Wish):
     """命中幾個關鍵字與口味；只在步驟裡提到的算半分（主角是那個食材的菜排前面）。"""
     texts=short_texts(recipe)
-    return sum((1 if contains(texts,k) else .5) for k in [*wish.keywords_zh,*wish.styles] if hit(recipe,k))
+    # 菜名就寫著的再加一點：問蝦時，蝦仁料理排在只放一點蝦米的菜前面。
+    return sum((1 if contains(texts,k) else .5)+(.25 if contains(texts[:1],k) else 0) for k in [*wish.keywords_zh,*wish.styles] if hit(recipe,k))
 
 def prefer(recipe,wish:Wish):
     """組內排序鍵（小的在前）：有時間上限時，有標時間的排在沒標的前面；再來是命中的關鍵字與口味多的。"""

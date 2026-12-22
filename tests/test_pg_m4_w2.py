@@ -116,6 +116,35 @@ def test_chat_tomato_is_not_ketchup(world):   # W2-M4-03
         assert out["note"].startswith("AI 暫時無法使用，改用關鍵字比對；") and out["ranked_by"]=="rule"
         assert "番茄炒蛋" in w.names(out["recipes"]) and "番茄風味肉" not in w.names(out["recipes"])
 
+def test_chat_says_when_restrictions_hide_dishes(world):
+    w=world;w.food("牛番茄")
+    w.recipes(("清炒蝦仁","台式",["蝦仁"]),("番茄蝦","台式",["牛番茄","白蝦"]),("番茄豆腐","台式",["牛番茄","板豆腐"]))
+    ask=lambda text:w.call("POST","/recipes/chat",{"servings":2,"count":10,"message":text})
+    assert "忌口" not in ask("有什麼蝦料理")["note"]
+    w.call("POST","/family/members",{"name":"家人","allergens":["甲殼類"],"avoid_foods":["香菜"]},201)
+    out=ask("有什麼蝦料理")
+    assert "都含有家人的忌口或過敏（甲殼類），為了安全沒有列出；以下是一般推薦" in out["note"] and "香菜" not in out["note"]
+    assert not {"清炒蝦仁","番茄蝦"}&set(w.names(out["recipes"]))
+    out=ask("想吃蝦跟豆腐")   # 只有蝦被擋：列出豆腐，並說明蝦為什麼沒有
+    assert "「蝦」的菜因為家人的忌口或過敏（甲殼類）沒有列出" in out["note"] and "番茄豆腐" in w.names(out["recipes"])
+    assert not {"清炒蝦仁","番茄蝦"}&set(w.names(out["recipes"]))
+
+def test_another_batch(world):
+    w=world;w.food("牛番茄");w.recipes(*((f"番茄{i}號","台式",["牛番茄"]) for i in range(5)))
+    for path,more in (("/recipes/recommendations",{}),("/recipes/chat",{"message":"番茄"})):
+        def ask(seen,**kw):
+            out=w.call("POST",path,{"servings":2,"count":2,**more,"exclude_titles":seen,**kw});return out if isinstance(out,list) else out["recipes"]
+        for llm in (None,FakeQwen({"keywords_zh":["番茄"],"picks":[{"index":0}]})):
+            w.llm=llm
+            first=[r["title"] for r in ask([])];second=[r["title"] for r in ask(first)]
+            assert len(first)==len(second)==2 and not set(first)&set(second)
+    with transaction() as s: everything=list(s.scalars(text("SELECT title FROM recipe_catalog")))
+    out=ask(everything[:200]) if len(everything)<=200 else []
+    assert all("剛才推薦過" in r["reason"] for r in out)
+    assert w.call("POST","/recipes/recommendations",{"servings":2,"exclude_titles":["x"]*201},400) is None
+    with transaction() as s:   # 看過的菜名只用來挑菜，不存檔
+        assert not s.scalar(text("SELECT count(*) FROM recipe_recommendations WHERE request_json::text LIKE '%exclude_titles%'"))
+
 def test_chat_knows_current_settings(world):   # W2-M4-04
     w=world;w.recipes(("番茄湯","台式",["牛番茄"]))
     body={"servings":2,"count":5,"exclude_dislikes":True,"message":"我現在勾了什麼"}
