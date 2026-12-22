@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（112 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（114 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -108,6 +108,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（112 
 - 冷筍沙拉（第61頁）：資料庫已有同名同主食材的一道
 - 芒果（第61頁）：水果
 - 蔬菜煎餅（第61頁）：主食（全麥餅皮和麵糊）
+- 枸杞絲瓜（第62頁）：資料庫已有同名同主食材的一道
+- 火龍果（第62頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -223,3 +225,5 @@ gov-ntpcveg-109 薑絲炒水蓮｜沒有圖片
 gov-ntpcveg-110 紅燒素牛腩｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
 gov-ntpcveg-111 素肉末魚香茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
 gov-ntpcveg-112 薑絲拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-113 紅椒燴洋菇｜沒有圖片
+gov-ntpcveg-114 清炒西洋芹｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
