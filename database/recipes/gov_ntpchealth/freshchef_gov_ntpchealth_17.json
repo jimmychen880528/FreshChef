@@ -1168,5 +1168,240 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-015",
+  "name_zh": "油蔥萵苣菜",
+  "name_original": "油蔥萵苣菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜片炒香後下萵苣菜快炒，加油蔥酥和鹽。",
+  "main_ingredient": "萵苣",
+  "ingredients": [
+   {
+    "name": "萵苣",
+    "amount": "400公克（原書寫萵苣菜）",
+    "name_original": "萵苣",
+    "amount_original": "400公克（原書寫萵苣菜）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克（蒜片）",
+    "name_original": "大蒜",
+    "amount_original": "5公克（蒜片）"
+   },
+   {
+    "name": "油蔥酥",
+    "amount": "5公克",
+    "name_original": "油蔥酥",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "水",
+    "amount": "5湯匙",
+    "name_original": "水",
+    "amount_original": "5湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "萵苣菜洗淨摘下葉片切段，備用。",
+   "炒鍋放入植物油1茶匙後放入蒜片炒香後放入青菜。",
+   "快炒後加入油蔥酥及調味料調味即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。作法沒寫水在哪一步加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Kropsla_herfst.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Kropsla_herfst.jpg",
+  "image_match": "代替圖（萵苣照片）"
+ },
+ {
+  "id": "gov-ntpchealth-016",
+  "name_zh": "草原雞肉餅",
+  "name_original": "草原雞肉餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "蒸・雞肉",
+  "description": "馬鈴薯蒸熟壓碎，和切碎的雞肉加鹽拌勻捏成餅，蒸熟後放在燙過的小豆苗上，淋蠔油勾芡和香油。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "雞肉",
+    "amount": "250公克（原書寫清雞肉）",
+    "name_original": "雞肉",
+    "amount_original": "250公克（原書寫清雞肉）"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "200公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豆苗",
+    "amount": "200公克（原書寫小豆苗）",
+    "name_original": "豆苗",
+    "amount_original": "200公克（原書寫小豆苗）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "2茶匙",
+    "name_original": "太白粉",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "蠔油",
+    "amount": "半湯匙",
+    "name_original": "蠔油",
+    "amount_original": "半湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2茶匙",
+    "name_original": "香油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "馬鈴薯削皮，蒸熟後壓碎。",
+   "雞肉切碎。",
+   "將馬鈴薯、雞肉加鹽拌勻，捏成球狀後壓稍扁，放入蒸鍋蒸熟。",
+   "小豆苗放入滾水中汆燙後鋪盤，再將雞肉丸放置上面。",
+   "鍋中放入蠔油和蒸過的湯汁煮開勾芡加入香油淋在雞肉丸上即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。原書寫「清雞肉」，沒寫部位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-ntpchealth-017",
+  "name_zh": "福菜肉片湯",
+  "name_original": "福菜肉片湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "福菜斜切片放進五杯水煮開後小火煮10分鐘，再放薑片和五花肉片煮熟，調味後撈去浮沫。",
+  "main_ingredient": "豬五花",
+  "ingredients": [
+   {
+    "name": "豬五花",
+    "amount": "100公克（五花肉片）",
+    "name_original": "豬五花",
+    "amount_original": "100公克（五花肉片）"
+   },
+   {
+    "name": "福菜",
+    "amount": "100公克",
+    "name_original": "福菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "薑",
+    "amount": "1小塊",
+    "name_original": "薑",
+    "amount_original": "1小塊"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許（原書寫酒）",
+    "name_original": "米酒",
+    "amount_original": "少許（原書寫酒）"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "五杯",
+    "name_original": "水",
+    "amount_original": "五杯"
+   }
+  ],
+  "steps": [
+   "薑切片備用。",
+   "福菜洗淨後，斜刀切片。",
+   "福菜片在五杯水的鍋內煮開後，改用小火煮10分鐘，再放入薑片、肉片煮熟，同時加入調味料調味。",
+   "撈除浮起的白沫和薑片，盛碗上桌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Schweinebauch-2.jpg",
+  "image_author": "Rainer Zenz",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg",
+  "image_match": "代替圖（豬五花照片）"
  }
 ]
