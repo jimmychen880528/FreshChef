@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（76 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（82 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -76,6 +76,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（76 �
 - 酸梅湯（第46頁）：飲品，用烏梅、洛神花、仙楂、甘草
 - 香蕉（第46頁）：水果
 - 銀耳豆漿（第46頁）：甜品飲品
+- 蔬菜飯（第47頁）：主食
+- 清心小米粥（第48頁）：主食
+- 鳳梨（第48頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -155,3 +158,9 @@ gov-ntpcveg-073 臺式炒鱔糊｜代替圖（香菇照片）｜作者：franken
 gov-ntpcveg-074 樹籽燜茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
 gov-ntpcveg-075 五彩時蔬湯｜沒有圖片
 gov-ntpcveg-076 素味小炒｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-077 鹹蛋苦瓜炒豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-078 半天筍燉湯｜沒有圖片
+gov-ntpcveg-079 蠔皇鮑魚菇｜沒有圖片
+gov-ntpcveg-080 美乃拌雙蔬｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcveg-081 香滷豆輪｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcveg-082 樹籽炒山蘇｜沒有圖片

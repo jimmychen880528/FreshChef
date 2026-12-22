@@ -5719,5 +5719,489 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
   "image_match": "代替圖（豆干照片）"
+ },
+ {
+  "id": "gov-ntpcveg-077",
+  "name_zh": "鹹蛋苦瓜炒豆腐",
+  "name_original": "鹹蛋苦瓜炒豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "苦瓜去籽切片撒鹽軟化再沖洗瀝乾，鹹蛋去殼捏碎，雞蛋豆腐切丁煎到金黃；鹹蛋炒到起泡，加薑末和苦瓜拌炒，再放豆腐和少許水，加調味料收汁。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "250公克（原書寫翠綠苦瓜）",
+    "name_original": "苦瓜",
+    "amount_original": "250公克（原書寫翠綠苦瓜）"
+   },
+   {
+    "name": "鹹熟蛋",
+    "amount": "2顆",
+    "name_original": "鹹熟蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克（切末）",
+    "name_original": "薑",
+    "amount_original": "20公克（切末）"
+   },
+   {
+    "name": "雞蛋豆腐",
+    "amount": "1盒",
+    "name_original": "雞蛋豆腐",
+    "amount_original": "1盒"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2茶匙",
+    "name_original": "糖",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "苦瓜去籽洗淨切片後，撒上鹽使其軟化，再以清水沖洗乾淨並瀝乾水分。",
+   "熟鹹蛋去殼，放入塑膠袋內搓開來備用。",
+   "雞蛋豆腐切成丁備用。",
+   "起油鍋，將雞蛋豆腐煎至表面呈現金黃色，撈起瀝乾油備用。",
+   "熱鍋加入作法2鹹蛋炒至出泡沫後，加入薑末與苦瓜拌炒，再加入豆腐及少許水。",
+   "最後加鹽及糖翻炒拌勻，收汁入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第47頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-078",
+  "name_zh": "半天筍燉湯",
+  "name_original": "半天筍燉湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "半天筍切片、乾金針泡發，水滾後放薑片、胡椒籽、半天筍和金針燉 40 分鐘，加鹽。",
+  "main_ingredient": "半天筍",
+  "ingredients": [
+   {
+    "name": "薑片",
+    "amount": "20公克",
+    "name_original": "薑片",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "胡椒籽",
+    "amount": "20公克",
+    "name_original": "胡椒籽",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "半天筍",
+    "amount": "200公克",
+    "name_original": "半天筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "乾金針",
+    "amount": "30公克",
+    "name_original": "乾金針",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "半天筍切成片、乾金針泡發備用。",
+   "起水鍋，水滾加入薑片、胡椒籽、半天筍及乾金針，燉煮40分鐘後，最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第47頁。半天筍是檳榔心，不在 200 項清單內，W2 主食材只算到金針。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-079",
+  "name_zh": "蠔皇鮑魚菇",
+  "name_original": "蠔皇鮑魚菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燴・蔬菜",
+  "description": "鮑魚菇切片和銀杏用素蠔油、糖醃 20 分鐘；娃娃菜對剖汆燙後拌鹽、糖、香油排盤，放上鮑魚菇和銀杏，醃汁加太白粉水勾芡淋上。",
+  "main_ingredient": "鮑魚菇",
+  "ingredients": [
+   {
+    "name": "鮑魚菇",
+    "amount": "300公克",
+    "name_original": "鮑魚菇",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "銀杏",
+    "amount": "50公克",
+    "name_original": "銀杏",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "娃娃菜",
+    "amount": "200公克",
+    "name_original": "娃娃菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "素蠔油",
+    "amount": "2湯匙",
+    "name_original": "素蠔油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙＋1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙＋1/2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "太白粉水",
+    "amount": "適量",
+    "name_original": "太白粉水",
+    "amount_original": "適量"
+   },
+   {
+    "name": "滷汁",
+    "amount": "200cc",
+    "name_original": "滷汁",
+    "amount_original": "200cc"
+   }
+  ],
+  "steps": [
+   "將鮑魚菇切片後與銀杏用素蠔油2湯匙、糖1茶匙醃約20分鐘。",
+   "將娃娃菜對剖洗淨備用。",
+   "起水鍋，汆燙娃娃菜，撈起瀝乾水，加入鹽1茶匙、糖1/2茶匙、香油1茶匙拌勻。",
+   "娃娃菜排入盤內，放上鮑魚菇與銀杏。",
+   "將滷汁加入太白粉水勻薄芡後，淋在鮑魚菇上即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第47頁。原書沒寫鮑魚菇是否要煮熟，也沒說明滷汁從哪來；這裡照原書記錄，使用前建議確認。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-080",
+  "name_zh": "美乃拌雙蔬",
+  "name_original": "美乃拌雙蔬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "綠竹筍連殼煮 40~50 分鐘放涼冰過，秋葵燙熟冰鎮切段，牛番茄切小塊；竹筍去殼切塊，和秋葵、番茄排盤，淋素美乃滋。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "秋葵",
+    "amount": "100公克",
+    "name_original": "秋葵",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "綠竹筍",
+    "amount": "200公克",
+    "name_original": "綠竹筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "100公克",
+    "name_original": "牛番茄",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "素美乃滋",
+    "amount": "50公克",
+    "name_original": "素美乃滋",
+    "amount_original": "50公克"
+   }
+  ],
+  "steps": [
+   "將綠竹筍洗淨連殼一起煮約40~50分鐘，取出待冷卻後，放入冰箱冷藏。",
+   "秋葵洗淨燙熟冰鎮後，切段備用。",
+   "牛番茄切小塊。",
+   "食用時，把冰涼的竹筍去殼切塊，再與秋葵及牛番茄一同排盤，淋上素美乃滋即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第48頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
+ },
+ {
+  "id": "gov-ntpcveg-081",
+  "name_zh": "香滷豆輪",
+  "name_original": "香滷豆輪",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "滷・燉",
+  "description": "海帶洗淨、豆輪泡水、薑切片，薑片爆香後放乾辣椒和八角炒香，加少許水、豆輪、海帶、香菇和調味料拌炒，煮滾轉小火約 30 分鐘。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "150公克（原書寫新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "150公克（原書寫新鮮香菇）"
+   },
+   {
+    "name": "海帶",
+    "amount": "200公克",
+    "name_original": "海帶",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豆輪",
+    "amount": "100公克",
+    "name_original": "豆輪",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "薑",
+    "amount": "15公克",
+    "name_original": "薑",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "5公克",
+    "name_original": "乾辣椒",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "八角",
+    "amount": "2粒",
+    "name_original": "八角",
+    "amount_original": "2粒"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2匙",
+    "name_original": "鹽",
+    "amount_original": "1/2匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1茶匙",
+    "name_original": "冰糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "海帶洗淨、豆輪泡水、薑切片備用。",
+   "起油鍋，爆香薑片，再放入乾辣椒、八角炒香，接著加入少許水、豆輪、海帶及所有調味料拌炒入味，煮滾後轉小火煮約30分鐘至入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第48頁。原書作法沒寫香菇何時下鍋。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg",
+  "image_author": "frankenstoen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+  "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-ntpcveg-082",
+  "name_zh": "樹籽炒山蘇",
+  "name_original": "樹籽炒山蘇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "山蘇去硬梗洗淨，薑末爆香後放樹籽和山蘇拌炒，加適量水和調味料炒熟。",
+  "main_ingredient": "山蘇",
+  "ingredients": [
+   {
+    "name": "山蘇",
+    "amount": "500公克",
+    "name_original": "山蘇",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克（切末）",
+    "name_original": "薑",
+    "amount_original": "20公克（切末）"
+   },
+   {
+    "name": "樹籽",
+    "amount": "50公克",
+    "name_original": "樹籽",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2茶匙",
+    "name_original": "香油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "山蘇去除硬梗洗淨備用。",
+   "起油鍋，爆香薑末，加入樹籽及山蘇拌炒，再加入適量的水及調味料炒熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第48頁。山蘇不在 200 項清單內。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
