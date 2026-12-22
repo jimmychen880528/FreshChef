@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（138 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（143 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -168,6 +168,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 胚芽米飯（第84頁）：主食
 - 牛蒡銀耳盅（第85頁）：甜湯
 - 白飯（第85頁）：主食
+- 海帶排骨湯（第86頁）：資料庫已有「薑絲海帶排骨湯」，材料和作法相同
+- 橘子（第86頁）：水果
+- 山藥捲餅（第87頁）：主食（潤餅）
+- 低脂鮮奶（第87頁）：飲品
+- 燕麥飯（第87頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -309,3 +314,8 @@ gov-ntpcdm-136 八角蘿蔔燉豬肉｜沒有圖片
 gov-ntpcdm-137 白菜菇菇湯｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
 gov-ntpcdm-138 蒜味菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
 gov-ntpcdm-139 鹽烤秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg
+gov-ntpcdm-140 黃瓜雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpcdm-141 肉燥大陸妹｜沒有圖片
+gov-ntpcdm-142 鮮菇炒芥菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-ntpcdm-143 紅糟雞｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpcdm-144 銀芽炒豆干｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
