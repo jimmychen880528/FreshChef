@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（102 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（108 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -99,6 +99,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（102 
 - 香椿炒飯（第57頁）：主食
 - 炒四季豆（第57頁）：資料庫已有同名同主食材的一道
 - 綠豆仁湯（第57頁）：甜湯
+- 薏仁糙米飯（第58頁）：主食
+- 香蕉（第58頁）：水果
+- 芋頭薏仁粥（第59頁）：主食
+- 涼拌四季豆（第59頁）：資料庫已有同名同主食材的一道
+- 葡萄（第59頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -204,3 +209,9 @@ gov-ntpcveg-099 時蔬燴竹筍｜代替圖（竹筍照片）｜作者：Ianbu�
 gov-ntpcveg-100 糖醋芋捲｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
 gov-ntpcveg-101 鳳梨醬杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
 gov-ntpcveg-102 番茄時蔬湯｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcveg-103 雪菜百頁｜沒有圖片
+gov-ntpcveg-104 鮮蔬燴豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-105 蘆筍百合｜沒有圖片
+gov-ntpcveg-106 牛蒡湯｜沒有圖片
+gov-ntpcveg-107 黃瓜燴雙菇｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcveg-108 沙茶炒空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
