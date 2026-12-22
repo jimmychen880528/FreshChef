@@ -7460,5 +7460,175 @@
   "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
   "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-ntpcveg-098",
+  "name_zh": "馬鈴薯沙拉",
+  "name_original": "馬鈴薯沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "涼拌",
+  "description": "馬鈴薯去皮切塊，紅蘿蔔去皮切小丁，一起蒸熟，趁熱搗泥放涼，加鹽和沙拉醬拌勻。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "20公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "50公克（切丁）",
+    "name_original": "小黃瓜",
+    "amount_original": "50公克（切丁）"
+   },
+   {
+    "name": "沙拉醬",
+    "amount": "2湯匙",
+    "name_original": "沙拉醬",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "馬鈴薯去皮，切塊備用；紅蘿蔔去皮，切小丁備用。",
+   "將作法1食材放入蒸籠蒸熟，趁熱搗泥放涼。",
+   "最後加入鹽及沙拉醬拌勻，再放入葡萄乾即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第56頁。原書馬鈴薯寫 20 公克，比紅蘿蔔還少，可能是印刷錯誤；作法提到葡萄乾和小黃瓜，但葡萄乾沒列在材料表，小黃瓜何時加入也沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-ntpcveg-099",
+  "name_zh": "時蔬燴竹筍",
+  "name_original": "時蔬燴竹筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "炒鍋"
+  ],
+  "category": "燴・蔬菜",
+  "description": "乾香菇泡開切塊，木耳切片，紅蘿蔔切塊，竹筍切塊蒸熟；薑末爆香後放全部材料拌炒，加醬油、白胡椒粉和冰糖煮到收湯汁，勾薄芡。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "乾香菇",
+    "amount": "30公克",
+    "name_original": "乾香菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "竹筍",
+    "amount": "200公克",
+    "name_original": "竹筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "60公克",
+    "name_original": "黑木耳",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "60公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1/2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（切末）",
+    "name_original": "薑",
+    "amount_original": "10公克（切末）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2湯匙",
+    "name_original": "醬油",
+    "amount_original": "1/2湯匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1/2湯匙",
+    "name_original": "冰糖",
+    "amount_original": "1/2湯匙"
+   }
+  ],
+  "steps": [
+   "乾香菇泡開切塊，木耳切片，紅蘿蔔切塊備用。",
+   "竹筍切塊，蒸熟備用。",
+   "起油鍋，爆香薑末後，將作法1、2食材倒入鍋中拌炒後，再加入醬油、白胡椒粉、冰糖略煮至收湯汁。",
+   "最後勾薄芡拌炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第56頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
  }
 ]

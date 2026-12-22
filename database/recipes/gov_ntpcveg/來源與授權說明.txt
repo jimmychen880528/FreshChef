@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（97 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（99 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -93,6 +93,9 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（97 �
 - 養生紫米飯（第54頁）：主食，且用中藥材桂圓
 - 山藥枸杞絲瓜（第55頁）：資料庫已有同名同主食材的一道
 - 蜂蜜檸檬（第55頁）：飲品
+- 苦茶油拌麵（第56頁）：主食
+- 燙地瓜葉（第56頁）：資料庫已有同名同主食材的一道
+- 鳳梨（第56頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -193,3 +196,5 @@ gov-ntpcveg-094 福菜滷桂竹筍｜沒有圖片
 gov-ntpcveg-095 涼拌過貓菜｜沒有圖片
 gov-ntpcveg-096 塔香海龍｜沒有圖片
 gov-ntpcveg-097 味噌醬烤美人腿｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcveg-098 馬鈴薯沙拉｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-099 時蔬燴竹筍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
