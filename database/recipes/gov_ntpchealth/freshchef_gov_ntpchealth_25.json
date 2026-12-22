@@ -1787,5 +1787,223 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
   "image_match": "代替圖（鯛魚照片）"
+ },
+ {
+  "id": "gov-ntpchealth-023",
+  "name_zh": "蔥燒豆腐",
+  "name_original": "蔥燒豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "豆腐切塊煎到金黃，青蔥段和調味料下鍋，放回豆腐紅燒，燒透後勾芡。",
+  "main_ingredient": "豆腐",
+  "ingredients": [
+   {
+    "name": "豆腐",
+    "amount": "300公克",
+    "name_original": "豆腐",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "100公克",
+    "name_original": "青蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙＋1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙＋1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1茶匙",
+    "name_original": "糖",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "2茶匙",
+    "name_original": "太白粉",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "青蔥用清水洗淨、切段，豆腐切成3公分長的塊備用。",
+   "熱油鍋，放入豆腐煎至金黃色後備用。",
+   "熱鍋油，青蔥及調味料後放入豆腐一同紅燒，燒透後用太白粉勾芡即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第22頁。原書沒寫紅燒時加不加水。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-024",
+  "name_zh": "薑絲蠔油芥蘭",
+  "name_original": "蠔油芥蘭菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "薑絲炒香，放芥蘭菜加少量水，燜熟後加蠔油拌炒。",
+  "main_ingredient": "芥蘭菜",
+  "ingredients": [
+   {
+    "name": "芥蘭菜",
+    "amount": "400公克（原書寫小芥蘭）",
+    "name_original": "芥蘭菜",
+    "amount_original": "400公克（原書寫小芥蘭）"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克（薑絲）",
+    "name_original": "薑",
+    "amount_original": "5公克（薑絲）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "蠔油",
+    "amount": "2湯匙",
+    "name_original": "蠔油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "少量",
+    "name_original": "水",
+    "amount_original": "少量"
+   }
+  ],
+  "steps": [
+   "芥蘭菜洗淨後切段備用。",
+   "熱油鍋，放入薑絲拌炒後放入芥蘭菜並加入少量的水，待菜燜熟後加入蠔油拌炒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第22頁。原書菜名是「蠔油芥蘭菜」，資料庫已有同名同主料（養生食譜，燙的），這道是薑絲炒，所以改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gailan.jpg",
+  "image_author": "Kowloonese",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Gailan.jpg",
+  "image_match": "代替圖（芥蘭菜照片）"
+ },
+ {
+  "id": "gov-ntpchealth-025",
+  "name_zh": "菇菇排骨湯",
+  "name_original": "菇菇排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "6杯水滾後放薑片和排骨，煮沸後放市售綜合菇，煮熟加鹽，撒芹菜末。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "100公克",
+    "name_original": "排骨",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "300公克（原書寫市售綜合菇1包）",
+    "name_original": "鴻喜菇",
+    "amount_original": "300公克（原書寫市售綜合菇1包）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "少許（芹菜末）",
+    "name_original": "芹菜",
+    "amount_original": "少許（芹菜末）"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "6杯",
+    "name_original": "水",
+    "amount_original": "6杯"
+   }
+  ],
+  "steps": [
+   "排骨洗淨用水燙過後備用。",
+   "綜合菇類洗淨切成同等大小備用。",
+   "鍋中放入6杯水水滾後放入薑片及排骨，煮沸後再放入綜合菇。",
+   "煮熟後加鹽調味後加上芹菜末，熄火即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第22頁。原書用市售綜合菇，種類沒寫；配圖看不清楚，我暫記鴻喜菇並在這裡說明。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
