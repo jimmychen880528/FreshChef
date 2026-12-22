@@ -9215,5 +9215,152 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
   "image_match": "代替圖（紅蘿蔔照片）"
+ },
+ {
+  "id": "gov-ntpcveg-121",
+  "name_zh": "番茄烤麩",
+  "name_original": "番茄烤麩",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・蔬菜",
+  "description": "番茄、紅蘿蔔和木耳切小塊，烤麩剝半油炸到酥；薑片爆香後加糖和醬油拌勻，放番茄、紅蘿蔔和木耳炒入味，最後放烤麩燒透。",
+  "main_ingredient": "番茄",
+  "ingredients": [
+   {
+    "name": "番茄",
+    "amount": "100公克",
+    "name_original": "番茄",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "70公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "木耳",
+    "amount": "40公克",
+    "name_original": "木耳",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "烤麩",
+    "amount": "150公克",
+    "name_original": "烤麩",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "番茄、紅蘿蔔、木耳洗淨切小塊備用。",
+   "烤麩剝半以油炸酥備用。",
+   "起油鍋，爆香薑片，放入糖及醬油拌勻，加入番茄、紅蘿蔔及木耳拌炒入味，最後加入烤麩燒透。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第68頁。炸烤麩的油量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-122",
+  "name_zh": "黃豆芽炒海帶",
+  "name_original": "黃豆芽炒海帶",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "黃豆芽和海帶洗淨，海帶切絲或切小段，一起下油鍋炒熟，加鹽和糖拌勻。",
+  "main_ingredient": "黃豆芽",
+  "ingredients": [
+   {
+    "name": "黃豆芽",
+    "amount": "100公克",
+    "name_original": "黃豆芽",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "海帶",
+    "amount": "120公克",
+    "name_original": "海帶",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "黃豆芽及海帶洗淨，海帶切絲或切小段。",
+   "起油鍋，放進黃豆芽與海帶拌炒熟後，加入鹽及糖調味拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第68頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
