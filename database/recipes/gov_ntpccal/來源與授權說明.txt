@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（37 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（43 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -44,6 +44,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 醋拌乾海帶（第29頁）：原書寫買現成
 - 牛蒡絲（第29頁）：沒有作法
 - 芝麻飯（第29頁）：主食
+- 味噌魚湯（第30頁）：小魚乾和海帶芽都不是主檔主料
+- 芝麻飯（第30頁）：主食
+- 香蕉（第30頁）：水果，不是料理
+- 蘋果牛奶（第31頁）：飲料
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -84,3 +88,9 @@ gov-ntpccal-034 涼拌牛肉｜沒有圖片
 gov-ntpccal-035 苦瓜鳳梨湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
 gov-ntpccal-036 魩仔魚粥｜沒有圖片
 gov-ntpccal-037 起司肉捲｜沒有圖片
+gov-ntpccal-038 芹香干絲｜沒有圖片
+gov-ntpccal-039 鐵板豆芽｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpccal-040 豆瓣鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Petter Fjeld｜授權：CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/｜https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG
+gov-ntpccal-041 青椒肉絲｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpccal-042 蝦米瓠瓜｜沒有圖片
+gov-ntpccal-043 蓮藕大骨湯｜代替圖（蓮藕照片）｜作者：FotoosRobin｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Lotus_root.jpg
