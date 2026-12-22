@@ -126,7 +126,7 @@ def test_recipe_chat(monkeypatch):
         member=call("POST","/family/members",201,{"name":"家人","allergens":["花生"]},u)["id"]
         out,titles=ask("湯",{"keywords_zh":["蛋花湯-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
         assert meal[0].names==[] and titles==["蛋花湯"] and out["note"]=="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜；符合的只有 1 道，少於你選的 3 道"
-        out,_=ask("湯",{"keywords_zh":["不存在-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
+        out,_=ask("怪菜",{"keywords_zh":["不存在-"+tag],"keywords_en":["egg soup"]},rows=[egg_meal(1,"Egg Soup")])
         assert meal[0].names==[] and meal[0].searched==0   # 一般推薦也不查外部
         assert out["note"]==f"家中有過敏／忌口設定，為了安全沒有搜尋外部食譜；找不到符合「不存在-{tag}」的食譜，以下是一般推薦"
         call("DELETE",f"/family/members/{member}",token=u)
