@@ -39,6 +39,7 @@ class SimilarFoods(unittest.TestCase):
                 with self.subTest(f"{a}/{b}"):
                     self.assertEqual(words(b+"可以做什麼",a),[b]);self.assertEqual(words(b+"可以做什麼",b),[b]);self.assertEqual(words(a+"可以做什麼",a),[a])
         self.assertEqual(words("番茄可以做什麼","番茄醬"),["番茄"]);self.assertEqual(words("想吃牛奶料理","牛奶料理"),["牛奶"])
+        self.assertEqual(repair(Wish(styles=["清淡"]),"薑黃粉可以做什麼").keywords_zh,["薑黃粉"])   # 實測 Qwen 漏掉食材
         self.assertTrue(mentions("番茄和番茄醬","番茄"))
     def test_restrictions_never_miss(self):
         for name,foods in MUST_BLOCK.items():

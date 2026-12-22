@@ -118,7 +118,7 @@ def repair(wish:Wish,message:str,history=()):
     if mains and not any(is_food(w) for w in words) and any(w not in foods for w in added): words=[*mains,*words]
     if not (words or wish.styles or wish.avoid or wish.max_minutes): words=[w for w in sure if w!="飯"]   # 飯不補：「今天想煮飯」多半是指做菜
     # 只說「想吃辣的」：口味就是條件，不能只拿來排序，不然會混進不辣的菜。
-    if not words: words=[w for w in sure if w in MUST_STYLES]
+    if not words: words=[w for w in sure if w in MUST_STYLES or is_food(w)]   # 模型漏掉使用者說的食材也補回來
     missing=[w for w in sure if w in DISH_FORMS and w!="飯" and not any(k.endswith(w) for k in words)]
     words=[*words[:5-len(missing)],*missing]
     styles=[w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
