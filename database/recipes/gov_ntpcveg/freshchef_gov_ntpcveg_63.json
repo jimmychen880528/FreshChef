@@ -4221,5 +4221,271 @@
   ],
   "image_url": "",
   "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-061",
+  "name_zh": "烤洋芋片",
+  "name_original": "烤洋芋片",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤",
+  "description": "洋芋洗淨帶皮切片鋪烤盤，淋上橄欖油、黑胡椒和海鹽拌勻，進烤箱烤約 20 分鐘，沾無蛋美乃滋吃。",
+  "main_ingredient": "洋芋",
+  "ingredients": [
+   {
+    "name": "洋芋",
+    "amount": "600公克",
+    "name_original": "洋芋",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "無蛋美乃滋",
+    "amount": "1湯匙",
+    "name_original": "無蛋美乃滋",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "海鹽",
+    "amount": "少許",
+    "name_original": "海鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "將洋芋洗淨帶皮切片，放置烤盤備用。",
+   "將橄欖油、黑胡椒及海鹽混合拌勻，淋在洋芋片上，放入烤箱約20分鐘後，再盛盤沾無蛋美乃滋食用即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第40頁。原書菜名第一個字被頁面圖案蓋住，只看得到「洋芋」，菜名是我們依作法取的；原書沒寫烤箱溫度。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcveg-062",
+  "name_zh": "什錦小黃瓜",
+  "name_original": "什錦小黃瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "小黃瓜去籽切條，紅蘿蔔、山藥、黑木耳切片，草菇對半切，全部汆燙瀝乾；薑片、豆芽和枸杞先炒香，再放其他材料，加調味料和少許水炒勻，勾薄芡淋香油。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "80公克",
+    "name_original": "小黃瓜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "豆芽菜",
+    "amount": "20公克",
+    "name_original": "豆芽菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "草菇",
+    "amount": "20公克",
+    "name_original": "草菇",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "薑片",
+    "amount": "10公克",
+    "name_original": "薑片",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "40公克",
+    "name_original": "山藥",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "5公克",
+    "name_original": "枸杞",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "5公克",
+    "name_original": "黑木耳",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1茶匙",
+    "name_original": "太白粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "砂糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1湯匙",
+    "name_original": "香油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "小黃瓜去籽切長條，紅蘿蔔、山藥、黑木耳切片，草菇對半切。",
+   "將所有食材分別汆燙瀝乾備用。",
+   "起油鍋，將薑片、豆芽、枸杞放入鍋中炒香，再加入作法2材料拌炒。",
+   "最後加入鹽、砂糖、少許水炒勻，起鍋前勾薄芡和淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第40頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcveg-063",
+  "name_zh": "豆醬燒百頁",
+  "name_original": "豆醬燒百頁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "百頁豆腐切塊，辣椒和薑切末，碧玉筍切段；薑末和辣椒末爆香後加黃豆醬、糖、香菇粉和少許水，再放百頁豆腐燜約 5 分鐘，最後加碧玉筍。",
+  "main_ingredient": "百頁豆腐",
+  "ingredients": [
+   {
+    "name": "百頁豆腐",
+    "amount": "250公克",
+    "name_original": "百頁豆腐",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "薑",
+    "amount": "10公克（切末）",
+    "name_original": "薑",
+    "amount_original": "10公克（切末）"
+   },
+   {
+    "name": "碧玉筍",
+    "amount": "10公克",
+    "name_original": "碧玉筍",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "5公克（切末）",
+    "name_original": "辣椒",
+    "amount_original": "5公克（切末）"
+   },
+   {
+    "name": "水",
+    "amount": "100cc",
+    "name_original": "水",
+    "amount_original": "100cc"
+   },
+   {
+    "name": "葵花籽油",
+    "amount": "1湯匙",
+    "name_original": "葵花籽油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "黃豆醬",
+    "amount": "1湯匙",
+    "name_original": "黃豆醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "1/2茶匙",
+    "name_original": "細砂糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香菇粉",
+    "amount": "1/2茶匙",
+    "name_original": "香菇粉",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "先將百頁豆腐洗淨切塊，辣椒及薑切末，碧玉筍切段備用。",
+   "熱鍋加入葵花籽油，放入薑末及辣椒末爆香，加入黃豆醬、細砂糖、香菇粉及少許水拌勻。",
+   "再加入百頁豆腐燜約5分鐘，最後加入碧玉筍段，起鍋盛盤即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第41頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
