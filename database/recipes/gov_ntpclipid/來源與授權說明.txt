@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（31 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（35 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -38,6 +38,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 五穀飯（第24頁）：主食
 - 蘋果（第25頁）：水果
 - 熱拿鐵（第26頁）：飲品
+- 清炒茭白筍（第27頁）：資料庫已有同名同主食材的一道
+- 桂圓蓮子湯（第27頁）：甜湯
+- 燕麥飯（第27頁）：主食
+- 清炒青江菜（第28頁）：資料庫已有同名同主食材的一道
+- 柳丁（第28頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -72,3 +77,7 @@ gov-ntpclipid-028 地瓜堅果三明治｜代替圖（地瓜照片）｜作者�
 gov-ntpclipid-029 金黃番薯飯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
 gov-ntpclipid-030 鹽烤竹莢魚｜沒有圖片
 gov-ntpclipid-031 韭菜花炒豬肝｜沒有圖片
+gov-ntpclipid-032 冬瓜肉片湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-ntpclipid-033 乾煎豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpclipid-034 蛤蠣炒絲瓜｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpclipid-035 黃豆芽雞絲湯｜沒有圖片
