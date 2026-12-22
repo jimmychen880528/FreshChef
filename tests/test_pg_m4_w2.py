@@ -81,6 +81,13 @@ def test_pick_eight_returns_eight(world):   # W2-M4-01、W2-C-02
     assert set(w.names(out))=={"番茄0號","番茄1號","番茄2號"}
     w.call("POST","/recipes/recommendations",{"servings":2,"count":11},400)
 
+def test_seed_has_all_eight_kitchenware(world):
+    from backend.master_lists import KITCHENWARE
+    from scripts.seed import main
+    main();main()   # 重跑不會重複
+    have=[t["name"] for t in world.call("GET","/kitchenware")]
+    assert "蒸籠" in have and all(have.count(n)==1 for n in KITCHENWARE)
+
 def test_preference_switch(world):   # W2-M4-02
     w=world;w.food("牛番茄")
     w.recipes(("番茄湯","台式",["牛番茄"]),("五星菜","台式",["牛番茄","豬肉"]),("一星菜","台式",["牛番茄"]),("義式番茄","義式",["牛番茄","洋蔥"]))

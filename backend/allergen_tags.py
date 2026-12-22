@@ -1,6 +1,6 @@
 """由菜名、食材與步驟文字推出「過敏原:<11 類>」標記；給網路食譜與食譜庫匯入共用，不靠人工或 AI 標。
 
-比對的詞＝固定清單 v2 §3.1 的品種＋補充品項（allergen_supplement，待 M1 確認）＋下面幾個食譜常見寫法。
+比對的詞＝固定清單 v2 §3.1 的品種＋補充品項（allergen_supplement）＋下面幾個食譜常見寫法。
 依清單 §3.2，調味料不比對（醬油的大豆與小麥、蠔油、魚露、香油都不會標）。
 """
 from .allergen_supplement import CATEGORY_EXTRA

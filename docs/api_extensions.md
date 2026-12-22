@@ -161,7 +161,7 @@
 - 換算在存檔前完成，所以推薦結果、GET /recipes/{id} 與料理日記的數量一致。
 - 加入採買清單（POST /shopping/from-recipe）時 `quantity` 仍必須是大於 0 的數字（不可送 null）；遇到「適量」請由使用者輸入，預設 1。
 
-## W2 M4：今日推薦第二週（細節與待確認事項見 `docs/W2_M4_今日推薦.md`）
+## W2 M4：今日推薦第二週（細節與決定見 `docs/W2_M4_今日推薦.md`）
 
 `POST /recipes/recommendations` 與 `POST /recipes/chat` 的請求：
 
