@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（24 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（28 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -28,6 +28,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 敏豆粥（第21頁）：主食（粥）
 - 炒油菜（第21頁）：資料庫已有同名同主食材的一道
 - 紅豆飯（第21頁）：主食
+- 地瓜麥角湯（第22頁）：甜湯
+- 芋香飯（第23頁）：主食
+- 蘋果（第23頁）：水果
+- 紅燒茄子（第23頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -55,3 +59,7 @@ gov-ntpcbp-021 茭白筍炒肉絲｜代替圖（茭白筍照片）｜作者：Fu
 gov-ntpcbp-022 玉米豆腐湯｜沒有圖片
 gov-ntpcbp-023 金針菇炒肉絲｜沒有圖片
 gov-ntpcbp-024 豆瓣旗魚丁｜代替圖（旗魚照片）｜作者：Naturalis Biodiversity Center｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg
+gov-ntpcbp-025 紫菜豆腐湯｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcbp-026 煎土魠魚｜沒有圖片
+gov-ntpcbp-027 番茄肉片｜沒有圖片
+gov-ntpcbp-028 蝦米黃瓜湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
