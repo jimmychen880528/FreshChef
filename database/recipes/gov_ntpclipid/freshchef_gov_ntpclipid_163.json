@@ -11527,5 +11527,279 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
   "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-ntpclipid-160",
+  "name_zh": "西芹炒雞柳",
+  "name_original": "西芹炒雞柳",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "紅蘿蔔、西洋芹、玉米筍切斜片，雞胸肉切粗條汆燙，蒜頭爆香後全部炒熟，加沙茶醬和鹽。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "玉米筍",
+    "amount": "120（原書沒寫單位）",
+    "name_original": "玉米筍",
+    "amount_original": "120（原書沒寫單位）"
+   },
+   {
+    "name": "西洋芹",
+    "amount": "140公克",
+    "name_original": "西洋芹",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "雞胸肉",
+    "amount": "120公克",
+    "name_original": "雞胸肉",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1湯匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "紅蘿蔔去皮、西洋芹削除老皮，與玉米筍均切斜片。",
+   "雞胸肉切成粗條狀，汆燙、撈出。",
+   "鍋中倒入油燒熱，爆香蒜頭，放入所有食材炒熟，再加調味料拌炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第95頁。原書玉米筍只寫「120」沒寫單位，照同書寫法應該是公克。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntpclipid-161",
+  "name_zh": "鳳梨蒸魚片",
+  "name_original": "鳳梨蒸魚片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "魴魚抹鹽，鳳梨切塊鋪上，淋魚露放電鍋蒸熟。",
+  "main_ingredient": "魴魚",
+  "ingredients": [
+   {
+    "name": "魴魚",
+    "amount": "320公克",
+    "name_original": "魴魚",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "鳳梨",
+    "amount": "400公克（原書寫新鮮鳳梨）",
+    "name_original": "鳳梨",
+    "amount_original": "400公克（原書寫新鮮鳳梨）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "魚露",
+    "amount": "1湯匙",
+    "name_original": "魚露",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "魴魚抹鹽、鳳梨切塊。",
+   "淋上魚露一起入電鍋蒸熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第95頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpclipid-162",
+  "name_zh": "日式涼拌洋蔥",
+  "name_original": "日式涼拌洋蔥",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [],
+  "category": "涼拌・蔬菜",
+  "description": "洋蔥切絲泡冷開水冰鎮，吃前拌日式醬油、味醂、糖和少許檸檬汁。",
+  "main_ingredient": "洋蔥",
+  "ingredients": [
+   {
+    "name": "洋蔥",
+    "amount": "240公克",
+    "name_original": "洋蔥",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "日式醬油",
+    "amount": "3湯匙",
+    "name_original": "日式醬油",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "味醂",
+    "amount": "2湯匙",
+    "name_original": "味醂",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1湯匙",
+    "name_original": "糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "檸檬汁",
+    "amount": "少許",
+    "name_original": "檸檬汁",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "洋蔥切絲，泡入冷開水，放入冰箱冰鎮。",
+   "食用前加入調味料拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第96頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg",
+  "image_author": "Colin",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+  "image_match": "代替圖（洋蔥照片）"
+ },
+ {
+  "id": "gov-ntpclipid-163",
+  "name_zh": "海帶芽味噌豆腐湯",
+  "name_original": "海帶芽味噌豆腐湯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "嫩豆腐切塊放滾水略煮，加海帶芽和調勻的味噌煮滾，最後加鹽。",
+  "main_ingredient": "嫩豆腐",
+  "ingredients": [
+   {
+    "name": "紫菜",
+    "amount": "1片（原書材料寫紫菜，作法寫海帶芽）",
+    "name_original": "紫菜",
+    "amount_original": "1片（原書材料寫紫菜，作法寫海帶芽）"
+   },
+   {
+    "name": "嫩豆腐",
+    "amount": "140公克",
+    "name_original": "嫩豆腐",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "味噌",
+    "amount": "2湯匙",
+    "name_original": "味噌",
+    "amount_original": "2湯匙"
+   }
+  ],
+  "steps": [
+   "嫩豆腐切塊，放入滾水略煮。",
+   "加入海帶芽及調勻的味噌煮滾，最後加鹽即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血脂，低油脂），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第96頁。原書材料寫「紫菜1片」，作法和菜名卻寫海帶芽，兩者不一致，我照原書記錄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血脂食譜（低油脂）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA6ISC6aOf6K2cLjk3Njk4MzE5OQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（嫩豆腐照片）"
  }
 ]

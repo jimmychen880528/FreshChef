@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（159 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（163 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -189,6 +189,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 魚香茄子（第94頁）：資料庫已有同名同主食材的一道
 - 薑絲蛤蠣湯（第94頁）：資料庫已有「薑絲蛤蜊湯」，同一道菜
 - 椪柑（第94頁）：水果
+- 菠菜小魚粥（第95頁）：主食（粥）
+- 香Q紫米飯（第95頁）：主食
+- 米苔目甜湯（第96頁）：甜湯
+- 和風雙菇飯（第96頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -351,3 +355,7 @@ gov-ntpclipid-156 脆炒三蔬｜代替圖（花枝照片）｜作者：Diego De
 gov-ntpclipid-157 腐乳蒸軟排骨｜沒有圖片
 gov-ntpclipid-158 彩椒炒牛肉｜沒有圖片
 gov-ntpclipid-159 蘑菇炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpclipid-160 西芹炒雞柳｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-ntpclipid-161 鳳梨蒸魚片｜沒有圖片
+gov-ntpclipid-162 日式涼拌洋蔥｜代替圖（洋蔥照片）｜作者：Colin｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg
+gov-ntpclipid-163 海帶芽味噌豆腐湯｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
