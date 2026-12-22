@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（91 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（96 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -144,6 +144,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 優酪乳（第69頁）：市售飲品
 - 四神糙米飯（第69頁）：主食，用到芡實、乾山藥
 - 杜仲木瓜排骨湯（第69頁）：用到杜仲
+- 木瓜、香蕉（第70頁）：水果
+- 蘋果天麻燒山藥（第70頁）：用到天麻、遠志
+- 蜆仔保肝湯（第71頁）：用到柴胡
+- 參汁咖哩麵腸（第71頁）：用到黨參
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -238,3 +242,8 @@ gov-ntpcyang-088 丁香南瓜｜代替圖（南瓜照片）｜作者：Juan Emil
 gov-ntpcyang-089 黑白木耳炒西芹｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
 gov-ntpcyang-090 蔥花麵餅｜沒有圖片
 gov-ntpcyang-091 韭黃炒黑木耳｜沒有圖片
+gov-ntpcyang-092 創意番茄沙拉｜沒有圖片
+gov-ntpcyang-093 瓠瓜蝦仁水餃｜沒有圖片
+gov-ntpcyang-094 綿密白菜豆腐煲｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcyang-095 三色圓湯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-ntpcyang-096 清炒莧菜｜沒有圖片
