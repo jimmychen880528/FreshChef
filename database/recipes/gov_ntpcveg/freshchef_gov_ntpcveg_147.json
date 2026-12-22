@@ -10970,5 +10970,229 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
   "image_match": "代替圖（豆干照片）"
+ },
+ {
+  "id": "gov-ntpcveg-145",
+  "name_zh": "滷大溪豆干",
+  "name_original": "滷大溪豆干",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "滷・燉",
+  "description": "豆干洗淨，辣椒和薑拍碎；爆香辣椒和薑後放豆干、醬油、八角和調味料拌勻，加水淹過豆干，煮滾後小火燜滷，取出切片淋香油。",
+  "main_ingredient": "豆干",
+  "ingredients": [
+   {
+    "name": "豆干",
+    "amount": "120公克",
+    "name_original": "豆干",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "八角",
+    "amount": "10公克",
+    "name_original": "八角",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "15公克",
+    "name_original": "辣椒",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/6茶匙",
+    "name_original": "糖",
+    "amount_original": "1/6茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "將豆干洗淨，辣椒及薑拍碎備用。",
+   "熱鍋，爆香辣椒及薑，放入豆干、醬油、八角及調味料拌勻，加入淹蓋過豆干的水量。",
+   "煮沸後再以小火燜滷，滷透即可取出切片排盤，淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第79頁。原書沒寫要滷多久。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%E8%B1%86%E5%B9%B2.jpg",
+  "image_author": "EHALAM BorG 600M",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
+  "image_match": "代替圖（豆干照片）"
+ },
+ {
+  "id": "gov-ntpcveg-146",
+  "name_zh": "拌三彩蒟蒻",
+  "name_original": "拌三彩蒟蒻",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌",
+  "description": "蒟蒻、青椒、紅椒和木耳切絲，全部汆燙熟後瀝乾擺盤，淋醬油膏。",
+  "main_ingredient": "青椒",
+  "ingredients": [
+   {
+    "name": "蒟蒻",
+    "amount": "60公克",
+    "name_original": "蒟蒻",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "青椒",
+    "amount": "60公克",
+    "name_original": "青椒",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "60公克（原書寫紅椒）",
+    "name_original": "紅甜椒",
+    "amount_original": "60公克（原書寫紅椒）"
+   },
+   {
+    "name": "木耳",
+    "amount": "30公克",
+    "name_original": "木耳",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1茶匙",
+    "name_original": "醬油膏",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蒟蒻、青椒、紅椒及木耳洗淨切絲。",
+   "起水鍋，水滾加入所有食材汆燙熟後，撈起瀝乾水擺盤，淋上醬油膏。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第79頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg",
+  "image_author": "Kham Tran",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg",
+  "image_match": "代替圖（青椒照片）"
+ },
+ {
+  "id": "gov-ntpcveg-147",
+  "name_zh": "醋嗆高麗菜",
+  "name_original": "醋嗆高麗菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "高麗菜切絲，和紅蘿蔔絲一起下油鍋炒熟，起鍋前加鹽和白醋翻炒。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "100公克",
+    "name_original": "高麗菜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔絲",
+    "amount": "100公克",
+    "name_original": "紅蘿蔔絲",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "2茶匙",
+    "name_original": "白醋",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "高麗菜洗淨切絲。",
+   "起油鍋，加入高麗菜絲及紅蘿蔔絲拌炒至熟。",
+   "起鍋前，加入鹽及白醋翻炒入味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。新北市衛生局素食食譜；份量照原書，我從原書頁面逐字讀取。原書第79頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
  }
 ]

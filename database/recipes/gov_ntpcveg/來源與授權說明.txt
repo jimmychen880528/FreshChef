@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（144 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（147 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -145,6 +145,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（144 
 - 燒海帶素麵筋（第78頁）：主食材海帶、素麵筋不在 200 項清單內
 - 薏仁漿（第78頁）：飲品
 - 什錦絲瓜麵（第78頁）：主食
+- 紅麴杏鮑菇（第79頁）：資料庫已有同名同主食材的一道
+- 聖女番茄（第79頁）：水果
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -292,3 +294,6 @@ gov-ntpcveg-141 九香紫茄｜代替圖（茄子照片）｜作者：Joydeep｜
 gov-ntpcveg-142 紫菜鮮菇湯｜沒有圖片
 gov-ntpcveg-143 白菜魚翅絲｜沒有圖片
 gov-ntpcveg-144 雪菜炒干絲｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-145 滷大溪豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-146 拌三彩蒟蒻｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-147 醋嗆高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
