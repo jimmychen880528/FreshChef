@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（169 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族健康食譜》（178 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -121,6 +121,10 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燙地瓜葉（第93頁）：資料庫已有同名同主食材的一道
 - 巧克力草莓（第93頁）：甜點
 - 芋頭飯（第93頁）：資料庫已有同名同主食材的一道
+- 蜜棗（第94頁）：水果
+- 清炒A菜（第95頁）：本書春季已收做法相同的蒜炒A菜
+- 紅豆薏仁飯（第95頁）：主食
+- 燒仙草（第96頁）：甜品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -293,3 +297,12 @@ gov-ntpchealth-166 牛蒡白玉湯｜沒有圖片
 gov-ntpchealth-167 養生饅頭漢堡｜沒有圖片
 gov-ntpchealth-168 香菇雞湯｜代替圖（雞肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
 gov-ntpchealth-169 橙汁排骨｜沒有圖片
+gov-ntpchealth-170 番茄燒豆腐｜沒有圖片
+gov-ntpchealth-171 蝦米豆皮白菜滷｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpchealth-172 塔香蛤蠣湯｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
+gov-ntpchealth-173 南瓜粥｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpchealth-174 炒素香｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpchealth-175 蘿蔔燉肉｜沒有圖片
+gov-ntpchealth-176 大頭菜湯｜沒有圖片
+gov-ntpchealth-177 芹香透抽｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-ntpchealth-178 菠菜拌菇｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
