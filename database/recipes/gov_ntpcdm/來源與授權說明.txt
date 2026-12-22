@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（53 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族糖尿病食譜》（57 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -77,6 +77,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 糙米飯（第40頁）：主食
 - 紫菜蛋花湯（第41頁）：只有蛋和紫菜
 - 杏水梨（第41頁）：水果
+- 燕麥粥（第42頁）：主食（粥）
+- 白飯（第42頁）：主食
+- 香滷雞腿（第42頁）：資料庫已有同名同主食材的一道
+- 冬瓜蛤蠣湯（第43頁）：資料庫已有「冬瓜蛤蜊湯」，同一道菜
+- 炒青江菜（第43頁）：資料庫已有同名同主食材的一道
+- 芝麻糊奶（第43頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -133,3 +139,7 @@ gov-ntpcdm-050 苦瓜炒肉片｜代替圖（苦瓜照片）｜作者：amanteda
 gov-ntpcdm-051 香菇蘿蔔燉肉｜沒有圖片
 gov-ntpcdm-052 珊瑚草拌雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
 gov-ntpcdm-053 蒜味地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpcdm-054 肉醬筍丁｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcdm-055 蒜醋涼拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcdm-056 芒果牛柳｜沒有圖片
+gov-ntpcdm-057 肉末茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
