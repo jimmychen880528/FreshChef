@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（64 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（68 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -114,6 +114,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 四君松阪飯（第52頁）：用到茯苓、白朮、黨參、甘草
 - 補氣絲瓜冬粉（第53頁）：用到黃耆、黨參
 - 冰淇淋（第53頁）：市售甜點
+- 燒餅油條、豆漿（第54頁）：市售品
+- 潤肺鹹魚百頁豆腐（第54頁）：用到沙參、麥冬、玉竹
+- 二白一紅涼拌小黃瓜（第55頁）：用到白芨、白茯苓
+- 木瓜（第55頁）：水果
+- 綠豆燕麥糙米飯（第55頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -181,3 +186,7 @@ gov-ntpcyang-061 枸杞蔥油餅｜沒有圖片
 gov-ntpcyang-062 三色涼拌四季豆｜代替圖（四季豆照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg
 gov-ntpcyang-063 荷葉干貝竹筍湯｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
 gov-ntpcyang-064 五顏六色什錦炒｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcyang-065 芋頭飯｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcyang-066 黃豆山藥苦瓜湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcyang-067 韭黃牛肉絲｜沒有圖片
+gov-ntpcyang-068 炒竹筍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg

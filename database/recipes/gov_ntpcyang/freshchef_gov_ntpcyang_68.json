@@ -5224,5 +5224,310 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
   "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-ntpcyang-065",
+  "name_zh": "芋頭飯",
+  "name_original": "芋頭飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "飯・根莖",
+  "description": "白米洗淨，芋頭切丁，一起放進電鍋煮。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "白米",
+    "amount": "240公克",
+    "name_original": "白米",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "芋頭",
+    "amount": "60公克",
+    "name_original": "芋頭",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "白米洗淨，芋頭切丁，二者混合放入電鍋煮即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第54頁。原書沒寫水量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/TaroAKL.jpg",
+  "image_author": "Kahuroa",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
+  "image_match": "代替圖（芋頭照片）"
+ },
+ {
+  "id": "gov-ntpcyang-066",
+  "name_zh": "黃豆山藥苦瓜湯",
+  "name_original": "黃豆山藥苦瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "排骨汆燙，和苦瓜塊、黃豆、丁香小魚乾加水煮40分鐘，再放山藥煮10分鐘，加鹽。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "200公克",
+    "name_original": "苦瓜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "100公克",
+    "name_original": "山藥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "黃豆",
+    "amount": "15公克",
+    "name_original": "黃豆",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "100公克",
+    "name_original": "排骨",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "丁香魚乾",
+    "amount": "10公克（原書寫丁香小魚乾）",
+    "name_original": "丁香魚乾",
+    "amount_original": "10公克（原書寫丁香小魚乾）"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "排骨汆燙去血水，山藥去皮切塊，苦瓜洗淨去籽切成塊狀，黃豆、丁香均沖洗一下。",
+   "取一湯鍋，放入排骨、苦瓜、黃豆、小魚乾，再加水煮40分鐘後，將山藥放進再煮10分鐘，加入鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第54頁。原書沒寫水量，黃豆也沒說要不要先泡。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcyang-067",
+  "name_zh": "韭黃牛肉絲",
+  "name_original": "韭黃牛肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・牛肉",
+  "description": "牛肉絲用醬油、黑胡椒粉、糖和太白粉醃20分鐘，快炒3分鐘盛起；餘油炒韭黃段和辣椒絲，灑水加鹽，倒回牛肉拌勻淋香油。",
+  "main_ingredient": "韭黃",
+  "ingredients": [
+   {
+    "name": "韭黃",
+    "amount": "200公克",
+    "name_original": "韭黃",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "牛肉片",
+    "amount": "60公克（原書寫牛肉，切絲）",
+    "name_original": "牛肉片",
+    "amount_original": "60公克（原書寫牛肉，切絲）"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "10公克",
+    "name_original": "紅辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "10公克",
+    "name_original": "太白粉",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "黑胡椒粉",
+    "amount": "半茶匙",
+    "name_original": "黑胡椒粉",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "半茶匙",
+    "name_original": "糖",
+    "amount_original": "半茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "韭黃洗淨切段，紅辣椒去籽切絲。",
+   "牛肉切絲，以醬油、黑胡椒粉、糖、太白粉醃20分鐘。",
+   "起油鍋，待油熱先下牛肉快炒3分鐘先盛起，餘油放入第1步的材料，灑一點水，加上鹽調味。",
+   "將牛肉倒入拌炒均勻，起鍋淋上香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第55頁。原書沒寫油量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcyang-068",
+  "name_zh": "炒竹筍",
+  "name_original": "炒竹筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "竹筍切細絲加水燜煮7到8分鐘，再放紅辣椒絲和鹽拌勻約1分鐘。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "400公克（原書寫竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "400公克（原書寫竹筍）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "10公克",
+    "name_original": "紅辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "水",
+    "amount": "300cc",
+    "name_original": "水",
+    "amount_original": "300cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "半茶匙",
+    "name_original": "鹽",
+    "amount_original": "半茶匙"
+   }
+  ],
+  "steps": [
+   "竹筍洗淨後切細絲，紅辣椒去籽切細絲。",
+   "鍋內放入沙拉油、竹筍絲，加水300cc拌炒後燜煮約7–8分鐘，加入紅辣椒、鹽調味拌勻，約1分鐘後即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第55頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
  }
 ]
