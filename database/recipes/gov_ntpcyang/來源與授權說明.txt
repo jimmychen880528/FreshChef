@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（49 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族養生食譜》（52 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -89,6 +89,12 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 石斛燜苦瓜（第44頁）：用到石斛、麥門冬
 - 養生紫米粥（第44頁）：甜粥，主料是黑糯米和桂圓
 - 南瓜飯（第44頁）：資料庫已有同名同主料的南瓜飯（高纖食譜）
+- 地瓜飯（第45頁）：資料庫已有同名同主料
+- 生津消暑冬瓜湯（第45頁）：用到麥門冬、天花粉等中藥材
+- 蒟蒻炒絲瓜（第46頁）：用到草決明、火麻仁等中藥材
+- 火龍果（第46頁）：水果
+- 健胃培根捲（第46頁）：用到洛神花、麥芽等中藥材
+- 三色堅果炒飯（第46頁）：主食，主料是白飯和堅果，不在名單內
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -141,3 +147,6 @@ gov-ntpcyang-046 紅麴雙菇燴豆腐｜沒有圖片
 gov-ntpcyang-047 三色餅｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
 gov-ntpcyang-048 紫蘇豆豉蒸鯛魚｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
 gov-ntpcyang-049 小黃瓜燴三菇｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcyang-050 竹筍鹹粥｜沒有圖片
+gov-ntpcyang-051 乾煎白帶魚｜代替圖（白帶魚照片）｜作者：Totti｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_Umitamago.jpg
+gov-ntpcyang-052 玉米雞翅金針湯｜沒有圖片
