@@ -2889,5 +2889,246 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg",
   "image_match": "代替圖（蓮藕照片）"
+ },
+ {
+  "id": "gov-ntpccal-044",
+  "name_zh": "豉汁小排",
+  "name_original": "豉汁小排",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・豬肉",
+  "description": "豬小排和豆豉洗淨瀝乾，所有材料和調味料拌勻放電鍋蒸熟，撒蔥花。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "240公克（原書寫豬肉排）",
+    "name_original": "排骨",
+    "amount_original": "240公克（原書寫豬肉排）"
+   },
+   {
+    "name": "豆豉",
+    "amount": "30公克",
+    "name_original": "豆豉",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "20公克（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "20公克（蔥花）"
+   },
+   {
+    "name": "醬油",
+    "amount": "3湯匙",
+    "name_original": "醬油",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "豬小排洗淨、豆豉洗淨瀝乾。",
+   "所有材料及調味料拌勻，放入電鍋中蒸熟，取出後撒上蔥花即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-045",
+  "name_zh": "涼拌桶筍",
+  "name_original": "涼拌桶筍",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "桶筍切小放進滾水燙數秒，加醬油膏。",
+  "main_ingredient": "麻竹筍",
+  "ingredients": [
+   {
+    "name": "桶筍",
+    "amount": "240公克",
+    "name_original": "桶筍",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "3湯匙",
+    "name_original": "醬油膏",
+    "amount_original": "3湯匙"
+   }
+  ],
+  "steps": [
+   "筍洗淨後切小，放入滾水中燙數秒即可，並放入醬油膏調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第32頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpccal-046",
+  "name_zh": "香菇燒雞",
+  "name_original": "香菇燒雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・雞肉",
+  "description": "雞肉和香菇切丁，和砂糖、水、醬油、鹽一起放進電鍋蒸熟。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "雞肉",
+    "amount": "240公克（雞丁）",
+    "name_original": "雞肉",
+    "amount_original": "240公克（雞丁）"
+   },
+   {
+    "name": "香菇",
+    "amount": "140公克",
+    "name_original": "香菇",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "3湯匙",
+    "name_original": "醬油",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1湯匙",
+    "name_original": "糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "雞肉、香菇洗淨後切成丁。",
+   "把砂糖、水、醬油、鹽、香菇丁、雞丁一起加入電鍋中蒸熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第34頁。原書沒寫雞肉部位；配圖有青蔥段，但材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg",
+  "image_author": "frankenstoen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+  "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-ntpccal-047",
+  "name_zh": "菜心湯",
+  "name_original": "菜心湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯・蔬菜",
+  "description": "菜心去皮切塊，滾水中煮熟，加鹽和高湯塊。",
+  "main_ingredient": "菜心",
+  "ingredients": [
+   {
+    "name": "菜心",
+    "amount": "200公克",
+    "name_original": "菜心",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "高湯塊",
+    "amount": "1塊",
+    "name_original": "高湯塊",
+    "amount_original": "1塊"
+   },
+   {
+    "name": "水",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "水",
+    "amount_original": "適量（原書沒寫量）"
+   }
+  ],
+  "steps": [
+   "菜心洗淨去皮切塊備用。",
+   "準備一鍋水煮沸，將菜心放入煮熟並調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高鈣），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第34頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高鈣食譜：幸福健康好美味（保骨本）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6Yij6aOf6K2cLjk3Njk4NjY3NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]

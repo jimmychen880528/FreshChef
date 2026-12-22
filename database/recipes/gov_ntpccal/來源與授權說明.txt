@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（43 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高鈣食譜》（47 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -48,6 +48,16 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 芝麻飯（第30頁）：主食
 - 香蕉（第30頁）：水果，不是料理
 - 蘋果牛奶（第31頁）：飲料
+- 起司蛋餅（第32頁）：市售成品
+- 蘋果牛奶（第32頁）：飲料
+- 芝麻飯（第32頁）：主食
+- 黑糖紅豆湯（第33頁）：甜湯；紅豆不在主檔
+- 青木瓜湯（第33頁）：青木瓜不在主檔
+- 蝦醬空心菜（第33頁）：高纖食譜已收同名同主料
+- 芝麻飯（第33頁）：主食
+- 燙A菜（第34頁）：高纖食譜已收同名同主料
+- 紅燒小魚乾（第34頁）：原書寫買現成
+- 番茄優格（第34頁）：飲品
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -94,3 +104,7 @@ gov-ntpccal-040 豆瓣鱈魚｜代替圖（鱈魚照片）｜作者：Hans-Pette
 gov-ntpccal-041 青椒肉絲｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
 gov-ntpccal-042 蝦米瓠瓜｜沒有圖片
 gov-ntpccal-043 蓮藕大骨湯｜代替圖（蓮藕照片）｜作者：FotoosRobin｜授權：CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/｜https://commons.wikimedia.org/wiki/File:Lotus_root.jpg
+gov-ntpccal-044 豉汁小排｜沒有圖片
+gov-ntpccal-045 涼拌桶筍｜沒有圖片
+gov-ntpccal-046 香菇燒雞｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpccal-047 菜心湯｜沒有圖片
