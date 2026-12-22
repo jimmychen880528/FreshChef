@@ -77,7 +77,9 @@ def test_weekly_plan_workflow(monkeypatch):
                 if uid is None:continue
                 s.execute(text("DELETE FROM member_food_restrictions WHERE member_id IN (SELECT id FROM family_members WHERE user_id=:uid)"),{"uid":uid})
                 s.execute(text("DELETE FROM ingredient_categories WHERE ingredient_id IN (SELECT id FROM ingredients WHERE user_id=:uid)"),{"uid":uid})
-                for table in ("family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
+                for child in ("recipe_steps","recipe_kitchenware"):
+                    s.execute(text(f"DELETE FROM {child} WHERE recipe_id IN (SELECT id FROM recipes WHERE user_id=:uid)"),{"uid":uid})
+                for table in ("recipe_ratings","recipe_ingredients","recipes","family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
                     s.execute(text(f"DELETE FROM {table} WHERE user_id=:uid"),{"uid":uid})
                 s.execute(text("DELETE FROM users WHERE id=:uid"),{"uid":uid})
 
@@ -159,4 +161,15 @@ def verify_w2(client, call, u, v, request, monkeypatch, email):
     assert call("GET", f"/meal-plans/{ident}", token=u)["days"] == days
     with transaction() as s:
         assert s.scalar(text("SELECT count(*) FROM weekly_meal_plan_days WHERE plan_id=:id"), {"id": ident}) == 7
+    rating = f"/meal-plans/{ident}/days/1/rating"
+    call("PUT", rating, 404, {"stars":5}, v)
+    voted = call("PUT", rating, 200, {"stars":5}, u)
+    assert voted["preference_key"] == days[0]["preference_key"]
+    assert call("GET", f"/meal-plans/{ident}", token=u)["days"][0]["rating"] == 5
+    assert not call("POST", draft, data=data, token=u)["preference_available"]
+    preferred = call("POST", draft, data=dict(data, preferences=True), token=u)
+    assert preferred["preference_available"]
+    assert any(d["rating"] == 5 for d in preferred["plan"]["days"])
+    again = call("POST", swap, data=dict(day=3, snapshot=preferred["snapshot"], signature=preferred["signature"]), token=u)
+    assert again["preference_available"] and again["plan"]["estimated_total"] <= data["budget"]
     return ident

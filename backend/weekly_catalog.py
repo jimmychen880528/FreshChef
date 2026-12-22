@@ -3,6 +3,7 @@ from decimal import Decimal, ROUND_UP
 from sqlalchemy import select
 from .models import RecipeCatalog
 from .recipe_rules import conflict
+from .master_lists import ALLERGEN_CATEGORIES
 
 # (unit, package quantity, demo TWD). Never inserted into price_comparisons.
 PACKS = {
@@ -96,7 +97,8 @@ def load_catalog(session, offers, demo=False):
                            price=price, package_quantity=size, currency="TWD",
                            source_type="demo", availability="unknown", source_url=None, observed_at=None)
                       for name, (unit,size,price) in PACKS.items() if (name,unit) not in present)
-    return [dict(title=r.title.strip(), tools=r.required_kitchenware, ingredients=r.ingredients,
+    return [dict(source=r.source, external_id=r.external_id, cuisine=r.cuisine_tag,
+                 difficulty=r.difficulty, minutes=r.minutes, title=r.title.strip(), tools=r.required_kitchenware, ingredients=r.ingredients,
                  steps=r.steps, tags=r.tags, servings=r.servings, url=r.source_url,
                  license=r.source_license, demo=demo, id=r.id)
             for r in session.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id))]
@@ -122,5 +124,7 @@ def catalog_options(rows, tools, restrictions, quotes, people):
             needs.append((name,qty,unit))
         else:
             texts = [row["title"], *[i["name"] for i in row["ingredients"]], *row["steps"], *row["tags"], *[n for n,_,_ in needs]]
-            if needs and not conflict(texts, restrictions):
+            allergens = [t.split(":",1)[1] for t in row["tags"] if t.startswith("過敏原:")]
+            allergens += [v for a in allergens for v in ALLERGEN_CATEGORIES.get(a, ())]
+            if needs and not conflict(texts, restrictions) and not conflict(allergens, restrictions, {"allergen"}):
                 yield (row["title"], "、".join(row["tools"]) or "免開火", needs, row["steps"]), dict(row, estimated=estimated)

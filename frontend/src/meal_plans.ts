@@ -1,3 +1,4 @@
+import {ratingWidget,updateRating,type Rated,type RatingResult} from './ratings';
 /** UI-016/017：保存報價快照；W2 先預覽再確認。 */
 import {api,token} from './api';
 import {escape as E,errorBlock,errorText,value,type ViewContext} from './common';
@@ -5,7 +6,7 @@ import {quantity,safeSource,type PriceOffer} from './market_rules';
 
 import type {ShoppingDraft} from './shopping';
 import {weekDates} from './dashboard';
-export interface PlanDay {recipe_id?:number;source_url?:string;license?:string;demo_portions?:boolean;fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
+export interface PlanDay extends Rated {catalog_id?:number;recipe_id?:number;source_url?:string;license?:string;demo_portions?:boolean;fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
 type WeeklyOffer=Omit<PriceOffer,'source_type'> & {source_type:PriceOffer['source_type']|'live'|'wholesale';product_title?:string};
 export interface PlanPurchase {name:string;quantity:number;unit:string;offer:WeeklyOffer;packs:number;total:number}
 export interface MealPlan {id:number;budget:number;people:number;scope:'dinner';estimated_total:number;days:PlanDay[];purchases:PlanPurchase[];created_at:string}
@@ -81,6 +82,10 @@ export interface PlanCalendar {
 export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewContext){
   const weekKey='freshchef.m6.week';
   let week=weekDates()[0],plans=new Map<string,MealPlan>(),generation=0,pending=false;
+  root.addEventListener('recipe-rating-saved',e=>{
+    const out=(e as CustomEvent<RatingResult>).detail;
+    for(const plan of plans.values())for(const day of plan.days)updateRating(day,out);
+  });
   const lastWeek=sessionStorage.getItem(weekKey);
   if(lastWeek){
     try{week=displayWeek(lastWeek);}catch{sessionStorage.removeItem(weekKey);}
@@ -93,6 +98,9 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
     if(!active(n))return;root.innerHTML=heading(page,'讀取失敗')+'<div class="card">'+errorBlock+'<div class="bar">'+link(16,'回一週規劃')+link(3,'回首頁')+'</div></div>';
     root.querySelector<HTMLElement>('[data-error]')!.textContent=errorText(e);
   }
+  function displayPreview(days:PlanDay[]){
+    return '<section class="card"><h2>偏好一週食譜</h2><p class="notice">直接由食譜資料庫依你的評價、廚具及家庭限制推薦。此預覽未估價、不建立預算計畫；星等仍會儲存到料理日記。</p><div class="grid market-grid">'+days.map(d=>'<article class="card"><h3>第 '+E(d.day)+' 天 · '+E(d.title)+'</h3><p>廚具：'+E(d.tool)+'</p><ul>'+d.ingredients.map(x=>'<li>'+E(x.name)+' '+E(x.quantity??'')+' '+E(x.unit)+'</li>').join('')+'</ul><ol>'+d.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+ratingWidget(d,'/recipe-catalog/'+d.catalog_id+'/rating')+'</article>').join('')+'</div></section>';
+  }
   function displayPlan(p:MealPlan,draft=false,shownWeek=week){
     const title=draft?'草稿 · 尚未儲存':'已保存計畫 #'+E(p.id);
     return '<section class="card"><h2>'+title+'</h2><p>顯示週 '+E(shownWeek)+'</p>'+summary(p)+priceDetails(p)+
@@ -102,7 +110,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
        (draft?'<button type="button" data-swap="'+E(d.day)+'">換週'+'一二三四五六日'[d.day-1]+'的菜</button>':'')+
        (d.fresh?.length?'<strong>優先使用 '+E(d.fresh.join('、'))+'</strong>':'')+
        (d.missing_groups?'<p>'+E(d.missing_groups.length?'建議補充 '+d.missing_groups.join('、'):'含主食、蔬菜及蛋白質')+'</p>':'')+
-       '<p>廚具：'+E(d.tool)+'</p><ul>'+d.ingredients.map(x=>'<li>'+E(x.name)+' '+E(x.quantity)+' '+E(x.unit)+'</li>').join('')+'</ul><ol>'+d.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol></article>').join('')+'</div></section>';
+       '<p>廚具：'+E(d.tool)+'</p><ul>'+d.ingredients.map(x=>'<li>'+E(x.name)+' '+E(x.quantity)+' '+E(x.unit)+'</li>').join('')+'</ul><ol>'+d.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(draft?'':ratingWidget(d,'/meal-plans/'+p.id+'/days/'+d.day+'/rating'))+'</article>').join('')+'</div></section>';
   }
   type SavedPlan=Pick<MealPlan,'id'|'created_at'|'people'|'budget'> & {week_start:string|null};
   function historyForm(history:SavedPlan[]){
@@ -134,10 +142,16 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
       const existing=getPlan(target);
       root.innerHTML=heading(16,'一週晚餐規劃')+
         '<form id="week-select" class="card form"><label>顯示週（選任一天，對應周一）<input name="week" type="date" required value="'+E(target)+'"></label>'+errorBlock+'<button type="submit">切換顯示週</button><p class="muted">選擇週次即可讀取最近確認的計畫。</p></form>'+
-        '<div class="household-grid"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="1" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">排除忌口</label><label><input type="checkbox" name="preferences">套用偏好</label><p>未勾選排除忌口時不會過濾，請自行確認過敏原。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted"><a href="#4">冰箱</a>備註請單獨一行填「庫存：300克」、「庫存：0.5公斤」、「庫存：250毫升」或「庫存：6顆」。只抵用標示效期涵蓋用餐日、單位可換算的剩餘食材。只排入廚具符合、待買食材有報價的料理。最低預算依本次候選菜色計算。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
+        '<div class="household-grid"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="1" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">排除忌口</label><label><input type="checkbox" name="preferences">套用偏好</label><p>家庭過敏原一律過濾，仍請自行核對。勾選套用偏好後，優先安排高星料理與相似食材。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted"><a href="#4">冰箱</a>備註請單獨一行填「庫存：300克」、「庫存：0.5公斤」、「庫存：250毫升」或「庫存：6顆」。只抵用標示效期涵蓋用餐日、單位可換算的剩餘食材。只排入廚具符合、待買食材有報價的料理。最低預算依本次候選菜色計算。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
         historyForm(history)+'</div>'+disclaimer+
+        '<form id="preference-preview" class="card form"><h2>偏好一週食譜（不估價）</h2><p>依星等、菜系與食材推薦。可直接評分，不會儲存為預算計畫。</p><label>人數<input name="people" type="number" min="1" max="12" required value="2"></label>'+errorBlock+'<button type="submit">產生偏好一週食譜</button></form><div id="taste-results" aria-live="polite"></div>'+
         '<div id="preview" aria-live="polite"></div>'+
         '<div id="saved-plan">'+(existing?displayPlan(existing):'<div class="card">此週尚無已確認計畫。</div>')+'</div>';
+      bindForm('preference-preview',async(f,alive)=>{
+        const people=Number(value(f,'people'));
+        const days=await api<PlanDay[]>('member','/meal-plans/preference-preview',{method:'POST',data:{people}});
+        if(alive())root.querySelector<HTMLElement>('#taste-results')!.innerHTML=displayPreview(days);
+      });
       bindForm('week-select',async(f,alive)=>{const w=displayWeek(value(f,'week'));if(alive()){selectWeek(w);go(16);}});
       if(history.length)bindForm('restore-plan',async(f,alive)=>{
         const selected=planID(value(f,'id'));
@@ -164,7 +178,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
           const first=await api<Draft>('member','/meal-plans/draft',{method:'POST',data});
           if(version!==revision||!alive()||g!==generation||t!==token('member'))return;
           const renderDraft=(d:Draft,notice='')=>{
-          preview.innerHTML='<p role="status">'+E(notice)+'</p><p>'+E(d.mode)+(data.preferences&&!d.preference_available?' · 偏好服務尚未接通，本次未套用':'')+'</p>'+
+          preview.innerHTML='<p role="status">'+E(notice)+'</p><p>'+E(d.mode)+(data.preferences?(d.preference_available?' · 已套用個人星等偏好':' · 尚無評價，可在下方偏好食譜或已保存計畫點星評分'):'')+'</p>'+
             displayPlan(d.plan,true)+'<form id="confirm-plan" class="card form">'+errorBlock+
             '<p>草稿保留 30 分鐘。確認後儲存至 '+E(target)+' 當週。</p><button type="submit" class="primary">確認並儲存計畫</button></form>';
           for(const button of preview.querySelectorAll<HTMLButtonElement>('[data-swap]')){

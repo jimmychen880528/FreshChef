@@ -12,12 +12,22 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const src=process.argv[1],out=process.argv[2];
-for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices']){
+for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','ratings','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices']){
   const plain=stripTypeScriptTypes(readFileSync(join(src,n+'.ts'),'utf8'),{mode:'transform'})
     .replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm,'')
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
   writeFileSync(join(out,n+'.mjs'),plain);
 }
+const {ratingWidget,updateRating}=await import(pathToFileURL(join(out,'ratings.mjs')));
+const rating=ratingWidget({preference_key:'test',rating:3},'/recipes/1/rating');
+assert.equal((rating.match(/data-star="/g)||[]).length,5);
+assert.equal((rating.match(/class="rating-star filled"/g)||[]).length,3);
+assert.match(rating,/3 \/ 5 星/);
+assert.ok(ratingWidget({preference_key:'<x>'},'/recipe-catalog/2/rating').includes('&lt;x&gt;'));
+const obj={preference_key:'test',rating:1};
+updateRating(obj,{preference_key:'other',rating:5,recipe_id:1});assert.equal(obj.rating,1);
+updateRating(obj,{preference_key:'test',rating:5,recipe_id:1});assert.equal(obj.rating,5);
+console.log('PASS 5 顆星、目前星等、同食譜同步與 HTML 跳脫');
 const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs')));
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
@@ -72,7 +82,7 @@ console.log('PASS 推薦食材齊全／缺 N 項標示（欄位不存在不顯�
 assert.equal(kitchenwareLine({}),'');assert.equal(kitchenwareLine({missing_kitchenware:[]}),'');assert.equal(kitchenwareLine({missing_kitchenware:null}),'');assert.equal(kitchenwareLine({missing_kitchenware:[3]}),'');
 assert.ok(kitchenwareLine({missing_kitchenware:['烤箱','<鍋>','烤箱']}).includes('🍳 需要：烤箱、&lt;鍋&gt;（你目前沒有）'));
 assert.match(rankedBanner([{ranked_by:'ai'}]),/class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</);
-assert.match(rankedBanner([{ranked_by:'rule'}]),/class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</);
+assert.match(rankedBanner([{ranked_by:'rule'}]),/class="rank-banner rule">📋 本次依食材條件與個人偏好進行推薦</);
 assert.equal(rankedBanner([{}]),'');assert.equal(rankedBanner([]),'');assert.equal(rankedBanner([{ranked_by:'x'}]),'');
 console.log('PASS 推薦結果橫幅：AI／規則排序，舊結果不顯示');
 assert.equal(reasonLine({}),'');assert.equal(reasonLine({reason:'  '}),'');assert.equal(reasonLine({reason:3}),'');

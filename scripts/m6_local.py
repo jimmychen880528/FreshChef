@@ -104,6 +104,9 @@ def main():
                 s.connection().exec_driver_sql((ROOT/"database/seed.sql").read_text(encoding="utf8").replace("%","%%"))
             (LOCAL/"seeded").touch()
 
+        if not (LOCAL/"freshchef-catalog-seeded").exists():
+            run(sys.executable, "-X", "utf8", "scripts/import_freshchef_catalog.py", "--apply", "--missing-only")
+            (LOCAL/"freshchef-catalog-seeded").touch()
         if not (LOCAL/"catalog-seeded").exists():
             run(sys.executable, "-X", "utf8", "scripts/import_curated_recipes.py", "--apply")
             (LOCAL/"catalog-seeded").touch()

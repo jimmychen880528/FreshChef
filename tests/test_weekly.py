@@ -98,3 +98,22 @@ def test_reprice_after_ai_moves_dinner_past_expiry():
     quote = dict(product_name="絲瓜",unit="克",price=45,package_quantity=1000,
                  currency="TWD",availability="unknown",source_type="wholesale")
     assert reprice([blank,meal],[quote],stock,100)[0] == 9
+
+
+def test_m5_rating_changes_weekly_selection_within_budget():
+    from backend.preferences import PreferenceProfile, catalog_key
+    from backend.meal_plan_rules import build_plan
+    from decimal import Decimal
+    rows = [dict(source="test", external_id=str(i), title=f"菜{i}", tools=[], servings=1,
+                 ingredients=[dict(name="絲瓜", unit="克", quantity=100)], steps=["煮熟"],
+                 tags=[], id=i, url="", license="") for i in range(20)]
+    offer = dict(product_name="絲瓜", unit="克", price=30, package_quantity=500,
+                 currency="TWD", availability="unknown", store="測試")
+    key = catalog_key(rows[-1])
+    def choose(stars):
+        profile = PreferenceProfile([(key, stars, [])])
+        total, days, _ = build_plan(Decimal(60), 1, set(), [], [offer], catalog=rows, profile=profile)
+        assert total == 60 and len(days) == 7
+        return {d["preference_key"] for d in days}
+    assert key in choose(5)
+    assert key not in choose(1)

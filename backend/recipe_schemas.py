@@ -84,3 +84,6 @@ class Candidate(StrictBody):
             if "\x00" in x: raise ValueError("文字含 NUL")
             x.encode("utf-8")
         return v
+
+class RecipeRatingInput(StrictBody):
+    stars: Annotated[int, Field(ge=1, le=5)]

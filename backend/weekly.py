@@ -7,6 +7,7 @@ import json
 import time
 import os
 from .weekly_catalog import canonical, load_catalog
+from .rating_store import profile_for
 from .weekly_stock import fridge, applied
 from .weekly_prices import live_prices
 
@@ -58,8 +59,8 @@ def signature(snapshot):
 
 
 def preference_summary(session, user_id):
-    # M5 adapter. No inferred preferences until the provider is available.
-    return None
+    profile = profile_for(session, user_id)
+    return profile if profile.stars else None
 
 
 def arrange(days, urgent, preferences, client, *, preserve_order=False):
@@ -111,7 +112,7 @@ def draft(data: Draft, claims: Member):
         uid = user.id
         tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
                               .where(UserKitchenware.user_id == uid, Kitchenware.active.is_(True))))
-        restrictions = restrictions_for(s, uid) if data.exclude else []
+        restrictions = [r for r in restrictions_for(s, uid) if data.exclude or r["kind"] == "allergen"]
         preferences = preference_summary(s, uid) if data.preferences else None
         urgent = list(dict.fromkeys(s.scalars(select(Ingredient.name).where(
             Ingredient.user_id == uid, Ingredient.deleted_at.is_(None),
@@ -123,11 +124,11 @@ def draft(data: Draft, claims: Member):
     urgent = list(dict.fromkeys(canonical(name) for name in urgent))
     args = data.budget, data.people, tools, restrictions, offers
     try:
-        total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog, stock=stock, week=start)
+        total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog, stock=stock, week=start, profile=preferences)
     except BudgetShortfall as error:
         for count in range(6, 0, -1):
             try:
-                build_plan(*args, count=count, catalog=catalog, stock=stock, urgent=urgent, week=start)
+                build_plan(*args, count=count, catalog=catalog, stock=stock, urgent=urgent, week=start, profile=preferences)
                 break
             except NoFeasiblePlan:
                 continue
@@ -137,7 +138,13 @@ def draft(data: Draft, claims: Member):
     except NoFeasiblePlan as error:
         fail(422, "NO_FEASIBLE_PLAN", str(error))
     original = list(days)
-    days, mode = arrange(days, urgent, preferences, get_llm_client())
+    # Send only selected dish names in preference order, never the member rating history.
+    preferred = None
+    if preferences:
+        def score(day):
+            return preferences.score(day["preference_key"], day["preference_features"])
+        preferred = [d["title"] for d in sorted(days, key=score, reverse=True) if score(d) > 0]
+    days, mode = arrange(days, urgent, preferred, get_llm_client())
     if stock and applied(original, stock) != applied(days, stock):
         # An AI reorder may move a meal past the last usable day of a batch.
         cost = reprice(days, offers, stock, data.budget)
@@ -148,12 +155,12 @@ def draft(data: Draft, claims: Member):
     plan = dict(user_id=uid, week_start=data.week_start, people=data.people,
                 budget=float(data.budget), estimated_total=int(total), scope="dinner",
                 days=days, purchases=purchases)
-    return preview(plan, mode, data.exclude, preferences is not None)
+    return preview(plan, mode, data.exclude, preferences is not None, data.preferences)
 
 
-def preview(plan, mode, exclude, available):
+def preview(plan, mode, exclude, available, enabled):
     snapshot = json.dumps({"expires": int(time.time())+1800, "plan": plan, "mode": mode,
-                           "exclude": exclude, "available": available}, ensure_ascii=False)
+                           "exclude": exclude, "available": available, "enabled": enabled}, ensure_ascii=False)
     return ok(dict(plan=plan, mode=mode, preference_available=available,
                    snapshot=snapshot, signature=signature(snapshot)))
 
@@ -176,10 +183,12 @@ def swap(data: Swap, claims: Member):
     with authorized(claims) as (s, user, _):
         payload = verified(data, user.id)
         plan = payload["plan"]
+        enabled = payload.get("enabled", payload["available"])
+        profile = preference_summary(s, user.id) if enabled else None
         stock = fridge(s, user.id, date.fromisoformat(plan["week_start"]), today_tw())
         tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
                               .where(UserKitchenware.user_id == user.id, Kitchenware.active.is_(True))))
-        restrictions = restrictions_for(s, user.id) if payload["exclude"] else []
+        restrictions = [r for r in restrictions_for(s, user.id) if payload["exclude"] or r["kind"] == "allergen"]
         offers, catalog = price_inputs(s)
     days = plan["days"]
     old = days[data.day-1]
@@ -188,7 +197,7 @@ def swap(data: Swap, claims: Member):
     try:
         total, choices, purchases = build_plan(
             Decimal(str(plan["budget"])), plan["people"], tools, restrictions, offers,
-            catalog=catalog, stock=stock, swap_day=data.day, previous=previous, fixed=fixed, skip=old["title"], urgent=old["fresh"])
+            catalog=catalog, stock=stock, swap_day=data.day, profile=profile, previous=previous, fixed=fixed, skip=old["title"], urgent=old["fresh"])
     except NoFeasiblePlan as error:
         fail(422, "NO_SWAP", f"換菜失敗，保留原草稿。{error}")
     replacement = arrange(choices, old["fresh"], None, None)[0][0]
@@ -196,7 +205,7 @@ def swap(data: Swap, claims: Member):
     replacement["replaced"] = [name for name in previous if name != old["title"]][-15:] + [old["title"]]
     days[data.day-1] = replacement
     plan.update(estimated_total=int(total), purchases=purchases)
-    return preview(plan, payload["mode"], payload["exclude"], payload["available"])
+    return preview(plan, payload["mode"], payload["exclude"], profile is not None, enabled)
 
 
 PLAN_LIMIT = 30
