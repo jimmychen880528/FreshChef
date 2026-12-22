@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（134 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（137 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -156,6 +156,13 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 燙青江菜（第79頁）：資料庫已有同名同主食材的一道
 - 白木耳蓮子汁（第79頁）：飲品
 - 蘋果（第79頁）：水果
+- 餐包（第80頁）：市售品
+- 低脂牛奶（第80頁）：市售飲品
+- 五穀飯（第80頁）：主食
+- 蒜香四季豆（第80頁）：資料庫已有同名同主食材的一道
+- 紅燒茄子（第81頁）：資料庫已有同名同主食材的一道
+- 水蜜桃（第81頁）：水果
+- 紅豆飯（第81頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -293,3 +300,6 @@ gov-ntpclipid-131 絲瓜湯｜代替圖（絲瓜照片）｜作者：Uncle Carl�
 gov-ntpclipid-132 糖醋魚｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
 gov-ntpclipid-133 火腿炒蘆筍｜沒有圖片
 gov-ntpclipid-134 海帶湯｜沒有圖片
+gov-ntpclipid-135 鮪魚蒸蛋｜沒有圖片
+gov-ntpclipid-136 肉末茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpclipid-137 蔥爆豬肉絲｜沒有圖片
