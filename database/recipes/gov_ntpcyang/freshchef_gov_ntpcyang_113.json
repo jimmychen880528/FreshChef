@@ -9279,5 +9279,56 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg",
   "image_match": "代替圖（蝦仁照片）"
+ },
+ {
+  "id": "gov-ntpcyang-113",
+  "name_zh": "紫山藥糙米飯",
+  "name_original": "紫山藥糙米飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "飯・根莖",
+  "description": "糙米泡水2小時，加紫山藥丁放進電鍋煮熟。",
+  "main_ingredient": "山藥",
+  "ingredients": [
+   {
+    "name": "糙米",
+    "amount": "150公克",
+    "name_original": "糙米",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "100公克（紫山藥）",
+    "name_original": "山藥",
+    "amount_original": "100公克（紫山藥）"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "紫山藥去皮切大丁狀，糙米洗淨以水浸泡2小時，後加入紫山藥丁，入電鍋烹煮熟後即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族養生），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第84頁。原書沒寫水量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族養生食譜：幸福健康好美味（保健多）》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6aSK55Sf6aOf6K2cLjk3Njk5MjY1Nw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
