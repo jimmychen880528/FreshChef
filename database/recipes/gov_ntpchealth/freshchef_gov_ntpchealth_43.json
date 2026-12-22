@@ -3305,5 +3305,145 @@
   "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
   "image_match": "代替圖（洋蔥照片）"
+ },
+ {
+  "id": "gov-ntpchealth-042",
+  "name_zh": "蒜泥松阪肉",
+  "name_original": "蒜泥白肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・豬肉",
+  "description": "開水煮滾放松阪肉中火煮約10分鐘，熄火蓋鍋泡熟，切片淋蒜泥醬。",
+  "main_ingredient": "松阪豬",
+  "ingredients": [
+   {
+    "name": "松阪豬",
+    "amount": "200公克（原書寫松阪肉1片）",
+    "name_original": "松阪豬",
+    "amount_original": "200公克（原書寫松阪肉1片）"
+   },
+   {
+    "name": "蒜泥",
+    "amount": "2茶匙",
+    "name_original": "蒜泥",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1茶匙",
+    "name_original": "烏醋",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "味醂",
+    "amount": "1茶匙",
+    "name_original": "味醂",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1匙",
+    "name_original": "醬油膏",
+    "amount_original": "1匙"
+   }
+  ],
+  "steps": [
+   "湯鍋中放置開水，煮滾後放入松阪肉用中火煮約10分鐘後熄火，泡熟（蓋鍋蓋）。",
+   "取出松阪肉切片，淋上調味醬即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第30頁。原書菜名是「蒜泥白肉」，資料庫已有同名（用五花肉），這道用松阪肉，所以照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpchealth-043",
+  "name_zh": "陽春麵",
+  "name_original": "陽春麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "麵食",
+  "description": "陽春麵煮熟撈起，韭菜段和豆芽菜在高湯裡燙熟後調味，放進麵碗。",
+  "main_ingredient": "綠豆芽",
+  "ingredients": [
+   {
+    "name": "陽春麵",
+    "amount": "4球",
+    "name_original": "陽春麵",
+    "amount_original": "4球"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "50公克（原書寫豆芽菜）",
+    "name_original": "綠豆芽",
+    "amount_original": "50公克（原書寫豆芽菜）"
+   },
+   {
+    "name": "韭菜",
+    "amount": "20公克",
+    "name_original": "韭菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "1000cc（可用煮白肉的高湯）",
+    "name_original": "高湯",
+    "amount_original": "1000cc（可用煮白肉的高湯）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "將韭菜洗淨後切段備用，豆芽洗淨後備用。",
+   "將陽春麵放置於滾水中煮熟後撈起備用。",
+   "將湯鍋中的高湯加熱至水滾後放入韭菜及豆芽菜後加入調味料調味。",
+   "將燙好的麵條放置於高湯中即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族健康），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第30頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族健康食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP5YGl5bq36aOf6K2cLjk3Njk5MjI1NQ==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Mung_bean_sprouts.jpg",
+  "image_author": "국립국어원",
+  "image_license": "CC BY-SA 2.0 kr",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg",
+  "image_match": "代替圖（綠豆芽照片）"
  }
 ]
