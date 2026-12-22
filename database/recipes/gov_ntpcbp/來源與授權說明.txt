@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（8 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血壓食譜》（13 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -13,6 +13,11 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 薏仁粥（第15頁）：甜點
 - 南瓜飯（第15頁）：主食
 - 蓮霧（第15頁）：水果
+- 南瓜堅果五穀饅頭（第16頁）：主食
+- 低脂牛奶（第16頁）：飲品
+- 紅麴飯（第16頁）：主食
+- 薏仁糙米飯（第17頁）：主食
+- 紅豆麥片粥（第17頁）：甜點
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -24,3 +29,8 @@ gov-ntpcbp-005 蒜蓉蒸小卷｜代替圖（透抽照片）｜作者：Dan Hers
 gov-ntpcbp-006 銀芽炒雞絲｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
 gov-ntpcbp-007 蒼蠅頭空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
 gov-ntpcbp-008 茭白筍排骨湯｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcbp-009 醋炒馬鈴薯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcbp-010 鮮蚵豆腐｜代替圖（牡蠣照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg
+gov-ntpcbp-011 蠔油茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcbp-012 苦瓜排骨湯｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcbp-013 紅燒番茄魚｜沒有圖片
