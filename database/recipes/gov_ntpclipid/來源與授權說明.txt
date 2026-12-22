@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（19 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 銀髮族高血脂食譜》（23 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -22,6 +22,16 @@ FreshChef 官方教材食譜：新北市政府衛生局《新北四季好食材 
 - 麻婆豆腐（第19頁）：資料庫已有同名同主食材的一道
 - 小番茄（第19頁）：水果
 - 養生黑豆漿（第20頁）：飲品
+- 清炒菠菜（第21頁）：資料庫已有同名同主食材的一道
+- 海帶芽蛋花湯（第21頁）：主料是海帶芽和蛋，都不在主食材名單內
+- 杏仁豆腐（第21頁）：甜點
+- 雜糧飯（第21頁）：主食
+- 燙地瓜葉（第22頁）：資料庫已有同名同主食材的一道
+- 香蕉（第22頁）：水果
+- 蘿蔔蛤蠣湯（第22頁）：資料庫已有同名同主食材的一道
+- 雜糧饅頭（第23頁）：市售品
+- 低糖芝麻豆漿（第23頁）：飲品
+- 糙米飯（第23頁）：主食
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -44,3 +54,7 @@ gov-ntpclipid-016 烤番薯｜代替圖（地瓜照片）｜作者：Llez｜授�
 gov-ntpclipid-017 陽光南瓜飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
 gov-ntpclipid-018 彩椒炒豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
 gov-ntpclipid-019 香滷雞腿｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-ntpclipid-020 西湖醋魚｜沒有圖片
+gov-ntpclipid-021 苦瓜炒丁香魚｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpclipid-022 清蒸檸檬魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-ntpclipid-023 木須炒肉絲｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
