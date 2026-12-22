@@ -5537,5 +5537,226 @@
   "image_license_url": "",
   "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
   "image_match": "代替圖（大黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-075",
+  "name_zh": "洋菇炒青花椰菜",
+  "name_original": "洋菇炒青花椰菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "洋菇切片，青花椰菜切小朵，蒜末和洋菇爆香後放青花椰菜拌炒，加鹽。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "280公克（原書寫青花椰菜）",
+    "name_original": "青花菜",
+    "amount_original": "280公克（原書寫青花椰菜）"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "40公克（原書寫洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "40公克（原書寫洋菇）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "洋菇切片，青花椰菜切小朵，蒜切末備用。",
+   "起油鍋放入蒜末、洋菇爆香，加入青花椰菜拌炒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第52頁。原書照片看起來是白花椰菜，文字寫青花椰菜，我照文字記錄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-ntpcdm-076",
+  "name_zh": "日式蒸蛋",
+  "name_original": "日式蒸蛋",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・蛋",
+  "description": "雞蛋打散加日式高湯和鹽，蛤蠣放碗底倒入蛋汁，小火蒸十五分鐘，取出前放魚板再蒸一分鐘。",
+  "main_ingredient": "蛤蜊",
+  "ingredients": [
+   {
+    "name": "雞蛋",
+    "amount": "2個",
+    "name_original": "雞蛋",
+    "amount_original": "2個"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "4個（原書寫蛤蠣）",
+    "name_original": "蛤蜊",
+    "amount_original": "4個（原書寫蛤蠣）"
+   },
+   {
+    "name": "魚板",
+    "amount": "2片",
+    "name_original": "魚板",
+    "amount_original": "2片"
+   },
+   {
+    "name": "日式高湯",
+    "amount": "150cc",
+    "name_original": "日式高湯",
+    "amount_original": "150cc"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "魚板切半，蛤蠣洗淨備用。",
+   "雞蛋打散加入高湯、鹽調味。",
+   "準備4個碗，將蛤蠣放入碗底，倒入蛋汁。",
+   "放入蒸鍋以小火蒸15分鐘，取出前放上魚板蒸1分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第52頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ruditapes_philippinarum.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg",
+  "image_match": "代替圖（蛤蜊照片）"
+ },
+ {
+  "id": "gov-ntpcdm-077",
+  "name_zh": "芝麻牛蒡肉絲",
+  "name_original": "芝麻牛蒡肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "牛蒡去皮切絲，豬肉、紅蘿蔔切絲，蔥段爆香後放所有材料拌炒，加醬油和鹽，起鍋前撒白芝麻。",
+  "main_ingredient": "牛蒡",
+  "ingredients": [
+   {
+    "name": "牛蒡絲",
+    "amount": "160公克",
+    "name_original": "牛蒡絲",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "140公克（原書寫豬肉，切絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "140公克（原書寫豬肉，切絲）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "80公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "20公克",
+    "name_original": "白芝麻",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "10公克",
+    "name_original": "蔥",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "牛蒡去皮切絲，豬肉、紅蘿蔔切絲，蔥切段備用。",
+   "起油鍋將蔥段爆香，加入所有食材拌炒。",
+   "加入醬油、鹽調味，起鍋前撒上白芝麻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族糖尿病），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第53頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族糖尿病食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP57OW5bC-55eF6aOf6K2cLjk3Njk5NzA1MA==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
  }
 ]
