@@ -1,4 +1,4 @@
-FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（133 道）來源與授權說明
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（136 道）來源與授權說明
 整理日期：2026-12-22
 
 一、份量來源
@@ -132,6 +132,8 @@ FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（133 
 - 雪菜百頁（第73頁）：和本書第 58 頁同名同主食材，已收過
 - 金瓜米粉（第73頁）：主食
 - 香蕉（第73頁）：水果
+- 白飯（第74頁）：主食
+- 羅宋湯（第74頁）：資料庫已有同名同主食材的一道
 
 三、圖片
 有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
@@ -268,3 +270,6 @@ gov-ntpcveg-130 拌地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFea
 gov-ntpcveg-131 焗烤番茄盅｜沒有圖片
 gov-ntpcveg-132 金菇海帶根｜沒有圖片
 gov-ntpcveg-133 鮮菇菜心湯｜沒有圖片
+gov-ntpcveg-134 豆瓣豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-135 麻醬牛蒡絲｜沒有圖片
+gov-ntpcveg-136 炒紅莧菜｜沒有圖片
