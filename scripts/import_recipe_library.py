@@ -15,29 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend.ingredient_master import names as master_names
 from backend.master_lists import recipe_problems
-from backend.recipe_rules import LIBRARY_SOURCE, is_staple
+from backend.recipe_library import dish, main_ingredients, outside_master
+from backend.recipe_rules import LIBRARY_SOURCE
 
 DEFAULT = ROOT / "data" / "recipes" / "recipe_library_w2.json"
 FIELDS = ("source", "external_id", "source_url", "source_license", "source_text", "title", "cuisine_tag", "tags",
           "ingredients", "steps", "required_kitchenware", "servings", "minutes", "difficulty")
 MIN_DISHES = 800        # 驗收 W2-DB-02：至少 800 道不重複
 MIN_PER_INGREDIENT = 10  # 每樣食材的目標道數
-
-
-def main_ingredients(recipe) -> frozenset:
-    """主要食材＝在 200 樣主檔裡的食材；調味料與蛋不算。"""
-    return frozenset(i["name"] for i in recipe["ingredients"]) & frozenset(master_names())
-
-
-def outside_master(recipe) -> list[str]:
-    """不在主檔、也不是調味料或蛋的食材；空的才符合 B-M4-1。"""
-    master = frozenset(master_names())
-    return [i["name"] for i in recipe["ingredients"] if i["name"] not in master and not is_staple(i["name"])]
-
-
-def dish(recipe):
-    """同名而且主要食材相同＝同一道。"""
-    return recipe["title"], main_ingredients(recipe)
 
 
 def coverage(recipes) -> dict[str, int]:

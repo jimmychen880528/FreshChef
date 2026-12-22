@@ -4,7 +4,7 @@ import os,secrets
 from datetime import timedelta
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import text,insert,delete
+from sqlalchemy import text,insert,delete,select
 from backend.main import create_app
 from backend.db import database_url,transaction
 from backend.inventory_rules import today_tw
@@ -58,6 +58,7 @@ def world(monkeypatch):
     finally:
         with transaction() as s:
             s.execute(delete(RecipeCatalog).where(RecipeCatalog.source==source))
+            s.execute(delete(RecipeCatalog).where(RecipeCatalog.source=="web_search",RecipeCatalog.title.contains(tag)))
             uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":email})
             for stmt in ("DELETE FROM user_kitchenware WHERE user_id=:uid",*CLEANUP): s.execute(text(stmt),{"uid":uid})
 
@@ -169,7 +170,8 @@ def test_web_recipes_when_library_is_not_enough(world):   # W2-M4-05
     assert (r["source"],r["source_url"],r["cuisine"])==("web_search","https://recipes.example/1","台式")
     assert out["note"].startswith("食譜庫不夠，另由 AI 上網找到 1 道（已檢查忌口、廚具與菜系）") and w.web.calls==[("dishes",["佛跳牆"])]
     assert w.call("GET",f"/recipes/{r['id']}")["title"]==r["title"]   # 存得起來，可以看詳細、按完成
-    # 一般推薦：食譜庫不夠時也上網找，只送食材名稱
+    # 一般推薦：食譜庫不夠時也上網找，只送食材名稱（先拿掉剛才自動存進食譜庫的）
+    forget(w)
     w.web=FakeWeb([good]);w.llm=None
     out=w.call("POST","/recipes/recommendations",{"servings":2,"count":3})
     assert "佛跳牆" in w.names(out) and w.web.calls==[("search",["牛番茄"])]
@@ -178,6 +180,59 @@ def test_web_recipes_when_library_is_not_enough(world):   # W2-M4-05
     out=w.call("POST","/recipes/recommendations",{"servings":2,"count":3})
     assert w.web.calls==[] and len(out)==3
     # 上網找不到（逾時、額度用完、都沒通過檢查）：照樣有規則推薦
-    w.web=FakeWeb();w.llm=FakeQwen({"keywords_zh":["佛跳牆"]})
-    out=w.call("POST","/recipes/chat",{"servings":2,"count":3,"message":"想吃佛跳牆"})
-    assert len(out["recipes"])==3 and out["note"]=="找不到符合「佛跳牆」的食譜，以下是一般推薦"
+    w.web=FakeWeb();w.llm=FakeQwen({"keywords_zh":["獅子頭"]})
+    out=w.call("POST","/recipes/chat",{"servings":2,"count":3,"message":"想吃獅子頭"})
+    assert len(out["recipes"])==3 and out["note"]=="找不到符合「獅子頭」的食譜，以下是一般推薦"
+    assert w.web.calls==[("dishes",["獅子頭"])]   # 依描述找過就不再依庫存找第二次
+
+def forget(w):
+    with transaction() as s: s.execute(delete(RecipeCatalog).where(RecipeCatalog.source=="web_search",RecipeCatalog.title.contains(w.tag)))
+
+def saved(w):
+    with transaction() as s:
+        return {r.title.removesuffix("-"+w.tag):r for r in s.scalars(select(RecipeCatalog).where(RecipeCatalog.source=="web_search",RecipeCatalog.title.contains(w.tag)))
+                if s.expunge(r) is None}
+
+def test_found_recipes_are_saved_once_and_reused(world):
+    w=world;w.food("牛番茄")
+    w.call("POST","/family/members",{"name":"家人","allergens":["甲殼類"]},201)
+    rows=[web_dish(f"佛跳牆-{w.tag}",1,["番茄","豬腳","薑","鹽"]),web_dish(f"佛跳牆蝦-{w.tag}",2,["白蝦"]),web_dish(f"佛跳牆栗子-{w.tag}",3,["豬腳","栗子"])]
+    w.web=FakeWeb(rows);w.llm=FakeQwen({"keywords_zh":["佛跳牆"]});ask={"servings":2,"count":3,"message":"想吃佛跳牆"}
+    out=w.call("POST","/recipes/chat",ask)
+    assert set(w.names(out["recipes"]))=={"佛跳牆","佛跳牆栗子"} and "已把上網找到的 2 道存進食譜庫" in out["note"]
+    db=saved(w)
+    assert set(db)=={"佛跳牆","佛跳牆蝦"}   # 主檔沒有栗子：給他看但不收；別人的忌口不影響收錄
+    assert [i["name"] for i in db["佛跳牆"].ingredients]==["牛番茄","豬腳","老薑","鹽"]   # 存成主檔寫法
+    assert db["佛跳牆"].source_url=="https://recipes.example/1" and "網路食譜" in db["佛跳牆"].source_license and db["佛跳牆"].source_text is None
+    out=w.call("POST","/recipes/chat",ask)
+    assert "存進食譜庫" not in out["note"] and len(saved(w))==2   # 不重複
+    w.web=FakeWeb()   # 之後不上網也推薦得到，照樣標示來源、照樣擋忌口
+    out=w.call("POST","/recipes/chat",ask);r=out["recipes"][0]
+    assert w.names(out["recipes"])==["佛跳牆"] and (r["source"],r["source_url"])==("web_library","https://recipes.example/1")
+
+def test_search_when_dishes_exist_but_none_match(world):
+    w=world;w.food("牛番茄");w.food("雞腿")
+    w.recipes(*((f"番茄雞{i}號","台式",["牛番茄","雞腿"]) for i in range(5)))
+    good=web_dish(f"佛跳牆-{w.tag}",1,["豬腳"]);w.web=FakeWeb([good]);w.llm=FakeQwen({"keywords_zh":["佛跳牆","雞腿"]})
+    out=w.call("POST","/recipes/chat",{"servings":2,"count":3,"message":"想吃佛跳牆或雞腿"})
+    assert w.names(out["recipes"])[0]=="佛跳牆" and len(out["recipes"])==3   # 缺料也不會被齊全的菜擠掉
+    w.web=FakeWeb([good]);w.llm=FakeQwen({"keywords_zh":["雞腿"]})
+    w.call("POST","/recipes/chat",{"servings":2,"count":3,"message":"想吃雞腿"})
+    assert w.web.calls==[]   # 有符合的就不上網
+
+def test_misread_settings_intent_and_missing_tools(world):
+    w=world;w.food("牛番茄");w.recipes(("番茄湯","台式",["牛番茄"]),("涼拌番茄","台式",["牛番茄"]))
+    w.llm=FakeQwen({"intent":"settings"})   # 實測：Gemini 偶爾把「想喝湯」當成在問設定
+    out=w.call("POST","/recipes/chat",{"servings":2,"count":1,"message":"想喝湯"})
+    assert out["understood"]=="湯" and w.names(out["recipes"])==["番茄湯"]
+    pot=next(t for t in w.call("GET","/kitchenware") if t["name"]=="炒鍋")["id"]
+    w.call("PUT",f"/kitchenware/{pot}/ownership",{"owned":True})
+    w.web=FakeWeb([web_dish(f"佛跳牆-{w.tag}",1,["豬腳"],tools=["蒸籠"])]);w.llm=FakeQwen({"keywords_zh":["佛跳牆"]})
+    out=w.call("POST","/recipes/chat",{"servings":2,"count":1,"message":"想吃佛跳牆"})
+    assert "佛跳牆" not in w.names(out["recipes"]) and "但需要你沒有（或沒勾選）的廚具：蒸籠" in out["note"]
+
+def test_found_but_missing_ingredients_is_explained(world):
+    w=world;w.food("牛番茄")
+    w.web=FakeWeb([web_dish(f"佛跳牆湯-{w.tag}",1,["豬腳"])]);w.llm=FakeQwen({"keywords_zh":["佛跳牆"]})
+    out=w.call("POST","/recipes/chat",{"servings":2,"count":3,"message":"想吃佛跳牆","allow_missing":False})
+    assert "佛跳牆湯" not in w.names(out["recipes"]) and "上網找到 1 道，但都缺食材" in out["note"]

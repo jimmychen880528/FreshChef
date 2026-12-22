@@ -76,7 +76,7 @@ assert.ok(completenessBadge({missing_ingredients:['番茄',' 蛋 ','番茄','<b>
 console.log('PASS 推薦食材齊全／缺 N 項標示（欄位不存在不顯示）');
 assert.equal(kitchenwareLine({}),'');assert.equal(kitchenwareLine({missing_kitchenware:[]}),'');assert.equal(kitchenwareLine({missing_kitchenware:null}),'');assert.equal(kitchenwareLine({missing_kitchenware:[3]}),'');
 assert.ok(kitchenwareLine({missing_kitchenware:['烤箱','<鍋>','烤箱']}).includes('🍳 需要：烤箱、&lt;鍋&gt;（你目前沒有）'));
-assert.match(rankedBanner([{ranked_by:'ai'}]),/class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</);
+assert.match(rankedBanner([{ranked_by:'ai'}]),/class="rank-banner ai">🤖 本次由 AI 依你的庫存與效期排序</);
 assert.match(rankedBanner([{ranked_by:'rule'}]),/class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</);
 assert.equal(rankedBanner([{}]),'');assert.equal(rankedBanner([]),'');assert.equal(rankedBanner([{ranked_by:'x'}]),'');
 console.log('PASS 推薦結果橫幅：AI／規則排序，舊結果不顯示');
@@ -105,6 +105,7 @@ console.log('PASS 換一批：記住看過的菜、認得說法');
 console.log('PASS 對話推薦：訊息長度、同意、最近 5 則、泡泡跳脫');
 assert.equal(externalTag({}),'');
 assert.ok(externalTag({source:'web_search',source_url:'https://a.example/1'}).includes('AI 上網找到'));assert.ok(!externalTag({source:'web_search',source_url:'javascript:alert(1)'}).includes('href'));
+assert.ok(externalTag({source:'web_library',source_url:'https://a.example/1'}).includes('食譜庫收錄的網路食譜'));
 assert.equal(externalTag({source:'recipe-catalog',source_url:null}),'');
 const ext=externalTag({source:'themealdb',source_url:'https://www.themealdb.com/meal/1',warnings:[]});
 assert.ok(ext.includes('🌐 外部食譜（TheMealDB）· AI 翻譯'));assert.ok(ext.includes('href="https://www.themealdb.com/meal/1"'));

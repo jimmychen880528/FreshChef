@@ -150,6 +150,10 @@ def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
         try: recipe=validate_candidate(catalog_candidate(row,tools),data,foods,tools,restrictions)
         except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
         if recipe is None: continue
+        # 本機小模型整理的網路食譜可能漏寫食材：連網頁原文一起檢查，寧可多擋。
+        maybe=[t.split(":",1)[1] for t in row.get("tags") or [] if isinstance(t,str) and t.startswith("可能含:")]
+        if conflict([*maybe,*filter(None,[row.get("safety_text")])],restrictions,
+            {"allergen","avoid","dislike"} if data["exclude_dislikes"] else {"allergen"}): continue
         if require_stock and not any(i['ingredient_id'] is not None for i in recipe['ingredients']): continue
         allergens=[t.split(':',1)[1] for t in row.get('tags') or [] if isinstance(t,str) and t.startswith('過敏原:')]
         # 類別標記（例：堅果類）也要擋到成員單選的品種（例：核桃）；外部英文食材翻不到中文時只靠這個。

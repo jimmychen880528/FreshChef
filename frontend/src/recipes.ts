@@ -44,10 +44,10 @@ export function completenessBadge(r:{missing_ingredients?:unknown}):string{
   const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
   return names.length?'<p class="completeness missing"><span class="tag warn">缺 '+names.length+' 項：'+E(names.join('、'))+'</span></p>':'<p class="completeness ok"><span class="tag">✅ 食材齊全</span></p>';
 }
-/** 結果頁頂端：ai＝本機 AI 排序、rule＝AI 無法使用而依規則排序；舊結果沒有欄位時不顯示。 */
+/** 結果頁頂端：ai＝AI（Gemini 或本機 Qwen）排序、rule＝AI 無法使用而依規則排序；舊結果沒有欄位時不顯示。 */
 export function rankedBanner(items:{ranked_by?:unknown}[]):string{
   const by=items[0]?.ranked_by;
-  if(by==='ai')return '<p class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</p>';
+  if(by==='ai')return '<p class="rank-banner ai">🤖 本次由 AI 依你的庫存與效期排序</p>';
   if(by==='rule')return '<p class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</p>';
   return '';
 }
@@ -65,6 +65,7 @@ export function reasonLine(r:{reason?:unknown}):string{
 export function externalTag(r:{source?:unknown;source_url?:unknown;warnings?:unknown}):string{
   if(typeof r.source!=='string'||!r.source||r.source==='recipe-catalog')return '';
   if(r.source==='web_search')return '<p class="external-line"><span class="tag external">🌐 AI 上網找到的食譜 · 已檢查忌口、廚具與菜系</span> '+sourceLink(r.source_url,'查看原網頁')+'</p>';
+  if(r.source==='web_library')return '<p class="external-line"><span class="tag external">🌐 食譜庫收錄的網路食譜</span> '+sourceLink(r.source_url,'查看原網頁')+'</p>';
   const failed=Array.isArray(r.warnings)&&r.warnings.some(w=>typeof w==='string'&&w.startsWith('翻譯暫時無法使用'));
   return '<p class="external-line"><span class="tag external">🌐 外部食譜（TheMealDB）· '+(failed?'英文原文':'AI 翻譯')+'</span> '+sourceLink(r.source_url,r.source)+'</p>';
 }
@@ -214,7 +215,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<label class="check-row"><input type="checkbox" name="allow_missing" checked>允許推薦缺少的食材</label>'+
         '<label class="check-row"><input type="checkbox" name="prioritize_expiring" checked>優先使用即將到期食材</label>'+
         '<label class="check-row"><input type="checkbox" name="low_oil_low_salt">健康選項：少油少鹽</label>'+
-        '<p class="notice">會將必要食材名稱、廚具及飲食限制傳給伺服器設定的 AI（可能是外部供應商），不傳家人姓名或帳密。請確認同意再送出。過敏字串比對有限，仍須人工核對。</p>'+
+        '<p class="notice">送出後，食材名稱、廚具、飲食限制和對話框輸入的文字，會傳給設定的 AI 服務（可能是 Google 等外部供應商）；食譜庫不夠時，也會用菜名或食材名稱上網搜尋。不會傳家人姓名或帳密。過敏是用文字比對，可能有漏網之魚，請自行再確認。</p>'+
         '<label class="check-row"><input type="checkbox" name="consent" required>我確認可傳送上述資料給設定的 AI</label>'+errorBlock+
         '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link('8/catalog','查看食譜資料庫')+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>'+chatPanel()+'</div><div id="recipe-results"></div>';
       if(results&&asked)restoreForm(el<HTMLFormElement>('recipe-form'),asked.data);
@@ -258,7 +259,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       bindForm('recipe-form',async(f,alive)=>{
         const data=recipePayload(f);
         if(foods.length&&!data.ingredient_ids.length)throw Error('請至少勾選一樣食材');
-        el('recipe-progress').textContent='挑選料理中，請稍候…（食譜庫不夠時會上網找，可能要 30 秒）';
+        el('recipe-progress').textContent='挑選料理中，請稍候…（食譜庫不夠時會上網找，可能要 1 分鐘）';
         try{const list=await api<Recipe[]>('member','/recipes/recommendations',{method:'POST',data});if(alive()){remember({path:'/recipes/recommendations',data},list);renderResults();showResults();}}
         finally{if(alive())el('recipe-progress').textContent='';}
       });
@@ -295,7 +296,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
-    return '<div class="grid">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+reasonLine(r)+externalTag(r)+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p><p class="muted">'+r.ingredients.map(ingredientLine).join('、')+'</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
+    return '<div class="grid recipe-results">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+reasonLine(r)+externalTag(r)+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p><p class="muted">'+r.ingredients.map(ingredientLine).join('、')+'</p>'+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
   }
   /** 推薦結果的「換一批」：套用畫面上「現在」的勾選與道數，帶上看過的菜名（對話的「換一批」走 send）。 */
   async function more(button:HTMLButtonElement){

@@ -198,5 +198,12 @@ class StockOnly(unittest.TestCase):
         self.assertEqual(without_stock_words("用冰箱有的食材煮湯"),"煮湯")
         self.assertEqual(without_stock_words("番茄可以做什麼"),"番茄可以做什麼")
 
+class OldTopicIsNotAvoided(unittest.TestCase):
+    def test_avoid_needs_a_refusal(self):
+        from backend.recipe_chat import repair
+        wish=lambda:Wish(keywords_zh=["番茄","湯"],avoid=["佛跳牆"])
+        self.assertEqual(repair(wish(),"想喝番茄湯",["想吃佛跳牆"]).avoid,[])
+        self.assertEqual(repair(wish(),"想喝番茄湯，不要佛跳牆").avoid,["佛跳牆"])
+
 if __name__=="__main__":
     unittest.main()

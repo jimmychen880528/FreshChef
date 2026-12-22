@@ -3,9 +3,9 @@ import json,os,unittest
 from urllib.error import HTTPError
 from datetime import date,timedelta
 from unittest.mock import patch
-from backend import web_recipes
+from backend import llm_client,web_recipes
 from backend.allergen_tags import allergen_tags
-from backend.web_recipes import (WebRecipeSource,get_web_recipe_source,to_row,json_object,pages_from,fits,
+from backend.web_recipes import (WebRecipeSource,get_web_recipe_source,to_row,local_row,json_object,pages_from,fits,
                                  SOURCE,NOTE,TAVILY_URL,PAGE_CHARS)
 from backend.recipe_rules import catalog_recipes
 
@@ -100,6 +100,10 @@ class WebRecipes(unittest.TestCase):
             with self.subTest(bad=bad):self.assertIsNone(to_row({**RECIPE,**bad},URLS))
         self.assertIsNotNone(to_row({**RECIPE,"kitchenware":[]},URLS))   # 涼拌：不需要廚具
 
+    def test_common_web_spellings(self):
+        row=to_row({**RECIPE,"ingredients":[{"name":n,"quantity":1,"unit":"份"} for n in ("蔥段","姜片","精鹽","全雞")]},URLS)
+        self.assertEqual([i["name"] for i in row["ingredients"]],["青蔥","老薑","鹽","全雞"])
+
     def test_fits_users_kitchenware(self):
         row=to_row(RECIPE,URLS)
         self.assertTrue(fits(row,{"炒鍋","電鍋"}) and fits(row,set()))
@@ -166,6 +170,67 @@ class WebRecipes(unittest.TestCase):
         with self.assertRaises(ValueError):WebRecipeSource("t","key with space")
         with self.assertRaises(ValueError):WebRecipeSource("t","g",model="../evil")
 
+class FakeLocal:
+    """本機 Qwen：依序回覆；值是 Exception 時丟出。"""
+    name="ollama:q"
+    def __init__(self,*replies):self.replies=list(replies);self.seen=[]
+    def chat_json(self,system,user):
+        self.seen.append(user);r=self.replies.pop(0)
+        if isinstance(r,Exception):raise r
+        return r
+
+LOCAL={"title":"番茄炒蛋","minutes":15,"difficulty":"easy","cuisine":"台式","kitchenware":["炒鍋"],
+       "ingredients":["雞蛋|3|顆","番茄2顆","鹽"],"steps":[{"step":"番茄切塊。"},"下鍋炒熟。"]}
+PAGE={"url":URL,"title":"番茄炒蛋","content":"食材：雞蛋 3 顆、番茄2顆、鹽、蝦米。做法：…"}
+
+class LocalFallback(unittest.TestCase):
+    """Gemini 不能用時由本機 Qwen 整理網頁。"""
+    def setUp(self):
+        web_recipes._cache.clear();llm_client._cooling.clear();self.addCleanup(llm_client._cooling.clear)
+    def make(self,reply,*local,key="g"):
+        fake=Fake(pages={"results":[{"url":PAGE["url"],"title":PAGE["title"],"content":PAGE["content"]}]},reply=reply)
+        qwen=FakeLocal(*local);return WebRecipeSource("t",key,post_json=fake,local=qwen),fake,qwen
+
+    def test_quota_uses_local_and_cools_down(self):
+        src,fake,qwen=self.make(HTTPError("https://g",429,"quota",{},None),LOCAL,LOCAL)
+        self.assertEqual([r["title"] for r in src.search_dishes(["番茄炒蛋"])],["番茄炒蛋"])
+        self.assertEqual(len(fake.calls),2)
+        web_recipes._cache.clear();src.search_dishes(["番茄炒蛋"])
+        self.assertEqual(len(fake.calls),3)   # 冷卻中：只搜尋，不再先等 Gemini 失敗
+
+    def test_no_gemini_key_or_bad_answer(self):
+        src,fake,_=self.make(None,LOCAL,key=None)
+        self.assertEqual(len(src.search(["雞蛋"])),1);self.assertEqual(len(fake.calls),1)
+        web_recipes._cache.clear()
+        src,_,_=self.make({"candidates":[]},LOCAL)
+        self.assertEqual(len(src.search(["雞蛋"])),1);self.assertFalse(llm_client.is_cooling("gemini:"+src.model))
+        web_recipes._cache.clear()
+        src,_,_=self.make({"candidates":[]},llm_client.LLMError("timeout"))
+        self.assertEqual(src.search(["雞蛋"]),[])
+        with self.assertRaises(ValueError):WebRecipeSource("t",None)
+
+    def test_page_without_recipe_does_not_use_up_the_quota(self):
+        pages={"results":[{"url":f"https://a.example/{n}","title":"番茄炒蛋","content":PAGE["content"]} for n in range(5)]}
+        qwen=FakeLocal({"title":""},{**LOCAL,"kitchenware":["甕"]},LOCAL,LOCAL);src=WebRecipeSource("t",None,post_json=Fake(pages=pages),local=qwen)
+        self.assertEqual([r["source_url"] for r in src.search(["雞蛋"])],["https://a.example/2","https://a.example/3"])
+
+    def test_local_row_checks(self):
+        r=local_row(LOCAL,PAGE)
+        self.assertEqual([(i["name"],i["quantity"],i["unit"]) for i in r["ingredients"]],[("雞蛋",3,"顆"),("番茄",2,"顆"),("鹽",1,"適量")])
+        self.assertEqual((r["steps"],r["source_url"]),(["番茄切塊。","下鍋炒熟。"],URL))
+        self.assertIsNone(local_row({**LOCAL,"ingredients":["鮑魚|1|顆","魚翅|1|份","雞蛋|1|顆"]},PAGE))   # 網頁裡沒有：自己編的
+        self.assertIsNone(local_row({"title":""},PAGE))
+
+    def test_omitted_allergen_is_still_blocked(self):
+        # 小模型漏寫網頁裡的蝦米：忌口檢查照樣擋得到；存進食譜庫後（沒有原文）也一樣
+        row=local_row(LOCAL,PAGE);tools=[{"id":1,"name":"炒鍋"}]
+        foods=[{"id":1,"name":"雞蛋","expiry_date":TODAY+timedelta(days=1)}]
+        self.assertEqual(len(catalog_recipes([row],DATA,foods,tools,[])),1)
+        stored={k:v for k,v in row.items() if k!="safety_text"}
+        for r in (row,stored):
+            for limit in ({"kind":"allergen","name":"甲殼類"},{"kind":"avoid","name":"蝦米"}):
+                self.assertEqual(catalog_recipes([r],DATA,foods,tools,[limit]),[],limit)
+
 class Config(unittest.TestCase):
     def test_env(self):
         keys={"TAVILY_API_KEY":"t","GEMINI_API_KEY":"g"}
@@ -173,7 +238,11 @@ class Config(unittest.TestCase):
             with patch.dict(os.environ,env,clear=True):self.assertIsNone(get_web_recipe_source())
         with patch.dict(os.environ,{"WEB_RECIPES_ENABLED":"1","GEMINI_MODEL":"gemini-3.5-flash-lite",**keys},clear=True):
             src=get_web_recipe_source()
-            self.assertIsInstance(src,WebRecipeSource);self.assertEqual(src.model,"gemini-3.5-flash-lite")
+            self.assertIsInstance(src,WebRecipeSource);self.assertEqual(src.model,"gemini-3.5-flash-lite");self.assertIsNone(src.local)
+        qwen={"OLLAMA_BASE_URL":"http://127.0.0.1:11434","OLLAMA_MODEL":"qwen2.5:3b"}
+        with patch.dict(os.environ,{"WEB_RECIPES_ENABLED":"1","TAVILY_API_KEY":"t",**qwen},clear=True):
+            src=get_web_recipe_source()   # 只有本機 Qwen 也能整理網頁，逾時給久一點
+            self.assertIsNone(src.gemini_key);self.assertEqual(src.local.timeout,web_recipes.LOCAL_TIMEOUT)
 
 if __name__=="__main__":
     unittest.main()

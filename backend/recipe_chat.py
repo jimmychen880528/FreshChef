@@ -1,6 +1,6 @@
-"""POST /recipes/chat：使用者用一句話描述想煮什麼 → 本機 Qwen 解析成關鍵字 → 先找食譜庫，不夠再找 TheMealDB。
+"""POST /recipes/chat：使用者用一句話描述想煮什麼 → AI（先 Gemini、再本機 Qwen）解析成關鍵字 → 先找食譜庫，不夠再找 TheMealDB。
 
-- message 與 history 只送給本機 LLM（Qwen），不含使用者 ID 或姓名；log 不記原文，也不存進資料庫。
+- message 與 history 只送給設定的 LLM（Gemini 或本機 Qwen），不含使用者 ID 或姓名；log 不記原文，也不存進資料庫。
 - Qwen 只能輸出關鍵字 JSON（Pydantic extra=forbid 驗證），不寫自由文字；畫面上的 understood 由程式用關鍵字組成。
 - avoid（例：不要湯）只縮小範圍；過敏、忌口照樣由 catalog_recipes 檢查，不會因此放寬。
 """
@@ -82,6 +82,7 @@ def salvage(reply)->Wish:
     if dropped and not any(v for k,v in kept.items() if k!="intent") and kept.get("intent")!="settings": raise ValueError("沒有可用的欄位")
     return Wish.model_validate(kept)
 
+REFUSE=re.compile(r"不|別|沒|無|除了|免|避|少|過敏|討厭|戒|怕")
 KETCHUP=re.compile(r"\b(?:ketchup|sauce|paste|puree|juice|powder)\b",re.I)
 PAST=re.compile(r"昨|前天|上次|剛|喝過|吃過|喝了|吃了|膩")   # 「昨天喝湯，今天想吃雞」的湯不是現在想要的
 
@@ -103,7 +104,9 @@ def repair(wish:Wish,message:str,history=()):
     words=[*words[:5-len(missing)],*missing]
     styles=[w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
     english=[] if added else wish.keywords_en if plain==[traditional(w) for w in wish.keywords_zh] else [w for w in wish.keywords_en if not KETCHUP.search(w)]
-    avoid=[w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure]
+    # 實測換菜（佛跳牆 → 番茄湯）時，模型會把先前想吃的菜寫成「不要佛跳牆」：整段對話都沒說「不要」時拿掉。
+    wanted="" if REFUSE.search(said) else traditional("\n".join(history))
+    avoid=[w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure and w not in wanted]
     return wish.model_copy(update={"keywords_zh":words,"styles":styles,"keywords_en":english,"avoid":avoid})
 
 @lru_cache(maxsize=1)
@@ -197,8 +200,8 @@ def contains(texts,word):
     return any(mentions(t,k) for t in texts for k in keys)
 
 def short_texts(r):
-    # 「過敏原:X」是安全標記，不是菜的內容，不拿來比對想吃什麼。
-    tags=[t for t in r.get("tags") or () if isinstance(t,str) and not t.startswith("過敏原:")]
+    # 「過敏原:X」「可能含:X」是安全標記，不是菜的內容，不拿來比對想吃什麼。
+    tags=[t for t in r.get("tags") or () if isinstance(t,str) and not t.startswith(("過敏原:","可能含:"))]
     return [r.get("title",""),*tags,*(i.get("name","") for i in r.get("ingredients") or [])]
 
 def is_food(word):
