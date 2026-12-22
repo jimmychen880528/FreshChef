@@ -1,6 +1,5 @@
 import './style.css';
 import './integration.css';
-import {ApiError} from './api';
 export function el<T extends HTMLElement=HTMLElement>(id: string): T {
   const node=document.getElementById(id);
   if (!node) throw new Error('缺少 UI: '+id);
@@ -11,11 +10,7 @@ export function escape(value: unknown): string {
 }
 export const errorBlock='<p class="error" role="alert" data-error></p>';
 export function errorText(e:unknown):string {
-  if (!(e instanceof Error)) return '操作失敗';
-  if (!(e instanceof ApiError) || !e.requestId) return e.message;
-  if (e.status === 422 && e.message.startsWith('預算不足')) return e.message;
-  if (e.status === 404 && e.message === '計畫不存在或不可存取') return e.message;
-  return e.message+'（請求編號：'+e.requestId+'）';
+  return e instanceof Error ? e.message : '操作失敗';
 }
 export function value(form:FormData,name:string):string {return String(form.get(name)??'');}
 export type Page = string|number;
