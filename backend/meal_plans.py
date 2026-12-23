@@ -14,6 +14,7 @@ from .recipe_rules import catalog_recipes, rank_recipes, TO_TASTE
 from .prices import get_offers
 from .shopping import merge_pending,shopping_list
 from .shopping_schemas import ConfirmedItems
+from .weekly_preferences import blocked, weekly_profile
 from .weekly import router as weekly_router, trim_plan_history
 from .meal_plan_schemas import MealPlanInput, PreferencePreviewInput
 from .meal_plan_rules import build_plan,NoFeasiblePlan
@@ -55,7 +56,7 @@ def create(data:MealPlanInput,claims:Member):
         tools=set(s.scalars(select(Kitchenware.name).join(UserKitchenware,UserKitchenware.kitchenware_id==Kitchenware.id)
             .where(UserKitchenware.user_id==u.id,Kitchenware.active.is_(True))
             .with_for_update(read=True,of=Kitchenware)))
-        profile=profile_for(s,u.id)
+        profile=weekly_profile(s,u.id)
         try:
             total,days,purchases=build_plan(data.budget,data.people,tools,restrictions,get_offers(s),catalog_rows(s),profile)
         except NoFeasiblePlan as exc:fail(422,"NO_FEASIBLE_PLAN",str(exc))
@@ -74,6 +75,7 @@ def build_preference_preview(rows,people,foods,tools,owned_ids,restrictions,prof
     params={"servings":people,"difficulty":"all","allow_missing":True,
             "exclude_dislikes":True,"prioritize_expiring":True,"count":len(rows)}
     valid=[annotate(r,profile) for r in catalog_recipes(rows,params,foods,tools,restrictions,require_stock=False)]
+    valid=[r for r in valid if not blocked(profile,r["preference_key"],r["title"])]
     valid=rank_recipes(valid,params,foods,today,owned_ids)
     valid.sort(key=lambda r:-r["preference_score"])
     if not valid: raise NoFeasiblePlan("沒有符合家庭限制與已擁有廚具的目錄食譜，請先匯入食譜並設定廚具")
@@ -93,7 +95,7 @@ def preference_preview(data:PreferencePreviewInput,claims:Member):
         today=today_tw()
         foods,tools,owned_ids,restrictions=snapshot(s,u.id,{},today)
         try:
-            days=build_preference_preview(catalog_rows(s),data.people,foods,tools,owned_ids,restrictions,profile_for(s,u.id),today)
+            days=build_preference_preview(catalog_rows(s),data.people,foods,tools,owned_ids,restrictions,weekly_profile(s,u.id),today)
         except NoFeasiblePlan as exc: fail(422,"NO_FEASIBLE_PLAN",str(exc))
         return ok(days)
 

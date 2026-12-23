@@ -19,7 +19,7 @@ def test_expiry_precedes_llm_order():
     assert days[0]["missing_groups"] == ["蔬菜", "蛋白質"]
 
 
-@pytest.mark.parametrize("reply", [{}, {"order": [0]*7}, {"order": [True,0,2,3,4,5,6]}, LLMError("timeout")])
+@pytest.mark.parametrize("reply", [None, [], "invalid", {}, {"order": [0]*7}, {"order": [True,0,2,3,4,5,6]}, LLMError("timeout")])
 def test_invalid_ai_falls_back(reply):
     client = Mock()
     client.chat_json.side_effect = [reply]
@@ -177,3 +177,15 @@ def test_substantial_mushrooms_count_even_under_different_main_groups():
              for n,m in zip(["雞胸肉","板豆腐","菠菜"],["蘑菇","香菇","鴻喜菇"])]
     assert len({main for main,_ in meals}) == 3
     assert overlap(parts for _,parts in meals) == 1
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_weekly_negative_ratings_are_mandatory(enabled):
+    from backend.weekly_preferences import WeeklyProfile, blocked
+
+    profile = WeeklyProfile([("a", 1, [], "A"), ("b", 2, [], "B"),
+                             ("c", 5, [], "C")], enabled)
+    assert blocked(profile, "a", "other")
+    assert blocked(profile, None, " B ")
+    assert not blocked(profile, "c", "C")
+    assert (profile.score("c", []) > 0) == enabled

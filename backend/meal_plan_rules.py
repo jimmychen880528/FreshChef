@@ -5,6 +5,7 @@ from itertools import combinations, combinations_with_replacement
 from .preferences import PreferenceProfile, catalog_key, legacy_key, features
 from .master_lists import ALLERGEN_CATEGORIES
 from .weekly_search import components, overlap, repetition, protein_variety, weekly_paths
+from .weekly_preferences import blocked
 from .weekly_stock import allocate, applied
 from .weekly_catalog import catalog_options
 from .recipe_rules import conflict
@@ -105,6 +106,7 @@ def build_plan(budget, people, tools, restrictions, offers, legacy_catalog=None,
         metadata[title] = dict(preference_key=key, preference_features=fs,
                                rating=profile.stars.get(key) if profile else None)
         scores[title] = profile.score(key, fs) if profile else 0
+    pool = [m for m in pool if not blocked(profile, metadata[m[0]]["preference_key"], m[0])]
     if stock:
         def covered(meal):
             need = Counter()
@@ -136,7 +138,7 @@ def build_plan(budget, people, tools, restrictions, offers, legacy_catalog=None,
             raise NoFeasiblePlan("目前沒有不重複且可完整計價的替代菜")
     elif catalog is not None:
         if len(pool) < count:
-            raise NoFeasiblePlan("可完整計價的不重複菜色不足，請確認廚具、忌口與報價")
+            raise NoFeasiblePlan("排除忌口與低星後，可完整計價的不重複菜色不足，請確認廚具、評價與報價")
         combos = (weekly_paths(pool, count, urgent, scores, stock, estimate, budget, week, progress)
                   if search else combinations(range(len(pool)), count))
     else:
@@ -223,6 +225,7 @@ def build_legacy_plan(budget, people, tools, restrictions, offers, catalog=(), p
         if offer['availability']!='out_of_stock' and offer['currency']=='TWD':
             quotes[(offer['product_name'],offer['unit'])].append(offer)
     def candidate(title, tool_names, needs, steps, key, fs, difficulty="medium", minutes=None, allergens=()):
+        if blocked(profile, key, title): return None
         if not set(tool_names)<=tools or conflict([title,*steps,*[n for n,_,_ in needs]],restrictions) or conflict(allergens,restrictions,{"allergen"}):
             return None
         if not needs or not all((n,u) in quotes for n,_,u in needs): return None

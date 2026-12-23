@@ -7,7 +7,8 @@ import json
 import time
 import os
 from .weekly_catalog import canonical, load_catalog
-from .rating_store import profile_for
+from .weekly_preferences import weekly_profile, blocked
+from .recipe_rules import conflict
 from .weekly_stock import fridge, applied
 from .weekly_prices import live_prices
 
@@ -58,9 +59,9 @@ def signature(snapshot):
     return hmac.new(key().encode(), b"m6-draft:"+snapshot.encode(), hashlib.sha256).hexdigest()
 
 
-def preference_summary(session, user_id):
-    profile = profile_for(session, user_id)
-    return profile if profile.stars else None
+def weekly_restrictions(session, uid, exclude_dislikes):
+    return [r for r in restrictions_for(session, uid)
+            if exclude_dislikes or r["kind"] in {"allergen", "avoid"}]
 
 
 def arrange(days, urgent, preferences, client, *, preserve_order=False):
@@ -70,7 +71,7 @@ def arrange(days, urgent, preferences, client, *, preserve_order=False):
             result = client.chat_json(
                 '安排七晚晚餐，優先使用即期食材。只回傳 JSON {"order":[0,1,2,3,4,5,6]}，每個索引一次。',
                 {"meals": [d["title"] for d in days], "expiring": urgent, "preferences": preferences})
-            order = result.get("order")
+            order = result.get("order") if isinstance(result, dict) else None
             if (isinstance(order, list) and all(type(i) is int for i in order)
                     and sorted(order) == list(range(7))):
                 days = [days[i] for i in order]
@@ -114,8 +115,8 @@ def draft(data: Draft, claims: Member):
         uid = user.id
         tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
                               .where(UserKitchenware.user_id == uid, Kitchenware.active.is_(True))))
-        restrictions = [r for r in restrictions_for(s, uid) if data.exclude or r["kind"] == "allergen"]
-        preferences = preference_summary(s, uid) if data.preferences else None
+        restrictions = weekly_restrictions(s, uid, data.exclude)
+        preferences = weekly_profile(s, uid, data.preferences)
         urgent = list(dict.fromkeys(s.scalars(select(Ingredient.name).where(
             Ingredient.user_id == uid, Ingredient.deleted_at.is_(None),
             Ingredient.stock_status == "remaining",
@@ -144,7 +145,7 @@ def draft(data: Draft, claims: Member):
     original = list(days)
     # Send only selected dish names in preference order, never the member rating history.
     preferred = None
-    if preferences:
+    if data.preferences and preferences.stars:
         def score(day):
             return preferences.score(day["preference_key"], day["preference_features"])
         preferred = [d["title"] for d in sorted(days, key=score, reverse=True) if score(d) > 0]
@@ -159,7 +160,7 @@ def draft(data: Draft, claims: Member):
     plan = dict(user_id=uid, week_start=data.week_start, people=data.people,
                 budget=float(data.budget), estimated_total=int(total), scope="dinner",
                 days=days, purchases=purchases)
-    return preview(plan, mode, data.exclude, preferences is not None, data.preferences)
+    return preview(plan, mode, data.exclude, bool(data.preferences and preferences.stars), data.preferences)
 
 
 def preview(plan, mode, exclude, available, enabled):
@@ -188,11 +189,11 @@ def swap(data: Swap, claims: Member):
         payload = verified(data, user.id)
         plan = payload["plan"]
         enabled = payload.get("enabled", payload["available"])
-        profile = preference_summary(s, user.id) if enabled else None
+        profile = weekly_profile(s, user.id, enabled)
         stock = fridge(s, user.id, date.fromisoformat(plan["week_start"]), today_tw())
         tools = set(s.scalars(select(Kitchenware.name).join(UserKitchenware)
                               .where(UserKitchenware.user_id == user.id, Kitchenware.active.is_(True))))
-        restrictions = [r for r in restrictions_for(s, user.id) if payload["exclude"] or r["kind"] == "allergen"]
+        restrictions = weekly_restrictions(s, user.id, payload["exclude"])
         offers, catalog = price_inputs(s)
     days = plan["days"]
     old = days[data.day-1]
@@ -209,7 +210,7 @@ def swap(data: Swap, claims: Member):
     replacement["replaced"] = [name for name in previous if name != old["title"]][-15:] + [old["title"]]
     days[data.day-1] = replacement
     plan.update(estimated_total=int(total), purchases=purchases)
-    return preview(plan, payload["mode"], payload["exclude"], profile is not None, enabled)
+    return preview(plan, payload["mode"], payload["exclude"], bool(enabled and profile.stars), enabled)
 
 
 PLAN_LIMIT = 30
@@ -229,12 +230,19 @@ def trim_plan_history(session, user_id):
 @router.post("/meal-plans/confirm", status_code=201)
 def confirm(data: Confirmation, claims: Member):
     with authorized(claims) as (s, user, _):
-        plan = verified(data, user.id)["plan"]
+        payload = verified(data, user.id)
+        plan = payload["plan"]
         # authorized holds the user row lock through commit, including retries.
         existing = s.scalar(select(WeeklyMealPlan.id).where(
             WeeklyMealPlan.user_id == user.id, WeeklyMealPlan.draft_signature == data.signature))
         if existing is not None:
             return ok({"id": existing})
+        profile = weekly_profile(s, user.id, False)
+        restrictions = weekly_restrictions(s, user.id, payload["exclude"])
+        for day in plan["days"]:
+            texts = [day["title"], *day["steps"], *(i["name"] for i in day["ingredients"])]
+            if blocked(profile, day.get("preference_key"), day["title"]) or conflict(texts, restrictions):
+                fail(422, "PLAN_CHANGED", "評價或家庭限制已變更，請重新產生草稿。")
         row = WeeklyMealPlan(**plan, draft_signature=data.signature)
         s.add(row)
         s.flush()

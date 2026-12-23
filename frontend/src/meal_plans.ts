@@ -1,3 +1,4 @@
+import './weekly_history.css';
 import {ratingWidget,updateRating,type Rated,type RatingResult} from './ratings';
 /** UI-016/017：保存報價快照；W2 先預覽再確認。 */
 import {api,token} from './api';
@@ -121,11 +122,11 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
     const options=history.map(plan=>{
       const saved=new Date(plan.created_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
       const start=plan.week_start?'週起日 '+plan.week_start:'舊版計畫';
-      const label=[saved+' 儲存',start,plan.people+' 人',money(plan.budget),'#'+plan.id].join(' · ');
+      const label=['#'+plan.id,money(plan.budget),plan.people+' 人',start,saved+' 儲存'].join(' · ');
       return '<option value="'+E(plan.id)+'">'+E(label)+'</option>';
     }).join('');
     return '<form id="restore-plan" class="card form">'+title+
-      '<label>已保存計畫（最新在前）<select name="id" required>'+options+'</select></label>'+
+      '<label>已保存計畫（最新在前）<span class="plan-picker"><span aria-hidden="true" class="plan-selection"></span><select name="id" required>'+options+'</select></span></label>'+
       errorBlock+'<button type="submit">讀取計畫</button>'+
       '<p class="muted">每個帳號保留最近 30 筆計畫。超過上限時，系統會刪除最早保存的一筆。</p></form>';
   }
@@ -144,7 +145,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
       const existing=getPlan(target);
       root.innerHTML=heading(16,'一週晚餐規劃')+
         '<form id="week-select" class="card form"><label>顯示週（選任一天，對應周一）<input name="week" type="date" required value="'+E(target)+'"></label>'+errorBlock+'<button type="submit">切換顯示週</button><p class="muted">選擇週次即可讀取最近確認的計畫。</p></form>'+
-        '<div class="household-grid"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="1" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">排除忌口</label><label><input type="checkbox" name="preferences">套用偏好</label><p>家庭過敏原一律過濾，仍請自行核對。勾選套用偏好後，優先安排高星料理與相似食材。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted"><a href="#4">冰箱</a>備註請單獨一行填「庫存：300克」、「庫存：0.5公斤」、「庫存：250毫升」或「庫存：6顆」。只抵用標示效期涵蓋用餐日、單位可換算的剩餘食材。只排入廚具符合、待買食材有報價的料理。優先搭配不同主食材，最低預算為本次搜尋找到的最低估價。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
+        '<div class="weekly-forms"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="1" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">另排除不喜歡的食材</label><label><input type="checkbox" name="preferences">套用偏好</label><p>一律排除家庭過敏原、忌口與我的 1～2 星料理，仍請自行核對成分。勾選套用偏好後，優先安排高星料理與相似食材。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted"><a href="#4">冰箱</a>備註請單獨一行填「庫存：300克」、「庫存：0.5公斤」、「庫存：250毫升」或「庫存：6顆」。只抵用標示效期涵蓋用餐日、單位可換算的剩餘食材。只排入廚具符合、待買食材有報價的料理。優先搭配不同主食材，最低預算為本次搜尋找到的最低估價。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
         historyForm(history)+'</div>'+disclaimer+
         '<form id="preference-preview" class="card form"><h2>偏好一週食譜（不估價）</h2><p>依星等、菜系與食材推薦。可直接評分，不會儲存為預算計畫。</p><label>人數<input name="people" type="number" min="1" max="12" required value="2"></label>'+errorBlock+'<button type="submit">產生偏好一週食譜</button></form><div id="taste-results" aria-live="polite"></div>'+
         '<div id="preview" aria-live="polite"></div>'+
@@ -155,6 +156,13 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
         if(alive())root.querySelector<HTMLElement>('#taste-results')!.innerHTML=displayPreview(days);
       });
       bindForm('week-select',async(f,alive)=>{const w=displayWeek(value(f,'week'));if(alive()){selectWeek(w);go(16);}});
+      const picker=root.querySelector<HTMLSelectElement>('#restore-plan select');
+      if(picker){
+        const display=root.querySelector<HTMLElement>('#restore-plan .plan-selection')!;
+        const sync=()=>{display.textContent=picker.selectedOptions[0]?.text??'';};
+        sync();
+        picker.addEventListener('change',sync);
+      }
       if(history.length)bindForm('restore-plan',async(f,alive)=>{
         const selected=planID(value(f,'id'));
         const plan=await api<MealPlan>('member','/meal-plans/'+selected);
@@ -181,6 +189,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
           if(version!==revision||!alive()||g!==generation||t!==token('member'))return;
           const renderDraft=(d:Draft,notice='')=>{
           preview.innerHTML='<p role="status">'+E(notice)+'</p><p>'+E(d.mode)+(data.preferences?(d.preference_available?' · 已套用個人星等偏好':' · 尚無評價，可在下方偏好食譜或已保存計畫點星評分'):'')+'</p>'+
+            (d.mode==='規則排程'?'<p class="notice" role="alert">AI 未啟用或未能提供可用的排序，已改用規則排程。預算、人數與勾選設定已保留，可直接換菜或重新排週。</p>':'')+
             displayPlan(d.plan,true)+'<form id="confirm-plan" class="card form">'+errorBlock+
             '<p>草稿保留 30 分鐘。確認後儲存至 '+E(target)+' 當週。</p><button type="submit" class="primary">確認並儲存計畫</button></form>';
           for(const button of preview.querySelectorAll<HTMLButtonElement>('[data-swap]')){
