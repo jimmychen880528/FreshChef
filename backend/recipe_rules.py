@@ -77,11 +77,70 @@ def blocked(name):
 
     選整類（例：甲殼類）時連類別底下的品種（固定清單 v2 §3.1）一起擋。補充品項（allergen_supplement）只做單向比對，
     否則補充的「豬油」會讓名稱是「油」的食用油被豬肉忌口誤擋。"""
-    names=(name,*ALLERGEN_CATEGORIES.get(name,()))
+    names=(name,*ALLERGEN_CATEGORIES.get(name,()),*VARIETIES.get(canonical(name),()))
     keys=frozenset(t for n in names for t in terms(n) if t)
     # 補充品項的同義詞也要擋：豆干／豆乾、牡蠣／蚵仔。
     extra=frozenset(g for n in names for x in allergen_supplement.extra(n) or allergen_supplement.extra(canonical(n)) for g in group(x))
     return keys,extra-keys
+
+# ── 不喜歡／忌口（avoid、dislike）的範圍（主管 2026-12-24 決定）：只擋那樣食材本身、它的同義詞與它自己的品種，
+# 不擋同一大類的其他食材：不喜歡皮蛋不擋雞蛋、不喜歡雞蛋不擋皮蛋鹹蛋、不喜歡牛番茄不擋小番茄。過敏照舊整類擋（blocked）。
+# 擋「它的品種與用它做的東西」（豬肉→排骨、香腸；牛奶→起司；蝦→蝦米），不擋「它的原料或同原料的別的東西」：
+# SOURCES＝豆腐的原料與同是黃豆做的（不喜歡豆腐不擋豆漿、黃豆）；MADE_FROM＝ALIASES 裡用它做的東西，只往下擋，不反過來
+# （不喜歡起司不擋牛奶，不喜歡香油不擋芝麻）。過敏照舊全部擋。
+SOURCES=frozenset(norm(x) for x in ("黃豆","大豆","豆類","豆漿"))
+MADE_FROM=frozenset(norm(x) for x in ("花生油","花生醬","麵粉","麵包","麵條","麩質","芝麻油","香油","麻油","黑麻油","蝦米","蝦醬",
+                                      "乳品","乳製品","奶粉","奶油","起司","乳酪"))
+# 補充品項（allergen_supplement）裡和它同一大類、但是別種食材的：不喜歡雞蛋不擋鴨蛋、皮蛋、鹹蛋。
+OTHER_KINDS={"雞蛋":frozenset(norm(x) for x in ("鴨蛋","皮蛋","鹹蛋","鹹鴨蛋","鵪鶉蛋"))}   # 同 food_match.OTHER_EGGS
+# 同義詞表沒有、但明明是它的品種（絞肉是同一種肉）：過敏與不喜歡都擋。
+VARIETIES={"牛肉":("牛絞肉",),"雞肉":("雞絞肉",),"羊肉":("羊絞肉",)}
+# 食材名稱清單裡沒有、但會含別種食材名稱的字（鐵蛋含「蛋」）：比對不喜歡時先遮掉。
+SIBLING_NAMES=("鐵蛋","蝦皮","聖女番茄")
+
+@lru_cache(maxsize=1)
+def known_foods():
+    from .recipe_chat import food_names   # recipe_chat 引用本模組：在這裡才載入
+    return frozenset(norm(n) for n in (*food_names(),*SIBLING_NAMES))
+
+def _aliases(n):
+    """ALIASES 裡和 n 同一種的名稱與用 n 做的東西；反過來（n 是別人的別名）只在 n 是同一種的別稱時（西紅柿→牛番茄）。"""
+    out=set()
+    for key,values in ALIASES.items():
+        vs={norm(v) for v in values}-SOURCES
+        if norm(key)==n or canonical(key)==canonical(n): out|=vs
+        if n in vs-MADE_FROM: out|=group(key)|{norm(key)}
+    return out
+
+@lru_cache(maxsize=1024)
+def disliked(name):
+    """一筆不喜歡／忌口要擋的詞與要先遮掉的其他食材：(words, decoys)。
+
+    words＝寫的名稱（選整類時連類別底下的品種）、同義詞整組、可以代替的（不喜歡鮪魚也不吃鮪魚罐頭）、ALIASES 裡同一種的名稱、
+    VARIETIES，以及補充品項（品種與用它做的東西，OTHER_KINDS 除外）。
+    含 words 的文字都算（豆腐 → 嫩豆腐、凍豆腐；番茄 → 小番茄）；但「別種食材」的名稱先遮掉再比對：
+    名稱含某個 word、本身不在 words、也不含寫的名稱或它的標準名的（不喜歡雞蛋時的皮蛋、鹹蛋；不喜歡牛番茄時的小番茄）。"""
+    names=[norm(x) for x in (name,*ALLERGEN_CATEGORIES.get(name,()))]
+    words=set(names)
+    for n in names:
+        words|=group(n)|substitute_names(n)|_aliases(n)
+        words|={norm(v) for v in VARIETIES.get(canonical(n),())}
+        # 補充品項：它的品種（紅蟳是蟹、排骨是豬肉）與用它做的東西；同大類的別種食材除外。
+        words|={g for x in allergen_supplement.extra(n) or allergen_supplement.extra(canonical(n)) for g in group(x)}-OTHER_KINDS.get(canonical(n),frozenset())
+    words={w for w in words if w}
+    own={*names,*(canonical(n) for n in names)}   # 寫的名稱與它的標準名（紅辣椒→辣椒：辣椒醬也算）
+    decoys=sorted((f for f in known_foods() if f not in words and any(w in f for w in words) and not any(n in f for n in own)),
+                  key=lambda f:(-len(f),f))
+    return frozenset(words),tuple(decoys)
+
+def _disliked_in(texts,name):
+    words,decoys=disliked(name)
+    for t in without_lookalikes(texts,name):
+        t=norm(t)
+        for d in decoys:
+            if d in t: t=t.replace(d,"\x00")
+        if any(w in t for w in words): return True
+    return False
 
 # 只因為名稱有相同的字而誤擋的組合（Jimmy 2026-12-22 同意放寬，只限這三種；其他一律照舊寧可多擋）。
 # 用標準名查，所以忌口寫「蔥」「豬絞肉」也適用。
@@ -100,9 +159,12 @@ def without_lookalikes(texts,name):
     return out
 
 def conflict(texts,restrictions,kind=None):
-    """保守字串比對；不能識別全部隱藏成分，永遠附人工核對提示。"""
+    """保守字串比對；不能識別全部隱藏成分，永遠附人工核對提示。過敏整類擋（blocked）；不喜歡與忌口只擋那樣食材（disliked）。"""
     for r in restrictions:
         if kind is not None and r['kind'] not in kind: continue
+        if r['kind']!='allergen':
+            if _disliked_in(texts,r['name']): return True
+            continue
         keys,extra=blocked(r['name'])
         for t in without_lookalikes(texts,r['name']):
             if any(a and any(a in b or b in a for b in keys) for a in terms(t)): return True

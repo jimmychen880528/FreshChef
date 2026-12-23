@@ -142,3 +142,40 @@ def test_general_held_sentence_only_relevant(env):
     member(env,allergens=["花生"],avoid_foods=["牛肉"],dislikes=["香菇"])
     note=chat(env,"想吃香菇")["note"]
     assert "家人的忌口或過敏（香菇）" in note and "花生" not in note and "牛肉" not in note,note
+
+def recommend_titles(env):
+    out=env["call"]("POST","/recipes/recommendations",data={"servings":2,"count":10,"exclude_dislikes":True})
+    return {r["title"].rsplit("-",1)[0] for r in out if r["title"].endswith(env["tag"])}
+
+EGG_DISHES={"豆腐蒸蛋","蒸蛋"};PIDAN_DISHES={"皮蛋豆腐","皮蛋拌菜"}
+
+@pytest.mark.parametrize("field",["dislikes","avoid_foods"])
+def test_dislike_pidan_keeps_egg_dishes(env,field):
+    """不喜歡／忌口只擋那樣食材：不喜歡皮蛋照樣推薦雞蛋的菜，不喜歡雞蛋照樣推薦皮蛋的菜。"""
+    member(env,**{field:["皮蛋"]})
+    got=recommend_titles(env)
+    assert EGG_DISHES<=got and not PIDAN_DISHES&got
+
+@pytest.mark.parametrize("field",["dislikes","avoid_foods"])
+def test_dislike_egg_keeps_pidan_dishes(env,field):
+    member(env,**{field:["雞蛋"]})
+    got=recommend_titles(env)
+    assert PIDAN_DISHES<=got and not EGG_DISHES&got
+
+@pytest.mark.parametrize("name",["皮蛋","雞蛋"])
+def test_allergen_blocks_every_egg(env,name):
+    member(env,allergens=[name])
+    assert not (EGG_DISHES|PIDAN_DISHES)&recommend_titles(env)
+
+def test_dislike_tofu_still_blocks_tofu_varieties(env):
+    env["add"](("嫩豆腐蒸蛋",["嫩豆腐","雞蛋"]))
+    member(env,dislikes=["豆腐"])
+    got=recommend_titles(env)
+    assert not {"皮蛋豆腐","豆腐蒸蛋","香菇豆腐","嫩豆腐蒸蛋"}&got and {"皮蛋拌菜","蒸蛋"}<=got
+
+def test_note_uses_new_scope(env):
+    """說明也照新範圍：不喜歡皮蛋擋掉皮蛋豆腐，用到板豆腐的還有豆腐蒸蛋，所以是「另有」而不是「都」。"""
+    member(env,dislikes=["皮蛋"])
+    out=chat(env,"我想煮豆腐")
+    assert "豆腐蒸蛋" in titles(env,out) and "皮蛋豆腐" not in titles(env,out)
+    assert "用到板豆腐的另有 1 道因為家人不喜歡皮蛋（忌口／過敏設定）沒有列出" in out["note"],out["note"]
