@@ -73,7 +73,7 @@ function render(){
   else if(page==='7')void toolsPage(current);
   else if(page==='8'&&sub==='catalog')void recipes.catalog(current);
   else if(page==='8')void recipes.setup(current);
-  else if(page==='9')recipes.result();
+  else if(page==='9')void recipes.setup(current,true);
   else if(page==='10'&&sub)void recipes.detail(current,sub);
   else if(page==='11'&&sub)void recipes.finish(current,sub);
   else if(page==='10'||page==='11')go(8);

@@ -22,7 +22,7 @@ const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
 const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,chatPayload,pushHistory,chatBubble,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -63,7 +63,12 @@ console.log('PASS 辨識圖片告知與單一 multipart 檔案');
 const rec=new FormData();rec.set('servings','4');rec.set('count','3');rec.set('difficulty','easy');rec.set('consent','on');rec.append('ingredient_ids','1');rec.append('ingredient_ids','1');rec.set('exclude_dislikes','on');
 assert.ok(!('primary_ingredient_id' in recipePayload(rec)));
 rec.set('primary_ingredient_id','2');assert.ok(!('primary_ingredient_id' in recipePayload(rec)));rec.delete('primary_ingredient_id');
-assert.deepEqual(recipePayload(rec),{servings:4,count:3,difficulty:'easy',ingredient_ids:[1],kitchenware_ids:[],member_ids:[],exclude_dislikes:true,allow_missing:false,prioritize_expiring:false,low_oil_low_salt:false});
+assert.deepEqual(recipePayload(rec),{servings:4,count:3,difficulty:'easy',ingredient_ids:[1],kitchenware_ids:[],member_ids:[],exclude_dislikes:true,allow_missing:false,prioritize_expiring:false,low_oil_low_salt:false,apply_preferences:false});
+for(const n of ['1','8','10']){rec.set('count',n);assert.equal(recipePayload(rec).count,Number(n));}
+for(const n of ['0','11','2.5','']){rec.set('count',n);assert.throws(()=>recipePayload(rec));}
+rec.set('count','3');rec.set('apply_preferences','on');assert.equal(recipePayload(rec).apply_preferences,true);rec.delete('apply_preferences');
+assert.equal(preferenceBanner('off'),'');assert.equal(preferenceBanner(undefined),'');
+assert.ok(preferenceBanner('applied').includes('已套用偏好'));assert.ok(preferenceBanner('no_data').includes('還沒有評分'));
 console.log('PASS 推薦選擇、人數、難度及布林值');
 assert.equal(completenessBadge({}),'');assert.equal(completenessBadge({missing_ingredients:null}),'');assert.equal(completenessBadge({missing_ingredients:[1]}),'');
 assert.ok(completenessBadge({missing_ingredients:[]}).includes('✅ 食材齊全'));
@@ -71,7 +76,7 @@ assert.ok(completenessBadge({missing_ingredients:['番茄',' 蛋 ','番茄','<b>
 console.log('PASS 推薦食材齊全／缺 N 項標示（欄位不存在不顯示）');
 assert.equal(kitchenwareLine({}),'');assert.equal(kitchenwareLine({missing_kitchenware:[]}),'');assert.equal(kitchenwareLine({missing_kitchenware:null}),'');assert.equal(kitchenwareLine({missing_kitchenware:[3]}),'');
 assert.ok(kitchenwareLine({missing_kitchenware:['烤箱','<鍋>','烤箱']}).includes('🍳 需要：烤箱、&lt;鍋&gt;（你目前沒有）'));
-assert.match(rankedBanner([{ranked_by:'ai'}]),/class="rank-banner ai">🤖 本次由本機 AI（Qwen）依你的庫存與效期排序</);
+assert.match(rankedBanner([{ranked_by:'ai'}]),/class="rank-banner ai">🤖 本次由 AI 依你的庫存與效期排序</);
 assert.match(rankedBanner([{ranked_by:'rule'}]),/class="rank-banner rule">📋 AI 暫時無法使用，本次依規則排序</);
 assert.equal(rankedBanner([{}]),'');assert.equal(rankedBanner([]),'');assert.equal(rankedBanner([{ranked_by:'x'}]),'');
 console.log('PASS 推薦結果橫幅：AI／規則排序，舊結果不顯示');
@@ -80,15 +85,28 @@ assert.equal(reasonLine({reason:'用掉今天到期的<豆腐>'}),'<p class="rea
 console.log('PASS 推薦理由：有值才顯示且跳脫');
 const chat=chatPayload(rec,'  想吃清淡的湯  ',['a','b','c','d','e','f']);
 assert.equal(chat.message,'想吃清淡的湯');assert.deepEqual(chat.history,['b','c','d','e','f']);assert.equal(chat.servings,4);assert.equal(chat.exclude_dislikes,true);
+// 換一批：問完才改的勾選與道數要生效，那句話與先前描述不變
+const changed=new FormData();for(const [k,v] of rec)if(k!=='allow_missing'&&k!=='count')changed.append(k,v);changed.append('count','9');
+const again=morePayload(changed,chat);assert.equal(again.count,9);assert.equal(again.allow_missing,false);assert.equal(again.message,chat.message);assert.deepEqual(again.history,chat.history);
+assert.equal(fewerNote(3,{count:3,allow_missing:false}),'');assert.match(fewerNote(4,{count:9,allow_missing:false}),/只找到 4 道.*只列食材齊全/);
 assert.throws(()=>chatPayload(rec,'   ',[]),/請輸入/);assert.throws(()=>chatPayload(rec,'湯'.repeat(201),[]),/最多 200/);assert.equal(chatPayload(rec,'湯'.repeat(200),[]).message.length,200);
 const noConsent=new FormData();for(const [k,v] of rec)noConsent.append(k,v);noConsent.delete('consent');assert.throws(()=>chatPayload(noConsent,'湯',[]),/同意|AI 資料處理/);
 assert.deepEqual(pushHistory(['1','2','3','4','5'],'6'),['2','3','4','5','6']);assert.deepEqual(pushHistory([],'x'),['x']);
 assert.equal(chatBubble({role:'user',text:'<b>辣</b>'}),'<div class="bubble user">&lt;b&gt;辣&lt;/b&gt;</div>');
 assert.equal(chatBubble({role:'bot',understood:'清淡<湯>',note:'沒有 & 辣',count:2}),'<div class="bubble bot"><p>我理解為：清淡&lt;湯&gt;</p><p>沒有 &amp; 辣</p><p>找到 2 道，結果在下方</p></div>');
 assert.equal(chatBubble({role:'bot',understood:'',note:'',count:0}),'<div class="bubble bot"><p>沒有找到符合的食譜，可以換個說法，或調整推薦設定</p></div>');
+assert.equal(chatBubble({role:'bot',understood:'你想知道目前的設定',note:'你目前勾了：排除忌口。',count:0}),'<div class="bubble bot"><p>我理解為：你想知道目前的設定</p><p>你目前勾了：排除忌口。</p></div>');
 assert.ok(!chatBubble({role:'bot',understood:null,note:undefined,count:1}).includes('null'));
+assert.deepEqual(nextShown([],['a','b']),['a','b']);assert.deepEqual(nextShown(['a','b'],['b','c']),['a','b','c']);
+assert.deepEqual(nextShown(['a','b','c'],['b','a']),['b','a']);assert.equal(nextShown(Array.from({length:200},(_,i)=>'n'+i),['x']).length,200);
+for(const m of ['換一批','再換一批！','幫我換別的','換一些菜吧'])assert.ok(asksMore(m),m);
+for(const m of ['','想喝湯','雞肉換成豆腐','換成豆腐可以嗎'])assert.ok(!asksMore(m),m);
+console.log('PASS 換一批：記住看過的菜、認得說法');
 console.log('PASS 對話推薦：訊息長度、同意、最近 5 則、泡泡跳脫');
-assert.equal(externalTag({}),'');assert.equal(externalTag({source:'recipe-catalog',source_url:null}),'');
+assert.equal(externalTag({}),'');
+assert.ok(externalTag({source:'web_search',source_url:'https://a.example/1'}).includes('AI 上網找到'));assert.ok(!externalTag({source:'web_search',source_url:'javascript:alert(1)'}).includes('href'));
+assert.ok(externalTag({source:'web_library',source_url:'https://a.example/1'}).includes('食譜庫收錄的網路食譜'));
+assert.equal(externalTag({source:'recipe-catalog',source_url:null}),'');
 const ext=externalTag({source:'themealdb',source_url:'https://www.themealdb.com/meal/1',warnings:[]});
 assert.ok(ext.includes('🌐 外部食譜（TheMealDB）· AI 翻譯'));assert.ok(ext.includes('href="https://www.themealdb.com/meal/1"'));
 assert.ok(externalTag({source:'themealdb',source_url:'https://x.invalid/',warnings:['翻譯暫時無法使用，以下為英文原文。']}).includes('· 英文原文'));

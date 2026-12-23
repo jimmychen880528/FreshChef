@@ -33,3 +33,6 @@ Thumbs.db
 # Batch 13：中斷後可能留下的私有暫存目錄
 .freshchef-backup-*/
 .freshchef-restore-*/
+
+# 匯入食譜前的資料庫備份（scripts/import_*recipe*.py）
+data/recipes/backup/
