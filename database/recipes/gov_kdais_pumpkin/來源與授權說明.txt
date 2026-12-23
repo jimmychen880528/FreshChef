@@ -1,0 +1,20 @@
+FreshChef 官方教材食譜：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（6 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）：https://fae.moa.gov.tw/redirect_files.php?id=22306
+
+二、讀過但沒收的食譜
+- 南瓜食譜其他 13 道：用到櫻花蝦、珊瑚菇、竹輪、牛奶、百香果，或是點心
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-kdaispumpkin-01 南瓜粉蒸肉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-02 南瓜雞肉沙拉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-03 南瓜蛤蜊鮮味湯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-04 滑蛋南瓜鯛魚鍋｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-kdaispumpkin-05 南瓜麻油雞燉飯｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-kdaispumpkin-06 南瓜皮蛋雞肉粥｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg

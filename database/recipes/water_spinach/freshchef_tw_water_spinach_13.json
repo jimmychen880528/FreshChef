@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "tw-water-spinach-01",
+  "name_zh": "蒜炒空心菜",
+  "name_original": "蒜炒空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "最基本的台式炒青菜，蒜香配上脆口的菜梗，大火快炒兩三分鐘就上桌。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4瓣",
+    "name_original": "蒜頭",
+    "amount_original": "4瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/3小匙",
+    "name_original": "鹽",
+    "amount_original": "1/3小匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "蒜頭拍碎切末。",
+   "鍋中放油，中火把一半蒜末炒到微黃出香味。",
+   "轉大火先下菜梗翻炒約15秒，再下菜葉和另一半蒜末。",
+   "沿鍋邊淋入米酒和水，快速翻炒約30秒到1分鐘，菜葉剛變軟就好。",
+   "加鹽拌勻馬上起鍋，炒太久菜會變黑出水。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Stir-fried_Water_Convolvulus_%28%E7%82%92%E7%A9%BA%E5%BF%83%E8%8F%9C%29.jpg",
+  "notes": "【份量已核對】空心菜量、蒜量、油量和炒的時間都在4個來源的範圍內；鹽量來源只寫「適量」，請依口味調整。未經實際試做，使用前請試做確認。",
+  "amount_check": "已核對",
+  "image_author": "NeoBatfreak",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Stir-fried_Water_Convolvulus_(%E7%82%92%E7%A9%BA%E5%BF%83%E8%8F%9C).jpg",
+  "image_match": "相符",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "UpToGo：空心菜怎麼炒才會清脆綠亮",
+    "url": "https://uptogo.com.tw/?p=1775238"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "農業部桃園區農業改良場（2024）國產農漁畜產品教材：蕹菜",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=40376"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-02",
+  "name_zh": "蒜辣炒空心菜",
+  "name_original": "蒜辣炒空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "在蒜炒的基礎上加入新鮮辣椒，鹹香帶辣，是熱炒店常見的下飯菜。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4瓣",
+    "name_original": "蒜頭",
+    "amount_original": "4瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "1條",
+    "name_original": "紅辣椒",
+    "amount_original": "1條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/3小匙",
+    "name_original": "鹽",
+    "amount_original": "1/3小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1小撮",
+    "name_original": "糖",
+    "amount_original": "1小撮"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "蒜頭切末，辣椒斜切片（怕辣可先去籽）。",
+   "鍋中放油，中火炒香蒜末和辣椒約30秒。",
+   "轉大火下菜梗炒約15秒，再下菜葉。",
+   "加水快炒到菜葉變軟，用鹽和糖調味，拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Morning_Glory_-_Pho_2025-07-25.jpg",
+  "notes": "【份量已核對】做法同蒜炒空心菜；辣椒量在改良場教材的1到2根範圍內。未經實際試做，使用前請試做確認。圖片：照片為餐廳的蒜辣炒空心菜",
+  "amount_check": "已核對",
+  "image_author": "Andy Li (Onthewings)",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Morning_Glory_-_Pho_2025-07-25.jpg",
+  "image_match": "相符",
+  "reference_pages": [
+   {
+    "title": "農業部桃園區農業改良場（2024）國產農漁畜產品教材：蕹菜",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=40376"
+   },
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-03",
+  "name_zh": "腐乳空心菜",
+  "name_original": "腐乳空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "豆腐乳壓碎和蒜一起炒，帶出濃厚的鹹香和發酵香氣，很下飯。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "豆腐乳",
+    "amount": "2塊",
+    "name_original": "豆腐乳",
+    "amount_original": "2塊"
+   },
+   {
+    "name": "豆腐乳湯汁",
+    "amount": "1大匙",
+    "name_original": "豆腐乳湯汁",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒（可省略）",
+    "amount": "半條",
+    "name_original": "紅辣椒（可省略）",
+    "amount_original": "半條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "豆腐乳加湯汁和糖用湯匙壓成泥；蒜頭切末，辣椒切片。",
+   "鍋中放油，中火炒香蒜末和辣椒，加入腐乳泥炒約20秒到冒泡。",
+   "轉大火下菜梗炒約15秒，再下菜葉和水快炒。",
+   "炒到菜葉剛變軟就起鍋，腐乳已經夠鹹，不用再加鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Stir_Fried_Morning_Glory_with_Salted_Bean_Curd_Sauce_in_Chilli_-_Good_Friends_2023-09-06.jpg",
+  "notes": "【份量已核對】腐乳量（2塊）和自由時報、UpToGo 相同，康健寫1塊；蒜和糖量在來源範圍內。未經實際試做，使用前請試做確認。圖片：照片為港式腐乳辣椒炒空心菜，外觀相同",
+  "amount_check": "已核對",
+  "image_author": "Andy Li (Onthewings)",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Stir_Fried_Morning_Glory_with_Salted_Bean_Curd_Sauce_in_Chilli_-_Good_Friends_2023-09-06.jpg",
+  "image_match": "相符",
+  "reference_pages": [
+   {
+    "title": "自由電子報 食譜自由配：腐乳空心菜",
+    "url": "https://food.ltn.com.tw/article/12370"
+   },
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-04",
+  "name_zh": "沙茶空心菜",
+  "name_original": "沙茶空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "沙茶醬的香氣和空心菜很搭，是台灣小吃店和熱炒店的經典組合。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "2小匙",
+    "name_original": "沙茶醬",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1小匙",
+    "name_original": "沙拉油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1小匙",
+    "name_original": "醬油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "蒜頭切末。",
+   "鍋中放油，中火炒香蒜末，加入沙茶醬拌炒約10秒，小心不要炒焦。",
+   "轉大火下菜梗炒約15秒，再下菜葉。",
+   "加醬油、糖和水，快炒到菜葉軟化、醬汁均勻沾附就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Pad_Pak_Bung_%28Morning_glory%29_-_Thai_Street_Food%2C_Worthing_2026-08-21.jpg",
+  "notes": "【份量已核對】沙茶醬量改成2小匙，介於康健（12公克）和UpToGo（2茶匙）之間；火候照康健用中火。未經實際試做，使用前請試做確認。圖片：照片是泰式醬炒空心菜，外觀接近",
+  "amount_check": "已核對",
+  "image_author": "Andy Li (Onthewings)",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Pad_Pak_Bung_(Morning_glory)_-_Thai_Street_Food,_Worthing_2026-08-21.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "UpToGo：空心菜怎麼炒才會清脆綠亮",
+    "url": "https://uptogo.com.tw/?p=1775238"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-05",
+  "name_zh": "沙茶牛肉炒空心菜",
+  "name_original": "沙茶牛肉炒空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・牛肉",
+  "description": "牛肉片先醃再炒，搭配沙茶和空心菜，一盤就有肉有菜，配白飯剛好。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "火鍋牛肉片",
+    "amount": "150公克",
+    "name_original": "火鍋牛肉片",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1.5大匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "半條",
+    "name_original": "紅辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1小匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1小匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1/2小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "牛肉片切成一口大小，加醬油、米酒抓勻，再拌太白粉醃10分鐘。",
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "蒜頭切末，辣椒切片。",
+   "鍋中放1大匙油，大火把牛肉片快炒到七分熟盛起。",
+   "鍋中補一點油，小火炒香蒜末、辣椒和沙茶醬，轉大火下菜梗、菜葉和水快炒。",
+   "菜葉變軟後倒回牛肉，加糖拌炒約15秒，牛肉熟了就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量已核對】沙茶醬改成1.5大匙（UpToGo）；牛肉醃10分鐘、炒到七分熟回鍋，兩個來源一致。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "鄉間小路 第16卷第39期：水蘿菜（牛肉炒蘿菜、川燙蘿菜）",
+    "url": "https://kmweb.moa.gov.tw/redirect_files.php?id=156737"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-06",
+  "name_zh": "空心菜炒肉絲",
+  "name_original": "空心菜炒肉絲",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "家常便當菜，肉絲帶出鮮味，空心菜吸了肉汁更香。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "120公克",
+    "name_original": "豬肉絲",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1小匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1小匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1/2小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "肉絲加醬油、米酒抓勻，拌入太白粉醃10分鐘。",
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "蒜頭切末。",
+   "鍋中放1大匙油，中大火把肉絲炒散到變色盛起。",
+   "補一點油炒香蒜末，轉大火下菜梗炒約15秒，再下菜葉和水。",
+   "菜葉變軟後倒回肉絲，加鹽炒勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量部分未確定】沒有找到空心菜炒肉絲的來源；醃料和時間比照兩個炒牛肉的來源，肉絲份量是估計的。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-08",
+  "name_zh": "蝦醬空心菜",
+  "name_original": "蝦醬空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "蝦醬的海味讓空心菜很香，是熱炒店常點的南洋風味菜。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "蝦醬",
+    "amount": "1小匙",
+    "name_original": "蝦醬",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "1條",
+    "name_original": "紅辣椒",
+    "amount_original": "1條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1小匙",
+    "name_original": "糖",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "蒜頭切末，辣椒切片；蝦醬加糖和米酒先調勻。",
+   "鍋中放油，中小火炒香蒜末和辣椒，加入調好的蝦醬炒約15秒。",
+   "轉大火下菜梗炒約15秒，再下菜葉和水。",
+   "快炒到菜葉剛變軟就起鍋，蝦醬很鹹，不必加鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tumis_Kangkung.jpg",
+  "notes": "【份量部分未確定】蝦醬量（1小匙）只有UpToGo寫出數字；改良場教材只寫「適量」。未經實際試做，使用前請試做確認。圖片：照片是印尼的辣炒空心菜，外觀接近",
+  "amount_check": "部分未確定",
+  "image_author": "Supardisahabu",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tumis_Kangkung.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "農業部桃園區農業改良場（2024）國產農漁畜產品教材：蕹菜",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=40376"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-09",
+  "name_zh": "燙空心菜（淋醬油膏）",
+  "name_original": "燙空心菜（淋醬油膏）",
+  "cuisine": "台式",
+  "category": "燙青菜・蔬菜",
+  "description": "小吃店最常見的燙青菜，燙熟後淋上醬油膏和油蔥，簡單清爽。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "2大匙",
+    "name_original": "醬油膏",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "油蔥酥",
+    "amount": "1大匙",
+    "name_original": "油蔥酥",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "豬油或沙拉油",
+    "amount": "1小匙",
+    "name_original": "豬油或沙拉油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "鹽（煮水用）",
+    "amount": "1/2小匙",
+    "name_original": "鹽（煮水用）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水（煮水用）",
+    "amount": "1500毫升",
+    "name_original": "水（煮水用）",
+    "amount_original": "1500毫升"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約6公分段。",
+   "鍋中加水和鹽、豬油煮滾，先放菜梗燙約30秒，再放菜葉燙約20秒。",
+   "撈起瀝乾，盛盤。",
+   "淋上醬油膏，撒上油蔥酥即可，燙水裡加油能讓菜比較翠綠。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量已核對】汆燙時間（約50秒）在來源的20秒到2分鐘範圍內；醬油膏量照楊桃美食網。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "鄉間小路 第16卷第39期：水蘿菜（牛肉炒蘿菜、川燙蘿菜）",
+    "url": "https://kmweb.moa.gov.tw/redirect_files.php?id=156737"
+   },
+   {
+    "title": "楊桃美食網：燙青菜好吃撇步（香蔥地瓜葉）",
+    "url": "https://www.ytower.com.tw/movie/play.asp?id=M-1484"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-10",
+  "name_zh": "空心菜梗炒肉末",
+  "name_original": "空心菜梗炒肉末",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "把空心菜梗切成小丁和絞肉一起炒，脆脆的口感很適合拌飯。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜梗",
+    "amount": "200公克",
+    "name_original": "空心菜梗",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "100公克",
+    "name_original": "豬絞肉",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "半條",
+    "name_original": "紅辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "空心菜梗洗淨，切成約0.5公分小丁；蒜頭、辣椒切末。",
+   "鍋子不放油，中火把絞肉炒散，炒到絞肉自己出油、表面微焦（絞肉太瘦可以補一點油）。",
+   "加蒜末、辣椒炒香，沿鍋邊淋米酒和醬油炒勻。",
+   "轉大火下菜梗丁翻炒約1分鐘，加糖和白胡椒粉拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量部分未確定】只對到UpToGo一個網站（梗切0.5公分、絞肉不加油先炒出油、大火快炒約1分鐘）；份量是估計的。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜怎麼炒才會清脆綠亮",
+    "url": "https://uptogo.com.tw/?p=1775238"
+   },
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-11",
+  "name_zh": "空心菜蛋花湯",
+  "name_original": "空心菜蛋花湯",
+  "cuisine": "台式",
+  "category": "湯品・蔬菜",
+  "description": "十分鐘就能煮好的家常湯，蛋花滑嫩，空心菜帶點清甜。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "半把（約150公克）",
+    "name_original": "空心菜",
+    "amount_original": "半把（約150公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆",
+    "name_original": "雞蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "薑",
+    "amount": "2片",
+    "name_original": "薑",
+    "amount_original": "2片"
+   },
+   {
+    "name": "水或高湯",
+    "amount": "800毫升",
+    "name_original": "水或高湯",
+    "amount_original": "800毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2小匙",
+    "name_original": "香油",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨切成約3公分段；雞蛋打散。",
+   "鍋中加水和薑片煮滾，放入菜梗煮約30秒，再放菜葉煮到水再次滾起。",
+   "轉小火，一邊用筷子攪動湯，一邊慢慢倒入蛋液，形成蛋花。",
+   "加鹽和白胡椒調味，關火滴入香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量部分未確定】湯的水量和煮法對過康健、天下兩個來源；加2顆蛋是估計的，沒有來源。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "天下雜誌：蕹菜湯與蒜頭炒空心菜",
+    "url": "https://www.cw.com.tw/article/5082737"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-12",
+  "name_zh": "涼拌空心菜",
+  "name_original": "涼拌空心菜",
+  "cuisine": "台式",
+  "category": "涼拌・蔬菜",
+  "description": "燙熟冰鎮後拌蒜泥和醬汁，夏天吃很開胃。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "半條",
+    "name_original": "紅辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1小匙",
+    "name_original": "烏醋",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "冰開水",
+    "amount": "1碗",
+    "name_original": "冰開水",
+    "amount_original": "1碗"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨切成約5公分段。",
+   "滾水燙菜梗約30秒、菜葉約15秒，撈起馬上泡冰開水降溫，擠乾水分。",
+   "蒜頭磨成泥，辣椒切末，和醬油、烏醋、糖、香油調成醬汁。",
+   "把醬汁和空心菜拌勻，放冰箱10分鐘更入味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量部分未確定】汆燙時間對過UpToGo（40秒）和康健（20秒）；醬汁份量沒有來源，是估計的。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜怎麼炒才會清脆綠亮",
+    "url": "https://uptogo.com.tw/?p=1775238"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "TVBS新聞網：空心菜各地吃法與營養師建議",
+    "url": "https://news.tvbs.com.tw/health/2233079"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-13",
+  "name_zh": "小魚乾炒空心菜",
+  "name_original": "小魚乾炒空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "小魚乾先炒酥再下空心菜，香氣足又能補鈣，是台式家常吃法。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "小魚乾",
+    "amount": "10公克",
+    "name_original": "小魚乾",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "半條",
+    "name_original": "紅辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "小魚乾沖水瀝乾；蒜頭切末，辣椒切片。",
+   "鍋中放油，中小火把小魚乾炒到酥香，再加蒜末和辣椒炒香。",
+   "轉大火下菜梗炒約15秒，淋米酒，再下菜葉和水。",
+   "快炒到菜葉變軟，小魚乾有鹹味，鹽試過味道再加，起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量部分未確定】小魚乾量改成10公克，只有一個來源寫數字，而且是紅莧菜的做法。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "Thermomix Cookidoo：紅莧菜炒小魚乾（份量參考）",
+    "url": "https://cookidoo.thermomix.com/recipes/recipe/en-US/r62672"
+   },
+   {
+    "title": "TVBS新聞網：空心菜各地吃法與營養師建議",
+    "url": "https://news.tvbs.com.tw/health/2233079"
+   }
+  ]
+ },
+ {
+  "id": "tw-water-spinach-14",
+  "name_zh": "麻油薑絲空心菜",
+  "name_original": "麻油薑絲空心菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "用麻油和薑絲來炒，味道溫潤，是冬天常見的吃法。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "1把（約300公克）",
+    "name_original": "空心菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "老薑",
+    "amount": "20公克",
+    "name_original": "老薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "黑麻油",
+    "amount": "1大匙",
+    "name_original": "黑麻油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "空心菜洗淨，切成約5公分段，菜梗和菜葉分開放，瀝乾水分。",
+   "老薑切細絲。",
+   "鍋中放黑麻油和薑絲再開小火，把薑絲煸到金黃、邊緣微捲（火不要太大，麻油容易苦）。",
+   "下菜梗炒約15秒，淋入米酒，再下菜葉和水，蓋上鍋蓋悶約1分鐘。",
+   "炒到菜葉剛軟，加鹽拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "notes": "【份量部分未確定】只有康健一個來源，而且是地瓜葉的做法（黑麻油2茶匙配200公克、小火煸薑、悶約1分鐘）；空心菜用量依比例換算。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用空心菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Mx. Granger",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E5%BF%83%E8%8F%9C_-_%E6%B7%B1%E5%9C%B3.jpg",
+  "image_match": "代替圖（空心菜照片）",
+  "reference_pages": [
+   {
+    "title": "康健雜誌：地瓜葉三種做法（含黑麻油老薑）",
+    "url": "https://www.commonhealth.com.tw/article/87923"
+   }
+  ]
+ }
+]

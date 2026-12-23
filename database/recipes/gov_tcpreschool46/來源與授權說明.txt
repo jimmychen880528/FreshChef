@@ -1,0 +1,35 @@
+FreshChef 官方教材食譜：《幼兒園菜單食譜範例（一）4～6歲》（臺中市政府教育局網站）（20 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 《幼兒園菜單食譜範例（一）4～6歲》（放在臺中市政府教育局網站，內文沒有印出版單位和日期）：https://www.tc.edu.tw/cms-file/607e673204576d1614170861.pdf
+
+二、讀過但沒收的食譜
+- 炒綠色蔬菜、海帶芽味噌湯、鮪魚飯糰：青菜沒寫是哪種；海帶芽、海苔不在主檔
+- 飯類、甜湯、牛奶、水果、饅頭夾蛋：不是菜，或主要食材不在主檔
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-tcpreschool46-01 香菇雞肉粥｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-tcpreschool46-02 豆腐鑲肉｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-tcpreschool46-03 滷白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-tcpreschool46-04 清炒菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-tcpreschool46-05 番茄蛋花湯｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-tcpreschool46-06 高麗菜玉米肉餅｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-tcpreschool46-07 馬鈴薯燉雞腿｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-tcpreschool46-08 肉絲炒雙菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-tcpreschool46-09 蒜炒莧菜｜沒有圖片
+gov-tcpreschool46-10 蘿蔔排骨湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-tcpreschool46-11 海鮮湯麵｜代替圖（花枝照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg
+gov-tcpreschool46-12 金瓜炒米粉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-tcpreschool46-13 香菇蒸蛋｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-tcpreschool46-14 芋頭蒸肉｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-tcpreschool46-15 番茄炒豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-tcpreschool46-16 冬瓜蛤蜊湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-tcpreschool46-17 破布子蒸鯛魚｜代替圖（鯛魚照片）｜作者：Bjørn Christian Tørrissen｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG
+gov-tcpreschool46-18 銀芽炒肉片｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-tcpreschool46-19 小白菜豆腐湯｜代替圖（小白菜照片）｜作者：Honmingjun｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:小白菜01.jpg
+gov-tcpreschool46-20 吻仔魚海菜粥｜沒有圖片

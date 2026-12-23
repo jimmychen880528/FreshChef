@@ -1,0 +1,1232 @@
+[
+ {
+  "id": "gov-kcg2019-01",
+  "name_zh": "咖哩雙色花椰海鮮",
+  "name_original": "雙花添海品",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "青花菜和白花椰菜燙到五分熟，小卷和蝦燙過，用油炒香咖哩粉再放全部材料，加水和鹽炒到入味。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "200公克",
+    "name_original": "青花菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "白花椰菜",
+    "amount": "200公克",
+    "name_original": "白花椰菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "透抽",
+    "amount": "100公克（小卷）",
+    "name_original": "透抽",
+    "amount_original": "100公克（小卷）"
+   },
+   {
+    "name": "蝦子",
+    "amount": "100公克",
+    "name_original": "蝦子",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "20公克",
+    "name_original": "黑木耳",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "咖哩粉",
+    "amount": "30公克",
+    "name_original": "咖哩粉",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雙色花椰菜燙到五分熟。",
+   "小卷洗淨，放進滾水燙過撈起。",
+   "蝦子去腸泥洗淨，放進滾水燙過撈起。",
+   "用油炒香咖哩粉，放入所有材料，加水和鹽炒到入味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「雙花添海品」（三民區安泰社區發展協會），2人份；蝦子原書沒寫品種。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-kcg2019-02",
+  "name_zh": "五彩鮮蔬菇炒肉絲",
+  "name_original": "五彩鮮蔬菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・菇類",
+  "description": "蒜片爆香，肉絲炒到五分熟，加各種菇炒軟，再加胡椒、鹽、秋葵和銀杏。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "100公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "100公克",
+    "name_original": "香菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "100公克（肉絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "100公克（肉絲）"
+   },
+   {
+    "name": "秋葵",
+    "amount": "50公克",
+    "name_original": "秋葵",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "50公克",
+    "name_original": "黑木耳",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "50公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "白果",
+    "amount": "50公克（銀杏）",
+    "name_original": "白果",
+    "amount_original": "50公克（銀杏）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "20公克",
+    "name_original": "大蒜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "5公克",
+    "name_original": "胡椒粉",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "所有材料洗淨切絲。",
+   "銀杏放進滾水煮5分鐘撈起。",
+   "鍋裡放1湯匙油，蒜片炒香，加肉絲炒到五分熟。",
+   "加各種菇炒軟，依序加胡椒粉、鹽、秋葵和銀杏，拌炒後起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「五彩鮮蔬菇」（三民區安泰社區發展協會），2人份；肉絲原書沒寫是哪種肉，這裡算豬肉絲。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-kcg2019-03",
+  "name_zh": "蔬菜玉子燒",
+  "name_original": "你儂我儂愛心玉子燒",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋",
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "花椰菜和紅蘿蔔燙軟切碎，和高湯、鹽、醬油拌進蛋液，在平底鍋一層層捲成玉子燒，切塊。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "2朵（花椰菜）",
+    "name_original": "青花菜",
+    "amount_original": "2朵（花椰菜）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/3條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/3條"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "3顆",
+    "name_original": "雞蛋",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "柴魚昆布高湯",
+    "amount": "30毫升（日式高湯，可依口味增減）",
+    "name_original": "柴魚昆布高湯",
+    "amount_original": "30毫升（日式高湯，可依口味增減）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/4小匙",
+    "name_original": "醬油",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "少許（可不加）",
+    "name_original": "糖",
+    "amount_original": "少許（可不加）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "花椰菜切小塊，紅蘿蔔切絲。",
+   "花椰菜燙過放涼，紅蘿蔔煮軟放涼，花椰菜切末，紅蘿蔔切短。",
+   "碗裡放高湯、鹽、醬油和蔬菜拌勻，再倒入打散的蛋拌勻。",
+   "平底鍋中小火抹少許油，倒一勺蛋液攤開，由前往後捲起，把蛋捲推到鍋前方。",
+   "再抹油倒蛋液，重複捲起，直到蛋液用完。",
+   "用竹簾或紙巾包起定型，靜置一下再切成適口大小。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「你儂我儂愛心玉子燒」（活泉愛鄰社區服務協會），4人份；原書只寫花椰菜，沒說顏色，這裡先算青花菜。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-kcg2019-04",
+  "name_zh": "翡翠香蒜雞",
+  "name_original": "翡翠香蒜雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "平底鍋",
+   "炒鍋"
+  ],
+  "category": "煎・雞肉",
+  "description": "花椰菜和芥菜加鹽燙過，雞腿肉皮朝下煎熟切塊，用剩油煎香蒜頭，再和蔬菜一起拌炒調味。",
+  "main_ingredient": "去骨雞腿肉",
+  "ingredients": [
+   {
+    "name": "去骨雞腿肉",
+    "amount": "1到2片",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "1到2片"
+   },
+   {
+    "name": "芥菜",
+    "amount": "4株",
+    "name_original": "芥菜",
+    "amount_original": "4株"
+   },
+   {
+    "name": "青花菜",
+    "amount": "2朵（花椰菜）",
+    "name_original": "青花菜",
+    "amount_original": "2朵（花椰菜）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "適量",
+    "name_original": "大蒜",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（燙菜水另加1到2匙）",
+    "name_original": "鹽",
+    "amount_original": "適量（燙菜水另加1到2匙）"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "滾水加1到2匙鹽，把花椰菜和芥菜燙過，放涼。",
+   "雞腿肉皮朝下用油煎到金黃，翻面煎熟，盛起切小塊。",
+   "用剩下的油煎香蒜頭。",
+   "燙好的蔬菜和雞肉下鍋拌炒，加鹽和醬油調味，蔬菜鋪底、雞肉放上面。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。這本是高雄各社區關懷據點的長輩共餐食譜，4人份；原書只寫花椰菜，這裡先算青花菜。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（去骨雞腿肉照片）"
+ },
+ {
+  "id": "gov-kcg2019-05",
+  "name_zh": "彩椒牛肉炒飯盅",
+  "name_original": "彩椒牛飯盅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒飯・牛肉",
+  "description": "牛肉絲醃10分鐘，彩椒燙過，三分之一切丁、其餘當盅，洋蔥爆香炒牛肉，加椒丁和白飯炒勻，填進彩椒盅。",
+  "main_ingredient": "甜椒",
+  "ingredients": [
+   {
+    "name": "甜椒",
+    "amount": "紅、黃各1顆",
+    "name_original": "甜椒",
+    "amount_original": "紅、黃各1顆"
+   },
+   {
+    "name": "青椒",
+    "amount": "1顆",
+    "name_original": "青椒",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "牛肉片",
+    "amount": "150公克（牛肉絲）",
+    "name_original": "牛肉片",
+    "amount_original": "150公克（牛肉絲）"
+   },
+   {
+    "name": "白飯",
+    "amount": "2碗",
+    "name_original": "白飯",
+    "amount_original": "2碗"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1/2顆",
+    "name_original": "洋蔥",
+    "amount_original": "1/2顆"
+   },
+   {
+    "name": "米酒",
+    "amount": "1匙（醃料）",
+    "name_original": "米酒",
+    "amount_original": "1匙（醃料）"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙（醃料）",
+    "name_original": "醬油",
+    "amount_original": "1大匙（醃料）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1匙蛋白（醃料）",
+    "name_original": "雞蛋",
+    "amount_original": "1匙蛋白（醃料）"
+   },
+   {
+    "name": "黑胡椒粒",
+    "amount": "少許（醃料）",
+    "name_original": "黑胡椒粒",
+    "amount_original": "少許（醃料）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "牛肉絲加米酒、醬油、蛋白和黑胡椒抓勻，醃10分鐘。",
+   "青椒和甜椒橫切去籽，燙過。",
+   "每顆椒取三分之一切丁，其餘三分之二當盅；洋蔥切丁。",
+   "熱鍋加少許油爆香洋蔥，放牛肉絲炒到三分熟。",
+   "加椒丁、白飯和調味料炒勻，填進青椒盅和甜椒盅，撒點椒丁。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「彩椒牛飯盅」，3人份；洋蔥原書印成「2/1顆」，這裡當半顆；調味料原書另有一種調味粉，沒寫份量，這裡沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg",
+  "image_author": "Kham Tran",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg",
+  "image_match": "代替圖（甜椒照片）"
+ },
+ {
+  "id": "gov-kcg2019-06",
+  "name_zh": "蒜香莧菜吻仔魚",
+  "name_original": "翡翠玉丹",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "小火炒香一半的蒜，中大火快炒莧菜到軟，拌入另一半生蒜，鋪上小銀魚和泡過的枸杞。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "3把",
+    "name_original": "莧菜",
+    "amount_original": "3把"
+   },
+   {
+    "name": "吻仔魚",
+    "amount": "半斤（小銀魚）",
+    "name_original": "吻仔魚",
+    "amount_original": "半斤（小銀魚）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "4到5大顆",
+    "name_original": "大蒜",
+    "amount_original": "4到5大顆"
+   },
+   {
+    "name": "枸杞",
+    "amount": "1大匙",
+    "name_original": "枸杞",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "摘取莧菜嫩葉和嫩莖，洗淨。",
+   "小火炒香一半的大蒜，轉中大火快炒莧菜到軟，加鹽，盛盤鋪平。",
+   "拌入另一半生蒜末。",
+   "趁熱把小銀魚鋪在莧菜上，枸杞用開水泡過撒在上面。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「翡翠玉丹」（雙福社會福利慈善事業基金會），10人份；小銀魚原書沒寫要不要先燙熟，市售小銀魚多是熟的。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-kcg2019-07",
+  "name_zh": "香菇腰內肉片",
+  "name_original": "雙福雙圓",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "腰內肉切片用醬油醃，薑片爆香炒熟肉片，剩油炒紅蘿蔔和香菇再把肉回鍋，鋪在大陸妹上，旁邊排小番茄。",
+  "main_ingredient": "豬腰內肉",
+  "ingredients": [
+   {
+    "name": "豬腰內肉",
+    "amount": "1條",
+    "name_original": "豬腰內肉",
+    "amount_original": "1條"
+   },
+   {
+    "name": "香菇",
+    "amount": "30朵（小朵鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "30朵（小朵鮮香菇）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "6小條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "6小條"
+   },
+   {
+    "name": "小番茄",
+    "amount": "30顆（紅、橘各15顆）",
+    "name_original": "小番茄",
+    "amount_original": "30顆（紅、橘各15顆）"
+   },
+   {
+    "name": "大陸妹",
+    "amount": "1顆",
+    "name_original": "大陸妹",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "老薑",
+    "amount": "1小塊",
+    "name_original": "老薑",
+    "amount_original": "1小塊"
+   },
+   {
+    "name": "香菜",
+    "amount": "1小把",
+    "name_original": "香菜",
+    "amount_original": "1小把"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香油",
+    "amount": "少許（白麻油）",
+    "name_original": "香油",
+    "amount_original": "少許（白麻油）"
+   }
+  ],
+  "steps": [
+   "腰內肉切薄片，用少許醬油醃上色；香菜切末。",
+   "紅蘿蔔雕花切薄片，香菇刻十字。",
+   "油炒香薑片，放肉片炒熟後盛起。",
+   "用剩油炒香紅蘿蔔，加香菇炒軟，肉片回鍋一起炒，加鹽調味。",
+   "大陸妹鋪底，放上炒料，中間放香菜末，周圍擺小番茄，淋少許麻油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「雙福雙圓」（雙福社會福利慈善事業基金會），10人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-kcg2019-08",
+  "name_zh": "燙五色蔬菜",
+  "name_original": "五行妙招",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "茭白筍、紅黃甜椒、木耳和青花菜燙熟，拌橄欖油和鹽，撒黑胡椒。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "2支",
+    "name_original": "茭白筍",
+    "amount_original": "2支"
+   },
+   {
+    "name": "甜椒",
+    "amount": "紅、黃各1顆",
+    "name_original": "甜椒",
+    "amount_original": "紅、黃各1顆"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "3朵",
+    "name_original": "黑木耳",
+    "amount_original": "3朵"
+   },
+   {
+    "name": "青花菜",
+    "amount": "半朵",
+    "name_original": "青花菜",
+    "amount_original": "半朵"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "少許",
+    "name_original": "橄欖油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蔬菜洗淨切好，放進滾水燙熟。",
+   "拌入橄欖油和鹽，撒上黑胡椒。",
+   "用青花菜裝飾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「五行妙招」，3人份；切法原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-kcg2019-09",
+  "name_zh": "泰式涼拌龍鬚菜",
+  "name_original": "龍鳳呈祥",
+  "cuisine": "東南亞",
+  "cuisine_w2": "東南亞",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "龍鬚菜加鹽燙1到2分鐘泡冰水，瀝乾拌泰式甜辣醬，放上番茄丁和鳳梨丁。",
+  "main_ingredient": "龍鬚菜",
+  "ingredients": [
+   {
+    "name": "龍鬚菜",
+    "amount": "600公克",
+    "name_original": "龍鬚菜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "1顆",
+    "name_original": "牛番茄",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "鳳梨",
+    "amount": "300公克",
+    "name_original": "鳳梨",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "冰塊",
+    "amount": "1包",
+    "name_original": "冰塊",
+    "amount_original": "1包"
+   },
+   {
+    "name": "泰式甜辣醬",
+    "amount": "3到4大匙",
+    "name_original": "泰式甜辣醬",
+    "amount_original": "3到4大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙",
+    "name_original": "鹽",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "龍鬚菜摘掉老梗，切成約6公分長。",
+   "準備一盆加冰塊的冷水。",
+   "水滾後加鹽，龍鬚菜燙1到2分鐘，撈起泡冰水。",
+   "番茄和鳳梨切丁。",
+   "龍鬚菜瀝乾拌甜辣醬，盛盤後放上番茄和鳳梨。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「龍鳳呈祥」，2人份；鳳梨不在主檔。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-kcg2019-10",
+  "name_zh": "梅子焢肉",
+  "name_original": "梅子控肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "燒・豬肉",
+  "description": "蔥白蒜頭爆香，豬肉炒到八分熟，冰糖炒融後放回豬肉，加老抽上色，再加米酒、水和Q梅燜40分鐘。",
+  "main_ingredient": "豬肉",
+  "ingredients": [
+   {
+    "name": "豬肉",
+    "amount": "200公克",
+    "name_original": "豬肉",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "3支",
+    "name_original": "青蔥",
+    "amount_original": "3支"
+   },
+   {
+    "name": "大蒜",
+    "amount": "6顆",
+    "name_original": "大蒜",
+    "amount_original": "6顆"
+   },
+   {
+    "name": "梅子",
+    "amount": "10顆（Q梅）",
+    "name_original": "梅子",
+    "amount_original": "10顆（Q梅）"
+   },
+   {
+    "name": "老抽",
+    "amount": "2大匙",
+    "name_original": "老抽",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "15公克",
+    "name_original": "冰糖",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "2大匙",
+    "name_original": "米酒",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "100公克",
+    "name_original": "水",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "蒜去皮，蔥切段，豬肉切塊。",
+   "熱油爆香蔥白和蒜頭，放豬肉炒到八分熟，盛起。",
+   "鍋子擦乾用中火烘乾，轉小火放冰糖炒融，放回豬肉。",
+   "加老抽上色，再加米酒、水和梅子燜煮40分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「梅子控肉」（旗山區糖廠社區發展協會），3人份；豬肉原書沒寫部位，焢肉一般用五花肉；胡椒原書沒寫何時加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-kcg2019-11",
+  "name_zh": "芋頭鮮蝦香菇盒",
+  "name_original": "芋頭鮮蝦香菇盒",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "芋頭丁、蝦泥、紅蘿蔔、蔥薑和蛋白拌成餡，放在拍了太白粉的香菇上用電鍋蒸，配燙青江菜，淋蔥油芡汁。",
+  "main_ingredient": "香菇",
+  "ingredients": [
+   {
+    "name": "香菇",
+    "amount": "10朵（直徑約5公分）",
+    "name_original": "香菇",
+    "amount_original": "10朵（直徑約5公分）"
+   },
+   {
+    "name": "芋頭",
+    "amount": "1斤",
+    "name_original": "芋頭",
+    "amount_original": "1斤"
+   },
+   {
+    "name": "蝦子",
+    "amount": "半斤（鮮蝦）",
+    "name_original": "蝦子",
+    "amount_original": "半斤（鮮蝦）"
+   },
+   {
+    "name": "青江菜",
+    "amount": "10棵",
+    "name_original": "青江菜",
+    "amount_original": "10棵"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/4條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/4條"
+   },
+   {
+    "name": "青蔥",
+    "amount": "4支",
+    "name_original": "青蔥",
+    "amount_original": "4支"
+   },
+   {
+    "name": "老薑",
+    "amount": "2片",
+    "name_original": "老薑",
+    "amount_original": "2片"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆（取蛋白）",
+    "name_original": "雞蛋",
+    "amount_original": "半顆（取蛋白）"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "0.5茶匙",
+    "name_original": "胡椒鹽",
+    "amount_original": "0.5茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "約1小匙（餡、燙菜水、芡汁分次用）",
+    "name_original": "鹽",
+    "amount_original": "約1小匙（餡、燙菜水、芡汁分次用）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "3大匙",
+    "name_original": "太白粉",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "香菇泡軟；芋頭和紅蘿蔔切小丁，蝦去殼拍碎，蔥切好，青江菜洗淨。",
+   "蝦泥、胡椒鹽、鹽、紅蘿蔔、芋頭、蔥、薑和蛋白拌勻，分成10顆。",
+   "香菇內側拍乾太白粉，放上餡，電鍋外鍋1杯水蒸熟，跳起後燜15分鐘。",
+   "約1000毫升水加鹽和油煮滾，青江菜燙1分鐘撈起。",
+   "青江菜圍盤，香菇盒放中間。",
+   "熱油爆香蔥，加水、鹽、胡椒鹽，用太白粉水勾薄芡，關火加香油，淋在香菇盒上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。這本是高雄各社區關懷據點的長輩共餐食譜，阿蓮區南蓮社區發展協會，10人份；鹽的份量原書材料表和作法寫得不一樣，這裡寫總量約1小匙；蝦原書沒寫品種。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg",
+  "image_author": "frankenstoen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg",
+  "image_match": "代替圖（香菇照片）"
+ },
+ {
+  "id": "gov-kcg2019-12",
+  "name_zh": "肉絲炒絲瓜",
+  "name_original": "肉絲絲瓜麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "絲瓜的綠色外層切成細長條，肉絲用太白粉和香油抓過，爆香蔥後炒肉絲，加絲瓜、水和鹽炒約2分鐘。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "2條（約3斤）",
+    "name_original": "絲瓜",
+    "amount_original": "2條（約3斤）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "300公克",
+    "name_original": "豬肉絲",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "鹽",
+    "amount": "0.3茶匙",
+    "name_original": "鹽",
+    "amount_original": "0.3茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "0.5湯匙",
+    "name_original": "太白粉",
+    "amount_original": "0.5湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "0.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "0.5大匙"
+   },
+   {
+    "name": "水",
+    "amount": "1.5湯匙（醃肉半湯匙、炒菜1湯匙）",
+    "name_original": "水",
+    "amount_original": "1.5湯匙（醃肉半湯匙、炒菜1湯匙）"
+   }
+  ],
+  "steps": [
+   "絲瓜薄薄刮掉外皮，對半切，把綠色外層和瓜肉分開，綠色部分切成長條。",
+   "肉絲加太白粉、半湯匙水和香油輕輕抓勻。",
+   "熱油爆香蔥，放肉絲炒到變色。",
+   "加絲瓜、1湯匙水和鹽，炒約2分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這本是高雄各社區關懷據點的長輩共餐食譜，原書菜名是「肉絲絲瓜麵」（絲瓜切成麵條狀），10人份；肉絲原書沒寫哪種肉，這裡算豬肉絲；剩下的瓜肉原書沒說怎麼用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府社會局長青綜合服務中心《美味不設限～呷賀呷巧呷雄霸社區照顧關懷據點美味食記》（2019年11月，各社區關懷據點提供）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/264/relfile/0/73961/b4b34b8f-532d-4132-964f-0f5f6a4faadf.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-kcg2019-13",
+  "name_zh": "桂竹筍炒雞絲",
+  "name_original": "桂竹筍炒雞絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "雞胸絲用蛋白、鹽、太白粉醃過滑炒盛起，爆香蔥蒜後炒桂竹筍，加醬油、糖和高湯燜2分鐘，雞絲回鍋，起鍋前淋白醋。",
+  "main_ingredient": "桂竹筍",
+  "ingredients": [
+   {
+    "name": "桂竹筍",
+    "amount": "200公克（只取嫩尾）",
+    "name_original": "桂竹筍",
+    "amount_original": "200公克（只取嫩尾）"
+   },
+   {
+    "name": "雞胸肉",
+    "amount": "150公克",
+    "name_original": "雞胸肉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆（取蛋白）",
+    "name_original": "雞蛋",
+    "amount_original": "半顆（取蛋白）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1小匙",
+    "name_original": "太白粉",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "水",
+    "amount": "1大匙（醃肉）",
+    "name_original": "水",
+    "amount_original": "1大匙（醃肉）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "3瓣",
+    "name_original": "大蒜",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2支",
+    "name_original": "青蔥",
+    "amount_original": "2支"
+   },
+   {
+    "name": "辣椒",
+    "amount": "少許",
+    "name_original": "辣椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "1小匙",
+    "name_original": "白醋",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙（或高湯，燜煮用）",
+    "name_original": "水",
+    "amount_original": "3大匙（或高湯，燜煮用）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞胸肉逆紋切絲，加蛋白、鹽、太白粉和水拌勻醃一下。",
+   "熱鍋放少量冷油，雞絲快速滑炒到變白，撈起。",
+   "原鍋爆香蔥白和蒜片，放入桂竹筍段。",
+   "加醬油、糖和高湯或水，蓋鍋燜約2分鐘。",
+   "雞絲倒回鍋裡拌勻，起鍋前沿鍋邊淋白醋，撒蔥綠和辣椒。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "高雄市政府衛生局社區營養推廣中心 食譜卡〈桂竹筍炒雞絲〉（未標年份）",
+  "source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/463/RelFile/77737/531547/e5975512-5ec0-4d52-aea7-ffac21bac83a.pdf",
+  "original_source_url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/463/RelFile/77737/531547/e5975512-5ec0-4d52-aea7-ffac21bac83a.pdf",
+  "notes": "【單一官方來源】份量照原書：高雄市政府衛生局社區營養推廣中心 食譜卡〈桂竹筍炒雞絲〉（未標年份）。步驟由 Claude 改寫。高雄市衛生局社區營養推廣中心的食譜卡，2到3人份；原書提醒雞肉不要一直炒，會變老。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "高雄市政府衛生局社區營養推廣中心 食譜卡〈桂竹筍炒雞絲〉（未標年份）",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/463/RelFile/77737/531547/e5975512-5ec0-4d52-aea7-ffac21bac83a.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]

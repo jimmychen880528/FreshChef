@@ -1,0 +1,490 @@
+[
+ {
+  "id": "gov-hpatex-01",
+  "name_zh": "蒜淋苦瓜",
+  "name_original": "蒜淋苦瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "苦瓜去籽去內膜切片，滾水燙5分鐘，盛盤淋蒜蓉醬。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "50公克（青苦瓜）",
+    "name_original": "苦瓜",
+    "amount_original": "50公克（青苦瓜）"
+   },
+   {
+    "name": "蒜蓉醬",
+    "amount": "少許",
+    "name_original": "蒜蓉醬",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "苦瓜洗淨，去掉籽和白色內膜，切片。",
+   "放進滾水燙5分鐘。",
+   "撈起盛盤，淋上蒜蓉醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。原書這道的作法和山藥排骨湯排在一起，我依內容分開。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-hpatex-02",
+  "name_zh": "山藥排骨湯",
+  "name_original": "山藥排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "排骨燙去血水，和山藥塊加水小火燜30分鐘，用鹽、香油、香菜調味。",
+  "main_ingredient": "山藥",
+  "ingredients": [
+   {
+    "name": "山藥",
+    "amount": "40公克",
+    "name_original": "山藥",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "35公克",
+    "name_original": "排骨",
+    "amount_original": "35公克"
+   },
+   {
+    "name": "水",
+    "amount": "500毫升",
+    "name_original": "水",
+    "amount_original": "500毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "山藥洗淨去皮，切塊。",
+   "排骨先燙過去血水，撈起。",
+   "排骨、山藥和水一起用小火燜30分鐘。",
+   "加鹽、香菜和香油調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpatex-03",
+  "name_zh": "嫩煎雞翅",
+  "name_original": "嫩煎雞翅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・雞肉",
+  "description": "雞翅用太白粉和醬油醃過，下鍋用油煎到熟透金黃。",
+  "main_ingredient": "雞翅",
+  "ingredients": [
+   {
+    "name": "雞翅",
+    "amount": "1支",
+    "name_original": "雞翅",
+    "amount_original": "1支"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙（植物油）",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙（植物油）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞翅用太白粉和醬油醃一下。",
+   "平底鍋倒油，放雞翅煎到熟透、表面金黃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。原書另外提到可以用鳳梨汁讓肉變嫩，那是書裡的小提醒，不是這道的步驟。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpatex-04",
+  "name_zh": "南瓜起司湯麵",
+  "name_original": "南瓜起司湯麵",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯麵・魚",
+  "description": "洋蔥甜椒炒香，加水、馬鈴薯、南瓜、蓮藕燜30分鐘，再放青花菜、高麗菜、鱸魚片煮3分鐘，加麵條和起司片。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "68公克",
+    "name_original": "南瓜",
+    "amount_original": "68公克"
+   },
+   {
+    "name": "乾麵條",
+    "amount": "50公克",
+    "name_original": "乾麵條",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "鱸魚",
+    "amount": "35公克（魚片）",
+    "name_original": "鱸魚",
+    "amount_original": "35公克（魚片）"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "45公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "45公克"
+   },
+   {
+    "name": "蓮藕",
+    "amount": "20公克",
+    "name_original": "蓮藕",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "40公克",
+    "name_original": "青花菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "40公克",
+    "name_original": "高麗菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "30公克",
+    "name_original": "甜椒",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "15公克",
+    "name_original": "洋蔥",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "起司片",
+    "amount": "1片",
+    "name_original": "起司片",
+    "amount_original": "1片"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙（植物油）",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙（植物油）"
+   },
+   {
+    "name": "水",
+    "amount": "1000毫升",
+    "name_original": "水",
+    "amount_original": "1000毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "馬鈴薯和南瓜去皮切塊；蓮藕去皮切薄片；青花菜削掉梗的粗纖維，分成小朵。",
+   "青花菜、高麗菜、甜椒、洋蔥和鱸魚片都切成約3公分。",
+   "湯鍋倒油，炒香洋蔥和甜椒。",
+   "加水、馬鈴薯、南瓜和蓮藕，燜煮30分鐘。",
+   "另外把麵條煮熟撈起。",
+   "湯裡放青花菜、高麗菜和鱸魚片煮3分鐘，再放麵條、起司片，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-hpatex-05",
+  "name_zh": "清蒸虱目魚肚",
+  "name_original": "清蒸虱目魚肚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・魚",
+  "description": "無刺虱目魚肚劃刀抹鹽，放電鍋蒸5分鐘。",
+  "main_ingredient": "虱目魚",
+  "ingredients": [
+   {
+    "name": "虱目魚",
+    "amount": "35公克（無刺虱目魚肚）",
+    "name_original": "虱目魚",
+    "amount_original": "35公克（無刺虱目魚肚）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "在魚肚上劃1.5公分的刀痕，不要切斷，抹上鹽。",
+   "放進電鍋蒸5分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
+ },
+ {
+  "id": "gov-hpatex-06",
+  "name_zh": "炒莧菜",
+  "name_original": "炒莧菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "莧菜去硬梗切小段，甜椒切細絲，和蒜末、少許水一起炒，加鹽。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "55公克",
+    "name_original": "莧菜",
+    "amount_original": "55公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "20公克",
+    "name_original": "甜椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙（植物油）",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙（植物油）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "少許（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "少許（蒜末）"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "莧菜去掉硬梗和粗纖維，切成不到1.5公分的小段。",
+   "甜椒洗淨，切成很細的短絲。",
+   "炒鍋倒油，放蒜末、莧菜、甜椒和少許水拌炒，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。切得很小是為了方便長輩咀嚼，一般家庭可以照平常切。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpatex-07",
+  "name_zh": "番茄蔬菜湯",
+  "name_original": "番茄蔬菜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・蔬菜",
+  "description": "馬鈴薯和高麗菜切小丁加水燜30分鐘，小番茄燙過去皮切丁放進湯裡，加鹽。",
+  "main_ingredient": "小番茄",
+  "ingredients": [
+   {
+    "name": "小番茄",
+    "amount": "55公克（聖女番茄）",
+    "name_original": "小番茄",
+    "amount_original": "55公克（聖女番茄）"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "45公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "45公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "50公克",
+    "name_original": "高麗菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "水",
+    "amount": "500毫升",
+    "name_original": "水",
+    "amount_original": "500毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "馬鈴薯去皮切成不到1.5公分的丁；高麗菜切成差不多大小的片。",
+   "馬鈴薯、高麗菜和水一起用小火燜30分鐘。",
+   "小番茄（原書用冷凍過的，比較容易軟）尖端劃十字，滾水燙30秒，剝皮切丁。",
+   "番茄丁放進湯裡，加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+  "source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）。步驟由 Claude 改寫。國健署給長輩的軟質餐示範，份量是1人份（一日1600大卡套餐裡的一道）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）",
+    "url": "https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]

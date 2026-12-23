@@ -1,0 +1,722 @@
+[
+ {
+  "id": "gov-vghtpe-01",
+  "name_zh": "彩繪野菇魚丁",
+  "name_original": "彩繪野菇魚丁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燴・魚",
+  "description": "鱸魚切丁抹鹽拍粉炸到金黃，另外炒香蒜、洋蔥、菇類和番茄，放回魚丁，用香料調味勾芡。",
+  "main_ingredient": "鱸魚",
+  "ingredients": [
+   {
+    "name": "鱸魚",
+    "amount": "1尾（500公克）",
+    "name_original": "鱸魚",
+    "amount_original": "1尾（500公克）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "160公克（切丁）",
+    "name_original": "洋蔥",
+    "amount_original": "160公克（切丁）"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "160公克（鴻喜菇、雪白菇各80公克）",
+    "name_original": "鴻喜菇",
+    "amount_original": "160公克（鴻喜菇、雪白菇各80公克）"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（黃甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（黃甜椒）"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "120公克（番茄丁）",
+    "name_original": "牛番茄",
+    "amount_original": "120公克（番茄丁）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "20公克（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "20公克（蒜末）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "80公克",
+    "name_original": "沙拉油",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "麵粉",
+    "amount": "適量",
+    "name_original": "麵粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "義大利香料",
+    "amount": "適量",
+    "name_original": "義大利香料",
+    "amount_original": "適量"
+   },
+   {
+    "name": "糖",
+    "amount": "適量",
+    "name_original": "糖",
+    "amount_original": "適量"
+   },
+   {
+    "name": "黑胡椒粉",
+    "amount": "適量",
+    "name_original": "黑胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "太白粉",
+    "amount": "適量（調成太白粉水）",
+    "name_original": "太白粉",
+    "amount_original": "適量（調成太白粉水）"
+   },
+   {
+    "name": "檸檬汁",
+    "amount": "適量（可不加）",
+    "name_original": "檸檬汁",
+    "amount_original": "適量（可不加）"
+   }
+  ],
+  "steps": [
+   "菇類和黃甜椒切小丁，洋蔥切丁；鱸魚切丁抹鹽，瀝乾後拍上麵粉。",
+   "魚丁下油鍋炸到金黃撈起。",
+   "爆香蒜末和洋蔥，加菇類炒軟，再加番茄丁炒出香味，放回炸好的魚丁。",
+   "加義大利香料、鹽、糖、黑胡椒調味，用太白粉水勾芡，喜歡的話淋點檸檬汁。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。這是榮總營養部給高齡長輩的軟質年菜，原書 15 人份；調味料原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Lates_calcarifer%2C_2014-09-19a.jpg",
+  "image_author": "Mitch Ames",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg",
+  "image_match": "代替圖（鱸魚照片）"
+ },
+ {
+  "id": "gov-vghtpe-02",
+  "name_zh": "芋香大蹄膀",
+  "name_original": "芋香大蹄膀",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "滷・豬肉",
+  "description": "蹄膀燙過，芋頭和辛香料炸香，蹄膀加醬油、冰糖、米酒和香料滷40分鐘，再蒸1小時，最後放芋頭煮10分鐘。",
+  "main_ingredient": "豬蹄膀",
+  "ingredients": [
+   {
+    "name": "豬蹄膀",
+    "amount": "1個（1000公克）",
+    "name_original": "豬蹄膀",
+    "amount_original": "1個（1000公克）"
+   },
+   {
+    "name": "芋頭",
+    "amount": "1顆（300公克）",
+    "name_original": "芋頭",
+    "amount_original": "1顆（300公克）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "150公克",
+    "name_original": "洋蔥",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "60公克（蒜仁）",
+    "name_original": "大蒜",
+    "amount_original": "60公克（蒜仁）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "60公克，另取少許切絲裝飾",
+    "name_original": "青蔥",
+    "amount_original": "60公克，另取少許切絲裝飾"
+   },
+   {
+    "name": "辣椒",
+    "amount": "20公克",
+    "name_original": "辣椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "20公克",
+    "name_original": "老薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "150毫升",
+    "name_original": "醬油",
+    "amount_original": "150毫升"
+   },
+   {
+    "name": "冰糖",
+    "amount": "30公克",
+    "name_original": "冰糖",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "60毫升",
+    "name_original": "米酒",
+    "amount_original": "60毫升"
+   },
+   {
+    "name": "八角",
+    "amount": "適量",
+    "name_original": "八角",
+    "amount_original": "適量"
+   },
+   {
+    "name": "桂皮",
+    "amount": "適量",
+    "name_original": "桂皮",
+    "amount_original": "適量"
+   },
+   {
+    "name": "甘草",
+    "amount": "適量",
+    "name_original": "甘草",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蹄膀洗淨，放進滾水燙過瀝乾。",
+   "芋頭切塊，用180度油炸1分鐘；蒜仁、洋蔥、青蔥炸15秒；蹄膀也下鍋炸過。",
+   "蹄膀和炸過的辛香料、八角、桂皮、甘草、辣椒、冰糖、醬油、米酒加水煮滾，轉小火滷40分鐘。",
+   "移到蒸籠蒸1小時，放入芋頭再煮10分鐘，撒蔥絲盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。這是榮總營養部給高齡長輩的軟質年菜，原書 20 人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-vghtpe-03",
+  "name_zh": "好彩頭炊粿",
+  "name_original": "好彩頭炊果",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "蒸籠",
+   "平底鍋"
+  ],
+  "category": "蒸・蘿蔔糕",
+  "description": "白蘿蔔絲先炒到半熟，再和炒香的絞肉、蝦米、紅蔥頭拌勻，倒入在來米漿拌成糊，入模蒸熟，放涼切片煎。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "1條（450公克）",
+    "name_original": "白蘿蔔",
+    "amount_original": "1條（450公克）"
+   },
+   {
+    "name": "在來米",
+    "amount": "90公克",
+    "name_original": "在來米",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "60公克",
+    "name_original": "豬絞肉",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "6公克",
+    "name_original": "蝦米",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "蝦皮",
+    "amount": "6公克",
+    "name_original": "蝦皮",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "10公克",
+    "name_original": "紅蔥頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "2公克",
+    "name_original": "胡椒粉",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "白蘿蔔去皮刨絲；蝦米、蝦皮、紅蔥頭和豬肉切碎；在來米泡水後用果汁機打成米漿。",
+   "蘿蔔絲加油、鹽、胡椒和水大火炒到半熟，盛起。",
+   "炒香絞肉、蝦米、蝦皮和紅蔥頭，拌入蘿蔔絲。",
+   "倒入米漿拌到變白成糊狀，倒進模具蒸熟。",
+   "放涼後切片，用平底鍋煎過。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。這是榮總營養部給高齡長輩的軟質年菜，原書菜名是「好彩頭炊果」，9 人份；蒸多久原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-vghtpe-04",
+  "name_zh": "蒜香菠菜",
+  "name_original": "蒜香飛龍菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "菠菜葉和梗分開，葉燙20秒、梗燙30秒，再用薑油炒蒜末、枸杞和菠菜，加鹽調味。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "800公克",
+    "name_original": "菠菜",
+    "amount_original": "800公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "20公克（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "20公克（蒜末）"
+   },
+   {
+    "name": "薑油",
+    "amount": "30公克",
+    "name_original": "薑油",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "30公克",
+    "name_original": "枸杞",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "菠菜洗淨切段，葉和梗分開。",
+   "菜葉放進微滾的水燙20秒。",
+   "菜梗放進微滾的水燙約30秒。",
+   "用薑油炒香蒜末，加枸杞、鹽和菠菜拌炒後盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。這是榮總營養部給高齡長輩的軟質年菜，原書菜名是「蒜香飛龍菜」（飛龍菜是菠菜的別名），15 人份；原書說先燙再炒，口感較軟、比較不澀。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-vghtpe-05",
+  "name_zh": "長年菜蒜頭雞湯",
+  "name_original": "長年菜蒜頭雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "湯品・雞肉",
+  "description": "雞肚裡塞蒜頭，燙過後加水、米酒、薑片、干貝蒸1小時，再放燙過的芥菜蒸透。",
+  "main_ingredient": "全雞",
+  "ingredients": [
+   {
+    "name": "全雞",
+    "amount": "小的1隻（1000公克）",
+    "name_original": "全雞",
+    "amount_original": "小的1隻（1000公克）"
+   },
+   {
+    "name": "芥菜",
+    "amount": "200公克",
+    "name_original": "芥菜",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "50公克（蒜頭）",
+    "name_original": "大蒜",
+    "amount_original": "50公克（蒜頭）"
+   },
+   {
+    "name": "老薑",
+    "amount": "30公克（薑片）",
+    "name_original": "老薑",
+    "amount_original": "30公克（薑片）"
+   },
+   {
+    "name": "干貝",
+    "amount": "10公克",
+    "name_original": "干貝",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "60毫升（分兩次用）",
+    "name_original": "米酒",
+    "amount_original": "60毫升（分兩次用）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "全雞洗淨，干貝沖洗。",
+   "芥菜放進加鹽的滾水燙1到2分鐘，泡冷水。",
+   "蒜頭去皮，塞進雞肚。",
+   "雞放進加了米酒的滾水燙3分鐘，倒掉浮沫。",
+   "雞放進湯盅加水到八分滿，加米酒、薑片、干貝和鹽，蒸1小時到軟。",
+   "放入芥菜再蒸透。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。這是榮總營養部給高齡長輩的軟質年菜，原書 15 人份；米酒60毫升原書沒寫兩個步驟怎麼分。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Chickens_in_market.jpg",
+  "image_author": "Tomás Castelazo",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg",
+  "image_match": "代替圖（全雞照片）"
+ },
+ {
+  "id": "gov-vghtpe-06",
+  "name_zh": "紫蘇梅蒸肉餅",
+  "name_original": "紫蘇梅蒸肉餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・豬肉",
+  "description": "豬絞肉拌豆腐、吐司丁、紫蘇梅、洋蔥蒜末和調味料，加蛋同方向攪拌，倒進模型蒸15分鐘，淋芡汁。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "600公克",
+    "name_original": "豬絞肉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "嫩豆腐",
+    "amount": "1盒（中華豆腐）",
+    "name_original": "嫩豆腐",
+    "amount_original": "1盒（中華豆腐）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆",
+    "name_original": "雞蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "吐司",
+    "amount": "2片",
+    "name_original": "吐司",
+    "amount_original": "2片"
+   },
+   {
+    "name": "紫蘇梅",
+    "amount": "30公克",
+    "name_original": "紫蘇梅",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "30公克（切末）",
+    "name_original": "洋蔥",
+    "amount_original": "30公克（切末）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "8公克（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "8公克（蒜末）"
+   },
+   {
+    "name": "米酒",
+    "amount": "15毫升",
+    "name_original": "米酒",
+    "amount_original": "15毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "糖",
+    "amount": "適量",
+    "name_original": "糖",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "適量",
+    "name_original": "醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "太白粉",
+    "amount": "適量（勾芡）",
+    "name_original": "太白粉",
+    "amount_original": "適量（勾芡）"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "紫蘇梅去籽，洋蔥和蒜切末，吐司切小塊。",
+   "全部和豬絞肉、豆腐拌在一起，加米酒、鹽、糖、醬油、胡椒調味。",
+   "加蛋，用筷子朝同一方向攪拌，再加一點水。",
+   "倒進模型蒸15分鐘，淋上芡汁裝飾盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。這是榮總營養部給高齡長輩的軟質年菜，原書 18 人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-vghtpe-07",
+  "name_zh": "南瓜蟹肉蒸蛋",
+  "name_original": "雲漾蟹舞蒸蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "蒸籠"
+  ],
+  "category": "蒸・蛋",
+  "description": "蛋液加柴魚高湯和粉絲小火蒸10分鐘，再鋪南瓜、蟹肉和鴻喜菇蒸5分鐘，淋芡汁。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "150公克",
+    "name_original": "南瓜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "蟹肉",
+    "amount": "60公克",
+    "name_original": "蟹肉",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "30公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "冬粉",
+    "amount": "20公克（寬粉絲）",
+    "name_original": "冬粉",
+    "amount_original": "20公克（寬粉絲）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "8顆",
+    "name_original": "雞蛋",
+    "amount_original": "8顆"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "6公克",
+    "name_original": "柴魚片",
+    "amount_original": "6公克"
+   },
+   {
+    "name": "地瓜粉",
+    "amount": "20公克（樹薯粉）",
+    "name_original": "地瓜粉",
+    "amount_original": "20公克（樹薯粉）"
+   },
+   {
+    "name": "米酒",
+    "amount": "10公克",
+    "name_original": "米酒",
+    "amount_original": "10公克"
+   }
+  ],
+  "steps": [
+   "柴魚片煮成高湯；粉絲泡軟切段；南瓜切成心形蒸熟；蟹肉退冰；鴻喜菇燙過。",
+   "蛋打散，加高湯和粉絲拌勻，小火蒸約10分鐘。",
+   "鋪上南瓜、蟹肉和鴻喜菇再蒸5分鐘，燜5分鐘。",
+   "淋上芡汁盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+  "source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "original_source_url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf",
+  "notes": "【單一官方來源】份量照原書：臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。這是榮總營養部給高齡長輩的軟質年菜，原書菜名是「雲漾蟹舞蒸蛋」，15 人份，這裡改成看得懂的菜名；樹薯粉應是調芡汁用，原書寫法不清楚；蟹肉不在主檔。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）",
+    "url": "https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ }
+]

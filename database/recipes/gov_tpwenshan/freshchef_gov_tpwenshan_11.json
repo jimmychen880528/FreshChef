@@ -1,0 +1,944 @@
+[
+ {
+  "id": "gov-tpwenshan-01",
+  "name_zh": "茶油綠竹筍炊飯",
+  "name_original": "茶油綠竹筍炊飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "炒鍋",
+   "電鍋"
+  ],
+  "category": "炊飯・雞肉",
+  "description": "糙米泡2小時；苦茶油煸薑、煎雞腿，炒香菇、蒜、紅蔥頭和筍丁，加醬油嗆香，鋪在米上用電鍋煮熟。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "400公克（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "400公克（綠竹筍）"
+   },
+   {
+    "name": "去骨雞腿肉",
+    "amount": "2隻（500公克）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "2隻（500公克）"
+   },
+   {
+    "name": "糙米",
+    "amount": "200公克",
+    "name_original": "糙米",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "60公克",
+    "name_original": "乾香菇",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "苦茶油",
+    "amount": "30公克",
+    "name_original": "苦茶油",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "2顆",
+    "name_original": "紅蔥頭",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "醬油",
+    "amount": "80公克",
+    "name_original": "醬油",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "適量",
+    "name_original": "老薑",
+    "amount_original": "適量"
+   },
+   {
+    "name": "大蒜",
+    "amount": "適量",
+    "name_original": "大蒜",
+    "amount_original": "適量"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "內鍋、外鍋各1.5杯",
+    "name_original": "水",
+    "amount_original": "內鍋、外鍋各1.5杯"
+   }
+  ],
+  "steps": [
+   "糙米洗淨泡水2小時。",
+   "雞腿切塊，竹筍切丁，香菇泡軟切丁。",
+   "苦茶油小火煸薑到金黃，雞肉略煎後取出切丁。",
+   "鍋裡炒香菇、蒜和紅蔥頭，加筍丁和雞肉。",
+   "沿鍋邊淋醬油嗆香拌炒，關火。",
+   "料鋪在米上，電鍋內鍋和外鍋各放1.5杯水煮熟，撒胡椒拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，6人份；最後撒的是胡椒鹽還是白胡椒原書寫法不一，這裡寫白胡椒粉。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-tpwenshan-02",
+  "name_zh": "綠筍絲瓜米粉",
+  "name_original": "綠筍絲瓜米粉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "米粉・豬肉",
+  "description": "五花肉條炒出油，加蝦米和香菇，再放筍絲煮軟，加絲瓜和水煮滾，放米粉煮熟調味，淋蛋液，撒紅蔥酥、蔥和枸杞。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "1200公克（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "1200公克（綠竹筍）"
+   },
+   {
+    "name": "絲瓜",
+    "amount": "1800公克",
+    "name_original": "絲瓜",
+    "amount_original": "1800公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "200公克（新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "200公克（新鮮香菇）"
+   },
+   {
+    "name": "豬五花",
+    "amount": "300公克",
+    "name_original": "豬五花",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "6顆",
+    "name_original": "雞蛋",
+    "amount_original": "6顆"
+   },
+   {
+    "name": "米粉",
+    "amount": "500公克（乾）",
+    "name_original": "米粉",
+    "amount_original": "500公克（乾）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1把",
+    "name_original": "青蔥",
+    "amount_original": "1把"
+   },
+   {
+    "name": "蝦米",
+    "amount": "少許",
+    "name_original": "蝦米",
+    "amount_original": "少許"
+   },
+   {
+    "name": "枸杞",
+    "amount": "少許",
+    "name_original": "枸杞",
+    "amount_original": "少許"
+   },
+   {
+    "name": "油蔥酥",
+    "amount": "少許（紅蔥酥）",
+    "name_original": "油蔥酥",
+    "amount_original": "少許（紅蔥酥）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "米粉泡軟，蝦米泡水。",
+   "雞蛋打散。",
+   "竹筍和五花肉切條，絲瓜切片，香菇切絲，蔥切段。",
+   "熱鍋炒五花肉到出油，加蝦米和香菇炒香。",
+   "加竹筍炒軟，再加絲瓜和水煮滾，放米粉煮熟，加鹽和胡椒調味。",
+   "起鍋前淋入蛋液，撒紅蔥酥、蔥和枸杞。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，20人份的大鍋份量；加多少水原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-tpwenshan-03",
+  "name_zh": "苦茶油薑雞",
+  "name_original": "茶油香雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "沙拉油80度把薑片炸乾撈起，雞肉大火炸到酥，再和薑片一起用苦茶油拌炒，加鹽。",
+  "main_ingredient": "雞肉",
+  "ingredients": [
+   {
+    "name": "雞肉",
+    "amount": "600公克",
+    "name_original": "雞肉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "100公克（中薑）",
+    "name_original": "老薑",
+    "amount_original": "100公克（中薑）"
+   },
+   {
+    "name": "苦茶油",
+    "amount": "30公克",
+    "name_original": "苦茶油",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "70公克",
+    "name_original": "沙拉油",
+    "amount_original": "70公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "3公克",
+    "name_original": "鹽",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "味精",
+    "amount": "1公克",
+    "name_original": "味精",
+    "amount_original": "1公克"
+   }
+  ],
+  "steps": [
+   "沙拉油加熱到約80度，薑切薄片炸乾後撈起。",
+   "雞肉放進熱油大火炸到表皮酥脆，撈起。",
+   "薑片和雞肉用苦茶油一起拌炒，加鹽和味精。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。文山區以茶和綠竹筍出名，這本是在地特色料理，原書菜名是「茶油香雞」，8人份；雞肉原書沒寫部位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞肉照片）"
+ },
+ {
+  "id": "gov-tpwenshan-04",
+  "name_zh": "綠竹筍雞湯",
+  "name_original": "綠竹筍雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "電鍋"
+  ],
+  "category": "湯品・雞肉",
+  "description": "雞肉切塊燙過，綠竹筍去殼切塊，和鹹冬瓜、香菇加水放進電鍋，外鍋2杯水燉約45分鐘。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "600公克（綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "600公克（綠竹筍）"
+   },
+   {
+    "name": "雞肉",
+    "amount": "600公克",
+    "name_original": "雞肉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "鹹冬瓜",
+    "amount": "60公克",
+    "name_original": "鹹冬瓜",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2朵（新鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "2朵（新鮮香菇）"
+   },
+   {
+    "name": "水",
+    "amount": "2000毫升，另外鍋2杯",
+    "name_original": "水",
+    "amount_original": "2000毫升，另外鍋2杯"
+   }
+  ],
+  "steps": [
+   "雞肉洗淨切小塊，小火燙過。",
+   "竹筍去殼切小塊。",
+   "所有材料放進電鍋內鍋。",
+   "外鍋放2杯水，按下開關燉約45分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，8人份；鹹冬瓜本身有鹹味，原書沒另外放調味料；雞肉原書沒寫部位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-tpwenshan-05",
+  "name_zh": "薑絲地瓜葉湯",
+  "name_original": "地瓜葉茶湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・蔬菜",
+  "description": "苦茶油爆香薑絲和蒜，加水煮滾，放地瓜葉煮1到3分鐘，加鹽。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "600公克",
+    "name_original": "地瓜葉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "水",
+    "amount": "1000毫升",
+    "name_original": "水",
+    "amount_original": "1000毫升"
+   },
+   {
+    "name": "老薑",
+    "amount": "5片（切絲）",
+    "name_original": "老薑",
+    "amount_original": "5片（切絲）"
+   },
+   {
+    "name": "苦茶油",
+    "amount": "1小匙（5公克）",
+    "name_original": "苦茶油",
+    "amount_original": "1小匙（5公克）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "3顆",
+    "name_original": "大蒜",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "湯鍋裡放苦茶油，爆香薑絲和蒜頭。",
+   "加水煮滾，放入洗好的地瓜葉煮1到3分鐘。",
+   "加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。文山區以茶和綠竹筍出名，這本是在地特色料理，原書菜名是「地瓜葉茶湯」（茶指的是苦茶油），6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）"
+ },
+ {
+  "id": "gov-tpwenshan-06",
+  "name_zh": "茶燻雞腿",
+  "name_original": "茶燻雞腿",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "炒鍋"
+  ],
+  "category": "燻・雞肉",
+  "description": "雞腿抹鹽、五香粉、花椒、紹興酒醃4小時，墊薑蔥蒸30分鐘，再用茶葉、黑糖、麵粉、八角在舊鍋裡燻到上色，刷香油。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "雞腿",
+    "amount": "300公克",
+    "name_original": "雞腿",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2.5公克",
+    "name_original": "鹽",
+    "amount_original": "2.5公克"
+   },
+   {
+    "name": "五香粉",
+    "amount": "1.5公克",
+    "name_original": "五香粉",
+    "amount_original": "1.5公克"
+   },
+   {
+    "name": "花椒粒",
+    "amount": "1.5公克",
+    "name_original": "花椒粒",
+    "amount_original": "1.5公克"
+   },
+   {
+    "name": "紹興酒",
+    "amount": "5公克",
+    "name_original": "紹興酒",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "幾片",
+    "name_original": "老薑",
+    "amount_original": "幾片"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "茶葉",
+    "amount": "15公克（燻料）",
+    "name_original": "茶葉",
+    "amount_original": "15公克（燻料）"
+   },
+   {
+    "name": "黑糖",
+    "amount": "15公克（燻料）",
+    "name_original": "黑糖",
+    "amount_original": "15公克（燻料）"
+   },
+   {
+    "name": "麵粉",
+    "amount": "15公克（燻料）",
+    "name_original": "麵粉",
+    "amount_original": "15公克（燻料）"
+   },
+   {
+    "name": "八角",
+    "amount": "1顆（燻料）",
+    "name_original": "八角",
+    "amount_original": "1顆（燻料）"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞腿洗淨擦乾，抹鹽、五香粉、花椒粒和紹興酒，醃4小時。",
+   "刷掉表面的花椒粒。",
+   "蒸盤墊薑片和蔥段，放上雞腿，水滾後蒸約30分鐘，稍微放涼。",
+   "舊鍋鋪鋁箔紙，放茶葉、黑糖、麵粉和剝碎的八角拌勻。",
+   "架上蒸架放雞腿，蓋鍋中火燻到上色，中途不要開蓋，燻好刷香油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，3人份；燻多久原書只寫到上色為止。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
+ },
+ {
+  "id": "gov-tpwenshan-07",
+  "name_zh": "茶香豆腐",
+  "name_original": "茶香豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "炒鍋"
+  ],
+  "category": "煎・豆腐",
+  "description": "豆腐煎到金黃盛盤，爆香蒜末炒玉米、豌豆仁和紅蘿蔔，加鐵觀音茶湯、太白粉和胡椒鹽勾芡淋上。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "1塊（200公克）",
+    "name_original": "板豆腐",
+    "amount_original": "1塊（200公克）"
+   },
+   {
+    "name": "鐵觀音茶",
+    "amount": "5公克（茶葉）",
+    "name_original": "鐵觀音茶",
+    "amount_original": "5公克（茶葉）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "30公克",
+    "name_original": "沙拉油",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "玉米",
+    "amount": "12公克（玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "12公克（玉米粒）"
+   },
+   {
+    "name": "青豆仁",
+    "amount": "12公克（豌豆仁）",
+    "name_original": "青豆仁",
+    "amount_original": "12公克（豌豆仁）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "12公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "12公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "少許（蒜末）",
+    "name_original": "大蒜",
+    "amount_original": "少許（蒜末）"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "少許",
+    "name_original": "胡椒鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "茶葉壓碎，用熱水泡出茶湯。",
+   "豆腐切塊，煎到金黃盛盤。",
+   "熱油爆香蒜末，炒玉米、豌豆仁和紅蘿蔔。",
+   "加茶湯、太白粉和胡椒鹽勾芡，淋在豆腐上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，4人份；泡茶的水量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-tpwenshan-08",
+  "name_zh": "茶筍蛤蜊湯",
+  "name_original": "茶筍蛤蜊湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・海鮮",
+  "description": "綠竹筍切塊小火煮10到20分鐘，加冷凍茶和薑片，再放蛤蜊和鹽，蛤蜊開了就關火。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "1支（200公克，綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "1支（200公克，綠竹筍）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "120公克",
+    "name_original": "蛤蜊",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "茶葉",
+    "amount": "6公克（冷凍茶）",
+    "name_original": "茶葉",
+    "amount_original": "6公克（冷凍茶）"
+   },
+   {
+    "name": "老薑",
+    "amount": "1小塊（切片）",
+    "name_original": "老薑",
+    "amount_original": "1小塊（切片）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙（5公克）",
+    "name_original": "鹽",
+    "amount_original": "1小匙（5公克）"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "小鍋水煮滾，放切好的竹筍，小火煮10到20分鐘。",
+   "加冷凍茶和薑片，再放蛤蜊和鹽。",
+   "蛤蜊打開就關火。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，2人份；水量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-tpwenshan-09",
+  "name_zh": "綠茶蒸魚",
+  "name_original": "茶葉蒸魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "綠茶泡出茶湯，魚從腹部劃開抹鹽和黃酒醃10分鐘，肚裡塞茶葉、盤邊倒茶湯、放油和薑絲，蒸12分鐘。",
+  "main_ingredient": "魚",
+  "ingredients": [
+   {
+    "name": "魚",
+    "amount": "1條（300公克）",
+    "name_original": "魚",
+    "amount_original": "1條（300公克）"
+   },
+   {
+    "name": "茶葉",
+    "amount": "5公克（綠茶）",
+    "name_original": "茶葉",
+    "amount_original": "5公克（綠茶）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1小匙（5公克）",
+    "name_original": "沙拉油",
+    "amount_original": "1小匙（5公克）"
+   },
+   {
+    "name": "老薑",
+    "amount": "1大匙（15公克，切絲）",
+    "name_original": "老薑",
+    "amount_original": "1大匙（15公克，切絲）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "紹興酒",
+    "amount": "少許（黃酒）",
+    "name_original": "紹興酒",
+    "amount_original": "少許（黃酒）"
+   },
+   {
+    "name": "水",
+    "amount": "100毫升（泡茶）",
+    "name_original": "水",
+    "amount_original": "100毫升（泡茶）"
+   }
+  ],
+  "steps": [
+   "綠茶用100毫升水泡3到5分鐘，濾掉茶葉。",
+   "魚洗淨，從腹部往背部劃開，不要切斷。",
+   "抹鹽和黃酒醃10分鐘，肚裡放茶葉，盤邊倒茶湯，放油和薑絲。",
+   "放進蒸鍋蒸12分鐘到魚眼凸出，用少許茶葉裝飾。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。文山區以茶和綠竹筍出名，這本是在地特色料理，原書菜名是「茶葉蒸魚」，2人份；魚原書沒寫品種。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tpwenshan-10",
+  "name_zh": "鐵觀音茶葉蝦",
+  "name_original": "茶葉蝦",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "煮・海鮮",
+  "description": "鐵觀音茶葉煮3到5分鐘濾掉，茶湯加油、鹽、酒煮滾，放蝦蓋鍋煮到殼變紅。",
+  "main_ingredient": "蝦子",
+  "ingredients": [
+   {
+    "name": "蝦子",
+    "amount": "300公克（鮮蝦）",
+    "name_original": "蝦子",
+    "amount_original": "300公克（鮮蝦）"
+   },
+   {
+    "name": "鐵觀音茶",
+    "amount": "10公克（茶葉）",
+    "name_original": "鐵觀音茶",
+    "amount_original": "10公克（茶葉）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "10公克",
+    "name_original": "沙拉油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蝦剪掉鬚，洗淨。",
+   "鍋裡放水和茶葉煮3到5分鐘，濾掉茶葉。",
+   "茶湯加油、鹽和酒，放入蝦子煮滾，蓋鍋煮幾分鐘。",
+   "蝦殼變紅就撈起盛盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。文山區以茶和綠竹筍出名，這本是在地特色料理，原書菜名是「茶葉蝦」，2人份；酒原書沒寫種類，這裡寫米酒；水量原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tpwenshan-11",
+  "name_zh": "和風涼筍",
+  "name_original": "和風涼筍",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "涼拌・竹筍",
+  "description": "帶殼綠竹筍用電鍋煮熟燜15分鐘，放涼冷藏後去殼切塊，淋和風醬。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "1支（300公克，綠竹筍）",
+    "name_original": "竹筍",
+    "amount_original": "1支（300公克，綠竹筍）"
+   },
+   {
+    "name": "和風醬",
+    "amount": "1大匙（15公克，或沙拉醬）",
+    "name_original": "和風醬",
+    "amount_original": "1大匙（15公克，或沙拉醬）"
+   },
+   {
+    "name": "水",
+    "amount": "內鍋、外鍋各1杯",
+    "name_original": "水",
+    "amount_original": "內鍋、外鍋各1杯"
+   }
+  ],
+  "steps": [
+   "綠竹筍帶殼沖洗乾淨。",
+   "電鍋內鍋放1杯水和竹筍，外鍋放1杯水煮，跳起後蓋著燜15分鐘，放涼冷藏。",
+   "吃之前去殼切塊，淋上醬汁。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+  "source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "original_source_url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）。步驟由 Claude 改寫。文山區以茶和綠竹筍出名，這本是在地特色料理，2人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市文山區健康服務中心《文山特色茶筍食譜》（頁面未標年份）",
+    "url": "https://www-ws.gov.taipei/001/Upload/529/relfile/26222/8181938/cf2db2e6-8171-4aed-8587-641ff12f807f.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ }
+]

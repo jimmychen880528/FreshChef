@@ -1,0 +1,21 @@
+FreshChef 官方教材食譜：農業部《美好生活的實踐》食農教育手冊（6 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）：https://fae.moa.gov.tw/redirect_files.php?id=22193
+- 行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）：https://fae.moa.gov.tw/redirect_files.php?id=26423
+
+二、讀過但沒收的食譜
+- 國中篇湯圓、高中篇果醬軟糖、知能手冊豆花爆米花等：不是一道菜，或主要食材不在主檔
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-moaedu-01 和風豆腐漢堡排｜沒有圖片
+gov-moaedu-02 馬鈴薯煎餅｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-moaedu-03 烤地瓜球｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-moaedu-04 香菇肉絲鹹湯圓｜沒有圖片
+gov-moaedu-05 地瓜飯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-moaedu-06 香煎虱目魚肚｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg

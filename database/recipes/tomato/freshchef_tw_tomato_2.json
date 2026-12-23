@@ -1,0 +1,173 @@
+[
+ {
+  "id": "tw-tomato-01",
+  "name_zh": "番茄炒蛋",
+  "name_original": "番茄炒蛋",
+  "cuisine": "台式",
+  "category": "熱炒・雞蛋",
+  "description": "酸甜的番茄配上滑嫩炒蛋，蛋先炒到半熟盛起，最後再回鍋，是最受歡迎的家常菜之一。",
+  "main_ingredient": "番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "1顆",
+    "name_original": "牛番茄",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "3顆",
+    "name_original": "雞蛋",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支（可省略）",
+    "name_original": "青蔥",
+    "amount_original": "1支（可省略）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（參考：4顆蛋約1小匙）",
+    "name_original": "鹽",
+    "amount_original": "適量（參考：4顆蛋約1小匙）"
+   },
+   {
+    "name": "糖",
+    "amount": "少許（番茄太酸時加）",
+    "name_original": "糖",
+    "amount_original": "少許（番茄太酸時加）"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "少許（番茄味道淡時加）",
+    "name_original": "番茄醬",
+    "amount_original": "少許（番茄味道淡時加）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "番茄洗淨去蒂，切成4到6塊；蔥切段。",
+   "雞蛋打散，加一點鹽拌勻。",
+   "鍋子燒熱加油，倒入蛋液，用筷子輕輕劃幾圈，炒到七、八分熟、還有點滑嫩時先盛起。",
+   "用鍋裡剩下的油炒番茄（有蔥的話先爆香蔥白），用鍋鏟稍微壓一壓，炒到番茄變軟出汁。",
+   "倒回半熟的蛋，快速拌炒均勻。",
+   "起鍋前試味道，太酸加一點糖，味道淡加一點番茄醬，再用鹽調整鹹度，撒上蔥綠就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/%E3%83%88%E3%83%9E%E3%83%88%E3%81%AE%E5%8D%B5%E7%82%92%E3%82%81.jpg",
+  "notes": "【份量已核對】番茄1顆配蛋3顆對過NOWNEWS（農糧署比例）和風傳媒，TVBS是番茄1顆配蛋4顆；蛋炒到七、八分熟先盛起對過三個來源；糖、番茄醬、油的量來源都只寫少量或適量。未經實際試做，使用前請試做確認。",
+  "amount_check": "已核對",
+  "image_author": "Suginami",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:トマトの卵炒め.jpg",
+  "image_match": "相符",
+  "reference_pages": [
+   {
+    "title": "TVBS健康2.0：番茄炒蛋（食譜出自朱寶和著作）",
+    "url": "https://health.tvbs.com.tw/life/327127"
+   },
+   {
+    "title": "NOWNEWS：番茄炒蛋比例（引用農糧署建議）",
+    "url": "https://www.nownews.com/news/6864349"
+   },
+   {
+    "title": "風傳媒：番茄炒蛋起鍋前加番茄醬",
+    "url": "https://www.storm.mg/lifestyle/5283544"
+   }
+  ]
+ },
+ {
+  "id": "tw-tomato-02",
+  "name_zh": "番茄蛋花湯",
+  "name_original": "番茄蛋花湯",
+  "cuisine": "台式",
+  "category": "湯品・雞蛋",
+  "description": "番茄先炒出湯汁再煮，湯色紅潤、味道酸甜，最後拉出蛋花，十分鐘就能上桌。",
+  "main_ingredient": "番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "1顆（約300公克）",
+    "name_original": "牛番茄",
+    "amount_original": "1顆（約300公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2到3顆",
+    "name_original": "雞蛋",
+    "amount_original": "2到3顆"
+   },
+   {
+    "name": "水",
+    "amount": "800毫升",
+    "name_original": "水",
+    "amount_original": "800毫升"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支（切蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "1支（切蔥花）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "番茄切小塊，雞蛋打散，蔥切蔥花。",
+   "鍋中放少許油，把番茄炒到出水變軟。",
+   "加水煮滾，再續煮2到3分鐘讓番茄味道出來。",
+   "加鹽調味，把蛋液慢慢畫圈倒進湯裡，輕輕推一下讓蛋花散開凝固。",
+   "放入蔥花就關火，淋上少許香油。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Tomato_and_egg_soup.jpg",
+  "notes": "【份量部分未確定】番茄1顆、蛋2到3顆、水滾後再煮2到3分鐘對過元氣網和美麗佳人；水800毫升只有元氣網寫。未經實際試做，使用前請試做確認。圖片：照片是中式番茄蛋花湯（依說明頁描述，這張沒有逐一放大比對）。",
+  "amount_check": "部分未確定",
+  "image_author": "NNU-10-HanRongrong",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "元氣網（台灣好食材授權）：番茄蛋花湯",
+    "url": "https://health.udn.com/health/story/6036/4353262"
+   },
+   {
+    "title": "美麗佳人：番茄鮮菇蛋花湯",
+    "url": "https://www.marieclaire.com.tw/beauty/health-fitness/62747"
+   }
+  ]
+ }
+]
