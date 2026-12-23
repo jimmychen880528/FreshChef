@@ -125,7 +125,7 @@ def test_recipe_workflow(monkeypatch):
         assert {r["id"]:r["stock_status"] for r in result["updated_ingredients"]}=={egg:"depleted",tomato:"remaining"}
         assert call("POST",f"/recipes/{rid}/complete",data={**payload,"consumptions":list(reversed(payload["consumptions"]))},token=u)==result
         call("POST",f"/recipes/{rid}/complete",409,{**payload,"consumptions":[{"ingredient_id":egg,"stock_status":"remaining"}]},u)
-        assert call("GET","/recipes/history",token=u)==[strip(recipes[0])]
+        assert call("GET", "/recipes/history", token=u) == [{**strip(recipes[0]), "cooked": True}]
         assert call("GET","/recipes/history",token=v)==[]
         with transaction() as s:
             assert s.scalar(text("SELECT count(*) FROM ingredient_usage_logs WHERE cooking_id=:i"),{"i":result["cooking_id"]})==2
