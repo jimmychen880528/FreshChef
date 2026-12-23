@@ -128,3 +128,52 @@ def test_main_catalog_units_and_unverified_amounts():
     row = dict(title="炒菜",tools=[],servings=1,steps=["炒熟"],tags=["份量待確認"],
                ingredients=[dict(name="辣椒", quantity=1, unit="根")])
     assert not list(catalog_options([row], set(), [], quotes, 1))
+
+
+def test_seasonings_are_not_flavoured_products():
+    from backend.weekly_prices import package
+    from backend.weekly_catalog import measure
+    assert package("米酒", "台酒米酒麻油雞麵 200g") is None
+    assert package("味醂", "萬家香味醂 450ml") == (450,"毫升")
+    assert package("沙茶醬", "牛頭牌沙茶醬 250g") == (250,"克")
+    assert package("魚露", "鰹魚露 450ml") is None
+    assert measure(dict(name="白芝麻",quantity=2,unit="小匙"),set())[:3] == ("白芝麻",6,"克")
+
+
+def test_full_pool_budget_and_variety():
+    from backend.meal_plan_rules import build_plan
+    from decimal import Decimal
+    names = ["雞胸肉","雞腿肉"]*12 + ["豆腐","牛肉片","蝦仁","菠菜","高麗菜","南瓜","洋蔥"]
+    rows = [dict(title="料理"+str(i), tools=[], steps=["煮"], servings=1, tags=[], id=i,
+                 ingredients=[dict(name=n,unit="克",quantity=100)], url="",license="")
+            for i,n in enumerate(names)]
+    offers = [dict(store="測試",product_name=n,unit="克",package_quantity=100,price=100 if "雞" in n else 10,
+                   currency="TWD",availability="unknown") for n in set(names)]
+    def plan(budget, **kwargs):
+        return build_plan(Decimal(budget),1,set(),[],offers,catalog=rows,**kwargs)
+    t,days,_ = plan(70)
+    assert t == 70 and all(d["recipe_id"] >= 24 for d in days)
+    t,days,_ = plan(2000,urgent=["雞胸肉"])
+    assert len({d["main_group"] for d in days}) == 7
+    assert any(d["main_group"] == "雞肉" for d in days)
+    old = next(d for d in days if d["main_group"] != "雞肉")
+    fixed = [d["title"] for d in days if d != old]
+    _,replacement,_ = plan(2000,fixed=fixed,skip=old["title"],swap_day=old["day"])
+    assert replacement[0]["main_group"] != "雞肉"
+    assert replacement[0]["title"] not in fixed+[old["title"]]
+
+
+def test_ai_avoids_adjacent_chicken_when_possible():
+    days = meals()
+    for day,group in zip(days,["雞肉","雞肉","豆製品","魚類","豬肉","雞蛋","菇類"]):
+        day["main_group"] = group
+    result,_ = arrange(days, [], None, None)
+    assert all(a["main_group"] != b["main_group"] for a,b in zip(result,result[1:]))
+
+
+def test_substantial_mushrooms_count_even_under_different_main_groups():
+    from backend.weekly_search import components, overlap
+    meals = [components([(n,200,"克"),(m,15,"克"),("青蔥",5,"克")])
+             for n,m in zip(["雞胸肉","板豆腐","菠菜"],["蘑菇","香菇","鴻喜菇"])]
+    assert len({main for main,_ in meals}) == 3
+    assert overlap(parts for _,parts in meals) == 1

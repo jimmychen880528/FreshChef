@@ -83,7 +83,9 @@ def arrange(days, urgent, preferences, client, *, preserve_order=False):
     while remaining:
         def rank(meal):
             names = {item["name"] for item in meal["ingredients"]}
-            return tuple(name not in names for name in pending)
+            repeat = bool(result and meal.get("main_group") and
+                          meal["main_group"] == result[-1].get("main_group"))
+            return tuple(name not in names for name in pending), repeat
         day = remaining[0] if preserve_order else min(remaining, key=rank)
         remaining.remove(day)
         names = {item["name"] for item in day["ingredients"]}
@@ -126,6 +128,8 @@ def draft(data: Draft, claims: Member):
     try:
         total, days, purchases = build_plan(*args, urgent=urgent, catalog=catalog, stock=stock, week=start, profile=preferences)
     except BudgetShortfall as error:
+        if error.affordable is not None:
+            fail(422, "LOW_BUDGET", f"{error}。目前預算可安排 {error.affordable} 天。")
         for count in range(6, 0, -1):
             try:
                 build_plan(*args, count=count, catalog=catalog, stock=stock, urgent=urgent, week=start, profile=preferences)

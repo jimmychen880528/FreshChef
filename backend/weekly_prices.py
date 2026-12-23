@@ -13,8 +13,8 @@ import unicodedata
 from . import shopping_live
 from .weekly_amis import refresh_report
 
-PRODUCTS = "雞蛋 白米 沙拉油 鹽 醬油 糖 香油 板豆腐 雞胸肉 高麗菜 紅蘿蔔 洋蔥 青花菜 地瓜 牛番茄 香菇 蒜頭 薑 青蔥 太白粉 黑胡椒 小黃瓜 馬鈴薯 豬絞肉 白蘿蔔 杏鮑菇 橄欖油 豆腐 菠菜 小白菜 絲瓜 四季豆 白花椰菜 黑木耳 莧菜 白醋 豬肉絲 地瓜葉 蘑菇 青江菜 芹菜 玉米筍 金針菇 辣椒 雞腿肉 青椒 甜椒 茄子 鮮奶 米酒 蝦米 白胡椒粉 竹筍 蘆筍 豆干 大白菜 胡椒粉 茭白筍 大黃瓜 枸杞 紅辣椒 芋頭 南瓜 蝦仁 蠔油 豬肉片 綠豆芽 豬里肌 山藥 豆皮 苦瓜 豆包 紅甜椒 鴻喜菇 香菜 吻仔魚 芥菜 九層塔 醬油膏 排骨 雞腿 韭黃 空心菜 蝦皮 豬後腿肉 豆芽菜 韭菜 櫻花蝦 代糖 素火腿 A菜 豆豉 糙米 百頁豆腐 韭菜花 蒜苗 荷蘭豆 玉米 玉米粒 嫩豆腐 豌豆 蓮藕 冬瓜 豌豆苗 茼蒿 高筋麵粉 紅棗 鮭魚 鯛魚片 松阪豬 豬五花 牛肉片".split()
-LIQUIDS = {"蠔油", "醬油膏", "白醋", "鮮奶", "沙拉油", "醬油", "香油", "米酒", "橄欖油"}
+PRODUCTS = "雞蛋 白米 沙拉油 鹽 醬油 糖 香油 板豆腐 雞胸肉 高麗菜 紅蘿蔔 洋蔥 青花菜 地瓜 牛番茄 香菇 蒜頭 薑 青蔥 太白粉 黑胡椒 小黃瓜 馬鈴薯 豬絞肉 白蘿蔔 杏鮑菇 橄欖油 豆腐 菠菜 小白菜 絲瓜 四季豆 白花椰菜 黑木耳 莧菜 白醋 豬肉絲 地瓜葉 蘑菇 青江菜 芹菜 玉米筍 金針菇 辣椒 雞腿肉 青椒 甜椒 茄子 鮮奶 米酒 蝦米 白胡椒粉 竹筍 蘆筍 豆干 大白菜 胡椒粉 茭白筍 大黃瓜 枸杞 紅辣椒 芋頭 南瓜 蝦仁 蠔油 豬肉片 綠豆芽 豬里肌 山藥 豆皮 苦瓜 豆包 紅甜椒 鴻喜菇 香菜 吻仔魚 芥菜 九層塔 醬油膏 排骨 雞腿 韭黃 空心菜 蝦皮 豬後腿肉 豆芽菜 韭菜 櫻花蝦 代糖 素火腿 A菜 豆豉 糙米 百頁豆腐 韭菜花 蒜苗 荷蘭豆 玉米 玉米粒 嫩豆腐 豌豆 蓮藕 冬瓜 豌豆苗 茼蒿 高筋麵粉 紅棗 鮭魚 鯛魚片 松阪豬 豬五花 牛肉片 白芝麻 檸檬汁 味醂 糯米椒 火腿 午餐肉 高湯 黑麻油 韓式辣椒醬 酸菜 鮑魚菇 沙茶醬 豆瓣醬 豆苗 青豆仁 去骨雞腿肉 冰糖 魚露 韓式辣椒粉 透抽 豆干絲 奶油 油蔥酥 金針花 豌豆莢 麵粉 番茄醬 起司 泡菜 小魚乾 五香豆干 干貝 豬肝 白木耳 雞高湯 櫛瓜 瓠瓜 海帶結 蟹腿肉 烏醋 豬里肌肉".split()
+LIQUIDS = {"味醂", "黑麻油", "魚露", "烏醋", "高湯", "雞高湯", "檸檬汁", "蠔油", "醬油膏", "白醋", "鮮奶", "沙拉油", "醬油", "香油", "米酒", "橄欖油"}
 SPECIAL = {
     "雞蛋": r"雞蛋|殼蛋|洗選蛋|放牧蛋|好蛋|動福蛋|平飼蛋|伊利蛋",
     "鹽": r"碘鹽|海鹽|精鹽|食鹽",
@@ -32,7 +32,15 @@ _log = logging.getLogger(__name__)
 
 def package(name, title):
     title = unicodedata.normalize("NFKC", title)
-    if EXCLUDE.search(title):
+    # Exclude flavour mentions, except when the seasoning itself is the query.
+    check = title.replace(name, "") if name in {"沙茶醬","味醂","冰糖","泡菜","五香豆干","韓式辣椒醬"} else title
+    if EXCLUDE.search(check) or re.search("鰹魚露|辣豆瓣醬|麻辣沙茶|素食沙茶|甜點|鮮奶油|花生奶油|麵包|餡料|沖泡|酥皮|湯底|肉鬆", title):
+        return None
+    if name == "豬里肌肉":
+        title = title.replace("豬里肌肉片", "豬里肌肉")
+    if name == "麵粉" and "中筋" not in title:
+        return None
+    if name == "干貝" and re.search("雞湯|醬|米糕|年菜", title):
         return None
     if name in ("雞腿", "排骨", "豆干", "蝦米", "芋頭", "冬瓜", "玉米", "南瓜", "九層塔") and re.search("湯|茶|粉|酥|糖|豆干絲|烤|炸|乾拌|籽|脆|粥|煎|香腸|調理|罐頭", title):
         return None
@@ -75,7 +83,7 @@ def normalized(name, data):
             pack = package(name, product["product_title"])
             if not pack:
                 continue
-            yield dict(product_name="食用油" if name == "沙拉油" else name,
+            yield dict(product_name={"沙拉油":"食用油", "豬里肌肉":"豬里肌"}.get(name,name),
                        unit=pack[1], package_quantity=pack[0], price=price, currency="TWD",
                        store=row["store"], product_title=product["product_title"],
                        source_url=product["url"], observed_at=data["observed_at"],
@@ -96,6 +104,13 @@ def read_cache(folder):
         except (OSError, KeyError, ValueError, TypeError):
             pass
         stale.append(name)
+    # Manufacturer list price, independent of the hourly retailer observations.
+    if offers and not any(x["product_name"] == "米酒" for x in offers):
+        offers.append(dict(product_name="米酒", unit="毫升", package_quantity=600,
+                           price=27, currency="TWD", store="臺灣菸酒 · 花蓮酒廠公告參考價",
+                           product_title="紅標料理米酒 600 毫升", source_type="reference",
+                           observed_at=None, availability="unknown",
+                           source_url="https://event.ttl.com.tw/hl/about/01main.aspx?cateid=121"))
     try:
         data = json.loads((folder / "amis.json").read_text(encoding="utf8"))
         now = datetime.now(timezone.utc)

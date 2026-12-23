@@ -6,8 +6,8 @@ import {quantity,safeSource,type PriceOffer} from './market_rules';
 
 import type {ShoppingDraft} from './shopping';
 import {weekDates} from './dashboard';
-export interface PlanDay extends Rated {catalog_id?:number;recipe_id?:number;source_url?:string;license?:string;demo_portions?:boolean;fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
-type WeeklyOffer=Omit<PriceOffer,'source_type'> & {source_type:PriceOffer['source_type']|'live'|'wholesale';product_title?:string};
+export interface PlanDay extends Rated {main_group?:string;catalog_id?:number;recipe_id?:number;source_url?:string;license?:string;demo_portions?:boolean;fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
+type WeeklyOffer=Omit<PriceOffer,'source_type'> & {source_type:PriceOffer['source_type']|'live'|'wholesale'|'reference';product_title?:string};
 export interface PlanPurchase {name:string;quantity:number;unit:string;offer:WeeklyOffer;packs:number;total:number}
 export interface MealPlan {id:number;budget:number;people:number;scope:'dinner';estimated_total:number;days:PlanDay[];purchases:PlanPurchase[];created_at:string}
 export function planPayload(f:FormData){
@@ -57,7 +57,7 @@ function stockSummary(p:MealPlan){
   return '<p class="notice">冰箱扣抵　'+(used.join('、')||'本計畫無扣抵')+'</p>';
 }
 function summary(p:MealPlan){
-  return stockSummary(p)+'<div class="summary-grid plan-metrics">'+[['七餐預算',money(p.budget)],['採買估價',money(p.estimated_total)],['預估預算差額',money(difference(p))],['晚餐人數',p.people+' 人']].map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+E(v)+'</strong></div>').join('')+'</div><p class="notice">'+(hasDemo(p)?'此計畫包含合成展示報價，總額與差額僅為展示估算，不能視為實際省下的金額。':'賣場商品按整包計價。'+(p.purchases.some(x=>x.offer.source_type==='wholesale')?'本計畫含農糧署批發均價，依重量估算，零售價可能較高。':'')+'報價每小時嘗試更新，快取最長 24 小時。')+'</p>';
+  return stockSummary(p)+'<div class="summary-grid plan-metrics">'+[['七餐預算',money(p.budget)],['採買估價',money(p.estimated_total)],['預估預算差額',money(difference(p))],['晚餐人數',p.people+' 人']].map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+E(v)+'</strong></div>').join('')+'</div><p class="notice">'+(hasDemo(p)?'此計畫包含合成展示報價，總額與差額僅為展示估算，不能視為實際省下的金額。':'賣場商品按整包計價。'+(p.purchases.some(x=>x.offer.source_type==='wholesale')?'本計畫含農糧署批發均價，依重量估算，零售價可能較高。':'')+'賣場與批發行情每小時嘗試更新，快取最長 24 小時。')+'</p>';
 }
 function priceDetails(p:MealPlan){
   const rows=p.purchases.map(item=>{
@@ -71,6 +71,7 @@ function priceDetails(p:MealPlan){
 function source(o:WeeklyOffer){
   if(o.source_type==='demo')return '<p class="muted">合成展示價・無實際來源</p>';
   const href=safeSource(o.source_url);
+  if(o.source_type==='reference')return '<p>酒廠公告參考價，非即時售價。'+(href?'<a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">查看官方公告</a>':'')+'</p>';
   if(o.source_type==='wholesale')return '<p>交易日 '+E(o.observed_at?.slice(0,10))+(href?' · <a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">農糧署行情</a>':'')+'</p>';
   return '<p class="muted">有來源觀測價 · '+E(o.observed_at?new Date(o.observed_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'時間缺漏')+' '+(href?'<a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">查看來源</a>':'')+'</p>';
 }
@@ -108,6 +109,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
        '<div class="grid market-grid">'+p.days.map(d=>'<article class="card"><h3>第 '+E(d.day)+' 天 · '+E(d.title)+'</h3>'+
        (d.recipe_id?'<p>食譜庫 · '+(safeSource(d.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+E(safeSource(d.source_url))+'">原食譜</a> ':'')+E(d.license??'')+(d.demo_portions?' · 份量含估算換算，水不計價':'')+'</p>':'')+
        (draft?'<button type="button" data-swap="'+E(d.day)+'">換週'+'一二三四五六日'[d.day-1]+'的菜</button>':'')+
+       (d.main_group?'<p>主要食材類別 · '+E(d.main_group)+'</p>':'')+
        (d.fresh?.length?'<strong>優先使用 '+E(d.fresh.join('、'))+'</strong>':'')+
        (d.missing_groups?'<p>'+E(d.missing_groups.length?'建議補充 '+d.missing_groups.join('、'):'含主食、蔬菜及蛋白質')+'</p>':'')+
        '<p>廚具：'+E(d.tool)+'</p><ul>'+d.ingredients.map(x=>'<li>'+E(x.name)+' '+E(x.quantity)+' '+E(x.unit)+'</li>').join('')+'</ul><ol>'+d.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(draft?'':ratingWidget(d,'/meal-plans/'+p.id+'/days/'+d.day+'/rating'))+'</article>').join('')+'</div></section>';
@@ -142,7 +144,7 @@ export function createMealPlans({root,heading,go,active,toast,bindForm}:ViewCont
       const existing=getPlan(target);
       root.innerHTML=heading(16,'一週晚餐規劃')+
         '<form id="week-select" class="card form"><label>顯示週（選任一天，對應周一）<input name="week" type="date" required value="'+E(target)+'"></label>'+errorBlock+'<button type="submit">切換顯示週</button><p class="muted">選擇週次即可讀取最近確認的計畫。</p></form>'+
-        '<div class="household-grid"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="1" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">排除忌口</label><label><input type="checkbox" name="preferences">套用偏好</label><p>家庭過敏原一律過濾，仍請自行核對。勾選套用偏好後，優先安排高星料理與相似食材。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted"><a href="#4">冰箱</a>備註請單獨一行填「庫存：300克」、「庫存：0.5公斤」、「庫存：250毫升」或「庫存：6顆」。只抵用標示效期涵蓋用餐日、單位可換算的剩餘食材。只排入廚具符合、待買食材有報價的料理。最低預算依本次候選菜色計算。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
+        '<div class="household-grid"><form id="plan-form" class="card form"><h2>建立新計畫</h2><label>七餐採買預算（TWD）<input name="budget" type="number" min="1" max="1000000" step="1" required placeholder="例如 1500"></label><label>用餐人數<input name="people" type="number" min="1" max="12" step="1" required placeholder="例如 2"></label><label><input type="checkbox" name="exclude">排除忌口</label><label><input type="checkbox" name="preferences">套用偏好</label><p>家庭過敏原一律過濾，仍請自行核對。勾選套用偏好後，優先安排高星料理與相似食材。</p>'+errorBlock+'<button type="submit" class="primary">產生一週草稿</button><p class="muted"><a href="#4">冰箱</a>備註請單獨一行填「庫存：300克」、「庫存：0.5公斤」、「庫存：250毫升」或「庫存：6顆」。只抵用標示效期涵蓋用餐日、單位可換算的剩餘食材。只排入廚具符合、待買食材有報價的料理。優先搭配不同主食材，最低預算為本次搜尋找到的最低估價。<a href="#7">設定我的廚具</a> · <a href="#19">設定家庭限制</a></p></form>'+
         historyForm(history)+'</div>'+disclaimer+
         '<form id="preference-preview" class="card form"><h2>偏好一週食譜（不估價）</h2><p>依星等、菜系與食材推薦。可直接評分，不會儲存為預算計畫。</p><label>人數<input name="people" type="number" min="1" max="12" required value="2"></label>'+errorBlock+'<button type="submit">產生偏好一週食譜</button></form><div id="taste-results" aria-live="polite"></div>'+
         '<div id="preview" aria-live="polite"></div>'+
