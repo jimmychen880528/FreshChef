@@ -6,7 +6,7 @@ from fractions import Fraction
 from datetime import timedelta
 from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
-from .synonyms import norm,same_food,group,canonical
+from .synonyms import norm,same_food,group,canonical,substitute,substitute_names
 from .food_match import mentions
 from . import allergen_supplement
 from .health_rules import is_low_oil_low_salt
@@ -65,7 +65,7 @@ def is_staple(name):
 @lru_cache(maxsize=8192)   # 食譜庫上千道時同一批食材名稱會重複比對
 def terms(s):
     """過敏／忌口比對用：先展開同義詞整組（synonyms），再展開衍生品別名（ALIASES）。"""
-    result=set(group(s))
+    result=set(group(s))|substitute_names(s)   # 可以互相代替的（鮪魚／鮪魚罐頭）也一起擋：庫存可能拿它來代替
     for name,aliases in ALIASES.items():
         keys={norm(name),*(norm(x) for x in aliases)}
         if result&keys: result|=keys
@@ -127,12 +127,15 @@ def validate_candidate(raw,data,foods,tools,restrictions):
         names.add(norm(i.name))
         # 同義詞雙向：庫存「絞肉」可滿足食譜「豬肉」，反之亦然。foods 依效期排序，取最早到期的一筆。
         match=next((f for f in foods if same_food(f["name"],i.name)),None)
+        # 沒有同一種的，才用可以代替的庫存（鮪魚罐頭代替鮪魚）：名稱保留食譜寫的（步驟才讀得通），ingredient_id 是庫存那一批。
+        sub=None if match else next((f for f in foods if substitute(f["name"],i.name)),None)
         staple=is_staple(i.name)
-        rows.append(dict(ingredient_id=match["id"] if match else None,name=match["name"] if match else i.name,
-                         quantity=float(i.quantity),unit=i.unit,available=match is not None or staple))
+        rows.append(dict(ingredient_id=(match or sub)["id"] if match or sub else None,name=match["name"] if match else i.name,
+                         quantity=float(i.quantity),unit=i.unit,available=match is not None or sub is not None or staple,
+                         **({"substitute":sub["name"]} if sub else {})))
     texts=[r["name"] for r in rows]+[c.title,*c.steps]
     if conflict(texts,restrictions,{"allergen"}): return None
-    warnings=[WARNING,*c.warnings]
+    warnings=[WARNING,*c.warnings,*(f"可用{r['substitute']}代替{r['name']}，份量與味道請自行調整。" for r in rows if r.get("substitute"))]
     note=oil_allergy_note([r["name"] for r in rows],restrictions)
     if note: warnings.append(note)
     if conflict(texts,restrictions,{"avoid","dislike"}):

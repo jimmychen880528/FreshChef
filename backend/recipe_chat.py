@@ -10,7 +10,7 @@ from typing import Annotated,Literal
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
 from .llm_client import LLMClient,LLMError,SCHEMAS,TASKS
 from .recipe_rules import norm,STAPLES
-from .synonyms import group,canonical,SYNONYMS
+from .synonyms import group,canonical,SYNONYMS,same_food,substitute
 from .recipe_sources import SOURCE
 from .food_match import OTHER_EGGS,WHOLE_NAMES,mentions,plain_food,processed_of
 from .allergen_supplement import SPECIES_EXTRA
@@ -354,7 +354,7 @@ def _spoken(text:str,extra=())->set:
             found.add(key);rest=rest.replace(key," ")
     return found
 
-def asked_stock(message:str,stock,keywords=(),avoid=()):
+def asked_stock(message:str,stock,keywords=(),avoid=(),via=None):
     """這次的話（只看最新一句，不看 history）說要用來煮的庫存批次 id，依 stock 的順序。
 
     stock：可用的庫存批次（和推薦相同：有剩、沒過期、有到期日），每筆 {"id","name"}。規則：
@@ -362,7 +362,8 @@ def asked_stock(message:str,stock,keywords=(),avoid=()):
     - 同義詞雙向（想煮豬肉 → 豬絞肉、蔥 → 青蔥、蛋 → 雞蛋）；兩個字以上的食材名稱也算它的品種（番茄 → 小番茄、白菜 → 大白菜）。
     - 單獨的「肉」「菜」「魚」與「海鮮」「蔬菜」這類大類不算，免得把半個冰箱都勾進來。
     - 常備調味料（鹽、醬油…）要說出完整名稱、而且是兩個字以上才算（「糖醋」「鹽酥雞」的糖、鹽不算）。
-    - keywords（AI 解析的關鍵字）只有在這句話裡說到時才用（AI 會把 history 的食材合併進來）。"""
+    - keywords（AI 解析的關鍵字）只有在這句話裡說到時才用（AI 會把 history 的食材合併進來）。
+    - 說的食材庫存裡沒有同一種、但有可以代替的（synonyms.SUBSTITUTES：鮪魚 ↔ 鮪魚罐頭）也算；via 有給時記下 {id: 說的食材}。"""
     text=traditional(message)
     text="，".join(c for c in _CLAUSE.split(text) if not PAST.search(c))
     text=NEGATIVE.sub(" ",text)
@@ -376,5 +377,16 @@ def asked_stock(message:str,stock,keywords=(),avoid=()):
         """name 是不是 keys 裡說到的食材（或兩個字以上的名稱的品種）。"""
         if norm(name) in SEASONINGS: return len(norm(name))>=2 and norm(name) in keys
         return bool(group(name)&keys) or any(norm(name).endswith(w) and is_food(w) for w in longer)
-    return [f["id"] for f in stock
-            if kind(f["name"],found|words,words) and not kind(f["name"],refused,{w for w in refused if len(w)>=2})]
+    wanted=found|words
+    no=lambda name:kind(name,refused,{w for w in refused if len(w)>=2}) or any(substitute(name,a) for a in refused)
+    direct=[f for f in stock if kind(f["name"],wanted,words) and not no(f["name"])]
+    have=lambda w:any(same_food(f["name"],w) for f in direct)
+    out=[]
+    for f in stock:
+        if f in direct: out.append(f["id"]);continue
+        if no(f["name"]) or norm(f["name"]) in SEASONINGS: continue
+        stand_in=next((w for w in sorted(wanted) if substitute(f["name"],w) and not have(w)),None)
+        if stand_in is not None:
+            out.append(f["id"])
+            if via is not None: via[f["id"]]=canonical(stand_in)
+    return out

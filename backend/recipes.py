@@ -22,7 +22,7 @@ from .preferences import PreferenceReader,get_preference_reader,dish_key
 from .chat_settings import asks_settings,settings,describe
 from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words,amounts,without_amounts,asked_stock
 from .recipe_translate import translate,FAILED_NOTE
-from .synonyms import canonical,same_food
+from .synonyms import canonical,same_food,substitute
 from .preferences import catalog_key, annotate, features
 from .rating_store import profile_for, rating_for, save_rating, key_for
 
@@ -46,7 +46,7 @@ def mark_unselected(recipe,unselected):
     畫面與理由改說「冰箱有，這次沒勾」，不說缺。"""
     if not unselected: return recipe
     return {**recipe,"ingredients":[{**i,"in_stock_unselected":True}
-            if not i["available"] and any(same_food(u["name"],i["name"]) for u in unselected) else i
+            if not i["available"] and any(same_food(u["name"],i["name"]) or substitute(u["name"],i["name"]) for u in unselected) else i
             for i in recipe["ingredients"]]}
 
 def snapshot(s,uid,data,today):
@@ -59,12 +59,14 @@ def snapshot(s,uid,data,today):
     selected_foods=[r for r in foods if "ingredient_ids" not in data or r["id"] in data["ingredient_ids"]]
     return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
 
+INGREDIENT_COLUMNS=("ingredient_id","name","quantity","unit","available")   # 其他鍵（in_stock_unselected、substitute）只在回應或理由用
+
 def save_recipe(s,uid,rec_id,recipe):
     row=Recipe(user_id=uid,recommendation_id=rec_id,base_servings=recipe.get("base_servings"),preference_key=recipe.get("preference_key"),
         preference_features=recipe.get("preference_features"),**{k:recipe[k] for k in
         ("title","image_url","servings","minutes","difficulty","warnings")})
     s.add(row);s.flush()
-    s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**{k:v for k,v in i.items() if k!="in_stock_unselected"})
+    s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**{k:i[k] for k in INGREDIENT_COLUMNS})
                for i in recipe["ingredients"]])
     s.add_all([RecipeStep(recipe_id=row.id,step_no=n,instruction=t) for n,t in enumerate(recipe["steps"],1)])
     s.add_all([RecipeKitchenware(recipe_id=row.id,kitchenware_id=i) for i in recipe["tool_ids"]])
@@ -299,11 +301,12 @@ def chat(body:ChatRequest,claims:Member,
         nonlocal foods
         if "ingredient_ids" not in data: return
         with authorized(claims) as (s,u,_): pool=stock_pool(s,u.id,clock.today())
-        added=[i for i in asked_stock(body.message,pool,wish.keywords_zh,wish.avoid) if i not in data["ingredient_ids"]]
+        via={}
+        added=[i for i in asked_stock(body.message,pool,wish.keywords_zh,wish.avoid,via) if i not in data["ingredient_ids"]]
         if not added: return
         data["ingredient_ids"]=[*data["ingredient_ids"],*added]
         applied["ingredient_ids"]=added
-        counted.extend(dict.fromkeys(f["name"] for f in pool if f["id"] in added))
+        counted.extend(dict.fromkeys(f["name"]+(f"（代替{via[f['id']]}）" if f["id"] in via else "") for f in pool if f["id"] in added))
         foods=[*foods,*(f for f in pool if f["id"] in added)]   # 上網找的詞（search_words）也用得到
     external=[];searched=False
     answer=([],RULE_MODEL,"off")
@@ -519,13 +522,14 @@ def complete(id:Ident,body:CompleteRecipe,claims:Member):
         recipe=details(s,owned_recipe(s,u.id,id,True))
         restrictions=restrictions_for(s,u.id)
         names={canonical(r["name"]) for r in recipe["ingredients"]}
+        usable=lambda name:canonical(name) in names or any(substitute(name,n) for n in names)   # 鮪魚罐頭可以完成「鮪魚」的食譜
         if conflict([r["name"] for r in recipe["ingredients"]]+[recipe["title"],*recipe["steps"]],restrictions,{"allergen"}):
             invalid("食譜可能含家庭過敏食材，不能完成料理")
         today=today_tw();rows=[]
         # 全部檢查通過後才寫入，並依 ID 鎖定，任一失敗交易回滾。
         for ident in sorted(changes):
             food=owned(s,u.id,ident,True)
-            if canonical(food.name) not in names or food.stock_status!="remaining" or food.expiry_date is None or food.expiry_date<today:
+            if not usable(food.name) or food.stock_status!="remaining" or food.expiry_date is None or food.expiry_date<today:
                 invalid("食材不在食譜、已用完、已過期或效期未確認")
             if conflict([food.name],restrictions,{"allergen"}): invalid("含家庭過敏食材")
             rows.append(food)
