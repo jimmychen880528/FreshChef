@@ -154,6 +154,26 @@ def held_back(s,uid,data,today,external_rows,wish):
     words=[k for k in wish.keywords_zh if any(hit(r,k) for r in lost) and not any(hit(r,k) for r in kept)]
     return len(gone),list(dict.fromkeys(names)),words
 
+RESTRICTION_WORDS={"dislike":"不喜歡{}","avoid":"忌口{}","allergen":"對{}過敏"}
+
+def main_blocked(s,uid,data,today,external_rows):
+    """這次的主食材（對話說的或表單勾的）有菜、但被家人的忌口／過敏擋掉的：(主食材名稱, 被擋的道數, 原因)；沒有就回 None。
+    原因只說「家人不喜歡豆腐」這類（不說是哪位家人），依擋掉這些菜的限制組成。只用來說明，不回傳菜。"""
+    foods,tools,_,restrictions=snapshot(s,uid,data,today)
+    prio=priority_foods(foods,data)
+    if not prio or not restrictions: return None
+    rows=catalog_rows(s)+list(external_rows)
+    def titles(rows,limits):
+        return {r["title"] for r in catalog_recipes(rows,data,foods,tools,limits,require_stock=False)
+                if any(i["ingredient_id"] in prio for i in r["ingredients"])}
+    gone=titles(rows,[])-titles(rows,restrictions)
+    if not gone: return None
+    lost=[r for r in rows if r["title"] in gone]
+    by=[(r["kind"],r["name"]) for r in restrictions if len(titles(lost,[r]))<len(gone)]
+    why="、".join(RESTRICTION_WORDS.get(k,"忌口{}").format(n) for k,n in dict.fromkeys(by))
+    ids=set(data.get("ingredient_ids") or ())
+    return "、".join(dict.fromkeys(f["name"] for f in foods if f["id"] in ids)),len(gone),f"家人{why}（忌口／過敏設定）"
+
 def unknown_words(s,external_rows,wish):
     """描述裡食譜庫完全沒有的說法（例：麵、清淡）：要告訴使用者這個條件沒有套用。"""
     rows=catalog_rows(s)+list(external_rows)
@@ -289,8 +309,24 @@ def chat(body:ChatRequest,claims:Member,
     only=stock_only(body.message,body.history)
     if only: data["allow_missing"]=False   # 說了「用冰箱有的食材」：這次只給食材齊全的菜，即使畫面勾著「允許缺少食材」
     counted=[]   # 這次的話說要用的庫存名稱：這次以它們為主（優先食材）
+    external=[];held_notes=[]   # held_notes：「另有 N 道因為家人的忌口…」這類句子，主食材被擋時改用 main_blocked 的說法
     def reply(result,said,note):
         items,model,state=result
+        blocked_main=None
+        if said!=SETTINGS_SAID and data.get("ingredient_ids"):
+            prio=priority_ids(foods,data)
+            n_main=sum(any(i["ingredient_id"] in prio for i in r["ingredients"]) for r in items)
+            if n_main<data["count"]:
+                with authorized(claims) as (s,u,_): blocked_main=main_blocked(s,u.id,data,clock.today(),external)
+        if blocked_main:
+            names,gone,why=blocked_main
+            for x in held_notes: note=note.replace("；"+x,"").replace(x,"")
+            if n_main==0:   # 用到主食材的菜一道都沒有：放在最前面說清楚，不再說「以你說的…為主」
+                note=note.replace("；以下是一般推薦","").replace("，以下是一般推薦","").replace("以下是一般推薦","").strip("；")
+                note=f"用到{names}的菜都因為{why}沒有列出，以下是其他推薦"+(f"；{note}" if note else "")
+                counted.clear()
+            else:
+                note+=f"；用到{names}的另有 {gone} 道因為{why}沒有列出"
         if counted: note=f"{note}；以你說的{'、'.join(counted)}為主" if note else f"以你說的{'、'.join(counted)}為主"
         if said!=SETTINGS_SAID and not data["allow_missing"]:
             if not items: note=note.replace("以下是一般推薦","食材齊全的菜一道也沒有")
@@ -364,7 +400,8 @@ def chat(body:ChatRequest,claims:Member,
             if absent and prefix: unknown=unknown_words(s,external,wish)
     why=f"家人的忌口或過敏（{'、'.join(held[1])}）" if held and held[1] else ""
     if not hits and why:
-        return reply(general(),said,f"{prefix}符合「{said}」的 {held[0]} 道都含有{why}，為了安全沒有列出；以下是一般推薦")
+        held_notes.append(f"符合「{said}」的 {held[0]} 道都含有{why}，為了安全沒有列出")
+        return reply(general(),said,f"{prefix}{held_notes[-1]}；以下是一般推薦")
     if not hits:
         miss=f"找不到符合「{said}」的食譜，以下是一般推薦" if said else "找不到符合的食譜，以下是一般推薦"
         if lacking: miss=f"上網找到 {lacking} 道，但都缺食材，勾選「允許推薦缺少的食材」就會列出；以下是一般推薦"
@@ -381,8 +418,9 @@ def chat(body:ChatRequest,claims:Member,
     if len(items)<data["count"]: note+=f"；符合的只有 {len(items)} 道，少於你選的 {data['count']} 道"
     if lacking: note+=f"；另外上網找到 {lacking} 道，但都缺食材"
     if kept: note+=f"；已把上網找到的 {kept} 道存進食譜庫"
-    if why and held[2]: note+=f"；「{'、'.join(held[2])}」的菜因為{why}沒有列出"
-    elif why and len(items)<data["count"]: note+=f"；另有 {held[0]} 道因為{why}沒有列出"
+    if why and held[2]: held_notes.append(f"「{'、'.join(held[2])}」的菜因為{why}沒有列出")
+    elif why and len(items)<data["count"]: held_notes.append(f"另有 {held[0]} 道因為{why}沒有列出")
+    note+="".join("；"+x for x in held_notes)
     if unknown: note+=f"；食譜庫沒有標示「{'、'.join(unknown)}」，這個條件沒有套用"
     if data.get("exclude_titles") and not unseen(hits): note+="；符合的都看過了，從頭再列一次"
     if wish.max_minutes is not None and any(r.get("minutes") is None for r in items): note+="；部分食譜未標示時間"
