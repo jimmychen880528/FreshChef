@@ -6,8 +6,12 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from .m2.gemini_e_core import infer, post_gemini_json
-from .m2.team_recognition import TeamRecognition, TeamRecognitionResult
+from .m2.team_recognition import CatalogMatch, TeamRecognition, TeamRecognitionResult
 from .m2_usage import LocalUsageLedger
+from .db import transaction
+from .models import FoodCatalog, FoodCatalogCategory, FoodCategory
+from .synonyms import canonical
+from sqlalchemy import select
 
 _recognition = TeamRecognition()
 _FAILURES = {
@@ -47,6 +51,23 @@ def build_service(*, api_key=None, transport=post_gemini_json, ledger=None):
     if ledger is None:
         ledger = LocalUsageLedger(Path(os.getenv("M2_USAGE_PATH", "instance/m2/usage.sqlite3")))
 
+    def lookup_catalog(name):
+        """Resolve known M2 names and aliases against the shared food master."""
+        try:
+            with transaction() as session:
+                row=session.scalar(select(FoodCatalog).where(
+                    FoodCatalog.name==canonical(name)).order_by(FoodCatalog.id).limit(1))
+                if row is None:
+                    return None
+                category_ids=tuple(session.scalars(select(FoodCatalogCategory.category_id)
+                    .join(FoodCategory,FoodCategory.id==FoodCatalogCategory.category_id)
+                    .where(FoodCatalogCategory.catalog_id==row.id,FoodCategory.active.is_(True))
+                    .order_by(FoodCatalogCategory.category_id)))
+                return CatalogMatch(row.id,category_ids)
+        except Exception:
+            # Recognition remains available when the optional master lookup is unavailable.
+            return None
+
     def recognize(source, consent):
         if not key:
             status = "provider_disabled"
@@ -63,7 +84,7 @@ def build_service(*, api_key=None, transport=post_gemini_json, ledger=None):
             if status != "ledger_error" and report["http_status"] in (401, 403):
                 status = "provider_auth"
             if status not in _FAILURES:
-                return _recognition.adapt(report)
+                return _recognition.adapt(report,lookup_catalog=lookup_catalog)
         http, code, message = _FAILURES[status]
         return TeamRecognitionResult(http, {"success": False, "error": {"code": code, "message": message}})
 

@@ -1,7 +1,7 @@
 """明確標示的離線 HTTP 測試替身，不是正式 API 實作。不讀 .env、不連 PostgreSQL。"""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock, Thread
@@ -119,6 +119,19 @@ class FixtureState:
                                unknown_expiry_count=0, shopping_pending_count=sum(not r["checked"] for r in shopping.values()), expiring_items=active))
             if path == "/ingredients/categories":
                 return ok(self.categories)
+            if path == "/ingredients/estimate-expiry" and method == "POST":
+                from backend.inventory_rules import estimate_expiry
+
+                result = estimate_expiry(
+                    body["name"],
+                    body["storage"],
+                    date.fromisoformat(body["purchase_date"]),
+                    body.get("opened_date"),
+                    body.get("shelf_life"),
+                )
+                if result["estimated_date"] is not None:
+                    result["estimated_date"] = result["estimated_date"].isoformat()
+                return ok(result)
             if path in ("/ingredients", "/ingredients/expiring"):
                 if method == "POST":
                     row = {**body, "id": self.ident(), "stock_status": "remaining", "status": "expiring"}

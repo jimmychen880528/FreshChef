@@ -60,7 +60,7 @@ def test_recipe_workflow(monkeypatch):
             if days is not None: data.update(expiry_date=(today+timedelta(days=days)).isoformat(),expiry_source="label")
             return call("POST","/ingredients",201,data,owner)["id"]
         egg=ingredient("雞蛋");tomato=ingredient("番茄",days=5);expired=ingredient("番茄",days=-1)
-        unknown=ingredient("雞蛋",days=None);other=ingredient("雞蛋",v)
+        unknown=ingredient("未收錄食材",days=None);other=ingredient("雞蛋",v)
         member=call("POST","/family/members",201,{"name":"TEST_PRIVATE_NAME","allergens":["牛奶"],"notes":"TEST_PRIVATE_NOTE"},u)
         tools=call("GET","/kitchenware",token=u);assert tools
         tool=tools[0]["id"];call("PUT",f"/kitchenware/{tool}/ownership",data={"owned":True},token=u)
