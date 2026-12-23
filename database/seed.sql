@@ -1,5 +1,5 @@
 -- 僅供開發環境；不含帳密、真實會員或假營養數值
-INSERT INTO food_categories (name) VALUES ('蛋'),('豆'),('魚'),('肉'),('豬肉'),('牛肉'),('羊肉'),('雞肉'),('主食'),('罐頭'),('乾貨'),('蔬菜'),('水果') ON CONFLICT DO NOTHING;
+INSERT INTO food_categories (name) VALUES ('蛋'),('豆'),('魚'),('肉'),('豬肉'),('牛肉'),('羊肉'),('雞肉'),('主食'),('罐頭'),('乾貨'),('蔬菜'),('水果'),('海鮮') ON CONFLICT DO NOTHING;
 INSERT INTO kitchenware_catalog (name) VALUES ('炒鍋'),('電鍋'),('氣炸鍋'),('烤箱'),('微波爐'),('平底鍋'),('湯鍋') ON CONFLICT DO NOTHING;
 -- 合成測試報價（非真實售價；未觀測）
 INSERT INTO price_comparisons (store,product_name,price,currency,package_quantity,unit,source_type,source_url,observed_at,availability) VALUES

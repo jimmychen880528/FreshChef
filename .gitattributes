@@ -25,3 +25,6 @@ database/mysql_seed_reference.sql -text -eol
 *.Dockerfile text eol=lf
 *.conf text eol=lf
 .dockerignore text eol=lf
+
+# Preserve the frozen Gemini prompt bytes across Windows and Linux.
+backend/m2/gemini_e_assets/*.txt text eol=lf

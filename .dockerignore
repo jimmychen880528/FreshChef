@@ -17,6 +17,7 @@
 !docs/
 !docs/FreshChef_API_V1.3.5.yaml
 !docs/W2_M2_API.yaml
+!docs/W2_PHOTO_INTAKE_API.yaml
 !scripts/
 !scripts/*.py
 !deploy/

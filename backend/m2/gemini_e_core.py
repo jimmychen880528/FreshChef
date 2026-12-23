@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import re
+import re
 from base64 import b64encode
 from contextlib import contextmanager
 from pathlib import Path
@@ -21,6 +22,14 @@ ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:gen
 TIMEOUT_SECONDS = 90
 CHANNEL = "verification"
 _ASSETS = Path(__file__).with_name("gemini_e_assets")
+UNIFIED_INTAKE_PROMPT = (_ASSETS / "unified_intake_prompt.txt").read_text(encoding="utf-8")
+
+
+def gemini_endpoint(model: str) -> str:
+    # 模型可換，網路目的地維持 Google 的固定 HTTPS 路徑。
+    if not re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]{0,79}", model):
+        raise ValueError("GEMINI_MODEL 必須為有效的 Gemini 模型名稱")
+    return f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 _PROMPT = (_ASSETS / "e_prompt.txt").read_text(encoding="utf-8")
 _SCHEMA_TEXT = (_ASSETS / "e_schema.json").read_text(encoding="utf-8")
 _SCHEMA = json.loads(_SCHEMA_TEXT)
@@ -73,8 +82,10 @@ class _NoRedirect(HTTPRedirectHandler):
 
 
 def post_gemini_json(url, payload, headers, *, timings=None):
-    """可選的原生 HTTP 傳輸，僅接受固定 Gemini E 端點。"""
-    if url != ENDPOINT:
+    """原生 HTTP 傳輸，固定 Gemini 網域和方法。"""
+    if not re.fullmatch(
+        r"https://generativelanguage\.googleapis\.com/v1beta/models/gemini-[a-z0-9][a-z0-9.-]{0,79}:generateContent", url
+    ):
         raise ValueError("Gemini E 傳輸網址不符。")
     with _measure(timings, "http_request_encode_ms"):
         request = Request(url, data=json.dumps(payload).encode("utf-8"),
@@ -86,9 +97,9 @@ def post_gemini_json(url, payload, headers, *, timings=None):
         return json.loads(body)
 
 
-def _build_payload(jpeg):
+def _build_payload(jpeg, prompt):
     # 傳輸收到本次獨立的 Schema 物件。指紋永遠使用內部凍結的設定。
-    return {"contents": [{"parts": [{"text": _PROMPT}, {"inlineData": {
+    return {"contents": [{"parts": [{"text": prompt}, {"inlineData": {
         "mimeType": "image/jpeg", "data": b64encode(jpeg).decode("ascii")}}]}],
         "generationConfig": {"maxOutputTokens": _PROFILE["tokens"],
                              "thinkingConfig": {"thinkingLevel": _PROFILE["thinking"]},
@@ -136,11 +147,11 @@ def _read_envelope(response, report):
         report.update(result=result, json_complete=True, status="ok" if result["ingredients"] else "no_detection")
 
 
-def _request_answer(transport, payload, key, timings, report):
+def _request_answer(transport, endpoint, payload, key, timings, report):
     # 供應商異常仍回可結算的狀態，保留未確認用量，由帳本決定如何處理。
     with _measure(report, "api_ms"):
         try:
-            response = transport(ENDPOINT, payload, {"x-goog-api-key": key}, timings=timings)
+            response = transport(endpoint, payload, {"x-goog-api-key": key}, timings=timings)
             with _measure(timings, "answer_parse_ms"):
                 _read_envelope(response, report)
         except HTTPError as exc:
@@ -162,7 +173,8 @@ def _request_answer(transport, payload, key, timings, report):
     report["api_ms"] = round(report["api_ms"])
 
 
-def _infer(source, authorize, ledger, transport, api_key, request_id, timings, verification_probe, report):
+def _infer(source, authorize, ledger, transport, api_key, request_id, timings, verification_probe, report,
+           *, model, prompt, mode, prepare_image):
     if not source.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")):
         report.update(status="input_error", error="請上傳單張 JPEG 或 PNG。")
         return
@@ -181,7 +193,7 @@ def _infer(source, authorize, ledger, transport, api_key, request_id, timings, v
     preparation = {}
     try:
         with _measure(preparation, "image_preprocess_ms"):
-            jpeg, report["image"] = prepare_mobile_image(source)
+            jpeg, report["image"] = prepare_image(source)
     except ValueError as exc:
         report.update(status="input_error", error=str(exc))
         return
@@ -190,50 +202,59 @@ def _infer(source, authorize, ledger, transport, api_key, request_id, timings, v
             timings.update(preparation)
     report["preprocess_ms"] = round(preparation["image_preprocess_ms"])
     with _measure(timings, "request_build_ms"):
-        payload = _build_payload(jpeg)
+        payload = _build_payload(jpeg, prompt)
         report["request_id"] = request_id or uuid4().hex
     with _measure(timings, "fingerprint_ms"):
         report["input_sha256"] = hashlib.sha256(jpeg).hexdigest()
-        canonical = json.dumps([report["input_sha256"], _PROFILE, _PROMPT, _SCHEMA], sort_keys=True).encode("utf-8")
+        profile = {**_PROFILE, "model": model}
+        if mode is not None:
+            profile.update(mode=mode, prompt="unified-intake")
+        canonical = json.dumps([report["input_sha256"], profile, prompt, _SCHEMA], sort_keys=True).encode("utf-8")
         report["request_fingerprint"] = hashlib.sha256(canonical).hexdigest()
 
-    # 預留成功前不傳輸。拒絕或連線失敗都終止，不改用其他帳本或重試。
-    try:
-        with _measure(timings, "reserve_ms"):
-            ledger.reserve(report["request_id"], report["request_fingerprint"], CHANNEL, retry=False)
-    except ReservationDenied:
-        report.update(status="budget_blocked", error="帳本拒絕預留，Gemini 未送出。")
-        return
-    except Exception:
-        report.update(status="ledger_error", error="帳本無法預留，Gemini 未送出。")
-        return
-
-    if verification_probe is not None:
+    if ledger is not None:
+        # 預留成功前不傳輸。拒絕或連線失敗都終止，不改用其他帳本或重試。
         try:
-            with _measure(timings, "verification_probe_ms"):
-                verification_probe(report["request_id"])
-        except Exception:
-            report.update(status="ledger_error", error="預留查驗失敗，Gemini 未送出，帳本待核。")
+            with _measure(timings, "reserve_ms"):
+                ledger.reserve(report["request_id"], report["request_fingerprint"], CHANNEL, retry=False)
+        except ReservationDenied:
+            report.update(status="budget_blocked", error="帳本拒絕預留，Gemini 未送出。")
             return
+        except Exception:
+            report.update(status="ledger_error", error="帳本無法預留，Gemini 未送出。")
+            return
+
+        if verification_probe is not None:
+            try:
+                with _measure(timings, "verification_probe_ms"):
+                    verification_probe(report["request_id"])
+            except Exception:
+                report.update(status="ledger_error", error="預留查驗失敗，Gemini 未送出，帳本待核。")
+                return
     report["status"] = "provider_error"
-    _request_answer(transport, payload, api_key, timings, report)
-    try:
-        with _measure(timings, "settle_ms"):
-            # 帳本只收到結算欄位，不傳入照片、金鑰或辨識原文。
-            report["cost"] = ledger.settle(report["request_id"], {key: report[key] for key in _SETTLEMENT_FIELDS})
-    except Exception:
-        report.update(status="ledger_error", error="Gemini 已送出，帳本結算待核。")
+    _request_answer(transport, gemini_endpoint(model), payload, api_key, timings, report)
+    if ledger is not None:
+        try:
+            with _measure(timings, "settle_ms"):
+                # 帳本只收到結算欄位，不傳入照片、金鑰或辨識原文。
+                report["cost"] = ledger.settle(report["request_id"], {key: report[key] for key in _SETTLEMENT_FIELDS})
+        except Exception:
+            report.update(status="ledger_error", error="Gemini 已送出，帳本結算待核。")
 
 
-def infer(source: bytes, *, authorize: Callable[[str], bool], ledger: Ledger, transport: Transport,
+def infer(source: bytes, *, authorize: Callable[[str], bool], ledger: Ledger | None = None, transport: Transport,
           api_key: str, request_id: str | None = None, timings: dict | None = None,
-          verification_probe: Callable[[str], None] | None = None) -> dict:
+          verification_probe: Callable[[str], None] | None = None, model: str = MODEL,
+          prompt: str = _PROMPT, mode: str | None = None,
+          prepare_image=prepare_mobile_image) -> dict:
     """以 W1 verification 通道執行一次指定的傳輸，回傳可交給 A09 Adapter 的辨識紀錄。"""
+    gemini_endpoint(model)
     report = dict(status="input_error", error=None, image=None, preprocess_ms=None, api_ms=None, raw=None, result=None,
                   finish_reason=None, http_status=None, model_version=None, tokens=dict.fromkeys(_TOKEN_FIELDS),
                   cost=None, request_id=None, json_complete=False, input_sha256=None, request_fingerprint=None)
     with _measure(report, "backend_ms"):
-        _infer(source, authorize, ledger, transport, api_key, request_id, timings, verification_probe, report)
+        _infer(source, authorize, ledger, transport, api_key, request_id, timings, verification_probe, report,
+               model=model, prompt=prompt, mode=mode, prepare_image=prepare_image)
     if timings is not None:
         timings["backend_ms"] = report["backend_ms"]
     report["backend_ms"] = round(report["backend_ms"])

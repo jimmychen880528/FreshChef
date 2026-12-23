@@ -34,7 +34,7 @@ class FixtureState:
         self.accounts, self.tokens = {}, {}
         self.seq = 0
         self.lock = Lock()
-        self.categories = [{"id": self.ident(), "name": "蛋類", "active": True}]
+        self.categories = [{"id": self.ident(), "name": "蛋", "active": True}]
 
     def ident(self):
         self.seq += 1
@@ -139,8 +139,15 @@ class FixtureState:
                     return ok(row, 201)
                 return ok([r for r in items.values() if r["stock_status"] == "remaining" or query.get("include_depleted") == ["true"]])
             if path == "/ingredients/recognize":
-                return ok({"items": [{"name": "雞蛋", "alternatives": ["鴨蛋"], "category": "蛋類",
-                                      "expiry_date": None, "storage_method": None, "shelf_life": None}]})
+                from backend.inventory_rules import today_tw
+
+                return ok({
+                    "items": [{"name": "雞蛋", "alternatives": ["鴨蛋"], "category": "蛋",
+                               "expiry_date": None, "storage_method": None, "shelf_life": None}],
+                    "purchase_date": today_tw().isoformat(),
+                    "category_suggestions": [[{"name": name, "categories": ["蛋"]}
+                                              for name in ("雞蛋", "鴨蛋")]],
+                })
             if path.startswith("/ingredients/") and path.split("/")[-1].isdigit():
                 ident = int(path.split("/")[-1])
                 if ident not in items:
@@ -203,12 +210,25 @@ class FixtureState:
                     account["history"].append(account["recipes"][ident])
                     return ok({"cooking_id": self.ident(), "updated_ingredients": updated})
                 return ok(account["recipes"][ident])
-            if path == "/meal-plans" and method == "POST":
+            if path == "/meal-plans" and method == "GET":
+                return ok(list(reversed(account["plans"].values()))[:30])
+            if path.startswith("/meal-plans/week/"):
+                return ok({"id": account.get("weeks", {}).get(path.split("/")[-1])})
+            if path == "/meal-plans/confirm":
+                plan = account.pop("draft")
+                account["plans"][plan["id"]] = plan
+                account.setdefault("weeks", {})[plan["week_start"]] = plan["id"]
+                return ok({"id": plan["id"]}, 201)
+            if path in ("/meal-plans", "/meal-plans/draft") and method == "POST":
                 ident=self.ident()
                 purchase=dict(name="牛番茄",quantity=500,unit="克",offer=self.offer(),packs=1,total=65)
                 plan=dict(id=ident,scope="dinner",budget=body["budget"],people=body["people"],estimated_total=65,
                           days=[dict(day=i,title="合成晚餐",tool="炒鍋",ingredients=[],steps=["合成步驟"]) for i in range(1,8)],
                           purchases=[purchase],created_at=stamp())
+                if path.endswith("/draft"):
+                    plan["week_start"] = body["week_start"]
+                    account["draft"] = plan
+                    return ok(dict(plan=plan, mode="規則排程", snapshot="fixture", signature="fixture"))
                 account["plans"][ident]=plan
                 return ok(plan,201)
             if path.startswith("/meal-plans/"):

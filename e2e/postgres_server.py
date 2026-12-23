@@ -63,7 +63,6 @@ def serve_postgres(dist, username, password, tag):
         from werkzeug.security import generate_password_hash
         from backend import ai_provider,nutrition,shopping_live
         from backend.m2_host import build_service
-        from backend.m2_usage import LocalUsageLedger
         from backend.main import create_app
         from fastapi.staticfiles import StaticFiles
         import uvicorn
@@ -124,10 +123,8 @@ def serve_postgres(dist, username, password, tag):
         app = create_app(
             m2_service=build_service(
                 api_key="synthetic-e2e-key",
+                model="gemini-e2e-fixture",
                 transport=recognition_stub,
-                ledger=LocalUsageLedger(
-                    Path(folder) / "m2-usage.sqlite3"
-                ),
             )
         )
 

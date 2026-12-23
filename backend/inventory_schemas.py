@@ -36,6 +36,7 @@ class IngredientFields(StrictBody):
     expiry_source: ExpirySource|None=None
     stock_status: Stock|None=None
     notes: str|None=None
+    shelf_life: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=40)]|None=None
 
     @field_validator("purchase_date","expiry_date","opened_date",mode="before")
     @classmethod
@@ -73,21 +74,50 @@ class IngredientCreate(IngredientFields):
     storage: Storage
     expiry_source: ExpirySource="unknown"
     stock_status: Stock="remaining"
-    shelf_life: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=40)]|None=None
 
 class IngredientPatch(IngredientFields):
+    # Only an explicit user review may clear the server-managed flag.
+    review_pending: Literal[False]|None=None
+
+    @field_validator("review_pending",mode="before")
+    @classmethod
+    def explicit_false(cls,value):
+        if value is not False:
+            raise ValueError("review_pending 只接受 false")
+        return value
     @model_validator(mode="after")
     def nonempty(self):
         if not self.model_fields_set:
             raise ValueError("PATCH 不可為空")
         return self
 
+class PhotoIntakeItem(StrictBody):
+    """Quick save accepts unknown storage instead of inventing a location."""
+    name: FoodName
+    storage: Storage|None=None
+    category_ids: list[ID]=Field(default_factory=list)
+    purchase_date: date
+    expiry_date: date|None=None
+    estimate_expiry: bool|None=None
+    shelf_life: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=40)]|None=None
+    _dates=field_validator("purchase_date","expiry_date",mode="before")(IngredientFields.parse_date.__func__)
+
+    @field_validator("category_ids")
+    @classmethod
+    def unique_categories(cls,value):
+        return sorted(set(value))
+
+
+class PhotoIntakeBatch(StrictBody):
+    items: Annotated[list[PhotoIntakeItem], Field(min_length=1,max_length=6)]
+
+
 class Consume(StrictBody):
     stock_status: Stock
 
 class Estimate(StrictBody):
     name: FoodName
-    storage: Storage
+    storage: Storage|None=None
     purchase_date: date
     opened_date: date|None=None
     shelf_life: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=40)]|None=None

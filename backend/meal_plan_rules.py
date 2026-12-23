@@ -1,13 +1,24 @@
-"""原版七餐候選與最佳化規則。完整採買、不扣庫存、不調整每人份量。"""
+"""七餐候選、按效期扣抵庫存與採買計價。"""
 from collections import Counter,defaultdict
-from decimal import Decimal
-from itertools import combinations_with_replacement
-from .recipe_rules import conflict
+from decimal import Decimal, ROUND_CEILING
+from itertools import combinations, combinations_with_replacement
 from .preferences import PreferenceProfile, catalog_key, legacy_key, features
 from .master_lists import ALLERGEN_CATEGORIES
+from .weekly_search import components, overlap, repetition, protein_variety, weekly_paths
+from .weekly_preferences import blocked
+from .weekly_stock import allocate, applied
+from .weekly_catalog import catalog_options
+from .recipe_rules import conflict
 from .shopping_rules import select_quotes
 
 class NoFeasiblePlan(ValueError): pass
+
+class BudgetShortfall(NoFeasiblePlan):
+    def __init__(self, minimum, affordable=None):
+        self.affordable = affordable
+        self.minimum = minimum
+        super().__init__(f"預算不足，最低需 NT${minimum:,.0f}")
+
 
 # 取自 V1.3.5 展示版 market.js；每人原始份量，不按預算縮減。
 POOL = [
@@ -20,7 +31,190 @@ POOL = [
  ('番茄蔬菜豆腐飯','炒鍋',[('白米',90,'克'),('板豆腐',220,'克'),('牛番茄',120,'克'),('紅蘿蔔',80,'克'),('高麗菜',100,'克')],['用炒鍋加水煮飯。','豆腐及蔬菜炒熟後搭配。'])
 ]
 
-def build_plan(budget, people, tools, restrictions, offers, catalog=(), profile=None):
+def price_needs(amounts, quotes, cache, whole, budget, minimum=None, *, estimate=False):
+    purchases=[]
+    total=Decimal(0)
+    for (name,unit),qty in (amounts.items() if estimate else sorted(amounts.items())):
+        if qty <= 0:
+            continue
+        key=(name,unit,qty)
+        if key not in cache:
+            options = quotes.get((name,unit))
+            if not options:
+                # A stock-only ingredient cannot cover the full week.
+                return None
+            if options[0].get("source_type") == "wholesale":
+                # Sold by weight. Never round wholesale needs to a whole kilogram.
+                cache[key] = dict(offer=options[0], packs=1,
+                                  total=Decimal(str(options[0]["price"]))*qty/1000)
+            else:
+                cache[key]=select_quotes(options,name,qty,unit)[0]
+        quote=cache[key]
+        line_total = quote['total']
+        if whole:
+            line_total = line_total.to_integral_value(rounding=ROUND_CEILING)
+        total += line_total
+        if total>budget and minimum is not None and total>=minimum: return None
+        if estimate:
+            continue
+        purchases.append(dict(name=name,quantity=float(qty),unit=unit,offer=quote['offer'],packs=quote['packs'],total=int(line_total) if whole else float(line_total)))
+    return total, purchases
+
+
+def reprice(days, offers, stock, budget):
+    quotes = defaultdict(list)
+    for offer in offers:
+        if offer["availability"] != "out_of_stock" and offer["currency"] == "TWD":
+            quotes[offer["product_name"], offer["unit"]].append(offer)
+    amounts = Counter()
+    for day in days:
+        for item in day["ingredients"]:
+            amounts[item["name"],item["unit"]] += Decimal(str(item["quantity"]))
+    amounts.subtract(applied(days, stock))
+    return price_needs(amounts, quotes, {}, True, budget)
+
+
+def build_plan(budget, people, tools, restrictions, offers, legacy_catalog=None, profile=None, *, urgent=(), count=7, fixed=(), skip=None, catalog=None, previous=(), stock=None, swap_day=None, week=None):
+    """在預算內按保鮮、主食材多樣性及偏好挑選七餐。"""
+    if legacy_catalog is not None:
+        return build_legacy_plan(budget, people, tools, restrictions, offers, legacy_catalog, profile)
+    pool=[]
+    quotes=defaultdict(list)
+    for offer in offers:
+        if offer['availability']!='out_of_stock' and offer['currency']=='TWD':
+            quotes[(offer['product_name'],offer['unit'])].append(offer)
+    available = set(quotes) | set(stock or {})
+    for title,tool,needs,steps in POOL:
+        needs=[*needs,('食用油',10,'毫升'),('鹽',1,'克')]
+        if tool in tools and not conflict([title,*steps,*[n for n,_,_ in needs]],restrictions) and all((n,u) in available for n,_,u in needs):
+            pool.append((title,tool,needs,steps))
+    pool = [(title, tool, [(n,q*people,u) for n,q,u in needs], steps)
+            for title,tool,needs,steps in pool]
+    sources = {}
+    seen = {meal[0] for meal in pool}
+    for meal, row in catalog_options(catalog or [], tools, restrictions, available, people):
+        if meal[0] not in seen:
+            sources[meal[0]] = row
+            pool.append(meal)
+            seen.add(meal[0])
+    metadata = {}
+    scores = {}
+    for title, _, needs, _ in pool:
+        row = sources.get(title, {})
+        key = catalog_key(row) if row.get("source") else legacy_key(title)
+        fs = features(row.get("ingredients") or [{"name": n} for n,_,_ in needs], row.get("cuisine"))
+        metadata[title] = dict(preference_key=key, preference_features=fs,
+                               rating=profile.stars.get(key) if profile else None)
+        scores[title] = profile.score(key, fs) if profile else 0
+    pool = [m for m in pool if not blocked(profile, metadata[m[0]]["preference_key"], m[0])]
+    if stock:
+        def covered(meal):
+            need = Counter()
+            for name, qty, unit in meal[2]:
+                if (name,unit) not in quotes:
+                    need[name,unit] += qty
+            return all(q <= sum(v for _,v in stock[k]) for k,q in need.items())
+        pool = [meal for meal in pool if covered(meal)]
+    components_by_meal = [components(meal[2]) for meal in pool] if catalog is not None else []
+    groups = [main for main,_ in components_by_meal]
+    search = catalog is not None and not fixed and len(pool) > 12
+    progress = [0]
+    def estimate(amounts):
+        cost = price_needs(amounts, quotes, cache, True, budget, estimate=True)
+        return cost[0] if cost is not None else None
+
+    names_by_meal = [{x[0] for x in meal[2]} for meal in pool]
+    minimum=None
+    best=None
+    cache={}
+    if fixed:
+        # Lock six dinners by title and reprice their combined packages with each alternative.
+        titles = [meal[0] for meal in pool]
+        if any(name not in titles for name in fixed):
+            raise NoFeasiblePlan("原菜單條件已變更，請重新排週")
+        locked = tuple(titles.index(name) for name in fixed)
+        combos = (locked+(i,) for i, name in enumerate(titles) if name != skip and name not in fixed)
+        if not any(name != skip and name not in fixed for name in titles):
+            raise NoFeasiblePlan("目前沒有不重複且可完整計價的替代菜")
+    elif catalog is not None:
+        if len(pool) < count:
+            raise NoFeasiblePlan("排除忌口與低星後，可完整計價的不重複菜色不足，請確認廚具、評價與報價")
+        combos = (weekly_paths(pool, count, urgent, scores, stock, estimate, budget, week, progress)
+                  if search else combinations(range(len(pool)), count))
+    else:
+        combos = combinations_with_replacement(range(len(pool)),count)
+    for combo in combos:
+        diversity=len(set(combo))
+        if not urgent and best and diversity < -best[0][1]: continue
+        amounts=Counter()
+        for i in combo:
+            for name,q,unit in pool[i][2]:
+                amounts[(name,unit)]+=q
+        if stock:
+            order = list(combo)
+            if fixed:
+                order.insert((swap_day or len(order))-1, order.pop())
+            elif urgent and not search:
+                pending = list(urgent)
+                ordered = []
+                while pending and order:
+                    i = min(order, key=lambda j: tuple(n not in names_by_meal[j] for n in pending))
+                    ordered.append(i)
+                    order.remove(i)
+                    pending = [n for n in pending if n not in names_by_meal[i]]
+                order = ordered + order
+            amounts.subtract(allocate((pool[i][2] for i in order), stock))
+        cost = price_needs(amounts, quotes, cache, catalog is not None, budget, minimum)
+        if cost is None:
+            continue
+        total, purchases = cost
+        minimum = total if minimum is None else min(minimum,total)
+        if total > budget:
+            continue
+        used = {name for name, _ in amounts}
+        priority = tuple(name not in used for name in urgent)
+        recent = fixed and pool[combo[-1]][0] in previous
+        penalty = previous.index(pool[combo[-1]][0])+1 if recent else 0
+        affinity = sum(scores[pool[i][0]] for i in combo)
+        ordered = order if stock else combo
+        if fixed and not stock and swap_day:
+            ordered = list(combo)
+            ordered.insert(swap_day-1, ordered.pop())
+        selected = [groups[i] for i in ordered] if groups else []
+        variety = repetition(selected) + (overlap(components_by_meal[i][1] for i in ordered) if groups else 0,)
+        rank=(priority,-diversity,penalty,variety,-affinity,protein_variety(selected),-sum(pool[i][0] in sources for i in combo),total,combo)
+        if best is None or rank<best[0]:
+            best=(rank,purchases,order if stock and not fixed else combo)
+    if best is None and minimum is not None:
+        raise BudgetShortfall(minimum, progress[0] if search else None)
+    if best is None: raise NoFeasiblePlan('目前沒有符合預算、廚具、忌口及完整報價的七餐方案')
+    (*_,total,_index),purchases,combo=best
+    replacement = pool[combo[-1]][0] if fixed else None
+    remaining=Counter(combo)
+    days=[]
+    while remaining:
+        for i in list(remaining):
+            title,tool,needs,steps=pool[i]
+            days.append(dict(day=len(days)+1,title=title,tool=tool,
+                ingredients=[dict(name=n,quantity=float(q),unit=u) for n,q,u in needs],
+                steps=[*steps,'使用食用油與鹽適量調味；食材與調味料須人工核對過敏原，肉品及蛋務必煮熟。']))
+            days[-1].update(metadata[title])
+            if groups:
+                days[-1]["main_group"] = groups[i]
+            if title in sources:
+                row = sources[title]
+                days[-1].update(required_kitchenware=row["tools"], difficulty=row.get("difficulty","medium"),
+                                minutes=row.get("minutes"), recipe_id=row["id"],source_url=row["url"],license=row["license"],
+                                steps=steps, demo_portions=row["estimated"])
+            remaining[i]-=1
+            if remaining[i]==0: del remaining[i]
+    if fixed:
+        days = [next(d for d in days if d["title"] == replacement)]
+    return total,days,purchases
+
+
+
+def build_legacy_plan(budget, people, tools, restrictions, offers, catalog=(), profile=None):
     """完整報價及家庭限制是硬條件。在可負擔方案中先多樣性、再偏好、最後整包成本。
     保留七道原候選；另外挑至多五道完全有報價、廚具及份量的資料庫食譜。
     """
@@ -31,6 +225,7 @@ def build_plan(budget, people, tools, restrictions, offers, catalog=(), profile=
         if offer['availability']!='out_of_stock' and offer['currency']=='TWD':
             quotes[(offer['product_name'],offer['unit'])].append(offer)
     def candidate(title, tool_names, needs, steps, key, fs, difficulty="medium", minutes=None, allergens=()):
+        if blocked(profile, key, title): return None
         if not set(tool_names)<=tools or conflict([title,*steps,*[n for n,_,_ in needs]],restrictions) or conflict(allergens,restrictions,{"allergen"}):
             return None
         if not needs or not all((n,u) in quotes for n,_,u in needs): return None
