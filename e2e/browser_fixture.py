@@ -34,7 +34,7 @@ class FixtureState:
         self.accounts, self.tokens = {}, {}
         self.seq = 0
         self.lock = Lock()
-        self.categories = [{"id": self.ident(), "name": "蛋類", "active": True}]
+        self.categories = [{"id": self.ident(), "name": "蛋", "active": True}]
 
     def ident(self):
         self.seq += 1
@@ -139,8 +139,15 @@ class FixtureState:
                     return ok(row, 201)
                 return ok([r for r in items.values() if r["stock_status"] == "remaining" or query.get("include_depleted") == ["true"]])
             if path == "/ingredients/recognize":
-                return ok({"items": [{"name": "雞蛋", "alternatives": ["鴨蛋"], "category": "蛋類",
-                                      "expiry_date": None, "storage_method": None, "shelf_life": None}]})
+                from backend.inventory_rules import today_tw
+
+                return ok({
+                    "items": [{"name": "雞蛋", "alternatives": ["鴨蛋"], "category": "蛋",
+                               "expiry_date": None, "storage_method": None, "shelf_life": None}],
+                    "purchase_date": today_tw().isoformat(),
+                    "category_suggestions": [[{"name": name, "categories": ["蛋"]}
+                                              for name in ("雞蛋", "鴨蛋")]],
+                })
             if path.startswith("/ingredients/") and path.split("/")[-1].isdigit():
                 ident = int(path.split("/")[-1])
                 if ident not in items:

@@ -101,6 +101,12 @@ def run(browser, base, tag, password, admin_name, report):
             action(a,"POST","/ingredients/recognize",200,lambda:submit(a,"#recognize-form"))
             expect(a.locator("#recognized article").first).to_contain_text("食材名稱：雞蛋")
             assert direct(a,"GET","/ingredients",200) == []
+            # 自動開啟的六格可取消；候選保留後再驗證單筆核對表單。
+            dialog = a.locator(".photo-intake-dialog[open]")
+            expect(dialog).to_be_visible()
+            expect(dialog.locator(".photo-intake-card").first).to_contain_text("雞蛋")
+            dialog.locator("#photo-intake-cancel").click()
+            expect(dialog).to_have_count(0)
             a.locator("#recognized article").first.get_by_role("button",name="核對後入庫").click()
             expect(a.locator("#ingredient-form [name=name]")).to_have_value("雞蛋")
         step("E2E-02 圖片候選與確認前不入庫（AI替身）",recognize)
