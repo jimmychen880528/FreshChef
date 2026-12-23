@@ -18,7 +18,7 @@ from tests.test_chat_mentioned_ingredients import CHEF_STOCK,SKIPPED
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
 
-CLEANUP=("DELETE FROM recipe_kitchenware WHERE recipe_id IN (SELECT id FROM recipes WHERE user_id=:uid)",
+CLEANUP=("DELETE FROM recipe_ratings WHERE user_id=:uid","DELETE FROM recipe_kitchenware WHERE recipe_id IN (SELECT id FROM recipes WHERE user_id=:uid)",
          "DELETE FROM recipe_steps WHERE recipe_id IN (SELECT id FROM recipes WHERE user_id=:uid)",
          "DELETE FROM recipe_ingredients WHERE user_id=:uid","DELETE FROM recipes WHERE user_id=:uid",
          "DELETE FROM recipe_recommendations WHERE user_id=:uid","DELETE FROM notifications WHERE user_id=:uid",
@@ -142,7 +142,7 @@ def test_unselected_in_stock_flag(env):
     assert f"還缺 1 樣：{truffle}" in r["reason"] and "鮭魚冰箱有但這次沒勾" in r["reason"]
     assert r["missing_ingredients"]==["鮭魚",truffle]   # 既有欄位不變：前端用 in_stock_unselected 分開顯示
     detail=env["call"]("GET",f"/recipes/{r['id']}")
-    assert all("in_stock_unselected" not in i for i in detail["ingredients"])   # 詳細頁不帶這個欄位
+    assert detail["ingredients"]==r["ingredients"]   # 詳細頁與料理日記也帶這個欄位（依推薦時的勾選與現在的庫存）
     # 對話推薦一樣標記（說的是別的菜，鮭魚沒被算進來）
     r=dish(env,chat(env,f"想吃{truffle}",["雞蛋"]),"鮭魚蛋")
     assert flags(env,r)=={"雞蛋":(True,False),"鮭魚":(False,True),truffle:(False,False)}
@@ -150,3 +150,22 @@ def test_unselected_in_stock_flag(env):
     out=env["call"]("POST","/recipes/recommendations",data={"servings":2,"count":10,"ingredient_ids":[env["ids"]["雞蛋"],env["ids"]["鮭魚"]]})
     r=next(x for x in out if x["title"]==f"鮭魚蛋-{env['tag']}")
     assert flags(env,r)=={"雞蛋":(True,False),"鮭魚":(True,False),truffle:(False,False)}
+
+def test_detail_and_history_use_current_stock(env):
+    """GET /recipes/{id} 與料理日記：依推薦時的勾選＋「現在」的庫存。推薦時沒勾食材就全部 false。"""
+    truffle=env["truffle"];call=env["call"]
+    out=call("POST","/recipes/recommendations",data={"servings":2,"count":10,"ingredient_ids":[env["ids"]["雞蛋"]]})
+    r=next(x for x in out if x["title"]==f"鮭魚蛋-{env['tag']}")
+    assert flags(env,call("GET",f"/recipes/{r['id']}"))[truffle]==(False,False)
+    extra=call("POST","/ingredients",201,{"name":truffle,"storage":"refrigerated","expiry_source":"label",
+               "expiry_date":(today_tw()+timedelta(days=5)).isoformat()})["id"]
+    try:
+        assert flags(env,call("GET",f"/recipes/{r['id']}"))=={"雞蛋":(True,False),"鮭魚":(False,True),truffle:(False,True)}
+        call("PUT",f"/recipes/{r['id']}/rating",data={"stars":4})
+        mine=next(x for x in call("GET","/recipes/history") if x["id"]==r["id"])
+        assert flags(env,mine)[truffle]==(False,True)
+    finally:
+        call("DELETE",f"/ingredients/{extra}")
+    plain=next(x for x in call("POST","/recipes/recommendations",data={"servings":2,"count":10,"exclude_titles":[f"{n}料理-{env['tag']}" for n in CHEF_STOCK]})
+               if x["title"]==f"鮭魚蛋-{env['tag']}")
+    assert all(not i["in_stock_unselected"] for i in call("GET",f"/recipes/{plain['id']}")["ingredients"])

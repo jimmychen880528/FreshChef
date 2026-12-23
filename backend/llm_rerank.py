@@ -55,6 +55,8 @@ def rule_reason(recipe,left):
     missing=[n for n in missing_ingredients([i for i in recipe["ingredients"] if not i.get("in_stock_unselected")])]
     if missing: parts.append(f"還缺 {len(missing)} 樣：{'、'.join(missing[:3])}{'等' if len(missing)>3 else ''}")
     elif not unticked: parts.append("食材齊全")
+    subs=list(dict.fromkeys(f"{i['name']}用{i['substitute']}代替" for i in recipe["ingredients"] if i.get("substitute") and i["available"]))
+    if subs: parts.append("、".join(subs[:3]))
     if unticked: parts.append(f"{'、'.join(unticked[:3])}{'等' if len(unticked)>3 else ''}冰箱有但這次沒勾")
     parts+=[w for w in recipe.get("warnings") or () if w.startswith("需要：")][:1]   # kitchenware_note 產生的缺廚具提醒
     if recipe.get("rating") is not None: parts.append(f"你的評價：{recipe['rating']} 星")

@@ -17,7 +17,7 @@ SYNONYMS={
     "牛奶":("鮮奶","鮮乳","牛乳"),
     "雞蛋":("蛋",),
     "白飯":("米飯","飯"),
-    "青蔥":("蔥","蔥花","蔥段","蔥絲","蔥末","蔥白","細蔥"),
+    "青蔥":("蔥","蔥花","蔥段","蔥絲","蔥末","蔥白","細蔥","珠蔥"),
     "牛番茄":("番茄","蕃茄","大番茄","牛蕃茄"),
     "豆腐":("盒裝豆腐","板豆腐","家常豆腐","火鍋豆腐"),
     "大蒜":("蒜頭","蒜","蒜末","蒜片","蒜瓣","蒜泥","蒜仁","蒜蓉"),
@@ -107,6 +107,26 @@ def canonical(name):
 
 def same_food(a,b):
     return canonical(a)==canonical(b)
+
+# 可以代替、但不是同一種食材（主管 2026-12 核可）：庫存 A 可以滿足食譜 B（反之亦然），畫面要說「B 用 A 代替」。
+# 只有表上直接配對的才算，不會連鎖（A↔B、B↔C 不代表 A 可以代替 C）。過敏／忌口照樣兩邊都擋（recipe_rules.terms）。
+SUBSTITUTES=(("鮪魚罐頭","鮪魚"),("甜椒","青椒"))
+
+def substitute_map(pairs):
+    out={}
+    for a,b in pairs:
+        out.setdefault(canonical(a),set()).add(canonical(b));out.setdefault(canonical(b),set()).add(canonical(a))
+    return {k:frozenset(v) for k,v in out.items()}
+SUBSTITUTE_OF=substitute_map(SUBSTITUTES)
+
+def substitute(stock,recipe,table=None):
+    """庫存 stock 可以代替食譜的 recipe（不是同一種食材、只看直接配對）。"""
+    table=SUBSTITUTE_OF if table is None else table
+    return not same_food(stock,recipe) and canonical(recipe) in table.get(canonical(stock),())
+
+def substitute_names(name):
+    """可以和 name 互相代替的食材的所有名稱（含同義詞，已正規化）；過敏／忌口比對用。"""
+    return frozenset(g for k in SUBSTITUTE_OF.get(canonical(name),()) for g in group(k))
 
 def group(name):
     """同一組的所有名稱（已正規化）；不在表中時只有自己。"""

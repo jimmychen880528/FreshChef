@@ -59,7 +59,7 @@ def test_recipe_quantities(monkeypatch):
         assert (four["servings"],four["base_servings"])==(4,2)
         assert amounts(four)==[(6,"顆"),(300,"克"),(2,"塊"),(None,"適量"),(None,"適量")]
         detail=call("GET",f"/recipes/{four['id']}",token=u)
-        assert detail=={**{k:v for k,v in four.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")},"ingredients":[{k:v for k,v in i.items() if k!="in_stock_unselected"} for i in four["ingredients"]]}
+        assert detail=={k:v for k,v in four.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")}
         three=mine(call("POST","/recipes/recommendations",data={"servings":3,"count":5},token=u))
         assert amounts(three)[:3]==[(4.5,"顆"),(225,"克"),(1.5,"塊")] and three["base_servings"]==2
 
