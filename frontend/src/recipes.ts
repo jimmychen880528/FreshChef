@@ -135,7 +135,19 @@ export function restoreForm(form:HTMLFormElement,data:ReturnType<typeof recipePa
 }
 type Asked={path:'/recipes/recommendations';data:ReturnType<typeof recipePayload>}|{path:'/recipes/chat';data:ChatRequest};
 const MORE='<button type="button" data-more>🔄 換一批</button>';
-export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule';preferences?:'off'|'applied'|'no_data'}
+export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule';preferences?:'off'|'applied'|'no_data';applied?:{servings?:number;count?:number}}
+/** 對話裡說了「4人份」「5道」：後端已照著改，把表單也改成一樣，之後的對話與「換一批」才會延續。 */
+export function applyAmounts(form:HTMLFormElement,data:ChatRequest,applied:ChatReply['applied']):ChatRequest{
+  const next={...data};
+  for(const k of ['servings','count'] as const){
+    const v=applied?.[k];
+    if(typeof v!=='number'||!Number.isInteger(v))continue;
+    const x=form.elements.namedItem(k);
+    if(x instanceof HTMLInputElement||x instanceof HTMLSelectElement)x.value=String(v);
+    next[k]=v;
+  }
+  return next;
+}
 export type ChatEntry={role:'user';text:string}|{role:'bot';understood:string;note:string;count:number};
 /** 後端回答「我現在勾了什麼」時的 understood；這種回覆沒有食譜，不算「沒有找到」。 */
 export const SETTINGS_SAID='你想知道目前的設定';
@@ -241,6 +253,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         try{
           const out=await api<ChatReply>('member','/recipes/chat',{method:'POST',data:more?{...data,exclude_titles:shown}:data});
           if(round!==chatRound)return;
+          data=applyAmounts(el<HTMLFormElement>('recipe-form'),data,out.applied);
           const list=(Array.isArray(out.recipes)?out.recipes:[]).map(r=>({ranked_by:out.ranked_by,...r}));
           chatLog=[...chatLog,{role:'user',text:said},{role:'bot',understood:out.understood,note:out.note,count:list.length}];
           // 問設定的回覆沒有食譜：保留上一次的結果，也不把這句話當成想吃什麼的描述。

@@ -237,5 +237,27 @@ class AskingForIdeas(unittest.TestCase):
         self.assertEqual(words("想吃麻婆豆腐","麻婆豆腐"),["麻婆豆腐"])
         self.assertEqual(words("番茄炒蛋怎麼做","番茄炒蛋"),["番茄炒蛋"])
 
+
+class Amounts(unittest.TestCase):
+    """對話說的人數與道數由程式讀，不交給模型（2026-12-23 實測：4人份、5道都沒套用）。"""
+    def test_servings_and_count_are_read(self):
+        from backend.recipe_chat import amounts
+        for m,expected in (("我想煮4人份，幫我想5道料理",{"servings":4,"count":5}),("四人份，兩道菜",{"servings":4,"count":2}),
+                           ("三個人吃，想喝湯",{"servings":3}),("１０道",{"count":10}),("十二人份的咖哩",{"servings":12}),
+                           ("30人份",{"servings":12}),("想吃一道番茄炒蛋",{}),("番茄可以做什麼",{})):
+            with self.subTest(m=m): self.assertEqual(amounts(m),expected)
+
+    def test_amounts_are_not_sent_as_keywords(self):
+        from backend.recipe_chat import without_amounts,repair
+        self.assertEqual(without_amounts("我想煮4人份，幫我想5道料理"),"")
+        self.assertEqual(without_amounts("番茄可以做什麼"),"番茄可以做什麼")
+        self.assertEqual(repair(Wish(keywords_zh=["4人份","咖哩"]),"4人份的咖哩").keywords_zh,["咖哩"])
+
+    def test_generic_words_are_not_keywords(self):
+        from backend.recipe_chat import repair
+        self.assertTrue(stock_only("用我現有的所有食材生成食譜"))
+        self.assertEqual(without_stock_words("用我現有的所有食材生成食譜"),"")
+        self.assertEqual(repair(Wish(keywords_zh=["食材生成"]),"生成食譜").keywords_zh,[])
+
 if __name__=="__main__":
     unittest.main()

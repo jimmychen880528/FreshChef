@@ -20,7 +20,7 @@ from .web_recipes import WebSource,get_web_recipe_source,fits,SOURCE as WEB_SOUR
 from .recipe_library import save_web_recipes
 from .preferences import PreferenceReader,get_preference_reader,dish_key
 from .chat_settings import asks_settings,settings,describe
-from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words
+from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words,amounts,without_amounts
 from .recipe_translate import translate,FAILED_NOTE
 from .synonyms import canonical
 from .preferences import catalog_key, annotate, features
@@ -252,6 +252,8 @@ def chat(body:ChatRequest,claims:Member,
     還是不夠就 AI 上網找（檢查通過才列出）。問「我現在勾了什麼」時由程式回答目前設定，不推薦食譜。
     回覆的文字一律由程式組成（Qwen 不回自由文字）；解析失敗時改用關鍵字比對或一般推薦，並在 note 說明。"""
     data=request_data(body,exclude={"message","history"})   # 描述只給 AI（先 Gemini、再本機 Qwen），不存進資料庫
+    applied=amounts(body.message)   # 「4人份」「5道」：這次照說的改，回傳給前端更新表單
+    data.update(applied)
     with authorized(claims) as (s,u,_):
         foods,tools,_,restrictions=snapshot(s,u.id,data,clock.today())
     now=settings(data,[f["name"] for f in foods] if "ingredient_ids" in data else [],
@@ -263,7 +265,7 @@ def chat(body:ChatRequest,claims:Member,
         if said!=SETTINGS_SAID and not data["allow_missing"]:
             if not items: note=note.replace("以下是一般推薦","食材齊全的菜一道也沒有")
             elif len(items)<data["count"]: note+="；只列食材齊全的菜"
-        return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model),"preferences":state})
+        return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model),"preferences":state,"applied":applied})
     def general():
         # 已經依描述上網找過就不再找第二次，免得使用者等太久。
         avoid=wish.avoid if wish is not None else ()
@@ -277,8 +279,9 @@ def chat(body:ChatRequest,claims:Member,
     external=[];searched=False
     answer=([],RULE_MODEL,"off")
     if asks_settings(body.message): return reply(answer,SETTINGS_SAID,describe(now))   # 不必等 AI
-    message=without_stock_words(body.message)
-    wish=parse(llm,message,[h for h in map(without_stock_words,body.history) if h],now) if message else Wish()
+    clean=lambda t:without_amounts(without_stock_words(t)) if without_stock_words(t) else ""
+    message=clean(body.message)
+    wish=parse(llm,message,[h for h in map(clean,body.history) if h],now) if message else Wish()
     if wish is not None and asks_settings(body.message,wish.intent): return reply(answer,SETTINGS_SAID,describe(now))
     if wish is not None and wish.intent=="settings":   # 不是在問設定，是模型判斷錯：照一般描述處理，不然會變成沒有條件
         wish=repair(wish.model_copy(update={"intent":"recipe"}),message,body.history)
@@ -287,7 +290,8 @@ def chat(body:ChatRequest,claims:Member,
         keyword=rule_wish(message)
         if keyword is None: return reply(general(),"","AI 暫時無法使用，以下是一般推薦")
         wish,llm,prefix=keyword,None,"AI 暫時無法使用，改用關鍵字比對；"
-    said="、".join(filter(None,[understood(wish),"只用現有食材"*only]))
+    said="、".join(filter(None,[understood(wish),"只用現有食材"*only,
+                                *([f"{applied['servings']} 人份"] if "servings" in applied else []),*([f"{applied['count']} 道"] if "count" in applied else [])]))
     blocked=False;lead=set();lacking=0;tools_needed=[]
     hits=hits_for([])
     if unseen(hits)<data["count"] and wish.keywords_en and source is not None:

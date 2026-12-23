@@ -111,7 +111,7 @@ def repair(wish:Wish,message:str,history=()):
     talk=norm(said);mains=[w for w in sure if is_food(w)] if ASKS_IDEAS.search(message) else []
     added+=[w for w in words if w not in foods and norm(w) not in talk and any(c not in talk for c in norm(w)) and any(contains([w],f) for f in mains)]
     added+=[w for w in words if mains and w in DISH_FORMS and w not in talk]   # 「豆腐湯」拆出來的湯，使用者也沒說
-    words=[w for w in words if w not in added]
+    words=[w for w in words if w not in added and not GENERIC.match(w) and not is_amount(w)]
     # 先說豆腐、後來說咖哩：這次說了新的菜或食材，就不留先前的食材（除非說「再加」「配」）。
     if history and not ADDS.search(message) and any(w in sure and w not in DISH_FORMS and w not in STYLE_WORDS for w in words):
         words=[w for w in words if not is_food(w) or said_food(w,message)]
@@ -160,7 +160,10 @@ NEGATIVE=re.compile(r"(?:(?<!要)不要|不想?[吃喝]|不想要|別[放給煮�
                     +_UNWANTED+r"(?:[、和跟與或及]"+_UNWANTED+")*)")
 MINUTES=re.compile(r"(\d{1,3})\s*分鐘")
 FILLER=re.compile(r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
-                  r"怎麼|如何|料理|食譜|菜色|今天|今晚|晚餐|午餐|早餐|冰箱|剩下|還有|裡|的|了|嗎|呢|吧|啊|用|跟|和|與|或|家裡|簡單|以內|內|好|隨便|都|[\s，,。.！!？?、；;：:]")
+                  r"怎麼|如何|料理|食譜|菜色|今天|今晚|晚餐|午餐|早餐|冰箱|剩下|還有|裡|的|了|嗎|呢|吧|啊|用|跟|和|與|或|家裡|簡單|以內|內|好|隨便|都|"
+                  r"生成|產生|列出|所有|全部|食材|材料|東西|[\s，,。.！!？?、；;：:]")
+# 只說「生成食譜」「用食材」這類詞，不是菜名或食材：模型寫進 keywords_zh 時拿掉（「食材生成」會讓食譜庫一道都找不到）。
+GENERIC=re.compile(r"^(?:"+FILLER.pattern+r")+$")
 
 # 只有一個字也認得的說法（AI 不能用時）。只用在對話，不進同義詞表：過敏是包含比對，單字別名會誤擋。
 DISH_FORMS=("湯","粥","麵","飯","羹")                                  # 菜的形式：和食材一起說時兩個都要符合（雞湯）
@@ -275,7 +278,7 @@ _THINGS=r"(?:食材|材料|東西|菜|料)"
 _PLACE=r"(?:冰箱|廚房|手邊|手上|家裡|家中|我家|家)(?:裡面|裡|內|中)?(?:目前|現在|還|已經|現)*"
 STOCK_ONLY=re.compile(r"(?:只|就|盡量)?(?:能|想|要|可以)?(?:用|拿|靠)?(?:我們?|目前|現在|的)*(?:"
     +_PLACE+r"(?:有|剩)(?:下|著)?(?:的(?!時候|人)|什麼|甚麼|哪些)"+_THINGS+"?"
-    r"|(?:我們?|目前|現在|現|已)有的?"+_THINGS+r"|(?:食材|材料)(?:都)?(?:要)?齊全的?"
+    r"|(?:我們?|目前|現在|現|已)有的?(?:所有|全部)?的?"+_THINGS+r"|(?:食材|材料)(?:都)?(?:要)?齊全的?"
     r"|不(?:用|要|想|必)(?:再|另外|出門|出去)*買(?:東西|食材|材料|菜)?|不(?:要|能|可以)缺(?:料|食材|材料|東西)?的?)")
 MAY_BUY=re.compile(r"可以(?:再|另外|去)*買|(?:沒有的|缺(?:料|食材|一點|一兩樣|幾樣)?)(?:也)?(?:沒關係|可以|行|好|無所謂)|不一定要")
 
@@ -291,6 +294,39 @@ def without_stock_words(text:str)->str:
     """把「用冰箱有的食材」拿掉再解析，免得模型把它當成菜名，或把庫存一樣樣列成關鍵字。只剩語助詞時回空字串。"""
     if not STOCK_ONLY.search(traditional(text)): return text
     rest=STOCK_ONLY.sub(" ",traditional(text)).strip(" ，,。.！!？?、；;")
+    return rest if FILLER.sub("",rest) else ""
+
+# 「4人份」「兩個人吃」「幫我想5道」：人數與道數由程式讀，直接改這次的設定（小模型沒有這兩個欄位，也常把「4人份」當成菜名）。
+_NUM=r"(\d{1,2}|[０-９]{1,2}|十[一二三四五六七八九]?|[一二兩三四五六七八九]十?)"
+SERVINGS=re.compile(_NUM+r"\s*(?:人份|個人|位|口人|人)")
+COUNT=re.compile(_NUM+r"\s*(?:道|樣|個|種)(?:菜|料理|食譜|菜色)")
+COUNT_BARE=re.compile(_NUM+r"\s*道")
+_ZH={"一":1,"二":2,"兩":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9}
+
+def number(text:str)->int:
+    text=text.translate(str.maketrans("０１２３４５６７８９","0123456789"))
+    if text.isdigit(): return int(text)
+    if text=="十": return 10
+    if text.startswith("十"): return 10+_ZH[text[1]]
+    if text.endswith("十"): return _ZH[text[0]]*10
+    return _ZH[text]
+
+def amounts(message:str)->dict:
+    """這次的話裡說的人數與道數：{"servings":4,"count":5}，沒說的不放。「一道」通常只是「一道菜」的說法，不改道數。"""
+    text=traditional(message);out={}
+    if m:=SERVINGS.search(text): out["servings"]=max(1,min(12,number(m.group(1))))
+    m=COUNT.search(text) or COUNT_BARE.search(text)
+    if m and m.group(1)!="一": out["count"]=max(1,min(10,number(m.group(1))))
+    return out
+
+def is_amount(word:str)->bool:
+    """模型把「4人份」「5道」寫成關鍵字。"""
+    return bool(SERVINGS.search(word) or COUNT_BARE.search(word))
+
+def without_amounts(text:str)->str:
+    """把人數、道數拿掉再給模型解析；只剩語助詞時回空字串。"""
+    rest=COUNT_BARE.sub(" ",COUNT.sub(" ",SERVINGS.sub(" ",traditional(text)))).strip(" ，,。.！!？?、；;")
+    if rest==traditional(text).strip(" ，,。.！!？?、；;"): return text
     return rest if FILLER.sub("",rest) else ""
 
 def understood(wish:Wish):
