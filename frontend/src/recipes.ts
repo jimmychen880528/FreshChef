@@ -8,7 +8,9 @@ import type {Ingredient} from './inventory';
 function num(n:number):string{return String(Math.round(n*1000)/1000);}
 import type {FamilyMember,FamilySettings} from './household';
 /** quantity 已依使用者人數換算；unit 是「適量」時 quantity 為 null。 */
-export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number|null;unit:string;available:boolean}
+export interface RecipeIngredient {ingredient_id:number|null;name:string;quantity:number|null;unit:string;available:boolean;
+  /** 只在推薦與對話的回應：冰箱有、只是這次沒勾（available 仍是 false，missing_ingredients 也仍列出）。 */
+  in_stock_unselected?:boolean}
 export interface Recipe extends Rated {cooked?:boolean;cooked_count?:number;id:number;title:string;image_url:string|null;servings:number;
   /** 原食譜人份；外部食譜為 null。和 servings 不同時表示份量已換算。 */
   base_servings?:number|null;minutes?:number;difficulty:'easy'|'medium'|'hard';ingredients:RecipeIngredient[];steps:string[];required_kitchenware?:string[];missing_kitchenware?:string[];warnings?:string[];
@@ -38,12 +40,22 @@ export function kitchenwareLine(r:{missing_kitchenware?:unknown}):string{
   const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
   return names.length?'<p class="completeness tools"><span class="tag warn">🍳 需要：'+E(names.join('、'))+'（你目前沒有）</span></p>':'';
 }
-/** 「✅ 食材齊全」或「缺 N 項：A、B」；欄位不存在或格式不符時回傳空字串。 */
-export function completenessBadge(r:{missing_ingredients?:unknown}):string{
+/**
+ * 「✅ 食材齊全」「缺 N 項：A、B」「🧊 冰箱有，這次沒勾：C」；欄位不存在或格式不符時回傳空字串。
+ * missing_ingredients 也會列出冰箱有、只是這次沒勾的食材，依 ingredients[].in_stock_unselected 分開顯示；
+ * 沒有這個標記（例如詳細頁）時全部算缺。
+ */
+export function completenessBadge(r:{missing_ingredients?:unknown;ingredients?:unknown}):string{
   const m=r.missing_ingredients;
   if(!Array.isArray(m)||!m.every(x=>typeof x==='string'))return '';
   const names=[...new Set(m.map(x=>x.trim()).filter(Boolean))];
-  return names.length?'<p class="completeness missing"><span class="tag warn">缺 '+names.length+' 項：'+E(names.join('、'))+'</span></p>':'<p class="completeness ok"><span class="tag">✅ 食材齊全</span></p>';
+  if(!names.length)return '<p class="completeness ok"><span class="tag">✅ 食材齊全</span></p>';
+  const inStock=new Set((Array.isArray(r.ingredients)?r.ingredients:[]).filter((i:unknown):i is {name:string}=>
+    !!i&&typeof i==='object'&&(i as {in_stock_unselected?:unknown}).in_stock_unselected===true&&typeof (i as {name?:unknown}).name==='string').map(i=>i.name.trim()));
+  const missing=names.filter(n=>!inStock.has(n)),unticked=names.filter(n=>inStock.has(n));
+  return '<p class="completeness '+(missing.length?'missing':'unticked')+'">'+
+    (missing.length?'<span class="tag warn">缺 '+missing.length+' 項：'+E(missing.join('、'))+'</span>':'')+(missing.length&&unticked.length?' ':'')+
+    (unticked.length?'<span class="tag in-stock">🧊 冰箱有，這次沒勾：'+E(unticked.join('、'))+'</span>':'')+'</p>';
 }
 /** 結果頁頂端：ai＝AI（Gemini 或本機 Qwen）排序、rule＝AI 無法使用而依規則排序；舊結果沒有欄位時不顯示。 */
 export function rankedBanner(items:{ranked_by?:unknown;preferences?:unknown}[]):string{
@@ -135,7 +147,13 @@ export function restoreForm(form:HTMLFormElement,data:ReturnType<typeof recipePa
 }
 type Asked={path:'/recipes/recommendations';data:ReturnType<typeof recipePayload>}|{path:'/recipes/chat';data:ChatRequest};
 const MORE='<button type="button" data-more>🔄 換一批</button>';
-export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule';preferences?:'off'|'applied'|'no_data';applied?:{servings?:number;count?:number}}
+export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule';preferences?:'off'|'applied'|'no_data';applied?:{servings?:number;count?:number;ingredient_ids?:number[]}}
+/** 對話裡說要用、冰箱有的食材（applied.ingredient_ids）加進這次的勾選；只收表單上有的 id，已勾的順序不變。 */
+export function addIngredients(current:number[],added:unknown,known:number[]):number[]{
+  const ok=new Set(known),out=[...current];
+  for(const id of Array.isArray(added)?added:[])if(Number.isSafeInteger(id)&&ok.has(id)&&!out.includes(id))out.push(id);
+  return out;
+}
 /** 對話裡說了「4人份」「5道」：後端已照著改，把表單也改成一樣，之後的對話與「換一批」才會延續。 */
 export function applyAmounts(form:HTMLFormElement,data:ChatRequest,applied:ChatReply['applied']):ChatRequest{
   const next={...data};
@@ -145,6 +163,13 @@ export function applyAmounts(form:HTMLFormElement,data:ChatRequest,applied:ChatR
     const x=form.elements.namedItem(k);
     if(x instanceof HTMLInputElement||x instanceof HTMLSelectElement)x.value=String(v);
     next[k]=v;
+  }
+  // 勾選後存進 data：之後的對話、「換一批」與回到設定頁（restoreForm）都延續。
+  const boxes=Array.from(form.querySelectorAll<HTMLInputElement>('input[type=checkbox][name=ingredient_ids]')).filter(x=>!x.disabled);
+  const before=data.ingredient_ids??[],ids=addIngredients(before,applied?.ingredient_ids,boxes.map(x=>Number(x.value)));
+  if(ids.length>before.length){   // 沒加到任何食材時不動 ingredient_ids（沒勾＝不送這個欄位）
+    next.ingredient_ids=ids;
+    for(const x of boxes)if(ids.includes(Number(x.value)))x.checked=true;
   }
   return next;
 }
