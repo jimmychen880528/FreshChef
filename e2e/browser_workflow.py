@@ -232,12 +232,16 @@ def run(browser, base, tag, password, admin_name, report):
             expect(a.locator(f"#tool-{tool['id']}")).to_have_text("取消擁有")
             goto(a,"16")
             a.locator("#plan-form [name=budget]").fill("1500")
-            plan=action(a,"POST","/meal-plans",201,lambda:submit(a,"#plan-form"))
-            ident=plan["id"]
+            a.locator("#plan-form [name=people]").fill("2")
+            plan=action(a,"POST","/meal-plans/draft",200,lambda:submit(a,"#plan-form"))["plan"]
+            expect(a.locator("#confirm-plan")).to_be_visible()
+            ident=action(a,"POST","/meal-plans/confirm",201,lambda:submit(a,"#confirm-plan"))["id"]
+            expect(a.get_by_role("heading",name=f"已保存計畫 #{ident}")).to_be_visible()
+            a.reload()
             assert plan["scope"]=="dinner" and len(plan["days"])==7 and plan["estimated_total"]<=1500
             expect(a.get_by_role("heading",name=f"已保存計畫 #{ident}")).to_be_visible()
             expect(a.locator(".plan-metrics")).to_contain_text("七餐預算")
-            assert direct(a,"GET",f"/meal-plans/{ident}",200)==plan
+            assert direct(a,"GET",f"/meal-plans/{ident}",200)["days"]==plan["days"]
             a.get_by_role("link",name="確認一週食材採買").click()
             expect(a.locator("#weekly-shopping")).to_be_visible()
             a.once("dialog",lambda d:d.accept())

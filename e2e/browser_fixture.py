@@ -210,12 +210,25 @@ class FixtureState:
                     account["history"].append(account["recipes"][ident])
                     return ok({"cooking_id": self.ident(), "updated_ingredients": updated})
                 return ok(account["recipes"][ident])
-            if path == "/meal-plans" and method == "POST":
+            if path == "/meal-plans" and method == "GET":
+                return ok(list(reversed(account["plans"].values()))[:30])
+            if path.startswith("/meal-plans/week/"):
+                return ok({"id": account.get("weeks", {}).get(path.split("/")[-1])})
+            if path == "/meal-plans/confirm":
+                plan = account.pop("draft")
+                account["plans"][plan["id"]] = plan
+                account.setdefault("weeks", {})[plan["week_start"]] = plan["id"]
+                return ok({"id": plan["id"]}, 201)
+            if path in ("/meal-plans", "/meal-plans/draft") and method == "POST":
                 ident=self.ident()
                 purchase=dict(name="牛番茄",quantity=500,unit="克",offer=self.offer(),packs=1,total=65)
                 plan=dict(id=ident,scope="dinner",budget=body["budget"],people=body["people"],estimated_total=65,
                           days=[dict(day=i,title="合成晚餐",tool="炒鍋",ingredients=[],steps=["合成步驟"]) for i in range(1,8)],
                           purchases=[purchase],created_at=stamp())
+                if path.endswith("/draft"):
+                    plan["week_start"] = body["week_start"]
+                    account["draft"] = plan
+                    return ok(dict(plan=plan, mode="規則排程", snapshot="fixture", signature="fixture"))
                 account["plans"][ident]=plan
                 return ok(plan,201)
             if path.startswith("/meal-plans/"):

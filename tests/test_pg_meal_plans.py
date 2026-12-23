@@ -36,9 +36,21 @@ def test_weekly_plan_workflow(monkeypatch):
         call("POST",path,422,{"budget":1,"people":2},u)
         # 只用有據的既有合成 seed；至少有全套報價才可計畫。
         call("POST","/ingredients",201,{"name":"雞蛋","storage":"refrigerated"},u)
+        first = verify_w2(client, call, u, v, request, monkeypatch, emails[0])
+        for _ in range(29):
+            call("POST", path, 201, request, u)
+        assert call("GET", f"{path}/{first}", token=u)["id"] == first
         before=call("GET","/ingredients",token=u)
         p=call("POST",path,201,request,u)
         ident=p["id"];route=f"{path}/{ident}"
+        history = call("GET", path, token=u)
+        assert len(history) == 30 and history[0]["id"] == ident
+        assert history == sorted(history, key=lambda row: (row["created_at"], row["id"]), reverse=True)
+        assert call("GET", path, token=v) == []
+        call("GET", f"{path}/{first}", 404, token=u)
+        with transaction() as s:
+            assert s.scalar(text("SELECT count(*) FROM weekly_meal_plans WHERE user_id=(SELECT id FROM users WHERE email=:email)"), {"email": emails[0]}) == 30
+            assert s.scalar(text("SELECT count(*) FROM weekly_meal_plan_days WHERE plan_id=:id"), {"id": first}) == 0
         assert p["scope"]=="dinner" and p["people"]==2 and len(p["days"])==7 and p["purchases"]
         assert p["estimated_total"]<=1500
         assert call("GET",route,token=u)==p
@@ -65,6 +77,99 @@ def test_weekly_plan_workflow(monkeypatch):
                 if uid is None:continue
                 s.execute(text("DELETE FROM member_food_restrictions WHERE member_id IN (SELECT id FROM family_members WHERE user_id=:uid)"),{"uid":uid})
                 s.execute(text("DELETE FROM ingredient_categories WHERE ingredient_id IN (SELECT id FROM ingredients WHERE user_id=:uid)"),{"uid":uid})
-                for table in ("family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
+                for child in ("recipe_steps","recipe_kitchenware"):
+                    s.execute(text(f"DELETE FROM {child} WHERE recipe_id IN (SELECT id FROM recipes WHERE user_id=:uid)"),{"uid":uid})
+                for table in ("recipe_ratings","recipe_ingredients","recipes","family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
                     s.execute(text(f"DELETE FROM {table} WHERE user_id=:uid"),{"uid":uid})
                 s.execute(text("DELETE FROM users WHERE id=:uid"),{"uid":uid})
+
+def verify_w2(client, call, u, v, request, monkeypatch, email):
+    from datetime import date, timedelta
+    monkeypatch.setenv("OLLAMA_MODEL", "")
+    monkeypatch.setenv("M6_LOCAL_DEMO", "1")
+    # A clean integration DB has no M4 catalog. Load the actual bundled rows for this test.
+    from backend import weekly
+    from scripts.import_curated_recipes import DEFAULT
+    import json
+    load = weekly.load_catalog
+    def fixtures(session, offers, demo):
+        rows = load(session, offers, demo)
+        if rows:
+            return rows
+        return [dict(r, tools=r["required_kitchenware"], url=r["source_url"],
+                     license=r["source_license"], id=i, demo=demo)
+                for i, r in enumerate(json.loads(DEFAULT.read_text(encoding="utf8"))["recipes"], 1)]
+    monkeypatch.setattr(weekly, "load_catalog", fixtures)
+    start = date.today() + timedelta(days=7-date.today().weekday())
+    week = start.isoformat()
+    route = "/meal-plans/week/" + week
+    draft = "/meal-plans/draft"
+    confirm = "/meal-plans/confirm"
+    data = dict(request, week_start=week)
+    call("POST", draft, 400, {"week_start": week, "people": 2}, u)
+    with transaction() as s:
+        uid = s.scalar(text("SELECT id FROM users WHERE email=:email"), {"email": email})
+        s.execute(text("UPDATE ingredients SET name='地瓜', expiry_date=:day WHERE user_id=:uid"),
+                  {"day": start, "uid": uid})
+    response = client.post("/api/v1"+draft, json=dict(data, budget=100),
+                           headers={"Authorization": "Bearer "+u})
+    assert response.status_code == 422 and "預算不足，最低需 NT$" in response.text
+    result = call("POST", draft, data=data, token=u)
+    days = result["plan"]["days"]
+    assert len(days) == 7 and "地瓜" in days[0]["fresh"]
+    assert call("GET", route, token=u)["id"] is None
+    with transaction() as s:
+        assert not s.scalar(text("SELECT count(*) FROM weekly_meal_plans WHERE user_id=:uid"), {"uid": uid})
+    body = {k: result[k] for k in ("signature", "snapshot")}
+    swap = "/meal-plans/swap"
+    call("POST", swap, 400, dict(body, day=3), v)
+    call("POST", swap, 400, dict(body, day=8), u)
+    changed = call("POST", swap, 200, dict(body, day=3), u)
+    revised = changed["plan"]
+    assert len({d["title"] for d in days}) == 7
+    assert any(d.get("recipe_id") for d in days)
+    assert len({d["title"] for d in revised["days"]}) == 7
+    assert revised["days"][2]["title"] != days[2]["title"]
+    assert revised["days"][:2]+revised["days"][3:] == days[:2]+days[3:]
+    assert sum(x["total"] for x in revised["purchases"]) == pytest.approx(revised["estimated_total"])
+    assert revised["estimated_total"] <= request["budget"]
+    assert call("GET", route, token=u)["id"] is None
+    body = {k: changed[k] for k in ("signature", "snapshot")}
+    days = revised["days"]
+    call("POST", confirm, 400, body, v)
+    call("POST", confirm, 400, dict(body, snapshot=body["snapshot"]+" "), u)
+    from sqlalchemy import event
+    from backend.models import WeeklyMealDay
+
+    def reject_detail(mapper, connection, target):
+        if target.day == 4:
+            raise RuntimeError("simulated daily insert failure")
+
+    event.listen(WeeklyMealDay, "before_insert", reject_detail)
+    try:
+        with TestClient(create_app(), raise_server_exceptions=False) as failing:
+            response = failing.post("/api/v1"+confirm, json=body,
+                                    headers={"Authorization": "Bearer "+u})
+            assert response.status_code == 500
+    finally:
+        event.remove(WeeklyMealDay, "before_insert", reject_detail)
+    assert call("GET", route, token=u)["id"] is None
+    ident = call("POST", confirm, 201, body, u)["id"]
+    assert call("POST", confirm, 201, body, u)["id"] == ident
+    assert call("GET", route, token=u)["id"] == ident
+    assert call("GET", route, token=v)["id"] is None
+    assert call("GET", f"/meal-plans/{ident}", token=u)["days"] == days
+    with transaction() as s:
+        assert s.scalar(text("SELECT count(*) FROM weekly_meal_plan_days WHERE plan_id=:id"), {"id": ident}) == 7
+    rating = f"/meal-plans/{ident}/days/1/rating"
+    call("PUT", rating, 404, {"stars":5}, v)
+    voted = call("PUT", rating, 200, {"stars":5}, u)
+    assert voted["preference_key"] == days[0]["preference_key"]
+    assert call("GET", f"/meal-plans/{ident}", token=u)["days"][0]["rating"] == 5
+    assert not call("POST", draft, data=data, token=u)["preference_available"]
+    preferred = call("POST", draft, data=dict(data, preferences=True), token=u)
+    assert preferred["preference_available"]
+    assert any(d["rating"] == 5 for d in preferred["plan"]["days"])
+    again = call("POST", swap, data=dict(day=3, snapshot=preferred["snapshot"], signature=preferred["signature"]), token=u)
+    assert again["preference_available"] and again["plan"]["estimated_total"] <= data["budget"]
+    return ident

@@ -4,7 +4,7 @@ from sqlalchemy import select
 from .auth import ok,utc
 from .security import authorized,invalid,fail
 from .ingredients import Member,Ident
-from .models import WeeklyMealPlan,Kitchenware,UserKitchenware
+from .models import RecipeCatalog,WeeklyMealPlan,Kitchenware,UserKitchenware
 from .recipes import restrictions_for, catalog_rows, snapshot, save_recipe, owned_recipe
 from .inventory_rules import today_tw
 from .preferences import legacy_key, features, annotate, catalog_key
@@ -14,15 +14,31 @@ from .recipe_rules import catalog_recipes, rank_recipes, TO_TASTE
 from .prices import get_offers
 from .shopping import merge_pending,shopping_list
 from .shopping_schemas import ConfirmedItems
+from .weekly_preferences import blocked, weekly_profile
+from .weekly import router as weekly_router, trim_plan_history
 from .meal_plan_schemas import MealPlanInput, PreferencePreviewInput
 from .meal_plan_rules import build_plan,NoFeasiblePlan
 
 router=APIRouter(prefix="/api/v1")
 
-def serialize(row,profile):
+def rated_day(session, day):
+    # Earlier M6 snapshots used recipe_id for the catalog ID. Verify provenance
+    # before resolving old data, and never modify an already signed snapshot.
+    if day.get("preference_key"):
+        return day
+    if day.get("recipe_id") and day.get("source_url"):
+        row = session.get(RecipeCatalog, day["recipe_id"])
+        if row and row.title.strip() == day["title"] and row.source_url == day["source_url"]:
+            return dict(day, preference_key=catalog_key({"source":row.source, "external_id":row.external_id}),
+                        preference_features=features(row.ingredients, row.cuisine_tag),
+                        required_kitchenware=row.required_kitchenware)
+    return dict(day, preference_key=legacy_key(day["title"]))
+
+
+def serialize(session,row,profile):
     days=[]
     for day in row.days:
-        key=day.get("preference_key") or legacy_key(day["title"])
+        key=rated_day(session, day)["preference_key"]
         days.append({**day,"preference_key":key,"rating":profile.stars.get(key)})
     return dict(id=row.id,budget=float(row.budget),people=row.people,scope=row.scope,
         estimated_total=float(row.estimated_total),days=days,purchases=row.purchases,created_at=utc(row.created_at))
@@ -40,7 +56,7 @@ def create(data:MealPlanInput,claims:Member):
         tools=set(s.scalars(select(Kitchenware.name).join(UserKitchenware,UserKitchenware.kitchenware_id==Kitchenware.id)
             .where(UserKitchenware.user_id==u.id,Kitchenware.active.is_(True))
             .with_for_update(read=True,of=Kitchenware)))
-        profile=profile_for(s,u.id)
+        profile=weekly_profile(s,u.id)
         try:
             total,days,purchases=build_plan(data.budget,data.people,tools,restrictions,get_offers(s),catalog_rows(s),profile)
         except NoFeasiblePlan as exc:fail(422,"NO_FEASIBLE_PLAN",str(exc))
@@ -48,7 +64,8 @@ def create(data:MealPlanInput,claims:Member):
         row=WeeklyMealPlan(user_id=u.id,budget=data.budget,people=data.people,scope="dinner",
             estimated_total=total,days=days,purchases=purchases)
         s.add(row);s.flush();s.refresh(row)
-        return ok(serialize(row,profile))
+        trim_plan_history(s, u.id)
+        return ok(serialize(s,row,profile))
 
 def build_preference_preview(rows,people,foods,tools,owned_ids,restrictions,profile,today):
     """無報價方案為獨立純規則，可離線驗證。"""
@@ -58,6 +75,7 @@ def build_preference_preview(rows,people,foods,tools,owned_ids,restrictions,prof
     params={"servings":people,"difficulty":"all","allow_missing":True,
             "exclude_dislikes":True,"prioritize_expiring":True,"count":len(rows)}
     valid=[annotate(r,profile) for r in catalog_recipes(rows,params,foods,tools,restrictions,require_stock=False)]
+    valid=[r for r in valid if not blocked(profile,r["preference_key"],r["title"])]
     valid=rank_recipes(valid,params,foods,today,owned_ids)
     valid.sort(key=lambda r:-r["preference_score"])
     if not valid: raise NoFeasiblePlan("沒有符合家庭限制與已擁有廚具的目錄食譜，請先匯入食譜並設定廚具")
@@ -77,13 +95,13 @@ def preference_preview(data:PreferencePreviewInput,claims:Member):
         today=today_tw()
         foods,tools,owned_ids,restrictions=snapshot(s,u.id,{},today)
         try:
-            days=build_preference_preview(catalog_rows(s),data.people,foods,tools,owned_ids,restrictions,profile_for(s,u.id),today)
+            days=build_preference_preview(catalog_rows(s),data.people,foods,tools,owned_ids,restrictions,weekly_profile(s,u.id),today)
         except NoFeasiblePlan as exc: fail(422,"NO_FEASIBLE_PLAN",str(exc))
         return ok(days)
 
 @router.get("/meal-plans/{id}",operation_id="get_meal_plans_id_")
 def get(id:Ident,claims:Member):
-    with authorized(claims) as (s,u,_):return ok(serialize(owned(s,u.id,id),profile_for(s,u.id)))
+    with authorized(claims) as (s,u,_):return ok(serialize(s,owned(s,u.id,id),profile_for(s,u.id)))
 
 @router.post("/meal-plans/{id}/shopping",operation_id="post_meal_plans_id_shopping")
 def to_shopping(id:Ident,data:ConfirmedItems,claims:Member):
@@ -101,7 +119,8 @@ def rate_day(id:Ident,day:Ident,body:RecipeRatingInput,claims:Member):
         plan=owned(s,u.id,id)
         item=next((d for d in plan.days if d["day"]==day),None)
         if item is None: fail(404,"NOT_FOUND","此日食譜不存在")
-        key=item.get("preference_key") or legacy_key(item["title"])
+        item=rated_day(s, item)
+        key=item["preference_key"]
         old=rating_for(s,u.id,key)
         if old:
             return ok(save_rating(s,owned_recipe(s,u.id,old.recipe_id),body.stars,[]))
@@ -116,3 +135,5 @@ def rate_day(id:Ident,day:Ident,body:RecipeRatingInput,claims:Member):
             "preference_features":item.get("preference_features") or features(item["ingredients"])}
         saved=save_recipe(s,u.id,None,candidate)
         return ok(save_rating(s,owned_recipe(s,u.id,saved["id"]),body.stars,saved["ingredients"]))
+
+router.include_router(weekly_router)
