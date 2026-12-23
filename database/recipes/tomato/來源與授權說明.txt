@@ -1,0 +1,26 @@
+FreshChef 台式番茄食譜（2 道）來源與授權說明
+整理日期：2026-12-18
+
+一、食譜文字（tw-tomato-01 ~ tw-tomato-02）
+全部由 Claude 用自己的話原創撰寫，沒有轉載任何網站的文字或照片。
+撰寫前在網路上搜尋過台灣常見的家常做法，只當作參考。
+份量、火候和時間已和下面列出的網頁核對（2026-12-18 讀過內文），每道的核對結果寫在備註欄：【份量已核對】表示和至少兩個來源的常見範圍相符；【份量部分未確定】表示只對到一個來源、來源是別種青菜的做法，或有份量是估計的。
+全部未經實際試做，正式使用或展示前請組員試做確認。
+
+核對結果：已核對 1 道、部分未確定 1 道。
+
+二、核對用的參考網頁（內容版權屬原網站，只用來比對份量和火候，沒有轉載文字或照片）：
+- TVBS健康2.0：番茄炒蛋（食譜出自朱寶和著作）：https://health.tvbs.com.tw/life/327127
+- NOWNEWS：番茄炒蛋比例（引用農糧署建議）：https://www.nownews.com/news/6864349
+- 風傳媒：番茄炒蛋起鍋前加番茄醬：https://www.storm.mg/lifestyle/5283544
+- 元氣網（台灣好食材授權）：番茄蛋花湯：https://health.udn.com/health/story/6036/4353262
+- 美麗佳人：番茄鮮菇蛋花湯：https://www.marieclaire.com.tw/beauty/health-fitness/62747
+
+三、圖片（各自授權，使用時必須顯名）
+圖片都來自 Wikimedia Commons（網址由 Commons API 取得），只選用 CC0、公有領域、CC BY、CC BY-SA 授權。
+CC BY / CC BY-SA 的圖片，展示時要寫出作者、授權名稱和授權連結，並註明是否有修改；CC BY-SA 的圖若修改後再分享，要用相同授權。
+相符程度：相符 1 道、相近 1 道（照片不是本食譜成品）、代替圖 0 道。
+整理時這個環境連不到 upload.wikimedia.org，請先打開幾張確認能顯示。
+
+tw-tomato-01 番茄炒蛋｜相符｜作者：Suginami｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:トマトの卵炒め.jpg
+tw-tomato-02 番茄蛋花湯｜相近（非本食譜成品）｜作者：NNU-10-HanRongrong｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg

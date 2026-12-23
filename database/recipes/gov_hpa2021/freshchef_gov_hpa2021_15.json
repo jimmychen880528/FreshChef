@@ -1,0 +1,1500 @@
+[
+ {
+  "id": "gov-hpa2021-01",
+  "name_zh": "午仔魚蛤蜊水餃",
+  "name_original": "招財進寶餘財餃",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋"
+  ],
+  "category": "水餃・魚",
+  "description": "午仔魚和鯛魚打成魚漿，加蒸開的文蛤肉和湯汁一起打，拌高麗菜、蔥、芹菜、玉米、薑和調味料，每顆包15到17公克餡。",
+  "main_ingredient": "午仔魚",
+  "ingredients": [
+   {
+    "name": "午仔魚",
+    "amount": "1尾",
+    "name_original": "午仔魚",
+    "amount_original": "1尾"
+   },
+   {
+    "name": "鯛魚",
+    "amount": "200公克（鯛魚片）",
+    "name_original": "鯛魚",
+    "amount_original": "200公克（鯛魚片）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "8斤（帶殼文蛤，原書照印）",
+    "name_original": "蛤蜊",
+    "amount_original": "8斤（帶殼文蛤，原書照印）"
+   },
+   {
+    "name": "玉米",
+    "amount": "40公克（玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "40公克（玉米粒）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "20公克",
+    "name_original": "芹菜",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "120公克",
+    "name_original": "高麗菜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "水餃皮",
+    "amount": "40片",
+    "name_original": "水餃皮",
+    "amount_original": "40片"
+   },
+   {
+    "name": "青蔥",
+    "amount": "20公克",
+    "name_original": "青蔥",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "4公克",
+    "name_original": "老薑",
+    "amount_original": "4公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "4顆（取蛋白）",
+    "name_original": "雞蛋",
+    "amount_original": "4顆（取蛋白）"
+   },
+   {
+    "name": "玉米粉",
+    "amount": "40公克",
+    "name_original": "玉米粉",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "午仔魚取下魚肉，鯛魚去皮切丁，一起用調理機打成魚漿。",
+   "文蛤吐沙，加米酒放進蒸籠蒸到開口，取出蛤蜊肉和湯汁。",
+   "蛤蜊肉和湯汁加進魚漿一起打勻。",
+   "高麗菜和青蔥切碎，加鹽抓出水分擠乾。",
+   "魚漿加胡椒、鹽、蛋白、米酒和玉米粉拌勻，再加蛤蜊漿、高麗菜、蔥、芹菜、玉米粒和薑泥。",
+   "每張水餃皮包約15到17公克的餡，下滾水煮熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。國健署 2021 年圍爐菜示範，原書每道附熱量，原書菜名是「招財進寶餘財餃」，材料以8人份計、每人5顆；文蛤原書印8斤，和其他材料比起來偏多，可能是誤植；煮水餃的步驟原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Eleutheronema_tetradactylum%28Shaw%2C_1804%29.jpg",
+  "image_author": "BEDO (Thailand)",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg",
+  "image_match": "代替圖（午仔魚照片）"
+ },
+ {
+  "id": "gov-hpa2021-02",
+  "name_zh": "毛豆高麗菜水餃",
+  "name_original": "五彩鮮蔬金元寶",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "水餃・蔬菜",
+  "description": "毛豆燙過，香菇和素火腿炒香調味，和擠乾的高麗菜碎、香菜拌成餡，每顆包15到17公克。",
+  "main_ingredient": "毛豆",
+  "ingredients": [
+   {
+    "name": "毛豆",
+    "amount": "240公克",
+    "name_original": "毛豆",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "素火腿",
+    "amount": "120公克",
+    "name_original": "素火腿",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "8公克",
+    "name_original": "乾香菇",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "240公克",
+    "name_original": "高麗菜",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "水餃皮",
+    "amount": "40片",
+    "name_original": "水餃皮",
+    "amount_original": "40片"
+   },
+   {
+    "name": "香菜",
+    "amount": "8公克",
+    "name_original": "香菜",
+    "amount_original": "8公克"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "少許",
+    "name_original": "醬油膏",
+    "amount_original": "少許"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "毛豆放進加鹽的滾水燙過。",
+   "乾香菇泡軟切碎，和素火腿一起炒香，加醬油膏、胡椒、鹽和糖。",
+   "高麗菜切碎，加鹽抓出水分擠乾。",
+   "以上材料加香菜拌成餡。",
+   "每張水餃皮包約15到17公克的餡，下滾水煮熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。國健署 2021 年圍爐菜示範，原書每道附熱量，原書菜名是「五彩鮮蔬金元寶」，材料以8人份計、每人5顆；糖原書材料表沒列；煮水餃的步驟原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Edamame_by_Zesmerelda_in_Chicago.jpg",
+  "image_author": "Tammy Green (aka Zesmerelda)",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg",
+  "image_match": "代替圖（毛豆照片）"
+ },
+ {
+  "id": "gov-hpa2021-03",
+  "name_zh": "紅燒金鯧",
+  "name_original": "年年有魚慶鯧盛",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "炒鍋"
+  ],
+  "category": "燒・魚",
+  "description": "金鯧劃刀塞蔥薑抹胡椒鹽，煎到兩面金黃，再爆香蔥薑加米酒、醬油、蠔油和水，放魚燒10分鐘，加辣椒和蔥收汁勾芡。",
+  "main_ingredient": "鯧魚",
+  "ingredients": [
+   {
+    "name": "鯧魚",
+    "amount": "1尾（約600公克，金鯧）",
+    "name_original": "鯧魚",
+    "amount_original": "1尾（約600公克，金鯧）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "50公克（斜切段）",
+    "name_original": "青蔥",
+    "amount_original": "50公克（斜切段）"
+   },
+   {
+    "name": "老薑",
+    "amount": "40公克（切片）",
+    "name_original": "老薑",
+    "amount_original": "40公克（切片）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "15公克（斜切片）",
+    "name_original": "辣椒",
+    "amount_original": "15公克（斜切片）"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "蠔油",
+    "amount": "少許",
+    "name_original": "蠔油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "魚身劃刀，塞入蔥和薑，抹胡椒和鹽。",
+   "用油把魚兩面煎到金黃，取出。",
+   "原鍋爆香蔥薑，加米酒、醬油、蠔油和水煮滾。",
+   "放回魚燒10分鐘，加辣椒和蔥稍煮，大火收汁勾芡，淋在魚上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。國健署 2021 年圍爐菜示範，原書每道附熱量，原書菜名是「年年有魚慶鯧盛」；勾芡用的粉原書沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-04",
+  "name_zh": "檸檬酒燒蛤蜊",
+  "name_original": "金牛報喜笑哈哈",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・海鮮",
+  "description": "炒香蒜、辣椒和薑，放蛤蜊略炒，加米酒蓋鍋燜到開口，拌九層塔和檸檬汁。",
+  "main_ingredient": "蛤蜊",
+  "ingredients": [
+   {
+    "name": "蛤蜊",
+    "amount": "2斤（帶殼文蛤）",
+    "name_original": "蛤蜊",
+    "amount_original": "2斤（帶殼文蛤）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "30公克（切碎）",
+    "name_original": "大蒜",
+    "amount_original": "30公克（切碎）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "10公克",
+    "name_original": "辣椒",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "九層塔",
+    "amount": "10公克",
+    "name_original": "九層塔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "檸檬",
+    "amount": "2顆",
+    "name_original": "檸檬",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "老薑",
+    "amount": "30公克（切絲）",
+    "name_original": "老薑",
+    "amount_original": "30公克（切絲）"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "文蛤泡鹽水吐沙，洗淨。",
+   "熱油炒香蒜、辣椒和薑絲，加胡椒、鹽和少許水，放蛤蜊略炒。",
+   "加米酒蓋鍋燜到蛤蜊打開。",
+   "放九層塔，擠檸檬汁快速拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。國健署 2021 年圍爐菜示範，原書每道附熱量，原書菜名是「金牛報喜笑哈哈」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ruditapes_philippinarum.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg",
+  "image_match": "代替圖（蛤蜊照片）"
+ },
+ {
+  "id": "gov-hpa2021-05",
+  "name_zh": "鮮蔬豆皮捲",
+  "name_original": "富足安康永連年",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋",
+   "平底鍋"
+  ],
+  "category": "煎・豆腐",
+  "description": "紅蘿蔔、小黃瓜、蘆筍燙過，和金針菇用薑末炒熟調味，鋪在濕豆皮和海苔上捲起，煎到金黃撒黑芝麻。",
+  "main_ingredient": "豆皮",
+  "ingredients": [
+   {
+    "name": "豆皮",
+    "amount": "240公克（濕豆皮）",
+    "name_original": "豆皮",
+    "amount_original": "240公克（濕豆皮）"
+   },
+   {
+    "name": "金針菇",
+    "amount": "40公克",
+    "name_original": "金針菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "60公克",
+    "name_original": "蘆筍",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "60公克",
+    "name_original": "小黃瓜",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "海苔",
+    "amount": "8片",
+    "name_original": "海苔",
+    "amount_original": "8片"
+   },
+   {
+    "name": "黑芝麻",
+    "amount": "2公克",
+    "name_original": "黑芝麻",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "2公克",
+    "name_original": "老薑",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "薑切末，紅蘿蔔和小黃瓜切絲，和蘆筍一起燙過。",
+   "薑末炒香，加紅蘿蔔、小黃瓜、蘆筍和金針菇炒熟，加鹽和胡椒。",
+   "濕豆皮攤開，鋪上海苔，放上餡料。",
+   "捲起來煎到金黃，撒黑芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。國健署 2021 年圍爐菜示範，原書每道附熱量，原書菜名是「富足安康永連年」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Tofu_skin.png",
+  "image_author": "Andrea Nguyen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tofu_skin.png",
+  "image_match": "代替圖（豆皮照片）"
+ },
+ {
+  "id": "gov-hpa2021-06",
+  "name_zh": "清炒長年菜",
+  "name_original": "清炒長年菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "長年菜加鹽燙過泡冰水，枸杞泡米酒，薑片炒香後下長年菜和枸杞，加水、胡椒和鹽。",
+  "main_ingredient": "芥菜",
+  "ingredients": [
+   {
+    "name": "芥菜",
+    "amount": "300公克（長年菜）",
+    "name_original": "芥菜",
+    "amount_original": "300公克（長年菜）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "30公克",
+    "name_original": "枸杞",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "30公克",
+    "name_original": "老薑",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "適量",
+    "name_original": "米酒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "長年菜放進加鹽的滾水燙過，撈起泡冰水瀝乾。",
+   "枸杞用米酒泡著。",
+   "熱油炒香薑，放長年菜，再加泡好的枸杞、水、胡椒和鹽拌炒。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。國健署 2021 年圍爐菜示範，原書每道附熱量，原書另取名「長命百歲呷百二」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Brassica_juncea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-168.jpg",
+  "image_author": "Walther Otto Müller",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg",
+  "image_match": "代替圖（芥菜照片）"
+ },
+ {
+  "id": "gov-hpa2021-07",
+  "name_zh": "白菜滷",
+  "name_original": "白菜滷",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "炒鍋"
+  ],
+  "category": "滷・蔬菜",
+  "description": "蛋皮切絲；薑、香菇和素火腿加醬油膏炒香；再炒大白菜、木耳、紅蘿蔔和金針菇，加水煮滾，放回炒料煮軟，撒香菜和蛋絲。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "600公克（切段）",
+    "name_original": "大白菜",
+    "amount_original": "600公克（切段）"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "60公克（切絲）",
+    "name_original": "黑木耳",
+    "amount_original": "60公克（切絲）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆",
+    "name_original": "雞蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "7朵",
+    "name_original": "乾香菇",
+    "amount_original": "7朵"
+   },
+   {
+    "name": "素火腿",
+    "amount": "200公克",
+    "name_original": "素火腿",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "100公克（切絲）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "100公克（切絲）"
+   },
+   {
+    "name": "金針菇",
+    "amount": "100公克",
+    "name_original": "金針菇",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "40公克",
+    "name_original": "老薑",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "10公克",
+    "name_original": "香菜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "少許",
+    "name_original": "醬油膏",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蛋加鹽和胡椒打散，分次倒進熱鍋煎成薄蛋皮，切絲。",
+   "熱油炒香薑、香菇和素火腿，加醬油膏拌炒後盛起。",
+   "原鍋炒大白菜、木耳、紅蘿蔔和金針菇，加水煮滾，加胡椒、鹽和剛剛的炒料，煮到軟。",
+   "撒香菜和蛋絲。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。國健署 2021 年圍爐菜示範，原書每道附熱量，原書另取名「富貴吉祥納百財」，是素食版（用素火腿）。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-hpa2021-08",
+  "name_zh": "山藥排骨湯",
+  "name_original": "山藥排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "排骨冷水下鍋燙過洗淨，小火燉20分鐘，加山藥和枸杞續燉，加鹽撒香菜。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "200公克",
+    "name_original": "排骨",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "300公克",
+    "name_original": "山藥",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "枸杞",
+    "amount": "40公克",
+    "name_original": "枸杞",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "5公克",
+    "name_original": "香菜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "山藥去皮洗淨，切塊。",
+   "排骨冷水下鍋燙過，撈起洗淨。",
+   "排骨加水小火燉20分鐘，放山藥和枸杞繼續燉。",
+   "加鹽，撒香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。國健署 2021 年圍爐菜示範，原書每道附熱量，原書另取名「玉延益壽諸事吉」；山藥加進去後燉多久原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-09",
+  "name_zh": "芋頭南瓜珍穀飯",
+  "name_original": "金玉滿堂珍穀飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠",
+   "電鍋"
+  ],
+  "category": "飯・芋頭",
+  "description": "紫米和蓮子泡2小時、白米泡30分鐘，蓮子先蒸熟，和芋頭丁、南瓜丁一起放進電鍋，內鍋4杯水、外鍋2杯水煮，跳起再燜15分鐘。",
+  "main_ingredient": "芋頭",
+  "ingredients": [
+   {
+    "name": "芋頭",
+    "amount": "80公克",
+    "name_original": "芋頭",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "南瓜",
+    "amount": "80公克",
+    "name_original": "南瓜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紫米",
+    "amount": "120公克",
+    "name_original": "紫米",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "白米",
+    "amount": "120公克",
+    "name_original": "白米",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "蓮子",
+    "amount": "40公克（乾）",
+    "name_original": "蓮子",
+    "amount_original": "40公克（乾）"
+   },
+   {
+    "name": "水",
+    "amount": "內鍋4杯、外鍋2杯",
+    "name_original": "水",
+    "amount_original": "內鍋4杯、外鍋2杯"
+   }
+  ],
+  "steps": [
+   "紫米和蓮子洗淨泡2小時，白米泡30分鐘，瀝乾。",
+   "芋頭和南瓜去皮切丁。",
+   "蓮子泡軟後放進蒸籠蒸熟。",
+   "所有材料放進電鍋，內鍋加4杯水、外鍋加2杯水，跳起後再燜15分鐘。",
+   "拌勻再吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+  "source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。國健署 2021 年圍爐菜示範，原書每道附熱量，原書菜名是「金玉滿堂珍穀飯」；原書材料表列了胡椒和鹽，但作法沒用。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈牛年有「魚」 圍爐食當令 愛地球護健康〉新聞稿附件食譜（2021年1月27日，與農委會漁業署合辦）",
+    "url": "https://www.mohw.gov.tw/dl-66516-e10dcdc9-4f67-433d-af6c-86cd05e3ebfe.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/TaroAKL.jpg",
+  "image_author": "Kahuroa",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:TaroAKL.jpg",
+  "image_match": "代替圖（芋頭照片）"
+ },
+ {
+  "id": "gov-hpa2021-10",
+  "name_zh": "香烤時蔬雞絲溫沙拉",
+  "name_original": "香烤時蔬雞絲溫沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・沙拉",
+  "description": "櫛瓜、茭白筍、甜椒、鳳梨切片，和鴻喜菇、雞胸肉淋橄欖油蓋鋁箔紙烤20分鐘，雞肉撕條，拌蒜泥味醂果醋醬汁，撒義式香料。",
+  "main_ingredient": "櫛瓜",
+  "ingredients": [
+   {
+    "name": "櫛瓜",
+    "amount": "15公克",
+    "name_original": "櫛瓜",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "20公克",
+    "name_original": "茭白筍",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "15公克",
+    "name_original": "甜椒",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "10公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鳳梨",
+    "amount": "55公克",
+    "name_original": "鳳梨",
+    "amount_original": "55公克"
+   },
+   {
+    "name": "雞胸肉",
+    "amount": "30公克",
+    "name_original": "雞胸肉",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "少許（蒜泥）",
+    "name_original": "大蒜",
+    "amount_original": "少許（蒜泥）"
+   },
+   {
+    "name": "味醂",
+    "amount": "少許",
+    "name_original": "味醂",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水果醋",
+    "amount": "少許",
+    "name_original": "水果醋",
+    "amount_original": "少許"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "少許",
+    "name_original": "橄欖油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "義大利香料",
+    "amount": "少許",
+    "name_original": "義大利香料",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "櫛瓜、茭白筍、甜椒和鳳梨洗淨切成約3公分的片，鴻喜菇撕成條。",
+   "雞胸肉洗淨擦乾，和蔬果一起放在烤盤上，淋少許橄欖油。",
+   "蓋上鋁箔紙，烤箱上下火180度烤20分鐘。",
+   "取出雞胸肉放涼，撕成約3公分的條。",
+   "蒜泥、味醂、水果醋和少許鹽調成醬汁，和材料拌勻，撒義式香料。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈慶祝祖父母節 洗手作羹湯〉新聞稿附件「夏日輕食一起動手做料理」（2020年8月21日）",
+  "source_url": "https://www.mohw.gov.tw/dl-62968-8397fa69-3a7a-430c-a2fa-c46866cf8464.html",
+  "original_source_url": "https://www.mohw.gov.tw/dl-62968-8397fa69-3a7a-430c-a2fa-c46866cf8464.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈慶祝祖父母節 洗手作羹湯〉新聞稿附件「夏日輕食一起動手做料理」（2020年8月21日）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。國健署 2020 年給咀嚼較弱長輩的夏日輕食示範，份量看起來是1人份，原書沒寫；調味料原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈慶祝祖父母節 洗手作羹湯〉新聞稿附件「夏日輕食一起動手做料理」（2020年8月21日）",
+    "url": "https://www.mohw.gov.tw/dl-62968-8397fa69-3a7a-430c-a2fa-c46866cf8464.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/CSA-Striped-Zucchini.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
+  "image_match": "代替圖（櫛瓜照片）"
+ },
+ {
+  "id": "gov-hpa2021-11",
+  "name_zh": "焗烤鮪魚番茄盅",
+  "name_original": "焗烤鮪魚番茄盅",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋",
+   "烤箱"
+  ],
+  "category": "焗烤・魚",
+  "description": "番茄挖空，果肉和水煮鮪魚、一半乳酪絲炒熱填回番茄盅，鋪剩下的乳酪絲炙燒上色，放九層塔。",
+  "main_ingredient": "牛番茄",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "4個",
+    "name_original": "牛番茄",
+    "amount_original": "4個"
+   },
+   {
+    "name": "鮪魚",
+    "amount": "80公克（水煮鮪魚）",
+    "name_original": "鮪魚",
+    "amount_original": "80公克（水煮鮪魚）"
+   },
+   {
+    "name": "乳酪絲",
+    "amount": "88公克",
+    "name_original": "乳酪絲",
+    "amount_original": "88公克"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "九層塔",
+    "amount": "適量",
+    "name_original": "九層塔",
+    "amount_original": "適量"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量（粗粒）",
+    "name_original": "黑胡椒",
+    "amount_original": "適量（粗粒）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "牛番茄切頂挖空，果肉留著。",
+   "平底鍋放少許橄欖油，加番茄果肉、水煮鮪魚、一半乳酪絲和少許鹽炒熱。",
+   "把料填回番茄盅，撒上剩下的乳酪絲，用噴槍炙燒到表面上色（沒有噴槍可放烤箱烤到上色），擺上九層塔。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+  "source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）。步驟由 Claude 改寫。國健署 2020 世界牛奶日新聞稿附件的示範菜，4人份。原書用噴槍炙燒，烤箱是我加的替代做法；鹽在步驟裡有、材料表沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+    "url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg",
+  "image_author": "Softeis",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "image_match": "代替圖（牛番茄照片）"
+ },
+ {
+  "id": "gov-hpa2021-12",
+  "name_zh": "鮮果蝦仁沙拉佐優格醬",
+  "name_original": "鮮果蝦仁沙拉佐優格醬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "平底鍋",
+   "湯鍋"
+  ],
+  "category": "沙拉・海鮮",
+  "description": "燙熟的草蝦、煎過的櫛瓜片、黃甜椒、美生菜和小番茄擺盤，撒腰果，淋柑橘果醬拌的優格。",
+  "main_ingredient": "草蝦",
+  "ingredients": [
+   {
+    "name": "草蝦",
+    "amount": "24尾",
+    "name_original": "草蝦",
+    "amount_original": "24尾"
+   },
+   {
+    "name": "櫛瓜",
+    "amount": "120公克（綠櫛瓜圓片）",
+    "name_original": "櫛瓜",
+    "amount_original": "120公克（綠櫛瓜圓片）"
+   },
+   {
+    "name": "小番茄",
+    "amount": "200公克",
+    "name_original": "小番茄",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "美生菜",
+    "amount": "40公克",
+    "name_original": "美生菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（黃甜椒）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（黃甜椒）"
+   },
+   {
+    "name": "腰果",
+    "amount": "8個",
+    "name_original": "腰果",
+    "amount_original": "8個"
+   },
+   {
+    "name": "優格",
+    "amount": "200公克（無加糖）",
+    "name_original": "優格",
+    "amount_original": "200公克（無加糖）"
+   },
+   {
+    "name": "柑橘果醬",
+    "amount": "2茶匙",
+    "name_original": "柑橘果醬",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "草蝦洗淨剝殼去腸泥，燙熟。",
+   "櫛瓜圓片用平底鍋稍微煎到上色；黃甜椒、美生菜洗淨切塊；小番茄對半切。",
+   "柑橘果醬和優格拌勻。",
+   "蝦和蔬菜擺盤，撒腰果，淋上優格醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+  "source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）。步驟由 Claude 改寫。國健署 2020 世界牛奶日新聞稿附件的示範菜，4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+    "url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-13",
+  "name_zh": "涼拌彩蔬干絲",
+  "name_original": "涼拌彩蔬干絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・豆製品",
+  "description": "豆干絲燙過瀝乾，和紅黃甜椒絲加香油、醬油、白胡椒拌勻，撒香菜。",
+  "main_ingredient": "豆干絲",
+  "ingredients": [
+   {
+    "name": "豆干絲",
+    "amount": "200公克",
+    "name_original": "豆干絲",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "80公克（紅、黃甜椒各40公克）",
+    "name_original": "甜椒",
+    "amount_original": "80公克（紅、黃甜椒各40公克）"
+   },
+   {
+    "name": "香油",
+    "amount": "2茶匙",
+    "name_original": "香油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "紅、黃甜椒洗淨切絲，香菜洗淨。",
+   "豆干絲切段，用滾水燙過後瀝乾。",
+   "豆干絲和甜椒絲加香油、醬油和白胡椒粉拌勻，撒上香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+  "source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）。步驟由 Claude 改寫。國健署 2020 世界牛奶日新聞稿附件的示範菜，4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「強棒出擊 鈣有力」早晚一杯奶 健康跟著來〉新聞稿附件「乳製品入菜料理食譜」（2020年6月1日，與農委會合辦）",
+    "url": "https://mohw.gov.tw/dl-61679-89588d46-9c5e-4e78-9217-fea231865858.html"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpa2021-14",
+  "name_zh": "雞肉豆腐排",
+  "name_original": "雞肉豆腐排",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・雞肉",
+  "description": "雞胸肉剁碎和豆腐搗勻，加蛋、鹽、胡椒攪到有黏性，拌熟毛豆和紅蘿蔔丁，捏成3片圓餅煎到兩面金黃。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "60公克",
+    "name_original": "雞胸肉",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "30公克",
+    "name_original": "板豆腐",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "毛豆",
+    "amount": "15公克（熟）",
+    "name_original": "毛豆",
+    "amount_original": "15公克（熟）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "15公克（熟，切丁）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "15公克（熟，切丁）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "半顆",
+    "name_original": "雞蛋",
+    "amount_original": "半顆"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞胸肉剁碎放進碗裡，加豆腐一起略為搗碎。",
+   "加蛋、鹽和胡椒粉，用筷子順同一方向攪到有黏性，再拌入熟毛豆和熟紅蘿蔔丁。",
+   "分成3等份，整成圓餅。",
+   "平底鍋熱油，把雞肉豆腐排煎到兩面金黃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈你/妳有多久沒跟爸媽一起吃飯了？一張「晚餐兌換卷」從均衡飲食做起〉新聞稿附件1「愛媽咪一日三餐食譜」（2020年5月8日）",
+  "source_url": "https://mohw.gov.tw/dl-61152-15ccb728-b18d-420c-b908-0ab2e8c49843.html",
+  "original_source_url": "https://mohw.gov.tw/dl-61152-15ccb728-b18d-420c-b908-0ab2e8c49843.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈你/妳有多久沒跟爸媽一起吃飯了？一張「晚餐兌換卷」從均衡飲食做起〉新聞稿附件1「愛媽咪一日三餐食譜」（2020年5月8日）。步驟由 Claude 改寫。國健署 2020 年 5 月新聞稿附件「愛媽咪一日三餐」午餐套餐裡的主菜，1人份（3小片）；鹽、胡椒、油原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈你/妳有多久沒跟爸媽一起吃飯了？一張「晚餐兌換卷」從均衡飲食做起〉新聞稿附件1「愛媽咪一日三餐食譜」（2020年5月8日）",
+    "url": "https://mohw.gov.tw/dl-61152-15ccb728-b18d-420c-b908-0ab2e8c49843.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-hpa2021-15",
+  "name_zh": "雞肉螺旋麵沙拉罐",
+  "name_original": "雞肉螺旋麵沙拉罐",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "沙拉・雞肉",
+  "description": "螺旋麵煮熟放涼，雞胸肉醃過燜熟撕絲，青花菜甜椒燙過冰鎮，從醬汁、麵、番茄、蔬菜、雞肉到起司堅果一層層裝罐。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "60公克（去皮）",
+    "name_original": "雞胸肉",
+    "amount_original": "60公克（去皮）"
+   },
+   {
+    "name": "全麥螺旋麵",
+    "amount": "160公克（熟重）",
+    "name_original": "全麥螺旋麵",
+    "amount_original": "160公克（熟重）"
+   },
+   {
+    "name": "青花菜",
+    "amount": "80公克（綠花椰）",
+    "name_original": "青花菜",
+    "amount_original": "80公克（綠花椰）"
+   },
+   {
+    "name": "小番茄",
+    "amount": "80公克",
+    "name_original": "小番茄",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "40公克（紅、黃）",
+    "name_original": "甜椒",
+    "amount_original": "40公克（紅、黃）"
+   },
+   {
+    "name": "美生菜",
+    "amount": "30公克",
+    "name_original": "美生菜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "起司片",
+    "amount": "2片（45公克）",
+    "name_original": "起司片",
+    "amount_original": "2片（45公克）"
+   },
+   {
+    "name": "葡萄乾",
+    "amount": "15公克（無加糖）",
+    "name_original": "葡萄乾",
+    "amount_original": "15公克（無加糖）"
+   },
+   {
+    "name": "綜合堅果",
+    "amount": "5公克（無調味）",
+    "name_original": "綜合堅果",
+    "amount_original": "5公克（無調味）"
+   },
+   {
+    "name": "紅酒醋",
+    "amount": "40毫升",
+    "name_original": "紅酒醋",
+    "amount_original": "40毫升"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "2茶匙（初榨）",
+    "name_original": "橄欖油",
+    "amount_original": "2茶匙（初榨）"
+   },
+   {
+    "name": "柑橘汁",
+    "amount": "2茶匙",
+    "name_original": "柑橘汁",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "大蒜",
+    "amount": "1茶匙（蒜泥）",
+    "name_original": "大蒜",
+    "amount_original": "1茶匙（蒜泥）"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量（粉）",
+    "name_original": "黑胡椒",
+    "amount_original": "適量（粉）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/5茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/5茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "義式綜合香料",
+    "amount": "少許",
+    "name_original": "義式綜合香料",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "螺旋麵放進滾水煮8到10分鐘，拌少許橄欖油放涼。",
+   "雞胸肉用鹽和義式香料醃15到20分鐘，薄裹太白粉，放進滾水後關火燜8分鐘，確認最厚的地方熟了，撕成粗絲。",
+   "小番茄對切，起司片切丁；青花菜和甜椒切塊燙1分鐘，泡冰開水降溫；生菜切約1公分寬的條。",
+   "醬汁材料拌勻。",
+   "從罐底往上依序放醬汁、螺旋麵、番茄、青花菜、甜椒、雞肉、生菜、起司、堅果和葡萄乾。",
+   "吃之前上下搖一搖，讓醬汁分布均勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛福部國民健康署〈「我的餐盤」該怎麼擺？國健署闖關遊戲，帶您一探怎麼吃最健康！〉新聞稿附件「沙拉罐食譜及營養成分分析」（2018年8月3日）",
+  "source_url": "https://mohw.gov.tw/dl-47145-cb9d7ae4-bfe3-4de9-8aec-2bec30535143.html",
+  "original_source_url": "https://mohw.gov.tw/dl-47145-cb9d7ae4-bfe3-4de9-8aec-2bec30535143.html",
+  "notes": "【單一官方來源】份量照原書：衛福部國民健康署〈「我的餐盤」該怎麼擺？國健署闖關遊戲，帶您一探怎麼吃最健康！〉新聞稿附件「沙拉罐食譜及營養成分分析」（2018年8月3日）。步驟由 Claude 改寫。原書沒印菜名，菜名是依作法取的。1人份；原書只叫「沙拉罐」，菜名是我照內容取的；醃雞用的鹽、香料、太白粉原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛福部國民健康署〈「我的餐盤」該怎麼擺？國健署闖關遊戲，帶您一探怎麼吃最健康！〉新聞稿附件「沙拉罐食譜及營養成分分析」（2018年8月3日）",
+    "url": "https://mohw.gov.tw/dl-47145-cb9d7ae4-bfe3-4de9-8aec-2bec30535143.html"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ }
+]

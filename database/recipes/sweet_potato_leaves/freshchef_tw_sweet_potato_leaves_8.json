@@ -1,0 +1,656 @@
+[
+ {
+  "id": "tw-sweet-potato-leaves-01",
+  "name_zh": "蒜炒地瓜葉",
+  "name_original": "蒜炒地瓜葉",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "地瓜葉便宜又好種，蒜炒是最家常的吃法，葉子滑嫩帶點清甜。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4瓣",
+    "name_original": "蒜頭",
+    "amount_original": "4瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/3小匙",
+    "name_original": "鹽",
+    "amount_original": "1/3小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "蒜頭拍碎切末。",
+   "鍋中放油，中火炒香蒜末到微黃。",
+   "轉大火放入地瓜葉翻炒，加水讓葉子快速變軟。",
+   "炒約1到2分鐘到葉子軟化，加鹽拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量已核對】康健和TVBS都用200公克地瓜葉、炒1到2分鐘；油量和蒜量依300公克比例換算後在範圍內；鹽量來源只寫「少許」。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "已核對",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "康健雜誌：地瓜葉三種做法（含黑麻油老薑）",
+    "url": "https://www.commonhealth.com.tw/article/87923"
+   },
+   {
+    "title": "TVBS健康2.0：地瓜葉水煮、油炒、蒸的比較",
+    "url": "https://health.tvbs.com.tw/nutrition/362116"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-02",
+  "name_zh": "燙地瓜葉淋醬油膏",
+  "name_original": "燙地瓜葉淋醬油膏",
+  "cuisine": "台式",
+  "category": "燙青菜・蔬菜",
+  "description": "小吃攤的招牌燙青菜，燙軟後淋醬油膏、油蔥和蒜泥，簡單又下飯。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "2大匙",
+    "name_original": "醬油膏",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "油蔥酥",
+    "amount": "1大匙",
+    "name_original": "油蔥酥",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "豬油或沙拉油",
+    "amount": "1小匙",
+    "name_original": "豬油或沙拉油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "水（煮水用）",
+    "amount": "1500毫升",
+    "name_original": "水（煮水用）",
+    "amount_original": "1500毫升"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "蒜頭磨成泥。",
+   "鍋中加水和油煮滾，放入地瓜葉燙約1分鐘到軟，撈起瀝乾盛盤。",
+   "淋上醬油膏，放上蒜泥和油蔥酥，吃之前拌一拌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量部分未確定】汆燙時間改成約1分鐘（康健1分鐘、TVBS 1到2分鐘）；醬油膏量只有楊桃美食網寫出數字。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "楊桃美食網：燙青菜好吃撇步（香蔥地瓜葉）",
+    "url": "https://www.ytower.com.tw/movie/play.asp?id=M-1484"
+   },
+   {
+    "title": "康健雜誌：地瓜葉三種做法（含黑麻油老薑）",
+    "url": "https://www.commonhealth.com.tw/article/87923"
+   },
+   {
+    "title": "TVBS健康2.0：地瓜葉水煮、油炒、蒸的比較",
+    "url": "https://health.tvbs.com.tw/nutrition/362116"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-03",
+  "name_zh": "金銀蛋地瓜葉",
+  "name_original": "金銀蛋地瓜葉",
+  "cuisine": "台式",
+  "category": "湯菜・蔬菜",
+  "description": "皮蛋和鹹蛋一起煮成濃郁的湯汁，地瓜葉吸飽鹹香，是台菜餐廳常見的一道。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "皮蛋",
+    "amount": "1顆",
+    "name_original": "皮蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "鹹鴨蛋",
+    "amount": "1顆",
+    "name_original": "鹹鴨蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4瓣",
+    "name_original": "蒜頭",
+    "amount_original": "4瓣"
+   },
+   {
+    "name": "高湯或水",
+    "amount": "250毫升",
+    "name_original": "高湯或水",
+    "amount_original": "250毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/4小匙",
+    "name_original": "糖",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "皮蛋蒸5分鐘後剝殼切小丁；鹹蛋剝殼，蛋黃和蛋白分開切碎；蒜頭切片。",
+   "鍋中放油，中火把蒜片和鹹蛋黃炒到起泡出香味。",
+   "加入高湯煮滾，放入皮蛋丁和鹹蛋白煮約1分鐘。",
+   "放入地瓜葉煮到變軟，加糖和白胡椒調味（鹹蛋已有鹹味，通常不用再加鹽），連湯一起盛起。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Food_%E9%87%91%E9%8A%80%E8%9B%8B%E5%9C%B0%E7%93%9C%E8%91%89%2C_%E5%8F%81%E5%92%8C%E9%99%A2%2C_%E5%8F%83%E5%92%8C%E9%99%A2%2C_%E5%8F%B0%E7%81%A3%E9%A2%A8%E6%A0%BC%E9%A3%B2%E9%A3%9F%2C_%E5%8F%B0%E5%8C%97_%2814832497785%29.jpg",
+  "notes": "【份量部分未確定】只有一個來源寫出份量，而且是莧菜的做法（皮蛋、鹹蛋各1顆、水200毫升）。未經實際試做，使用前請試做確認。圖片：照片為台北餐廳的金銀蛋地瓜葉",
+  "amount_check": "部分未確定",
+  "image_author": "bryan... from Taipei, Taiwan (Flickr)",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Food_%E9%87%91%E9%8A%80%E8%9B%8B%E5%9C%B0%E7%93%9C%E8%91%89,_%E5%8F%81%E5%92%8C%E9%99%A2,_%E5%8F%83%E5%92%8C%E9%99%A2,_%E5%8F%B0%E7%81%A3%E9%A2%A8%E6%A0%BC%E9%A3%B2%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(14832497785).jpg",
+  "image_match": "相符",
+  "reference_pages": [
+   {
+    "title": "香港01：金銀蛋莧菜（份量參考）",
+    "url": "https://www.hk01.com/article/201983"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-04",
+  "name_zh": "腐乳炒地瓜葉",
+  "name_original": "腐乳炒地瓜葉",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "豆腐乳的濃郁鹹香讓地瓜葉更下飯，是熱炒店常見的組合。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "豆腐乳",
+    "amount": "2塊",
+    "name_original": "豆腐乳",
+    "amount_original": "2塊"
+   },
+   {
+    "name": "豆腐乳湯汁",
+    "amount": "1大匙",
+    "name_original": "豆腐乳湯汁",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "豆腐乳加湯汁、糖壓成泥；蒜頭切末。",
+   "鍋中放油，中火炒香蒜末，加入腐乳泥炒約20秒。",
+   "轉大火下地瓜葉和水快炒，讓腐乳醬均勻裹住葉子。",
+   "葉子軟化就起鍋，不必另外加鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量部分未確定】腐乳量對過三個來源，但三個都是空心菜的做法。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "自由電子報 食譜自由配：腐乳空心菜",
+    "url": "https://food.ltn.com.tw/article/12370"
+   },
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-05",
+  "name_zh": "小魚乾炒地瓜葉",
+  "name_original": "小魚乾炒地瓜葉",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "酥香的小魚乾和軟嫩的地瓜葉一起炒，有鹹香也有口感。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "小魚乾",
+    "amount": "10公克",
+    "name_original": "小魚乾",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "半條",
+    "name_original": "紅辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "小魚乾沖水瀝乾；蒜頭切末，辣椒切片。",
+   "鍋中放油，中小火把小魚乾炒到酥香，加蒜末和辣椒炒香。",
+   "轉大火下地瓜葉和水快炒到葉子變軟。",
+   "試味道後再加鹽調整，起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量部分未確定】小魚乾量改成10公克，只有一個來源寫數字，而且是紅莧菜的做法。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "Thermomix Cookidoo：紅莧菜炒小魚乾（份量參考）",
+    "url": "https://cookidoo.thermomix.com/recipes/recipe/en-US/r62672"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-06",
+  "name_zh": "麻油薑絲地瓜葉",
+  "name_original": "麻油薑絲地瓜葉",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "麻油薑絲的溫潤香氣配上地瓜葉，適合天氣冷的時候吃。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "老薑",
+    "amount": "20公克",
+    "name_original": "老薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "黑麻油",
+    "amount": "1大匙",
+    "name_original": "黑麻油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "老薑切細絲。",
+   "鍋中放黑麻油和薑絲再開小火，把薑絲煸到金黃、邊緣微捲。",
+   "下地瓜葉，淋米酒和水，蓋上鍋蓋悶約1分鐘。",
+   "打開鍋蓋確認葉子軟化，加鹽拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量部分未確定】只有康健一個來源（黑麻油2茶匙配200公克、小火煸薑、悶約1分鐘）；300公克的用量依比例換算。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "康健雜誌：地瓜葉三種做法（含黑麻油老薑）",
+    "url": "https://www.commonhealth.com.tw/article/87923"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-08",
+  "name_zh": "地瓜葉炒肉絲",
+  "name_original": "地瓜葉炒肉絲",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "肉絲的鮮味和地瓜葉一起炒，一盤就能配一碗飯。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "120公克",
+    "name_original": "豬肉絲",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1小匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1小匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1/2小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "肉絲加醬油、米酒抓勻，拌入太白粉醃10分鐘。",
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "蒜頭切末。",
+   "鍋中放1大匙油，中大火把肉絲炒到變色盛起。",
+   "補一點油炒香蒜末，下地瓜葉和水快炒到葉子軟化。",
+   "倒回肉絲，加鹽炒勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量部分未確定】沒有找到地瓜葉炒肉絲的來源；醃料和時間比照兩個炒牛肉的來源，肉絲份量是估計的。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：空心菜不發黑與翠綠的料理祕訣",
+    "url": "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%83%b9%e9%a3%aa%e6%96%99%e7%90%86/%e7%a9%ba%e5%bf%83%e8%8f%9c%e5%8f%af%e4%bb%a5%e6%80%8e%e9%ba%bc%e7%85%ae%ef%bc%9f/"
+   },
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   }
+  ]
+ },
+ {
+  "id": "tw-sweet-potato-leaves-12",
+  "name_zh": "沙茶地瓜葉",
+  "name_original": "沙茶地瓜葉",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "沙茶醬炒出濃郁香氣，是小吃店燙青菜以外的另一種常見吃法。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "1把（約300公克）",
+    "name_original": "地瓜葉",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "2小匙",
+    "name_original": "沙茶醬",
+    "amount_original": "2小匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "醬油",
+    "amount": "1小匙",
+    "name_original": "醬油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1小匙",
+    "name_original": "沙拉油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "地瓜葉摘去較老的粗梗，保留嫩葉和嫩莖，洗淨瀝乾。",
+   "蒜頭切末。",
+   "鍋中放油，中火炒香蒜末和沙茶醬約10秒。",
+   "轉大火下地瓜葉，加醬油、糖和水翻炒。",
+   "葉子軟化、醬料均勻就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "notes": "【份量部分未確定】沙茶醬量改成2小匙；兩個來源都是空心菜的做法。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用地瓜葉的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）",
+  "reference_pages": [
+   {
+    "title": "康健雜誌：空心菜料理（腐乳、牛肉、沙茶、湯）",
+    "url": "https://www.commonhealth.com.tw/article/87586"
+   },
+   {
+    "title": "UpToGo：空心菜怎麼炒才會清脆綠亮",
+    "url": "https://uptogo.com.tw/?p=1775238"
+   }
+  ]
+ }
+]

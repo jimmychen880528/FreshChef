@@ -107,9 +107,12 @@ def run(browser, base, tag, password, admin_name, report):
 
         def inventory():
             expiry = (datetime.now(timezone(timedelta(hours=8))).date()+timedelta(days=1)).isoformat()
+            storage = a.locator("#ingredient-form [name=storage]")
+            storage.select_option("room_temperature")
+            storage.select_option("refrigerated")
+            expect(a.locator("#estimate-result")).to_contain_text("14 天")
             a.locator("#ingredient-form [name=expiry_date]").fill(expiry)
             a.locator("#ingredient-form [name=expiry_source]").select_option("label")
-            a.locator("#ingredient-form [name=storage]").select_option("refrigerated")
             row = action(a,"POST","/ingredients",201,lambda:submit(a,"#ingredient-form"))
             ident = row["id"]
             expect(a.get_by_role("heading",name="食材詳細資料")).to_be_visible()
@@ -173,7 +176,7 @@ def run(browser, base, tag, password, admin_name, report):
             row = a.locator(".shopping-row").filter(has_text="番茄")
             expect(row).to_be_visible()
             items = direct(a,"GET","/shopping/items",200)
-            ident = next(x["id"] for x in items if x["name"]=="番茄")
+            ident = next(x["id"] for x in items if x["name"] in ("番茄","牛番茄"))
             action(a,"PATCH",f"/shopping/items/{ident}",200,lambda:a.locator(f"#shop-toggle-{ident}").click())
             expect(row.locator("p")).to_contain_text("已買")
             assert len(direct(a,"GET","/ingredients",200))==1

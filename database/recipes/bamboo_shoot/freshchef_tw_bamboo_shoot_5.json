@@ -1,0 +1,474 @@
+[
+ {
+  "id": "tw-bamboo-shoot-01",
+  "name_zh": "涼筍（冰鎮綠竹筍）",
+  "name_original": "涼筍（冰鎮綠竹筍）",
+  "cuisine": "台式",
+  "category": "涼拌・蔬菜",
+  "description": "夏天最受歡迎的綠竹筍吃法，帶殼慢煮再冰鎮，口感清脆微甜，沾美乃滋就很好吃。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "帶殼綠竹筍",
+    "amount": "3支",
+    "name_original": "帶殼綠竹筍",
+    "amount_original": "3支"
+   },
+   {
+    "name": "白米（煮筍用，可省略）",
+    "amount": "1小把",
+    "name_original": "白米（煮筍用，可省略）",
+    "amount_original": "1小把"
+   },
+   {
+    "name": "水",
+    "amount": "蓋過竹筍",
+    "name_original": "水",
+    "amount_original": "蓋過竹筍"
+   },
+   {
+    "name": "美乃滋",
+    "amount": "適量（沾著吃）",
+    "name_original": "美乃滋",
+    "amount_original": "適量（沾著吃）"
+   }
+  ],
+  "steps": [
+   "竹筍不要剝殼，把外殼的泥土刷洗乾淨。",
+   "竹筍整支放進鍋裡，加冷水蓋過竹筍，放入白米（米可以幫忙去除澀味）。",
+   "開大火煮滾後轉小火，蓋上鍋蓋煮約30分鐘。竹筍不能生吃：農業改良場資料指出竹筍含氰酸，煮沸20分鐘才能去除大部分。",
+   "關火後不要開蓋，再燜約5分鐘。",
+   "連同煮筍水一起放涼，再整鍋放進冰箱冰鎮。",
+   "要吃時剝殼，削掉底部較粗的部分，切成滾刀塊，沾美乃滋吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "notes": "【份量已核對】煮法對過五個來源：冷水下鍋、滾後小火煮20到30分鐘、燜5分鐘、加白米去澀；美乃滋來源只寫適量。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用竹筍的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）",
+  "reference_pages": [
+   {
+    "title": "農業部桃園區農業改良場（2024）國產農漁畜產品教材：竹筍",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=40375"
+   },
+   {
+    "title": "食尚玩家：農業部農糧署教竹筍煮法",
+    "url": "https://supertaste.tvbs.com.tw/esg/360421"
+   },
+   {
+    "title": "UpToGo：涼拌綠竹筍煮多久",
+    "url": "https://uptogo.com.tw/?p=1777299"
+   },
+   {
+    "title": "早安健康：綠竹筍怎麼煮才不會苦",
+    "url": "https://edh.tw/articles/BzcFLjj"
+   },
+   {
+    "title": "關鍵評論網：綠竹筍怎麼煮最好吃",
+    "url": "https://www.thenewslens.com/article/254204"
+   }
+  ]
+ },
+ {
+  "id": "tw-bamboo-shoot-02",
+  "name_zh": "竹筍排骨湯",
+  "name_original": "竹筍排骨湯",
+  "cuisine": "台式",
+  "category": "湯品・豬肉",
+  "description": "竹筍的清甜加上排骨的肉香，小火慢煮一小時，是台灣家庭夏天常煮的湯。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍（綠竹筍或麻竹筍，去殼後）",
+    "amount": "約500公克",
+    "name_original": "竹筍（綠竹筍或麻竹筍，去殼後）",
+    "amount_original": "約500公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "450公克",
+    "name_original": "排骨",
+    "amount_original": "450公克"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（起鍋前試過味道再加）",
+    "name_original": "鹽",
+    "amount_original": "適量（起鍋前試過味道再加）"
+   },
+   {
+    "name": "水",
+    "amount": "蓋過食材",
+    "name_original": "水",
+    "amount_original": "蓋過食材"
+   }
+  ],
+  "steps": [
+   "排骨放入滾水燙一下，去掉血水和雜質，撈起洗淨。",
+   "竹筍剝殼，削掉底部粗硬的部分，切成塊。",
+   "鍋中放排骨、竹筍和薑片，加冷水蓋過食材，再加米酒。",
+   "大火煮滾後撈掉浮沫，轉小火蓋上鍋蓋煮約1小時。竹筍不能生吃：農業改良場資料指出竹筍含氰酸，煮沸20分鐘才能去除大部分。",
+   "最後試過味道，加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "notes": "【份量部分未確定】竹筍和排骨份量對過兩個來源（1條配1磅、1台斤配8兩），小火煮約1小時對過四個來源；薑3片、米酒1大匙是估計，來源只寫加米酒、鹽適量。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用竹筍的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）",
+  "reference_pages": [
+   {
+    "title": "大廚師食譜 11.02：竹筍排骨湯（PDF）",
+    "url": "https://www.fm961.com/data/recipes/recipe_684.pdf"
+   },
+   {
+    "title": "農業知識入口網典藏剪報（某鎮農會家事組）：桂筍湯、燒筍干",
+    "url": "https://kmweb.moa.gov.tw/redirect_files.php?id=155636"
+   },
+   {
+    "title": "元氣網：季節限定的野味 桂竹筍",
+    "url": "https://health.udn.com/health/story/6036/8760405"
+   },
+   {
+    "title": "風傳媒：排骨湯加竹筍的煮法",
+    "url": "https://www.storm.mg/lifestyle/4889807"
+   },
+   {
+    "title": "農業部桃園區農業改良場（2024）國產農漁畜產品教材：竹筍",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=40375"
+   }
+  ]
+ },
+ {
+  "id": "tw-bamboo-shoot-03",
+  "name_zh": "綠竹筍炒肉片",
+  "name_original": "綠竹筍炒肉片",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "煮熟的筍片和醃過的肉片一起炒，最後燜一下讓筍片入味，是很下飯的家常菜。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "熟綠竹筍",
+    "amount": "250公克",
+    "name_original": "熟綠竹筍",
+    "amount_original": "250公克"
+   },
+   {
+    "name": "梅花肉片",
+    "amount": "150公克",
+    "name_original": "梅花肉片",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1大匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1大匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "1條",
+    "name_original": "紅辣椒",
+    "amount_original": "1條"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1大匙",
+    "name_original": "醬油膏",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "60毫升（約4大匙）",
+    "name_original": "水",
+    "amount_original": "60毫升（約4大匙）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   }
+  ],
+  "steps": [
+   "綠竹筍要先煮熟：帶殼冷水下鍋，煮滾後轉小火煮20到30分鐘，放涼剝殼（也可以買已煮熟的竹筍）。切成薄片。",
+   "肉片加醬油、米酒抓勻，再拌入太白粉，醃約15分鐘。",
+   "蒜頭切片，蔥切段（蔥白、蔥綠分開），辣椒切片。",
+   "鍋中放油，大火把肉片炒到約八分熟，先盛起。",
+   "原鍋爆香蒜片、蔥白和辣椒，下筍片大火翻炒約40秒。",
+   "加入醬油膏、糖和水，蓋上鍋蓋轉中火燜約2分鐘。",
+   "倒回肉片和蔥綠，開大火拌炒收汁就可以起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "notes": "【份量已核對】筍片250公克、肉片150公克、醃15分鐘、炒40秒、燜2分鐘對過UpToGo，高雄市衛生局食譜卡用200公克筍、150公克肉、燜2分鐘；水量取兩者之間。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用竹筍的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）",
+  "reference_pages": [
+   {
+    "title": "UpToGo：炒筍片怎麼炒",
+    "url": "https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%82%92%E7%AD%8D%E7%89%87%E6%80%8E%E9%BA%BC%E7%82%92%EF%BC%9F/"
+   },
+   {
+    "title": "高雄市政府衛生局社區營養推廣中心：桂竹筍炒雞絲食譜卡",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/463/RelFile/77737/531547/e5975512-5ec0-4d52-aea7-ffac21bac83a.pdf"
+   },
+   {
+    "title": "關鍵評論網：綠竹筍怎麼煮最好吃",
+    "url": "https://www.thenewslens.com/article/254204"
+   }
+  ]
+ },
+ {
+  "id": "tw-bamboo-shoot-04",
+  "name_zh": "桂竹筍炒肉絲",
+  "name_original": "桂竹筍炒肉絲",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "桂竹筍是台灣春天的山產，細長有嚼勁，和肉絲一起炒，鹹香下飯。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "熟桂竹筍",
+    "amount": "200公克",
+    "name_original": "熟桂竹筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "150公克",
+    "name_original": "豬肉絲",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1小匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "半條",
+    "name_original": "紅辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "市場賣的桂竹筍大多已經煮熟。如果是生的桂竹筍，要先剝殼、煮滾後小火煮至少20分鐘。竹筍不能生吃：農業改良場資料指出竹筍含氰酸，煮沸20分鐘才能去除大部分。",
+   "桂竹筍順著纖維撕成細條，切成約5公分段。",
+   "肉絲加醬油抓勻，再拌入太白粉，醃約20分鐘。",
+   "鍋中放油，把肉絲炒散到變白就先盛起，不要炒太久以免變老。",
+   "原鍋爆香蒜末和辣椒，下桂竹筍，加醬油、糖和水，蓋上鍋蓋燜約2分鐘；喜歡更軟、更入味可以燜久一點。",
+   "倒回肉絲拌勻就可以起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Food_%E9%B3%B3%E6%A2%A8%E8%8B%A6%E7%93%9C%E9%9B%9E%E6%B9%AF%2C_%E8%92%9C%E9%A0%AD%E9%9B%9E%E6%B9%AF%2C_%E6%A1%82%E7%AB%B9%E7%AD%8D%2C_%E8%B1%86%E5%B9%B2%2C_%E6%BB%B7%E8%9B%8B%2C_%E9%BA%BB%E6%B2%B9%E4%B8%8B%E6%B0%B4%2C_%E9%9B%9E%E6%B2%B9%E9%A3%AF%2C_%E5%8F%B0G%E5%BA%97%2C_%E5%90%B3%E8%88%88%E5%BA%97%2C_%E5%8F%B0%E5%8C%97_%2815669226637%29.jpg",
+  "notes": "【份量部分未確定】高雄市衛生局的食譜卡是雞絲（燜2分鐘），元氣網的肉絲版本沒寫份量、燜10到20分鐘；肉量和醃料比照雞絲食譜卡。未經實際試做，使用前請試做確認。圖片：照片是台北小吃店的一桌菜，其中一盤是桂竹筍，不是只有這道菜，也不是炒肉絲。",
+  "amount_check": "部分未確定",
+  "image_author": "bryan... from Taipei, Taiwan（Flickr）",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Food_鳳梨苦瓜雞湯,_蒜頭雞湯,_桂竹筍,_豆干,_滷蛋,_麻油下水,_雞油飯,_台G店,_吳興店,_台北_(15669226637).jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "高雄市政府衛生局社區營養推廣中心：桂竹筍炒雞絲食譜卡",
+    "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/463/RelFile/77737/531547/e5975512-5ec0-4d52-aea7-ffac21bac83a.pdf"
+   },
+   {
+    "title": "元氣網：季節限定的野味 桂竹筍",
+    "url": "https://health.udn.com/health/story/6036/8760405"
+   }
+  ]
+ },
+ {
+  "id": "tw-bamboo-shoot-05",
+  "name_zh": "筍乾焢肉",
+  "name_original": "筍乾焢肉",
+  "cuisine": "台式",
+  "category": "燉滷・豬肉",
+  "description": "五花肉滷到軟爛，筍乾吸飽滷汁，鹹香帶甜，配白飯或做成焢肉飯都很適合。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "帶皮五花肉",
+    "amount": "600公克",
+    "name_original": "帶皮五花肉",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "筍乾",
+    "amount": "150公克",
+    "name_original": "筍乾",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5瓣",
+    "name_original": "蒜頭",
+    "amount_original": "5瓣"
+   },
+   {
+    "name": "醬油",
+    "amount": "3大匙",
+    "name_original": "醬油",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1大匙",
+    "name_original": "冰糖",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "1000毫升",
+    "name_original": "水",
+    "amount_original": "1000毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "筍乾泡水約30分鐘到變軟，剪成小段，擠乾水分（筍乾通常有鹹味，泡久一點可以去掉一些）。",
+   "五花肉切成約5公分大小、1公分厚的塊；蒜頭拍碎。",
+   "鍋中放油，中火爆香蒜頭，放入五花肉煎炒到表面金黃。",
+   "加入醬油和冰糖，翻炒到肉塊均勻上色。",
+   "加水煮滾後轉小火，蓋上鍋蓋燉約30分鐘。",
+   "放入筍乾，再小火燉30分鐘以上，到肉軟、筍乾入味，試過味道再決定要不要加鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "notes": "【份量已核對】五花肉600公克兩個來源相同；筍乾量（75到300公克）、醬油和糖量取兩個來源之間；燉約1小時兩個來源一致。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用竹筍的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）",
+  "reference_pages": [
+   {
+    "title": "農業知識入口網典藏剪報（某鎮農會家事組）：桂筍湯、燒筍干",
+    "url": "https://kmweb.moa.gov.tw/redirect_files.php?id=155636"
+   },
+   {
+    "title": "大紀元：筍乾爌肉飯",
+    "url": "https://www.epochtimes.com/gb/9/7/5/n2579861.htm"
+   }
+  ]
+ }
+]

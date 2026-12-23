@@ -1,0 +1,23 @@
+FreshChef 官方教材食譜：臺中區農業改良場特刊第103號《經典美饌烹藝競賽古早味料理食譜》（6 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 臺中區農業改良場特刊第103號《經典美饌烹藝競賽古早味料理食譜》（2010年競賽，各農會家政班作品）：https://fae.moa.gov.tw/redirect_files.php?id=20608
+- 臺中區農業改良場特刊第103號：糖醋雞（單頁）：https://fae.moa.gov.tw/files/topics/3544/A02_1.pdf
+- 臺中區農業改良場特刊第103號：香菇鳳腿（單頁）：https://fae.moa.gov.tw/files/topics/3538/A02_1.pdf
+- 臺中區農業改良場特刊第103號：傳統家鄉封雙寶（單頁）：https://fae.moa.gov.tw/files/topics/3498/A02_1.pdf
+
+二、讀過但沒收的食譜
+- 特刊第103號其他 18 道：用到過貓、百香果、魚漿、田螺、醃橄欖、牧草筍、雞內臟、筍干等不在主檔的食材，或是甜點、麵線
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-tcd103-01 翡翠白玉蘿蔔鑲肉｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-tcd103-02 紫黃雙味蛋捲｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-tcd103-03 茭白筍蒸鹹豬肉｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-tcd103-04 糖醋雞｜代替圖（雞胸肉照片）｜作者：MrBeastRapper｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg
+gov-tcd103-05 傳統家鄉封雙寶｜代替圖（梅干菜照片）｜作者：Flatladle｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Meidancai.jpg
+gov-tcd103-06 香菇雞腿捲｜代替圖（去骨雞腿肉照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg

@@ -22,6 +22,7 @@ const select=(label:string,name:string,values:Record<string,string>,selected:unk
 const input=(label:string,name:string,type:string,v:unknown='',extra='')=>'<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+E(v)+'" '+extra+'></label>';
 const link=(page:string|number,label:string,cls='text-link')=>'<a class="'+cls+'" href="#'+E(page)+'">'+label+'</a>';
 const button=(label:string,id:string,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'">'+label+'</button>';
+const todayTaipei=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const statusTag=(x:Ingredient)=>'<span class="tag '+(['expired','expiring'].includes(x.status)?'warn':'')+'">'+E(statuses[x.status]||x.status)+'</span>';
 interface Filters {days:string;sort_by:string;order:string;include_depleted:boolean;keyword:string;category_id:string;storage:string;status:string}
 const defaults=():Filters=>({days:'3',sort_by:'status',order:'asc',include_depleted:false,keyword:'',category_id:'',storage:'',status:''});
@@ -88,7 +89,7 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
         rawStorage && /^(?:請|須|需)?冷凍(?:保存)?$/.test(rawStorage)?'frozen':
         rawStorage && /^(?:請|須|需)?常溫(?:保存)?$/.test(rawStorage)?'room_temperature':null;
       const matchingCats=evidence?cats.filter(category=>category.name===evidence.category):[];
-      const x:Partial<Ingredient>=original||{name,storage:evidence?storage:'refrigerated',
+      const x:Partial<Ingredient>=original||{name,storage:storage||'room_temperature',purchase_date:todayTaipei(),
         category_ids:matchingCats.length===1?[matchingCats[0].id]:[],expiry_date:evidence?.expiry_date,
         expiry_source:evidence?.expiry_date?'label':'unknown',notes:''};
       if(!original)draft='';
@@ -125,13 +126,32 @@ export function createInventory({root,heading,go,toast,active,bindForm}:ViewCont
         });
       });
       const estimateData=()=>({name:ctrl('name').value.trim(),storage:ctrl('storage').value,purchase_date:ctrl('purchase_date').value,opened_date:ctrl('opened_date').value||null,...(evidence?{shelf_life:ctrl('shelf_life').value.trim()||null}:{})});
+      let estimateRevision=0;
+      const autoEstimate=async(force=false)=>{
+        const expiry=ctrl('expiry_date'),source=ctrl('expiry_source');
+        if(!force&&expiry.value&&source.value!=='estimated')return;
+        const data=estimateData();
+        if(!data.name||!data.purchase_date||data.storage==='unknown')return;
+        const revision=++estimateRevision;
+        if(force||source.value==='estimated'){expiry.value='';source.value='unknown';}
+        try{
+          const r=await api<Estimate>('/ingredients/estimate-expiry',{method:'POST',data});
+          if(!active(current)||revision!==estimateRevision||JSON.stringify(data)!==JSON.stringify(estimateData()))return;
+          el('estimate-result').textContent=[r.estimated_date||'目前無可靠估算日期',r.basis,r.warning].filter(Boolean).join('｜');
+          if(r.estimated_date){expiry.value=r.estimated_date;source.value='estimated';}
+        }catch(e){if(active(current)&&revision===estimateRevision)el('estimate-result').textContent='無法取得估算，請依包裝填寫；'+errorText(e);}
+      };
+      for(const field of ['name','storage','purchase_date','opened_date'])
+        ctrl(field).addEventListener('change',()=>{void autoEstimate(true);});
+      ctrl('expiry_date').addEventListener('change',()=>{ctrl('expiry_source').value=ctrl('expiry_date').value?'label':'unknown';});
+      void autoEstimate();
       actions(current,'estimate',async alive=>{
         const data=estimateData();
         if(!data.name||!data.purchase_date||data.storage==='unknown')throw Error('請先填名稱、保存方式及購買日期');
         const r=await api<Estimate>('/ingredients/estimate-expiry',{method:'POST',data});
         if(!alive()||JSON.stringify(data)!==JSON.stringify(estimateData()))return;
         el('estimate-result').textContent=[r.estimated_date||'目前無可靠估算日期',r.basis,r.warning].filter(Boolean).join('｜');
-        if(r.estimated_date&&!ctrl('expiry_date').value){ctrl('expiry_date').value=r.estimated_date;ctrl('expiry_source').value='estimated';}
+        if(r.estimated_date){ctrl('expiry_date').value=r.estimated_date;ctrl('expiry_source').value='estimated';}
       });
       bindForm('ingredient-form',async(f,alive)=>{
         const data=formPayload(f,original,catalogId);

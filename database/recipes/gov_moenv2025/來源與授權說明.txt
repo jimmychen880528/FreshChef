@@ -1,0 +1,19 @@
+FreshChef 官方教材食譜：環境部《第三屆首惜廚師 獲獎惜食創意食譜》（2025，農業部等合辦）（5 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 環境部《第三屆首惜廚師 獲獎惜食創意食譜》（2025年，農業部、各縣市政府、家樂福文教基金會合辦；放在農業部食農教育資訊整合平臺）：https://fae.moa.gov.tw/redirect_files.php?id=64233
+
+二、讀過但沒收的食譜
+- 首惜廚師其他 22 道：比賽作品步驟或醬汁沒寫完整、用到別道菜的材料，或主食材不在主檔
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-moenv2025-01 番茄苦瓜燒雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-moenv2025-02 苦瓜鑲雞肉｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-moenv2025-03 客家高麗菜肉封｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-moenv2025-04 五花肉蔬菜結湯｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
+gov-moenv2025-05 芋頭焦糖燒五花｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg

@@ -1,0 +1,26 @@
+FreshChef 台式蔥食譜（2 道）來源與授權說明
+整理日期：2026-12-18
+
+一、食譜文字（tw-scallion-01 ~ tw-scallion-02）
+全部由 Claude 用自己的話原創撰寫，沒有轉載任何網站的文字或照片。
+撰寫前在網路上搜尋過台灣常見的家常做法，只當作參考。
+份量、火候和時間已和下面列出的網頁核對（2026-12-18 讀過內文），每道的核對結果寫在備註欄：【份量已核對】表示和至少兩個來源的常見範圍相符；【份量部分未確定】表示只對到一個來源、來源是別種青菜的做法，或有份量是估計的。
+全部未經實際試做，正式使用或展示前請組員試做確認。
+
+核對結果：已核對 1 道、部分未確定 1 道。
+
+二、核對用的參考網頁（內容版權屬原網站，只用來比對份量和火候，沒有轉載文字或照片）：
+- 農業部花蓮區農業改良場（2024）國產農漁畜產品教材：青蔥（附蔥爆牛肉作法）：https://fae.moa.gov.tw/redirect_files.php?id=119978
+- 新唐人電視台：蔥爆牛肉（2019-06-21）：https://www.ntdtv.com/b5/2019/06/21/a102605754.html
+- 元氣網今日主廚：牛肉料理（京醬牛肉醃法與炒法）：https://health.udn.com/health/story/6036/3394552
+- TVBS健康2.0：鮪魚蔥蛋（吳秉承主廚）：https://health.tvbs.com.tw/nutrition/327876
+- 元氣網今日主廚：蛋料理（菜脯蛋）：https://health.udn.com/health/story/6036/3215000
+
+三、圖片（各自授權，使用時必須顯名）
+圖片都來自 Wikimedia Commons（網址由 Commons API 取得），只選用 CC0、公有領域、CC BY、CC BY-SA 授權。
+CC BY / CC BY-SA 的圖片，展示時要寫出作者、授權名稱和授權連結，並註明是否有修改；CC BY-SA 的圖若修改後再分享，要用相同授權。
+相符程度：相符 0 道、相近 0 道（照片不是本食譜成品）、代替圖 2 道。
+整理時這個環境連不到 upload.wikimedia.org，請先打開幾張確認能顯示。
+
+tw-scallion-01 蔥爆牛肉｜代替圖（蔥照片）｜作者：Outlookxp｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:三星蔥田_20170702.jpg
+tw-scallion-02 蔥花蛋（蔥蛋）｜代替圖（蔥照片）｜作者：Outlookxp｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:三星蔥田_20170702.jpg

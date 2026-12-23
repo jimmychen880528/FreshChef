@@ -1,0 +1,24 @@
+FreshChef 官方教材食譜：國民健康署「植」感創意年菜食譜（2026）與臺南市衛生局範例食譜（7 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 衛福部國民健康署〈「植」感創意年菜迎新春 兼顧營養美味和低碳永續〉新聞稿附件「年菜食譜」（2026年2月10日）：https://www.mohw.gov.tw/dl-99305-82b084b1-447e-437d-b0f8-18ae9ed1df8b.html
+- 臺南市政府衛生局 115 年度社區營養推廣中心「古早味料理－越嚼越健康」徵稿計畫書 附件範例食譜：https://health.tainan.gov.tw/warehouse/16B01908-CBE7-4D0E-ACA3-1F5CBA07DE71/F_1769157383483e.pdf
+
+二、讀過但沒收的食譜
+- 五行堅果紫米飯：豆薯不在主檔、偏主食
+- 鮮菇素湯：猴頭菇、巴西蘑菇不在主檔
+- 起司堅果炸年糕、時令水果盅：點心
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-hpa2026-01 時蔬胡椒蒸雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-hpa2026-02 蔬菜芙蓉蛋羹｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-hpa2026-03 海鮮番茄盅｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-hpa2026-04 豆漿燉肉白菜鍋｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-hpa2026-05 豆腐蔬菜蒸鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-hpa2026-06 芝麻醬拌龍鬚菜｜沒有圖片
+gov-hpa2026-07 古早味虱目魚白菜滷｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg

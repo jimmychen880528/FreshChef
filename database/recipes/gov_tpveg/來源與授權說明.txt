@@ -1,0 +1,22 @@
+FreshChef 官方教材食譜：《在家動手做【一週蔬食食譜】》（臺北市立學校網站，內文沒有印出版單位）（7 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 《在家動手做【一週蔬食食譜】》（放在臺北市立學校網站 lsjh.tp.edu.tw，2025年上傳，內文沒有印出版單位和日期）：https://www.lsjh.tp.edu.tw/uploads/1745810852165rBePbRKV.pdf
+
+二、讀過但沒收的食譜
+- 三杯菇菇油腐、龍鬚蒼蠅頭、關東煮、海芽蚵白菜、蕃茄蚵白菜、枸杞油菜、咖哩燴寬粉、蠔油煙燻豆包卷、韓式大醬湯、髮菜菇菇羹、醬鳳梨冬瓜湯：主要食材有不在主檔的（白精靈菇、素肉、海帶結、蚵白菜、油菜、寬冬粉、煙燻豆包、大醬、髮菜、醬鳳梨）
+- 五穀飯、地瓜飯、燕麥飯、拌飯、炊飯：主食
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-tpveg-01 南瓜醬金黃豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-tpveg-02 蛋酥炒三筍｜沒有圖片
+gov-tpveg-03 豆皮燜白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-tpveg-04 照燒芝麻馬鈴薯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-tpveg-05 雙色花椰菜｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-tpveg-06 蟹黃蒸蛋｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-tpveg-07 芙蓉玉米濃湯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg

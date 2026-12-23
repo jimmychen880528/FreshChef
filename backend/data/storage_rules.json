@@ -1,0 +1,4232 @@
+{
+  "schema_version": 1,
+  "disclaimer": "保存天數是家用品質／管理提醒，不代表食品安全保證；包裝標示與實際保存條件優先。除有明確來源者外，均為估算。",
+  "references": {
+    "meat_seafood": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+    "produce": "https://extension.illinois.edu/blogs/simply-nutritious-quick-and-delicious/2023-09-01-learn-how-preserve-your-produce-pro",
+    "room_temperature": "https://extension.illinois.edu/food-safety/room-temperature-storage"
+  },
+  "foods": {
+    "高麗菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "大白菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "小白菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "青江菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "菠菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "空心菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "地瓜葉": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "A菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "大陸妹": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "美生菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "芥蘭菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "芥菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "娃娃菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "莧菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "茼蒿": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "韭菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豆苗": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "高麗菜苗": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "龍鬚菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蘿蔓": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "菜心": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "油麥菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "紅蘿蔔": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "白蘿蔔": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "馬鈴薯": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "地瓜": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "芋頭": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "山藥": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蓮藕": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "洋蔥": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛蒡": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "竹筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "茭白筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蘆筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "大頭菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "桂竹筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "麻竹筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "萵筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛番茄": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "小番茄": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "小黃瓜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "大黃瓜": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "絲瓜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "苦瓜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "冬瓜": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "南瓜": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "櫛瓜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "瓠瓜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "茄子": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "青椒": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "甜椒": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "玉米": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "玉米筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "佛手瓜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "糯米椒": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "四季豆": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豌豆莢": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "長豆": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "秋葵": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "皇帝豆": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "甜豆": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "青豆仁": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "青花菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "白花椰菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "韭菜花": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "金針花": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "青花筍": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "香菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鴻喜菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "金針菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "杏鮑菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "秀珍菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蘑菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "黑木耳": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "草菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "乾香菇": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鮑魚菇": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "綠豆芽": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "黃豆芽": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "芹菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "西洋芹": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "苜蓿芽": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "韭黃": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "山芹菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "茴香": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "酸菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "梅干菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蘿蔔乾": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "青蔥": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "大蒜": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "老薑": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "嫩薑": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "辣椒": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "九層塔": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "香菜": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蒜苗": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "紅蔥頭": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "香茅": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "巴西里": {
+      "category": "蔬菜",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 3,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "珠蔥": {
+      "category": "蔬菜",
+      "default_storage": "room_temperature",
+      "storage": {
+        "room_temperature": {
+          "days": 14,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬五花": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬梅花": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬里肌": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬腰內肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬絞肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬肉片": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬肉絲": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "排骨": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬腳": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "二層肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬肝": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "松阪豬": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬大腸": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬後腿肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬蹄膀": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豬肚": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞胸肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞腿": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "去骨雞腿肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞翅": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞翅腿": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞柳": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞絞肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞骨架": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "全雞": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞腳": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞胗": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛腱": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛肋條": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛肉片": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛絞肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛排": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛小排": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛腩": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牛筋": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "羊肉片": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "羊肉塊": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鴨肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "香腸": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "培根": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "火腿": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "臘肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "午餐肉": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "貢丸": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "肉鬆": {
+      "category": "肉類",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "虱目魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鱸魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鮭魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鯛魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鮪魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "秋刀魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鯖魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "白帶魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "石斑魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鱈魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "烏魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "土魠魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "午仔魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鯧魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "旗魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "吻仔魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鰻魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "肉魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "草魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "鰱魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "白蝦": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "草蝦": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蝦仁": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "螃蟹": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蝦米": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "紅蟳": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "泰國蝦": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "劍蝦": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "沙蝦": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "花枝": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "透抽": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "魷魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蛤蜊": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 1,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "牡蠣": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 1,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "干貝": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "章魚": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "海瓜子": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 1,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蜆": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 1,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "蟶子": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 1,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "魚丸": {
+      "category": "海鮮",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 2,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "板豆腐": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "嫩豆腐": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豆干": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豆包": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豆皮": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "油豆腐": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "凍豆腐": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "百頁豆腐": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "素雞": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "腐竹": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "千張": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豆干絲": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "黃豆": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": 7,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 30,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 90,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "毛豆": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "豆漿": {
+      "category": "豆",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 5,
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "frozen": {
+          "days": 60,
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    },
+    "雞蛋": {
+      "category": "蛋",
+      "default_storage": "refrigerated",
+      "storage": {
+        "room_temperature": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        },
+        "refrigerated": {
+          "days": 14,
+          "basis": "reference",
+          "source": "https://www.fda.gov.tw/tc/csmnewsContent.aspx?id=t622123&mid=267"
+        },
+        "frozen": {
+          "days": "—",
+          "basis": "estimated",
+          "source": "估算"
+        }
+      }
+    }
+  }
+}

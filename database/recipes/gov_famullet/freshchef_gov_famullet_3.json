@@ -1,0 +1,367 @@
+[
+ {
+  "id": "gov-famullet-01",
+  "name_zh": "烏仔魚煮豆醬",
+  "name_original": "烏仔魚煮豆醬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "燒・海鮮",
+  "description": "烏仔魚切塊炸金黃，香油爆香薑條蒜苗，加高湯和豆醬調味收汁，配燙過的娃娃菜。",
+  "main_ingredient": "烏魚",
+  "ingredients": [
+   {
+    "name": "烏魚",
+    "amount": "1尾（烏仔魚，約1公斤）",
+    "name_original": "烏魚",
+    "amount_original": "1尾（烏仔魚，約1公斤）"
+   },
+   {
+    "name": "薑",
+    "amount": "5公克（切條）",
+    "name_original": "薑",
+    "amount_original": "5公克（切條）"
+   },
+   {
+    "name": "蒜苗",
+    "amount": "10公克",
+    "name_original": "蒜苗",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "娃娃菜",
+    "amount": "10棵",
+    "name_original": "娃娃菜",
+    "amount_original": "10棵"
+   },
+   {
+    "name": "豆醬",
+    "amount": "20公克（水豆醬）",
+    "name_original": "豆醬",
+    "amount_original": "20公克（水豆醬）"
+   },
+   {
+    "name": "香菇精",
+    "amount": "5公克",
+    "name_original": "香菇精",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "糖",
+    "amount": "5公克",
+    "name_original": "糖",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "10公克",
+    "name_original": "醬油膏",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "味醂",
+    "amount": "10公克",
+    "name_original": "味醂",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "香油",
+    "amount": "10公克",
+    "name_original": "香油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "適量（原書沒寫份量）",
+    "name_original": "高湯",
+    "amount_original": "適量（原書沒寫份量）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "炸油適量",
+    "name_original": "沙拉油",
+    "amount_original": "炸油適量"
+   }
+  ],
+  "steps": [
+   "烏仔魚去鱗、去鰓，洗淨肚子，切斜塊。",
+   "油鍋加熱，把魚塊炸到金黃，撈起備用。",
+   "娃娃菜用滾水燙過備用。",
+   "炒鍋加香油，依序放薑條和蒜苗爆香，加入高湯和調味料，放入魚塊煮到收汁入味，和娃娃菜一起擺盤。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
+  "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
+  "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
+  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。原書是主廚食譜；作法沒寫魚塊什麼時候回鍋，這裡寫成加高湯後放入。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
+    "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/M%C3%BAjol_%28Mugil_cephalus%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg",
+  "image_match": "代替圖（烏魚照片）"
+ },
+ {
+  "id": "gov-famullet-02",
+  "name_zh": "花椒烏魚鍋",
+  "name_original": "鮮花椒烏魚鍋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "鍋物・海鮮",
+  "description": "烏魚片裹粉炸熟，放在黃豆芽高湯上，淋上煸香的花椒辣椒油。",
+  "main_ingredient": "烏魚",
+  "ingredients": [
+   {
+    "name": "烏魚",
+    "amount": "300公克",
+    "name_original": "烏魚",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "黃豆芽",
+    "amount": "300公克（燙熟）",
+    "name_original": "黃豆芽",
+    "amount_original": "300公克（燙熟）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "65公克",
+    "name_original": "沙拉油",
+    "amount_original": "65公克"
+   },
+   {
+    "name": "花椒油",
+    "amount": "65公克",
+    "name_original": "花椒油",
+    "amount_original": "65公克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "45公克（切段）",
+    "name_original": "芹菜",
+    "amount_original": "45公克（切段）"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "28公克（朝天椒25公克、乾辣椒3公克）",
+    "name_original": "乾辣椒",
+    "amount_original": "28公克（朝天椒25公克、乾辣椒3公克）"
+   },
+   {
+    "name": "蒜苗",
+    "amount": "40公克（切段）",
+    "name_original": "蒜苗",
+    "amount_original": "40公克（切段）"
+   },
+   {
+    "name": "花椒粒",
+    "amount": "10公克（紅花椒、青花椒各5公克）",
+    "name_original": "花椒粒",
+    "amount_original": "10公克（紅花椒、青花椒各5公克）"
+   },
+   {
+    "name": "高湯",
+    "amount": "1250公克",
+    "name_original": "高湯",
+    "amount_original": "1250公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "40公克",
+    "name_original": "米酒",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "10公克",
+    "name_original": "鹽",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "雞粉",
+    "amount": "7公克",
+    "name_original": "雞粉",
+    "amount_original": "7公克"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "適量",
+    "name_original": "胡椒鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "適量（蛋液）",
+    "name_original": "雞蛋",
+    "amount_original": "適量（蛋液）"
+   },
+   {
+    "name": "太白粉",
+    "amount": "適量",
+    "name_original": "太白粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "魚片裹上蛋液、太白粉和胡椒鹽，下油鍋炸熟。",
+   "熱油爆香乾辣椒和黃豆芽，加高湯、鹽和雞粉煮約5分鐘。",
+   "另用沙拉油爆香芹菜和蒜苗，加入黃豆芽湯一起煮開，倒進鍋具裡，放上魚片。",
+   "乾朝天椒用水稍微煮過後濾乾。",
+   "花椒油加熱，放入乾朝天椒和兩種花椒粒，煸出香味後淋在魚片上即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
+  "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
+  "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
+  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「鮮花椒烏魚鍋」，十人份；米酒原書列在調味料，作法沒寫何時加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
+    "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/M%C3%BAjol_%28Mugil_cephalus%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg",
+  "image_match": "代替圖（烏魚照片）"
+ },
+ {
+  "id": "gov-famullet-03",
+  "name_zh": "野菇烏魚捲佐奶油醬",
+  "name_original": "野菇烏魚捲佐奶油醬汁",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "蒸籠",
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "烏魚片醃過捲起蒸8分鐘，淋上紅蔥白酒奶油醬，配燙好的蔬菜。",
+  "main_ingredient": "烏魚",
+  "ingredients": [
+   {
+    "name": "烏魚",
+    "amount": "100公克",
+    "name_original": "烏魚",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "50公克",
+    "name_original": "鴻喜菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "50公克",
+    "name_original": "青花菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "50公克（黃）",
+    "name_original": "甜椒",
+    "amount_original": "50公克（黃）"
+   },
+   {
+    "name": "鮮奶油",
+    "amount": "50公克",
+    "name_original": "鮮奶油",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "韭菜",
+    "amount": "2支",
+    "name_original": "韭菜",
+    "amount_original": "2支"
+   },
+   {
+    "name": "白酒",
+    "amount": "30毫升",
+    "name_original": "白酒",
+    "amount_original": "30毫升"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "15公克",
+    "name_original": "紅蔥頭",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "100毫升（魚高湯）",
+    "name_original": "高湯",
+    "amount_original": "100毫升（魚高湯）"
+   },
+   {
+    "name": "米酒",
+    "amount": "適量",
+    "name_original": "米酒",
+    "amount_original": "適量"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "烏魚肉切長片，加米酒、胡椒粉和鹽稍微醃，鋪平捲起；鴻喜菇用韭菜綁好，一起放進蒸籠蒸約8分鐘。",
+   "青花菜、紅蘿蔔和黃甜椒用滾水燙過。",
+   "起油鍋爆香紅蔥，加白酒嗆一下，再加魚高湯，用鮮奶油調味並勾芡。",
+   "烏魚捲切片裝盤，淋上醬汁，擺上蔬菜即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
+  "source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
+  "original_source_url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf",
+  "notes": "【單一官方來源】份量照原書：財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「野菇烏魚捲佐奶油醬汁」；原書寫勾芡但沒列太白粉。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "財團法人台灣養殖漁業發展基金會《烏金饗宴》食譜（放在農業部漁業署網站，沒有印出版日期）",
+    "url": "https://wm.moa.gov.tw/upload/fa/files/web_structure/487/%E7%83%8F%E9%87%91%E9%A5%97%E5%AE%B4(%E9%A3%9F%E8%AD%9C).pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/M%C3%BAjol_%28Mugil_cephalus%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mújol_(Mugil_cephalus),_Parque_natural_de_la_Arrábida,_Portugal,_2021-09-09,_DD_25.jpg",
+  "image_match": "代替圖（烏魚照片）"
+ }
+]

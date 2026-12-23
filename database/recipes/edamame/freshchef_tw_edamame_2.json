@@ -1,0 +1,187 @@
+[
+ {
+  "id": "tw-edamame-01",
+  "name_zh": "涼拌鹽水毛豆",
+  "name_original": "涼拌鹽水毛豆",
+  "cuisine": "台式",
+  "category": "涼拌・蔬菜",
+  "description": "帶殼毛豆加鹽和八角煮過再冰鎮，是台灣熱炒店和便利商店常見的小菜。",
+  "main_ingredient": "毛豆",
+  "ingredients": [
+   {
+    "name": "帶殼毛豆",
+    "amount": "500公克",
+    "name_original": "帶殼毛豆",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "鹽（煮豆用）",
+    "amount": "1大匙",
+    "name_original": "鹽（煮豆用）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1小匙",
+    "name_original": "糖",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "八角",
+    "amount": "1顆",
+    "name_original": "八角",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "水",
+    "amount": "蓋過毛豆",
+    "name_original": "水",
+    "amount_original": "蓋過毛豆"
+   },
+   {
+    "name": "鹽（拌味用）",
+    "amount": "1/2小匙",
+    "name_original": "鹽（拌味用）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "黑胡椒粉",
+    "amount": "適量",
+    "name_original": "黑胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "蒜末",
+    "amount": "1小匙（可省略）",
+    "name_original": "蒜末",
+    "amount_original": "1小匙（可省略）"
+   }
+  ],
+  "steps": [
+   "毛豆用清水搓洗乾淨，剪掉兩端可以更入味（可省略）。",
+   "鍋中放水煮滾，加入煮豆用的鹽、糖和八角，再放毛豆，水量剛好蓋過毛豆。",
+   "大火再煮滾後轉中火，蓋上鍋蓋煮3到5分鐘，豆子熟了就撈起，煮太久顏色會變黃。",
+   "毛豆用冷水沖涼，瀝乾水分。",
+   "拌入鹽和黑胡椒粉，放冰箱冷藏約30分鐘。",
+   "要吃之前拌入香油和蒜末。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Edamame_on_a_bamboo_bowl_by_yomi955.jpg",
+  "notes": "【份量部分未確定】鹽、糖、八角、拌料的份量只對到肥丁手工坊一個來源；煮的時間對過兩個來源（3分鐘和約5分鐘），所以寫3到5分鐘。未經實際試做，使用前請試做確認。圖片：照片是一碗水煮毛豆（日式枝豆），沒有拌香油和蒜末。",
+  "amount_check": "部分未確定",
+  "image_author": "yomi955（Flickr）",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Edamame_on_a_bamboo_bowl_by_yomi955.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "肥丁手工坊：涼拌蒜香毛豆",
+    "url": "https://beanpanda.com/19331"
+   },
+   {
+    "title": "元氣網：毛豆怎麼煮（整理自國民健康署、農業兒童網）",
+    "url": "https://health.udn.com/health/story/6037/3856735"
+   }
+  ]
+ },
+ {
+  "id": "tw-edamame-02",
+  "name_zh": "毛豆炒蝦仁",
+  "name_original": "毛豆炒蝦仁",
+  "cuisine": "台式",
+  "category": "熱炒・海鮮",
+  "description": "翠綠的毛豆仁配上彈牙蝦仁，加一點水燜熟，是很受歡迎的便當菜。",
+  "main_ingredient": "毛豆",
+  "ingredients": [
+   {
+    "name": "毛豆仁（冷凍或新鮮）",
+    "amount": "300公克",
+    "name_original": "毛豆仁（冷凍或新鮮）",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "200公克",
+    "name_original": "蝦仁",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "米酒（醃蝦）",
+    "amount": "1大匙",
+    "name_original": "米酒（醃蝦）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水或雞高湯",
+    "amount": "100毫升",
+    "name_original": "水或雞高湯",
+    "amount_original": "100毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蝦仁退冰後挑掉腸泥，加米酒抓勻，醃一下。",
+   "冷凍毛豆仁退冰、沖洗後瀝乾；蒜頭切末。",
+   "鍋中放油，中火爆香蒜末，放入蝦仁炒到變色。",
+   "加入毛豆仁和水（或高湯），蓋上鍋蓋燜煮2到3分鐘，到毛豆熟透。",
+   "開蓋，加鹽和白胡椒粉調味，拌勻就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Shelled_edamame_beans.jpg",
+  "notes": "【份量部分未確定】毛豆300到400公克、油1大匙、蒜頭、加水燜對過Flambo和Cookpad；蝦仁200公克是照Flambo的比例縮小；燜2到3分鐘只有Flambo寫，Cookpad沒寫時間。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用毛豆的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shelled_edamame_beans.jpg",
+  "image_match": "代替圖（毛豆照片）",
+  "reference_pages": [
+   {
+    "title": "Flambo：毛豆炒蝦仁",
+    "url": "https://flambo.com.tw/blogs/recipes/%E6%AF%9B%E8%B1%86%E7%82%92%E8%9D%A6%E4%BB%81-pan-fried-peeled-shrimp-and-edamame"
+   },
+   {
+    "title": "Cookpad：毛豆炒蝦仁（蘇珊廖）",
+    "url": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11678648"
+   }
+  ]
+ }
+]
