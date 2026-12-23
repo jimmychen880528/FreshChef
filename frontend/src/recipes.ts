@@ -303,14 +303,18 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
   }
   const showResults=()=>{if(results)el('recipe-results').scrollIntoView({behavior:'smooth',block:'start'});};
   const PAGE=100;   // 食譜庫有兩千多道，一次全部畫出來會很慢，分批讀
-  const catalogCard=(r:CatalogRecipe):string=>'<article class="card catalog-recipe"><h2>'+E(r.title)+'</h2><p><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(r.source_text?'<details><summary>查看來源原文</summary><pre class="recipe-source">'+E(r.source_text)+'</pre></details>':'')+'<p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p><p class="muted">來源：'+sourceLink(r.source_url,r.source)+' · '+E(r.source_license)+'</p>'+ratingWidget(r,'/recipe-catalog/'+r.id+'/rating')+'</article>';
+  // 卡片只放名稱、人份時間與食材（最多三行），做法、份量、廚具收進「看做法」，各卡高度才一致
+  const amount=(i:CatalogRecipe['ingredients'][number])=>i.unit==='適量'?'適量':E(i.quantity)+' '+E(i.unit);
+  const catalogCard=(r:CatalogRecipe):string=>'<article class="card catalog-recipe"><h2 title="'+E(r.title)+'">'+E(r.title)+'</h2><p class="catalog-meta"><span class="tag">'+E(r.cuisine_tag)+'</span> '+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘</p><p class="catalog-ingredients"><strong>食材：</strong>'+E(r.ingredients.map(i=>i.name).join('、'))+'</p>'+
+    '<details class="catalog-detail"><summary>看做法（'+r.steps.length+' 步）</summary><h3>食材份量</h3><ul class="catalog-amounts">'+r.ingredients.map(i=>'<li><span>'+E(i.name)+'</span><span>'+amount(i)+'</span></li>').join('')+'</ul><h3>製作方法</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol><p><strong>廚具：</strong>'+E(r.required_kitchenware.join('、')||'未指定')+'</p>'+(r.source_text?'<details><summary>查看來源原文</summary><pre class="recipe-source">'+E(r.source_text)+'</pre></details>':'')+'<p class="muted">來源：'+sourceLink(r.source_url,r.source)+' · '+E(r.source_license)+'</p></details>'+
+    '<div class="catalog-rating">'+ratingWidget(r,'/recipe-catalog/'+r.id+'/rating')+'</div></article>';
   async function catalog(n:number,cuisine:string=catalogCuisine){
     catalogCuisine=cuisine;
     root.innerHTML=heading(8,'食譜資料庫')+'<p>讀取食譜與製作方法中…</p>';
     const read=(offset:number)=>api<CatalogRecipe[]>('member','/recipe-catalog?limit='+PAGE+'&offset='+offset+'&cuisine='+encodeURIComponent(cuisine)+'&q='+encodeURIComponent(catalogQuery));
     try{
       const rows=await read(0);if(!active(n))return;
-      root.innerHTML=heading(8,'查看來源、分類、食材與製作方法')+'<div class="bar">'+link(8,'回推薦設定')+link(21,'料理日記')+'<label>菜系<select id="catalog-cuisine">'+['',...CUISINES].map(c=>'<option value="'+E(c)+'" '+(c===cuisine?'selected':'')+'>'+(c||'全部菜系')+'</option>').join('')+'</select></label><span class="muted" id="catalog-count"></span></div>'+
+      root.innerHTML=heading(8,'查看來源、分類、食材與製作方法')+'<div class="bar">'+link(8,'回推薦設定')+link(21,'料理日記')+'<label class="catalog-cuisine-label">菜系<select id="catalog-cuisine">'+['',...CUISINES].map(c=>'<option value="'+E(c)+'" '+(c===cuisine?'selected':'')+'>'+(c||'全部菜系')+'</option>').join('')+'</select></label><span class="muted" id="catalog-count"></span></div>'+
         '<form class="card form" id="catalog-search"><label>搜尋料理名稱<input name="q" maxlength="80" value="'+E(catalogQuery)+'"></label>'+errorBlock+'<button type="submit">搜尋</button></form>'+
         (rows.length?'<div class="grid" id="catalog-list">'+rows.map(catalogCard).join('')+'</div><div class="bar"><button type="button" class="secondary" id="catalog-more">顯示更多</button></div>':'<div class="card">目前沒有這個菜系的食譜資料。</div>');
       bindForm('catalog-search',async(f,alive)=>{catalogQuery=value(f,'q').trim();if(alive())go('8/catalog');});

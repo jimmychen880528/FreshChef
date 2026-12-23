@@ -127,3 +127,22 @@ dialog.photo-intake-dialog{width:min(54rem,calc(100% - 24px));max-height:90dvh;p
 @media(max-width:720px){.photo-intake-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:335px){.photo-intake-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:500px){.ingredient-art-frame img{width:min(100%,76px)}}
+
+/* 食譜資料庫卡片：名稱與食材固定在上、評分貼底，做法收合，卡片高度一致 */
+.catalog-recipe {display:flex; flex-direction:column;}
+#catalog-list {align-items:start;}   /* 打開一張的「看做法」不撐高同一排的其他卡片 */
+.catalog-recipe h2 {font-size:1.2rem; margin-bottom:.35rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.catalog-ingredients {display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; line-height:1.6; min-height:4.8em;}
+.catalog-detail {margin:.25rem 0 .5rem;}
+.catalog-detail > summary {cursor:pointer; font-weight:600; color:#7a5a1e; padding:.25rem 0;}
+.catalog-detail h3 {font-size:.95rem; margin:.6rem 0 .3rem;}
+.catalog-amounts {list-style:none; padding:0; margin:0; font-size:.9rem;}
+.catalog-amounts li {display:flex; justify-content:space-between; gap:.5rem; border-bottom:1px dashed var(--line); padding:.15rem 0;}
+.catalog-amounts li span:last-child {color:#6f675b; white-space:nowrap;}
+.catalog-cuisine-label {display:inline-flex; align-items:center; gap:.5rem; margin:0;}   /* 「菜系」與下拉選單留間距，和同排按鈕垂直置中 */
+.catalog-meta {white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}   /* 菜系＋人份時間固定一行，同排星星才對齊 */
+/* 卡片最窄約 220px：五顆星要排在同一行（只影響食譜資料庫，詳細頁的評分不變），點擊區仍 ≥32px */
+.catalog-recipe .recipe-rating {margin:.4rem 0 0; padding:.35rem .4rem;}
+.catalog-recipe .rating-stars {flex-wrap:nowrap; gap:1px; margin:.15rem 0;}
+.catalog-recipe .rating-stars .rating-star {min-width:32px; min-height:32px; font-size:1.35rem;}
+.catalog-recipe .recipe-rating small {font-size:.72rem;}
