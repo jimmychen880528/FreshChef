@@ -1,0 +1,1119 @@
+[
+ {
+  "id": "gov-tpedu-01",
+  "name_zh": "薑絲香菇炒菠菜",
+  "name_original": "綠菠青蔬佐鮮菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "熱炒・蔬菜",
+  "description": "薑絲和鮮香菇先炒香，再下菠菜炒到變軟翠綠，起鍋前加鹽。",
+  "main_ingredient": "菠菜",
+  "ingredients": [
+   {
+    "name": "菠菜",
+    "amount": "400公克",
+    "name_original": "菠菜",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "40公克（生香菇）",
+    "name_original": "香菇",
+    "amount_original": "40公克（生香菇）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克",
+    "name_original": "薑絲",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "10公克",
+    "name_original": "沙拉油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "菠菜切掉根部，洗淨切成約3公分；鮮香菇切片。",
+   "熱鍋加油，先炒薑絲，再放香菇炒香。",
+   "放入菠菜炒到變軟翠綠，起鍋前加鹽即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「綠菠青蔬佐鮮菇」，約4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Spinacia_oleracea_14.jpg",
+  "image_author": "Krish Dulal",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg",
+  "image_match": "代替圖（菠菜照片）"
+ },
+ {
+  "id": "gov-tpedu-02",
+  "name_zh": "芹菜木耳炒干絲",
+  "name_original": "春芽嫩絲伴香芹",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "熱炒・蔬菜",
+  "description": "芹菜和白干絲燙過，和木耳絲一起炒，加一點水燜一下再加鹽。",
+  "main_ingredient": "芹菜",
+  "ingredients": [
+   {
+    "name": "芹菜",
+    "amount": "300公克",
+    "name_original": "芹菜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "豆干絲",
+    "amount": "90公克（白干絲）",
+    "name_original": "豆干絲",
+    "amount_original": "90公克（白干絲）"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "90公克",
+    "name_original": "黑木耳",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2茶匙",
+    "name_original": "鹽",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "芹菜切掉根部，切成5到6公分的段；木耳切絲。",
+   "芹菜和白干絲用熱水燙過，瀝乾。",
+   "熱油炒木耳絲，加入芹菜、干絲和少許水，蓋上鍋蓋燜一下，加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「春芽嫩絲伴香芹」，約6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Snijselderij_Apium_graveolens.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijselderij_Apium_graveolens.jpg",
+  "image_match": "代替圖（芹菜照片）"
+ },
+ {
+  "id": "gov-tpedu-03",
+  "name_zh": "青蔥炒肉絲",
+  "name_original": "翠綠蔥白拌鮮豚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "熱炒・豬肉",
+  "description": "肉絲用鹽和太白粉醃5分鐘，先和蔥白炒到變白，再下蔥綠和米酒拌炒。",
+  "main_ingredient": "豬肉絲",
+  "ingredients": [
+   {
+    "name": "豬肉絲",
+    "amount": "200公克",
+    "name_original": "豬肉絲",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "100公克",
+    "name_original": "青蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1公克",
+    "name_original": "太白粉",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "15公克",
+    "name_original": "沙拉油",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2茶匙",
+    "name_original": "鹽",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "青蔥切成約3公分的段，蔥白和蔥綠分開。",
+   "肉絲加鹽和太白粉（各約1公克）抓勻，醃5分鐘。",
+   "熱油炒肉絲和蔥白，炒到肉變白。",
+   "加入蔥綠、剩下的鹽和米酒，翻炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「翠綠蔥白拌鮮豚」，約4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tpedu-04",
+  "name_zh": "醬油枸杞秋葵",
+  "name_original": "綠精靈秋葵佐醬汁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙青菜・蔬菜",
+  "description": "秋葵和枸杞燙1到2分鐘，放涼後淋清醬油。",
+  "main_ingredient": "秋葵",
+  "ingredients": [
+   {
+    "name": "秋葵",
+    "amount": "300公克",
+    "name_original": "秋葵",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙（清醬油）",
+    "name_original": "醬油",
+    "amount_original": "2湯匙（清醬油）"
+   },
+   {
+    "name": "枸杞",
+    "amount": "10公克",
+    "name_original": "枸杞",
+    "amount_original": "10公克"
+   }
+  ],
+  "steps": [
+   "秋葵切掉蒂頭和較硬的部分。",
+   "秋葵和枸杞放進滾水燙1到2分鐘，撈起瀝乾。",
+   "放涼後淋上醬油，撒上枸杞即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「綠精靈秋葵佐醬汁」，約6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_author": "Earth100",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+  "image_match": "代替圖（秋葵照片）"
+ },
+ {
+  "id": "gov-tpedu-05",
+  "name_zh": "大黃瓜鑲肉",
+  "name_original": "菇香青玉蒸鮮肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・豬肉",
+  "description": "大黃瓜切段挖籽，填入香菇紅蘿蔔絞肉餡，放電鍋蒸熟。",
+  "main_ingredient": "大黃瓜",
+  "ingredients": [
+   {
+    "name": "大黃瓜",
+    "amount": "800公克",
+    "name_original": "大黃瓜",
+    "amount_original": "800公克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "240公克",
+    "name_original": "豬絞肉",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "5朵（小）",
+    "name_original": "乾香菇",
+    "amount_original": "5朵（小）"
+   },
+   {
+    "name": "鹽",
+    "amount": "2茶匙",
+    "name_original": "鹽",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "少許",
+    "name_original": "水",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "大黃瓜削皮，切成4到5公分的段，挖掉中間的籽。",
+   "乾香菇泡軟後切末，紅蘿蔔切末。",
+   "絞肉加香菇、紅蘿蔔、香油、鹽、太白粉和少許水拌勻。",
+   "把肉餡填進大黃瓜段，排在盤子上，放進電鍋，外鍋加1.5杯水，蒸到熟透。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「菇香青玉蒸鮮肉」，約6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cucumis_sativus1.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
+  "image_match": "代替圖（大黃瓜照片）"
+ },
+ {
+  "id": "gov-tpedu-06",
+  "name_zh": "鹹蛋黃杏鮑菇",
+  "name_original": "黃金流沙舞杏鮑菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "熱炒・菇類",
+  "description": "杏鮑菇先乾煎，再和炒到起泡的鹹蛋黃、蒜、辣椒和蛋白拌勻。",
+  "main_ingredient": "杏鮑菇",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "300公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "鹹鴨蛋",
+    "amount": "3顆蛋黃、2顆蛋白（熟）",
+    "name_original": "鹹鴨蛋",
+    "amount_original": "3顆蛋黃、2顆蛋白（熟）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1根",
+    "name_original": "辣椒",
+    "amount_original": "1根"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "椒鹽粉",
+    "amount": "1茶匙",
+    "name_original": "椒鹽粉",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "5茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "5茶匙"
+   }
+  ],
+  "steps": [
+   "杏鮑菇切滾刀塊；鹹蛋黃和蛋白分別切碎；蒜頭和辣椒切末。",
+   "用2茶匙油把杏鮑菇煎到表面乾，盛起。",
+   "再加3茶匙油，放鹹蛋黃炒到起泡。",
+   "加入蒜、辣椒、蛋白和杏鮑菇拌勻，撒上椒鹽粉和蔥花即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「黃金流沙舞杏鮑菇」，約4人份；原書作法沒寫椒鹽粉和蔥什麼時候放，這裡寫成最後加。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Seta_de_cardo_%28Pleurotus_eryngii%29%2C_2012-10-03%2C_DD_01.JPG",
+  "image_author": "Diego Delso",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
+  "image_match": "代替圖（杏鮑菇照片）"
+ },
+ {
+  "id": "gov-tpedu-07",
+  "name_zh": "彩椒炒茭白筍",
+  "name_original": "彩椒茭白筍三重奏",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "熱炒・蔬菜",
+  "description": "茭白筍切滾刀塊先炒軟，再加紅黃甜椒炒熟，加鹽起鍋。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "400公克",
+    "name_original": "茭白筍",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "60公克（紅、黃各30公克）",
+    "name_original": "甜椒",
+    "amount_original": "60公克（紅、黃各30公克）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "10公克",
+    "name_original": "沙拉油",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "茭白筍切滾刀塊，甜椒切粗條。",
+   "熱油先炒茭白筍到變軟，再加甜椒炒熟。",
+   "起鍋前加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「彩椒茭白筍三重奏」，約4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-tpedu-08",
+  "name_zh": "蓮藕排骨湯",
+  "name_original": "暖心秋藕燉嫩排",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "蓮藕切厚片和水煮滾，放排骨再滾後轉中小火燉20到45分鐘。",
+  "main_ingredient": "蓮藕",
+  "ingredients": [
+   {
+    "name": "蓮藕",
+    "amount": "600公克",
+    "name_original": "蓮藕",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "300公克",
+    "name_original": "排骨",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "薑",
+    "amount": "30公克（切片）",
+    "name_original": "薑",
+    "amount_original": "30公克（切片）"
+   },
+   {
+    "name": "鹽",
+    "amount": "10到15公克",
+    "name_original": "鹽",
+    "amount_original": "10到15公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "適量",
+    "name_original": "水",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蓮藕洗淨去皮，切厚片；排骨洗淨。",
+   "水和蓮藕一起煮滾，放入排骨再煮滾。",
+   "轉中小火，蓋上鍋蓋燉20到45分鐘，到蓮藕變軟。",
+   "關火前加鹽和米酒即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「暖心秋藕燉嫩排」，約4人份；原書薑片寫在材料裡，作法沒寫何時放，這裡和蓮藕一起放。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Lotus_root.jpg",
+  "image_author": "FotoosRobin",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg",
+  "image_match": "代替圖（蓮藕照片）"
+ },
+ {
+  "id": "gov-tpedu-09",
+  "name_zh": "醋漬雙色蘿蔔絲",
+  "name_original": "酸甜蘿蔔伴冬陽",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [],
+  "category": "涼拌・蔬菜",
+  "description": "白蘿蔔和紅蘿蔔切細絲，拌入糖醋冷藏24小時。",
+  "main_ingredient": "白蘿蔔",
+  "ingredients": [
+   {
+    "name": "白蘿蔔",
+    "amount": "200公克",
+    "name_original": "白蘿蔔",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "醋",
+    "amount": "30公克（糯米醋）",
+    "name_original": "醋",
+    "amount_original": "30公克（糯米醋）"
+   },
+   {
+    "name": "糖",
+    "amount": "20公克（砂糖）",
+    "name_original": "糖",
+    "amount_original": "20公克（砂糖）"
+   }
+  ],
+  "steps": [
+   "白蘿蔔和紅蘿蔔洗淨，切成細絲。",
+   "砂糖加進糯米醋，攪拌到完全溶解。",
+   "和蘿蔔絲拌勻，放冰箱冷藏，24小時後就可以吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「酸甜蘿蔔伴冬陽」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Different_kinds_of_White_Radish.png",
+  "image_author": "KimYunmi",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png",
+  "image_match": "代替圖（白蘿蔔照片）"
+ },
+ {
+  "id": "gov-tpedu-10",
+  "name_zh": "雙色花椰炒彩椒",
+  "name_original": "雙色花椰聖誕派對",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "熱炒・蔬菜",
+  "description": "白花椰和綠花椰燙1到2分鐘，再和紅蘿蔔絲、甜椒絲、蒜片一起炒。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "白花椰菜",
+    "amount": "300公克",
+    "name_original": "白花椰菜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "300公克",
+    "name_original": "青花菜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "60公克（切絲）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "60公克（切絲）"
+   },
+   {
+    "name": "甜椒",
+    "amount": "120公克（紅、黃各60公克，切絲）",
+    "name_original": "甜椒",
+    "amount_original": "120公克（紅、黃各60公克，切絲）"
+   },
+   {
+    "name": "蒜片",
+    "amount": "20公克",
+    "name_original": "蒜片",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "白花椰和綠花椰切成小朵，削掉粗梗，洗淨。",
+   "放進滾水燙1到2分鐘，撈起瀝乾。",
+   "熱油炒紅蘿蔔絲、甜椒絲和蒜片，加入花椰菜炒熟，加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「雙色花椰聖誕派對」，約4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《四季食蔬好味道—幸福營養好食光DIY手冊》（2024年10月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20241024/20241024102714_90531.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-tpedu-11",
+  "name_zh": "涼拌小黃瓜雞絲",
+  "name_original": "小黃瓜佐雞絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・雞肉",
+  "description": "雞胸肉煮熟撕絲，和燙過的小黃瓜、紅蘿蔔、甜椒絲拌醬油蒜末。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "450公克（去骨）",
+    "name_original": "雞胸肉",
+    "amount_original": "450公克（去骨）"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "100公克",
+    "name_original": "小黃瓜",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "甜椒",
+    "amount": "100公克（紅40公克、黃60公克）",
+    "name_original": "甜椒",
+    "amount_original": "100公克（紅40公克、黃60公克）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "30公克",
+    "name_original": "青蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "30公克",
+    "name_original": "蒜頭",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "1公克",
+    "name_original": "白芝麻",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "醬油",
+    "amount": "2.5湯匙",
+    "name_original": "醬油",
+    "amount_original": "2.5湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "0.5茶匙",
+    "name_original": "香油",
+    "amount_original": "0.5茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1公克",
+    "name_original": "鹽",
+    "amount_original": "1公克"
+   },
+   {
+    "name": "糖",
+    "amount": "2公克",
+    "name_original": "糖",
+    "amount_original": "2公克"
+   }
+  ],
+  "steps": [
+   "蔥切蔥花，蒜頭切末。",
+   "小黃瓜、甜椒和紅蘿蔔洗淨切絲，放進滾水燙約1分鐘，瀝乾。",
+   "雞胸肉煮到全熟，放涼後用手撕成絲。",
+   "雞絲和所有菜絲放在一起，加醬油、蒜末、香油、鹽和糖拌勻。",
+   "盛盤後撒上蔥花和白芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《幸福營養好食光》（2023年11月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「小黃瓜佐雞絲」，6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-tpedu-12",
+  "name_zh": "焗烤五彩蔬菜",
+  "name_original": "焗烤五彩蔬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・蔬菜",
+  "description": "八種蔬菜切好淋橄欖油和香料，180度烤10到12分鐘，撒起司再烤10分鐘。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "甜椒",
+    "amount": "20公克（紅、黃）",
+    "name_original": "甜椒",
+    "amount_original": "20公克（紅、黃）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "15公克",
+    "name_original": "洋蔥",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "櫛瓜",
+    "amount": "10公克",
+    "name_original": "櫛瓜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "10公克",
+    "name_original": "香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "南瓜",
+    "amount": "10公克",
+    "name_original": "南瓜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "10公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "10公克",
+    "name_original": "牛番茄",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "玉米筍",
+    "amount": "10公克",
+    "name_original": "玉米筍",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "起司絲",
+    "amount": "25公克（乳酪絲）",
+    "name_original": "起司絲",
+    "amount_original": "25公克（乳酪絲）"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1湯匙",
+    "name_original": "橄欖油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "0.5茶匙",
+    "name_original": "鹽",
+    "amount_original": "0.5茶匙"
+   },
+   {
+    "name": "義大利香料",
+    "amount": "1茶匙",
+    "name_original": "義大利香料",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "0.5茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "0.5茶匙"
+   }
+  ],
+  "steps": [
+   "所有蔬菜洗淨，切成適當大小，放進烤盤。",
+   "淋上橄欖油，撒鹽、黑胡椒和義大利香料拌勻。",
+   "烤箱預熱180℃，烤10到12分鐘後取出。",
+   "均勻撒上起司絲，再烤10分鐘即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《幸福營養好食光》（2023年11月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「焗烤五彩蔬」，6人份。番茄沒寫品種，寫牛番茄。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-tpedu-13",
+  "name_zh": "蒜泥白肉",
+  "name_original": "佐蒜白肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・豬肉",
+  "description": "豬肉片和蔥段薑片加米酒煮熟，淋上蒜末辣椒醬油醬汁，撒香菜。",
+  "main_ingredient": "豬肉片",
+  "ingredients": [
+   {
+    "name": "豬肉片",
+    "amount": "500公克",
+    "name_original": "豬肉片",
+    "amount_original": "500公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "60公克",
+    "name_original": "青蔥",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "50公克",
+    "name_original": "蒜頭",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "香菜",
+    "amount": "30公克",
+    "name_original": "香菜",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "20公克",
+    "name_original": "辣椒",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "米酒",
+    "amount": "2湯匙",
+    "name_original": "米酒",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "3湯匙",
+    "name_original": "醬油",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "香油",
+    "amount": "0.5茶匙",
+    "name_original": "香油",
+    "amount_original": "0.5茶匙"
+   },
+   {
+    "name": "糖",
+    "amount": "2公克",
+    "name_original": "糖",
+    "amount_original": "2公克"
+   }
+  ],
+  "steps": [
+   "蔥切段，薑切片，蒜頭和辣椒切末，香菜切約1公分。",
+   "蔥段、薑片和豬肉片放進水裡煮滾，加米酒去腥，煮到肉全熟後撈起。",
+   "醬油、蒜末、辣椒、香油和糖拌勻。",
+   "豬肉排在盤子上，淋上醬汁，撒上香菜即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《幸福營養好食光》（2023年11月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「佐蒜白肉」，6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-tpedu-14",
+  "name_zh": "馬鈴薯蛋沙拉",
+  "name_original": "蛋沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・雞蛋",
+  "description": "蛋和馬鈴薯一起煮熟切小塊，拌小黃瓜丁、玉米粒和美乃滋。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "半顆（約50公克）",
+    "name_original": "馬鈴薯",
+    "amount_original": "半顆（約50公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆（約60公克）",
+    "name_original": "雞蛋",
+    "amount_original": "1顆（約60公克）"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "15公克",
+    "name_original": "小黃瓜",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "玉米",
+    "amount": "15公克（玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "15公克（玉米粒）"
+   },
+   {
+    "name": "美乃滋",
+    "amount": "1/2湯匙",
+    "name_original": "美乃滋",
+    "amount_original": "1/2湯匙"
+   }
+  ],
+  "steps": [
+   "蛋和馬鈴薯放進鍋裡，加水蓋過，開火煮滾後再煮10到15分鐘，確定都熟透；關火燜約10分鐘再取出。",
+   "小黃瓜洗淨切小丁。",
+   "蛋和馬鈴薯放涼後剝殼去皮，切小塊。",
+   "蛋、馬鈴薯、小黃瓜和玉米粒放在一起，加美乃滋拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+  "source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "original_source_url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf",
+  "notes": "【單一官方來源】份量照原書：臺北市政府教育局《幸福營養好食光》（2023年11月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「蛋沙拉」，1人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺北市政府教育局《幸福營養好食光》（2023年11月）",
+    "url": "https://eatingright.tp.edu.tw/attached/file/20231204/20231204114037_24964.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ }
+]

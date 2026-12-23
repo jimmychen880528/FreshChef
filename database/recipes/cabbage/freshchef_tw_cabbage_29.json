@@ -1,0 +1,2595 @@
+[
+ {
+  "id": "tw-cabbage-01",
+  "name_zh": "蒜炒高麗菜",
+  "name_original": "蒜炒高麗菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "台灣家家戶戶最常見的炒青菜，大火快炒保留高麗菜的脆甜，只用蒜頭和鹽就很下飯。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "半顆（約500公克）",
+    "name_original": "高麗菜",
+    "amount_original": "半顆（約500公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4瓣",
+    "name_original": "蒜頭",
+    "amount_original": "4瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "紅蘿蔔（配色，可省略）",
+    "amount": "少許",
+    "name_original": "紅蘿蔔（配色，可省略）",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "高麗菜剝開洗淨，用手撕或切成約一口大小，較厚的菜梗斜切成薄片，瀝乾水分。",
+   "蒜頭拍碎後切末；紅蘿蔔切細絲。",
+   "鍋中放油，蒜末趁油還沒熱時下鍋，用中火慢慢炒到微黃出香味。",
+   "轉大火，先下菜梗和紅蘿蔔翻炒約30秒，再放入菜葉快速翻炒。",
+   "沿鍋邊淋入水，讓蒸氣幫助菜葉變軟，翻炒約1到2分鐘到菜葉稍微變透明。",
+   "撒鹽拌勻，菜還帶點脆度時就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/%E7%82%92%E9%AB%98%E9%BA%97%E8%8F%9C_-_panoramio.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：一般的炒高麗菜照片，看不到蒜頭",
+  "image_author": "Tianmu peter (Panoramio)",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E7%82%92%E9%AB%98%E9%BA%97%E8%8F%9C_-_panoramio.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "風傳媒：炒高麗菜別只會加蒜頭蝦米（炒法技巧）",
+    "url": "https://www.storm.mg/article/11153324"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-02",
+  "name_zh": "蝦米高麗菜（開陽高麗菜）",
+  "name_original": "蝦米高麗菜（開陽高麗菜）",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "蝦米先爆香，讓海味融進高麗菜裡，是台式熱炒店和家裡餐桌都很常見的一道。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "半顆（約500公克）",
+    "name_original": "高麗菜",
+    "amount_original": "半顆（約500公克）"
+   },
+   {
+    "name": "蝦米",
+    "amount": "1大匙（約10公克）",
+    "name_original": "蝦米",
+    "amount_original": "1大匙（約10公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "蝦米用清水沖一下，再泡溫水約10分鐘到軟，瀝乾（泡蝦米的水留著）。",
+   "高麗菜洗淨切成一口大小；蒜頭切片。",
+   "鍋中放油以中小火爆香蒜片和蝦米，炒到蝦米散發香氣，從鍋邊淋入米酒。",
+   "轉大火放入高麗菜翻炒，加入2大匙泡蝦米的水。",
+   "炒到菜葉軟化，用鹽和白胡椒調味（蝦米本身有鹹味，鹽可先少放再試味），拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-03",
+  "name_zh": "高麗菜炒肉絲",
+  "name_original": "高麗菜炒肉絲",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "肉絲先醃過再炒會比較嫩，搭配高麗菜就是一道有菜有肉的便當菜。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/3顆（約400公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/3顆（約400公克）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "150公克",
+    "name_original": "豬肉絲",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "辣椒（可省略）",
+    "amount": "半條",
+    "name_original": "辣椒（可省略）",
+    "amount_original": "半條"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1小匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1小匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1/2小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "肉絲加醬油、米酒抓勻，再拌入太白粉，靜置約10分鐘。",
+   "高麗菜洗淨切粗絲或小片；蒜頭切片，辣椒斜切。",
+   "鍋中放1大匙油，中大火把肉絲炒到變色、約八分熟，先盛起。",
+   "原鍋補半大匙油，爆香蒜片和辣椒，下高麗菜大火翻炒，淋入水。",
+   "菜葉變軟後把肉絲倒回鍋中，加鹽炒勻即可起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Pork_and_cabbage_stir_fry_with_daikon_miso_soup_and_brown_rice_%E5%9B%9E%E9%8D%8B%E8%82%89%E3%82%82%E3%81%A9%E3%81%8D%E3%81%A8%E5%A4%A7%E6%A0%B9%E3%81%AE%E5%91%B3%E5%99%8C%E6%B1%81%E3%80%81%E7%8E%84%E7%B1%B3.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：日式豬肉炒高麗菜定食的照片，不是台式做法",
+  "image_author": "naotakem (Flickr)",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Pork_and_cabbage_stir_fry_with_daikon_miso_soup_and_brown_rice_%E5%9B%9E%E9%8D%8B%E8%82%89%E3%82%82%E3%81%A9%E3%81%8D%E3%81%A8%E5%A4%A7%E6%A0%B9%E3%81%AE%E5%91%B3%E5%99%8C%E6%B1%81%E3%80%81%E7%8E%84%E7%B1%B3.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-04",
+  "name_zh": "培根炒高麗菜",
+  "name_original": "培根炒高麗菜",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "用培根逼出的油來炒高麗菜，鹹香味直接帶進菜裡，做法簡單、孩子也愛吃。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/3顆（約400公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/3顆（約400公克）"
+   },
+   {
+    "name": "培根",
+    "amount": "3片（約60公克）",
+    "name_original": "培根",
+    "amount_original": "3片（約60公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "紅辣椒（配色，可省略）",
+    "amount": "半條",
+    "name_original": "紅辣椒（配色，可省略）",
+    "amount_original": "半條"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "高麗菜洗淨切小片；培根切約2公分寬；蒜頭切片，辣椒切片。",
+   "不放油，將培根放入冷鍋，以中小火慢慢煎到出油、邊緣微焦。",
+   "放入蒜片和辣椒用培根油炒香。",
+   "轉大火加入高麗菜翻炒，淋入水，炒到菜葉變軟。",
+   "試味後再決定要不要加鹽（培根本身偏鹹），撒黑胡椒拌勻起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Stir_Fried_Cabbage_and_Bacon_%E5%9F%B9%E6%A0%B9%E9%AB%98%E4%B8%BD%E8%8F%9C.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：培根炒高麗菜",
+  "image_author": "Christopher (Flickr)",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Stir_Fried_Cabbage_and_Bacon_%E5%9F%B9%E6%A0%B9%E9%AB%98%E4%B8%BD%E8%8F%9C.jpg",
+  "image_match": "相符",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-05",
+  "name_zh": "醋溜手撕高麗菜",
+  "name_original": "醋溜手撕高麗菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "用手撕開的菜葉邊緣不規則，比較容易沾附醬汁；最後嗆一點醋，酸香開胃。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "半顆（約500公克）",
+    "name_original": "高麗菜",
+    "amount_original": "半顆（約500公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "3到4根",
+    "name_original": "乾辣椒",
+    "amount_original": "3到4根"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1大匙",
+    "name_original": "烏醋",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "高麗菜用手撕成約手掌一半大小的片狀，菜梗用刀拍扁或切薄，洗淨後務必瀝乾。",
+   "蒜頭切片；乾辣椒剪段，去掉部分辣椒籽以免太辣。",
+   "先把醬油、烏醋、糖混合成醬汁備用。",
+   "鍋燒熱後放油，中火炒香蒜片和乾辣椒，不要炒焦。",
+   "轉大火放入高麗菜，不停翻炒約2分鐘到菜葉邊緣稍微焦軟。",
+   "沿鍋邊淋入醬汁，快速翻勻讓醋香嗆出來，試味後用鹽補足，馬上起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Food_%E9%9B%B2%E9%86%AC%E7%82%92%E9%AB%98%E9%BA%97%E8%8F%9C,_%E6%B3%B0%E9%84%89%E9%9B%B2%E9%A4%90%E5%BB%B3,_%E5%8F%B0%E5%8C%97_(17328715576).jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：台北餐廳的雲醬炒高麗菜，醬汁和本食譜不同",
+  "image_author": "bryan... from Taipei, Taiwan (Flickr)",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Food_%E9%9B%B2%E9%86%AC%E7%82%92%E9%AB%98%E9%BA%97%E8%8F%9C,_%E6%B3%B0%E9%84%89%E9%9B%B2%E9%A4%90%E5%BB%B3,_%E5%8F%B0%E5%8C%97_(17328715576).jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-06",
+  "name_zh": "高麗菜炒蛋",
+  "name_original": "高麗菜炒蛋",
+  "cuisine": "台式",
+  "category": "熱炒・蛋",
+  "description": "蛋先炒成大塊再和高麗菜合炒，蛋的香氣配上清甜的菜，十分鐘就能上桌。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "3顆",
+    "name_original": "雞蛋",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙（分兩次用）",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙（分兩次用）"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "高麗菜洗淨切細絲或小片；青蔥切成蔥花。",
+   "雞蛋打散，加入一小撮鹽和一半蔥花拌勻。",
+   "鍋中放1大匙油，中火倒入蛋液，稍微凝固後用鍋鏟推成大塊，約七分熟盛起。",
+   "原鍋再放1大匙油，大火炒高麗菜到變軟，加入剩下的鹽。",
+   "把炒蛋放回鍋中，撒入剩下的蔥花和白胡椒，翻炒均勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-07",
+  "name_zh": "台式高麗菜飯（炒鍋版）",
+  "name_original": "台式高麗菜飯（炒鍋版）",
+  "cuisine": "台式",
+  "category": "主食・飯",
+  "description": "古早味的高麗菜飯，用蝦米、香菇和肉絲炒出香氣再和米一起燜熟，一鍋就是一餐。",
+  "ingredients": [
+   {
+    "name": "白米",
+    "amount": "2杯（量米杯）",
+    "name_original": "白米",
+    "amount_original": "2杯（量米杯）"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "豬肉絲或五花肉絲",
+    "amount": "100公克",
+    "name_original": "豬肉絲或五花肉絲",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "4朵",
+    "name_original": "乾香菇",
+    "amount_original": "4朵"
+   },
+   {
+    "name": "蝦米",
+    "amount": "1大匙",
+    "name_original": "蝦米",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/3條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/3條"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "3顆",
+    "name_original": "紅蔥頭",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水（含香菇水）",
+    "amount": "約1.6杯",
+    "name_original": "水（含香菇水）",
+    "amount_original": "約1.6杯"
+   }
+  ],
+  "steps": [
+   "白米洗淨瀝乾；乾香菇泡軟切絲，泡香菇的水留著；蝦米泡軟。",
+   "高麗菜切小片，紅蘿蔔切絲，紅蔥頭切片。",
+   "鍋中放油，中小火把紅蔥頭炒到金黃，再加入香菇和蝦米炒香。",
+   "加入肉絲炒到變色，從鍋邊淋入米酒和醬油炒勻。",
+   "放入紅蘿蔔和白米，拌炒約2分鐘讓米粒沾上油和醬香。",
+   "倒入水（高麗菜會出水，水量比平常煮飯少一點），放上高麗菜，蓋上鍋蓋。",
+   "煮滾後轉最小火燜約15分鐘，熄火再燜10分鐘，加鹽和白胡椒後翻拌均勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": [
+   {
+    "title": "NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）",
+    "url": "https://www.nownews.com/news/6774611"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-08",
+  "name_zh": "電鍋高麗菜飯",
+  "name_original": "電鍋高麗菜飯",
+  "cuisine": "台式",
+  "category": "主食・飯",
+  "description": "把料炒香後交給電鍋，按一下就好，適合忙碌的平日晚餐或帶便當。",
+  "ingredients": [
+   {
+    "name": "白米",
+    "amount": "2杯（量米杯）",
+    "name_original": "白米",
+    "amount_original": "2杯（量米杯）"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "80公克",
+    "name_original": "豬肉絲",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "3朵",
+    "name_original": "乾香菇",
+    "amount_original": "3朵"
+   },
+   {
+    "name": "蝦米",
+    "amount": "1大匙",
+    "name_original": "蝦米",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/3條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/3條"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水（內鍋）",
+    "amount": "約1.5杯",
+    "name_original": "水（內鍋）",
+    "amount_original": "約1.5杯"
+   },
+   {
+    "name": "水（外鍋）",
+    "amount": "1杯",
+    "name_original": "水（外鍋）",
+    "amount_original": "1杯"
+   }
+  ],
+  "steps": [
+   "米洗淨瀝乾；香菇、蝦米泡軟，香菇切絲。",
+   "高麗菜切小片，紅蘿蔔切絲，蒜頭切末，肉絲用一半的醬油抓醃。",
+   "熱鍋放油，炒香蒜末、香菇和蝦米，再放肉絲炒到變色。",
+   "加入高麗菜和紅蘿蔔炒到稍微變軟，用剩下的醬油、鹽和白胡椒調味。",
+   "把炒好的料和白米一起放入電鍋內鍋拌勻，加水（高麗菜會出水，水量不要太多）。",
+   "外鍋放1杯水，按下開關，跳起後再燜10到15分鐘，打開拌鬆即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": [
+   {
+    "title": "TVBS 健康2.0：高麗菜飯電鍋煮法",
+    "url": "https://health.tvbs.com.tw/strong/344336"
+   },
+   {
+    "title": "NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）",
+    "url": "https://www.nownews.com/news/6774611"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-09",
+  "name_zh": "中式蒸高麗菜捲",
+  "name_original": "中式蒸高麗菜捲",
+  "cuisine": "台式",
+  "category": "蒸菜・豬肉",
+  "description": "用燙軟的高麗菜葉包住調味肉餡蒸熟，最後淋上薄芡，口感清爽又多汁。",
+  "ingredients": [
+   {
+    "name": "高麗菜葉（完整大片）",
+    "amount": "8片",
+    "name_original": "高麗菜葉（完整大片）",
+    "amount_original": "8片"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "300公克",
+    "name_original": "豬絞肉",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "3朵",
+    "name_original": "乾香菇",
+    "amount_original": "3朵"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2根",
+    "name_original": "青蔥",
+    "amount_original": "2根"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "雞蛋（取蛋白）",
+    "amount": "1顆",
+    "name_original": "雞蛋（取蛋白）",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1小匙＋勾芡用1小匙",
+    "name_original": "太白粉",
+    "amount_original": "1小匙＋勾芡用1小匙"
+   },
+   {
+    "name": "水或高湯",
+    "amount": "150毫升",
+    "name_original": "水或高湯",
+    "amount_original": "150毫升"
+   }
+  ],
+  "steps": [
+   "從高麗菜根部切一圈，一片片剝下完整葉子，放入滾水燙約1分鐘到軟，撈起泡冷水後擦乾，把粗硬的菜梗削薄。",
+   "香菇泡軟切末，青蔥和薑切末。",
+   "絞肉加醬油、米酒、鹽、白胡椒，朝同一方向攪拌到有黏性，再加入蛋白、1小匙太白粉、香菇、蔥薑末和香油拌勻。",
+   "取一片菜葉，放入約2大匙肉餡，從根部往上捲，兩側往內折後捲緊，收口朝下排入盤中。",
+   "水滾後放入蒸鍋，大火蒸約15到18分鐘，確認肉餡熟透。",
+   "蒸出的湯汁倒入小鍋，加水或高湯煮滾，用1小匙太白粉加水勾薄芡，淋在高麗菜捲上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Chinese_cabbage_rolls_with_chicken_mince.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：照片裡包的是大白菜葉，不是高麗菜",
+  "image_author": "Somu 28",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chinese_cabbage_rolls_with_chicken_mince.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "世界日報：高麗菜包肉",
+    "url": "https://www.worldjournal.com/wj/story/124505/8769533"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-10",
+  "name_zh": "高麗菜排骨湯",
+  "name_original": "高麗菜排骨湯",
+  "cuisine": "台式",
+  "category": "湯品",
+  "description": "排骨的鮮甜加上燉軟的高麗菜，湯頭清甜，不用加太多調味就很好喝。",
+  "ingredients": [
+   {
+    "name": "豬排骨",
+    "amount": "400公克",
+    "name_original": "豬排骨",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/2條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/2條"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "1500毫升",
+    "name_original": "水",
+    "amount_original": "1500毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙（依口味調整）",
+    "name_original": "鹽",
+    "amount_original": "1小匙（依口味調整）"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "排骨放入冷水中開火煮滾，汆燙2到3分鐘去血水，撈起用清水洗淨。",
+   "高麗菜切大片；紅蘿蔔去皮切滾刀塊。",
+   "湯鍋放入排骨、紅蘿蔔、薑片和水，大火煮滾後撈除浮沫，加入米酒。",
+   "轉小火加蓋燉約40分鐘到排骨軟嫩。",
+   "放入高麗菜再煮約10分鐘到菜葉軟透。",
+   "加鹽和白胡椒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": [
+   {
+    "title": "NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）",
+    "url": "https://www.nownews.com/news/6774611"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-11",
+  "name_zh": "台式泡菜",
+  "name_original": "台式泡菜",
+  "cuisine": "台式",
+  "category": "小菜・涼拌",
+  "description": "臭豆腐旁邊少不了的酸甜泡菜，自己做可以調整甜度和酸度，冷藏一天後最入味。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "半顆（約600公克）",
+    "name_original": "高麗菜",
+    "amount_original": "半顆（約600公克）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/3條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/3條"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "1條",
+    "name_original": "紅辣椒",
+    "amount_original": "1條"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "鹽（抓醃用）",
+    "amount": "1大匙",
+    "name_original": "鹽（抓醃用）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "白醋或米醋",
+    "amount": "80毫升",
+    "name_original": "白醋或米醋",
+    "amount_original": "80毫升"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "60公克",
+    "name_original": "細砂糖",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "冷開水",
+    "amount": "50毫升",
+    "name_original": "冷開水",
+    "amount_original": "50毫升"
+   }
+  ],
+  "steps": [
+   "高麗菜撕或切成一口大小，紅蘿蔔切絲，辣椒切片，蒜頭切片。",
+   "高麗菜和紅蘿蔔放入大碗，撒鹽抓勻，靜置約20分鐘到出水變軟。",
+   "用冷開水把菜沖洗一次去掉多餘鹹味，再用手盡量擠乾水分。",
+   "把醋、糖、冷開水攪拌到糖完全溶化，做成醃汁。",
+   "將菜、辣椒和蒜片放入乾淨的保鮮盒，倒入醃汁拌勻壓緊。",
+   "蓋好放冰箱冷藏至少一晚，期間可翻拌一次；建議一週內吃完。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Stinky_tofu_in_Hualien.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：照片主角是花蓮的臭豆腐，旁邊配的是台式泡菜",
+  "image_author": "陳虹樺",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Stinky_tofu_in_Hualien.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）",
+    "url": "https://www.nownews.com/news/6774611"
+   },
+   {
+    "title": "早安健康：台式泡菜做法",
+    "url": "https://edh.tw/articles/Uv2HPzt"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-12",
+  "name_zh": "高麗菜封",
+  "name_original": "高麗菜封",
+  "cuisine": "台式",
+  "category": "燉滷・蔬菜",
+  "description": "「封」在客家話是長時間燜煮的意思，整顆高麗菜搭配豬肉和醬油慢慢燜到軟透入味，是南部六堆客家的家常菜。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1顆（小顆，約1公斤）",
+    "name_original": "高麗菜",
+    "amount_original": "1顆（小顆，約1公斤）"
+   },
+   {
+    "name": "五花肉或豬絞肉",
+    "amount": "200公克",
+    "name_original": "五花肉或豬絞肉",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "4朵",
+    "name_original": "乾香菇",
+    "amount_original": "4朵"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5瓣",
+    "name_original": "蒜頭",
+    "amount_original": "5瓣"
+   },
+   {
+    "name": "醬油",
+    "amount": "3大匙",
+    "name_original": "醬油",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "2大匙",
+    "name_original": "米酒",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1小匙",
+    "name_original": "冰糖",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "水（含香菇水）",
+    "amount": "約400毫升",
+    "name_original": "水（含香菇水）",
+    "amount_original": "約400毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "高麗菜去掉外層老葉，從底部挖掉菜心，整顆或切成4大塊，洗淨瀝乾。",
+   "香菇泡軟切塊（香菇水留著）；五花肉切小條；蒜頭拍碎。",
+   "深鍋放油，中火爆香蒜頭和香菇，再加入五花肉炒到出油。",
+   "加入醬油、米酒和冰糖炒出醬香，倒入水煮滾。",
+   "放入高麗菜，切口朝下，舀醬汁淋在菜上，蓋上鍋蓋。",
+   "轉小火燜約40到50分鐘，中途翻面一次並淋醬汁，燜到高麗菜軟透、顏色變深即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": [
+   {
+    "title": "NOWnews：客家高麗菜封介紹",
+    "url": "https://www.nownews.com/news/5316721"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-13",
+  "name_zh": "高麗菜豬肉水餃",
+  "name_original": "高麗菜豬肉水餃",
+  "cuisine": "台式",
+  "category": "主食・麵點",
+  "description": "台灣冷凍庫常備的口味，高麗菜先用鹽去掉水分再拌肉，餡料才不會出水。",
+  "ingredients": [
+   {
+    "name": "水餃皮",
+    "amount": "約40張",
+    "name_original": "水餃皮",
+    "amount_original": "約40張"
+   },
+   {
+    "name": "豬絞肉（肥瘦三七）",
+    "amount": "400公克",
+    "name_original": "豬絞肉（肥瘦三七）",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "2根",
+    "name_original": "青蔥",
+    "amount_original": "2根"
+   },
+   {
+    "name": "薑",
+    "amount": "1小段（約10公克）",
+    "name_original": "薑",
+    "amount_original": "1小段（約10公克）"
+   },
+   {
+    "name": "鹽（殺菜用）",
+    "amount": "1小匙",
+    "name_original": "鹽（殺菜用）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1.5大匙",
+    "name_original": "醬油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1大匙",
+    "name_original": "香油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/2小匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "鹽（調餡用）",
+    "amount": "1/2小匙",
+    "name_original": "鹽（調餡用）",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "水",
+    "amount": "3大匙",
+    "name_original": "水",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "高麗菜切碎，加1小匙鹽拌勻靜置15分鐘，再用紗布或雙手用力擠乾水分。",
+   "青蔥切蔥花，薑磨成泥。",
+   "絞肉加醬油、鹽、白胡椒和薑泥，分次加入水，朝同一方向攪拌到肉餡吸水起黏。",
+   "拌入高麗菜碎和蔥花，最後淋香油拌勻，冷藏15分鐘會比較好包。",
+   "每張餃子皮放約1大匙餡，邊緣沾一點水，對折捏緊。",
+   "大鍋水煮滾放入水餃，輕輕推動避免黏底，水再滾時加入半碗冷水，重複兩次，水餃浮起、皮鼓起即熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Dumplings_(jiaozhi)_(Pork_and_napa_cabbage).jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：照片的水餃餡是大白菜，外觀相近",
+  "image_author": "NeoBatfreak",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Dumplings_(jiaozhi)_(Pork_and_napa_cabbage).jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-14",
+  "name_zh": "高麗菜煎餅",
+  "name_original": "高麗菜煎餅",
+  "cuisine": "台式",
+  "category": "點心・煎餅",
+  "description": "把高麗菜絲和蛋糊一起煎成金黃的餅，外酥內軟，當早餐或點心都很適合。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/6顆（約200公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/6顆（約200公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆",
+    "name_original": "雞蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "中筋麵粉",
+    "amount": "60公克",
+    "name_original": "中筋麵粉",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "水",
+    "amount": "60毫升",
+    "name_original": "水",
+    "amount_original": "60毫升"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "少許",
+    "name_original": "紅蘿蔔",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4小匙",
+    "name_original": "鹽",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "醬油膏（沾醬，可省略）",
+    "amount": "適量",
+    "name_original": "醬油膏（沾醬，可省略）",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "高麗菜和紅蘿蔔切細絲，青蔥切蔥花。",
+   "麵粉加水攪拌到沒有粉粒，再打入雞蛋，加鹽和白胡椒拌成麵糊。",
+   "把高麗菜絲、紅蘿蔔絲和蔥花放入麵糊拌勻。",
+   "平底鍋放油以中小火加熱，倒入菜糊攤平成圓餅狀。",
+   "蓋上鍋蓋煎約4分鐘到底部金黃，翻面再煎3到4分鐘，按壓中心不再流出蛋液即熟。",
+   "切塊後可沾醬油膏食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E7%84%BC%E3%81%8D01.JPG",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：日式高麗菜燒（キャベツ焼き），解析度較低",
+  "image_author": "Taisyo",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E7%84%BC%E3%81%8D01.JPG",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": [
+   {
+    "title": "NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）",
+    "url": "https://www.nownews.com/news/6774611"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-15",
+  "name_zh": "高麗菜炒花枝",
+  "name_original": "高麗菜炒花枝",
+  "cuisine": "台式",
+  "category": "熱炒・海鮮",
+  "description": "花枝的Q彈配上高麗菜的清脆，加一點沙茶就是熱炒店的味道。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "花枝（中卷亦可）",
+    "amount": "1尾（約250公克）",
+    "name_original": "花枝（中卷亦可）",
+    "amount_original": "1尾（約250公克）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "辣椒",
+    "amount": "半條",
+    "name_original": "辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1大匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1小匙",
+    "name_original": "醬油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "花枝去除內臟和外膜洗淨，在內面切交叉刀紋，再切成一口大小。",
+   "高麗菜切小片，蒜頭切片，薑切絲，辣椒斜切。",
+   "滾水中加少許米酒，花枝下鍋燙約20秒到捲起變白，撈起瀝乾。",
+   "鍋中放油，爆香蒜、薑和辣椒，加入沙茶醬炒香。",
+   "放入高麗菜大火炒到半軟，再加入花枝、米酒和醬油快速翻炒約1分鐘，試味補鹽即可（花枝炒太久會變硬）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-16",
+  "name_zh": "高麗菜炒豆皮",
+  "name_original": "高麗菜炒豆皮",
+  "cuisine": "台式",
+  "category": "熱炒・素食",
+  "description": "炸豆皮吸飽高麗菜的湯汁，軟中帶香；用素蠔油調味就是一道素食料理。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "炸豆皮",
+    "amount": "2片",
+    "name_original": "炸豆皮",
+    "amount_original": "2片"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/4條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/4條"
+   },
+   {
+    "name": "薑",
+    "amount": "2片",
+    "name_original": "薑",
+    "amount_original": "2片"
+   },
+   {
+    "name": "素蠔油或醬油",
+    "amount": "1大匙",
+    "name_original": "素蠔油或醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "100毫升",
+    "name_original": "水",
+    "amount_original": "100毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "炸豆皮用熱水泡軟約3分鐘，擠乾後切成小段。",
+   "高麗菜切小片，紅蘿蔔切片，薑切絲。",
+   "鍋中放油，爆香薑絲，加入豆皮略炒到邊緣微焦。",
+   "放入高麗菜和紅蘿蔔翻炒，加入素蠔油和水。",
+   "蓋上鍋蓋以中火燜約3分鐘，讓豆皮吸收湯汁，開蓋試味補鹽，滴幾滴香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-17",
+  "name_zh": "高麗菜炒冬粉",
+  "name_original": "高麗菜炒冬粉",
+  "cuisine": "台式",
+  "category": "熱炒・麵飯",
+  "description": "冬粉吸附高麗菜和肉末的湯汁，濕潤入味，是很省錢又飽足的家常菜。",
+  "ingredients": [
+   {
+    "name": "冬粉",
+    "amount": "2把（約80公克）",
+    "name_original": "冬粉",
+    "amount_original": "2把（約80公克）"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "100公克",
+    "name_original": "豬絞肉",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "2朵",
+    "name_original": "乾香菇",
+    "amount_original": "2朵"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/4條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/4條"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "醬油",
+    "amount": "1.5大匙",
+    "name_original": "醬油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1小匙",
+    "name_original": "烏醋",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水或高湯",
+    "amount": "200毫升",
+    "name_original": "水或高湯",
+    "amount_original": "200毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "冬粉用冷水泡軟約10分鐘，剪成兩三段。",
+   "香菇泡軟切絲；高麗菜和紅蘿蔔切絲；蒜頭切末。",
+   "熱鍋放油，炒香蒜末和香菇，加入絞肉炒散到變色。",
+   "加入醬油炒香，放入高麗菜和紅蘿蔔炒軟。",
+   "倒入水或高湯煮滾，放入冬粉拌炒，讓冬粉吸收湯汁。",
+   "湯汁快收乾時淋入烏醋、撒白胡椒，拌勻即可（冬粉放久會繼續吸水，可視情況補一點水）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-18",
+  "name_zh": "米酒蒜香蛤蜊高麗菜",
+  "name_original": "米酒蒜香蛤蜊高麗菜",
+  "cuisine": "台式",
+  "category": "蒸煮・海鮮",
+  "description": "蛤蜊開口時流出的湯汁會被高麗菜吸收，鍋底舖菜、上面放蛤蜊，一鍋就完成。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "蛤蜊（已吐沙）",
+    "amount": "300公克",
+    "name_original": "蛤蜊（已吐沙）",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "4瓣",
+    "name_original": "蒜頭",
+    "amount_original": "4瓣"
+   },
+   {
+    "name": "薑",
+    "amount": "3片",
+    "name_original": "薑",
+    "amount_original": "3片"
+   },
+   {
+    "name": "米酒",
+    "amount": "3大匙",
+    "name_original": "米酒",
+    "amount_original": "3大匙"
+   },
+   {
+    "name": "奶油或沙拉油",
+    "amount": "1大匙",
+    "name_original": "奶油或沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蛤蜊泡鹽水吐沙後搓洗乾淨；高麗菜切約0.5公分寬的粗絲；蒜頭切片，薑切絲，青蔥切段。",
+   "鍋中放油或奶油，小火炒香蒜片和薑絲。",
+   "鋪上高麗菜，再把蛤蜊放在菜上，淋入米酒。",
+   "蓋上鍋蓋以中火燜約4到5分鐘，蛤蜊開口即可（沒開口的挑掉不要吃）。",
+   "撒入蔥段拌一下，試味後再決定是否加鹽（蛤蜊本身帶鹹味）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": [
+   {
+    "title": "NOWnews：高麗菜料理整理（高麗菜飯、排骨湯、泡菜、蛤蜊、煎餅等）",
+    "url": "https://www.nownews.com/news/6774611"
+   }
+  ]
+ },
+ {
+  "id": "tw-cabbage-19",
+  "name_zh": "台式高麗菜炒麵",
+  "name_original": "台式高麗菜炒麵",
+  "cuisine": "台式",
+  "category": "主食・麵",
+  "description": "油麵配高麗菜、肉絲和紅蔥頭，是夜市和小吃攤常見的古早味炒麵。",
+  "ingredients": [
+   {
+    "name": "油麵",
+    "amount": "400公克",
+    "name_original": "油麵",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/6顆（約200公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/6顆（約200公克）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "100公克",
+    "name_original": "豬肉絲",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/4條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/4條"
+   },
+   {
+    "name": "紅蔥頭",
+    "amount": "3顆",
+    "name_original": "紅蔥頭",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "韭菜或青蔥",
+    "amount": "3根",
+    "name_original": "韭菜或青蔥",
+    "amount_original": "3根"
+   },
+   {
+    "name": "醬油",
+    "amount": "2大匙",
+    "name_original": "醬油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1大匙",
+    "name_original": "醬油膏",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "烏醋",
+    "amount": "1小匙",
+    "name_original": "烏醋",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水",
+    "amount": "80毫升",
+    "name_original": "水",
+    "amount_original": "80毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5大匙"
+   }
+  ],
+  "steps": [
+   "油麵用熱水快速沖過，去掉表面的油，瀝乾。",
+   "高麗菜和紅蘿蔔切絲，紅蔥頭切片，韭菜切段，肉絲用1小匙醬油抓醃。",
+   "鍋中放油，中小火把紅蔥頭炒到金黃出香。",
+   "加入肉絲炒到變色，再放入高麗菜和紅蘿蔔炒軟。",
+   "放入油麵，加醬油、醬油膏和水，用筷子邊挑邊炒，讓醬汁均勻裹上麵條。",
+   "炒到湯汁收乾，加入韭菜段、烏醋和白胡椒拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Food_%E6%96%B0%E6%9D%B1%E8%A1%97%E5%BB%96%E5%AE%B6%E8%9A%B5%E4%BB%94%E7%85%8E,_%E7%82%92%E9%A3%AF,_%E7%82%92%E9%BA%B5,_%E7%82%92%E7%B2%84%E6%A2%9D,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(30045127837).jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：台北小吃攤的炒麵，有高麗菜",
+  "image_author": "bryan... from Taipei, Taiwan (Flickr)",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Food_%E6%96%B0%E6%9D%B1%E8%A1%97%E5%BB%96%E5%AE%B6%E8%9A%B5%E4%BB%94%E7%85%8E,_%E7%82%92%E9%A3%AF,_%E7%82%92%E9%BA%B5,_%E7%82%92%E7%B2%84%E6%A2%9D,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(30045127837).jpg",
+  "image_match": "相符",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-20",
+  "name_zh": "高麗菜鹹粥",
+  "name_original": "高麗菜鹹粥",
+  "cuisine": "台式",
+  "category": "主食・粥",
+  "description": "用白飯就能煮的台式鹹粥，蝦米和紅蔥酥帶出香氣，高麗菜讓粥多了自然的甜味。",
+  "ingredients": [
+   {
+    "name": "白飯",
+    "amount": "2碗",
+    "name_original": "白飯",
+    "amount_original": "2碗"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/6顆（約200公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/6顆（約200公克）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "80公克",
+    "name_original": "豬肉絲",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "3朵",
+    "name_original": "乾香菇",
+    "amount_original": "3朵"
+   },
+   {
+    "name": "蝦米",
+    "amount": "1大匙",
+    "name_original": "蝦米",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/4條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/4條"
+   },
+   {
+    "name": "紅蔥酥",
+    "amount": "1大匙",
+    "name_original": "紅蔥酥",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水或高湯",
+    "amount": "1200毫升",
+    "name_original": "水或高湯",
+    "amount_original": "1200毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙（依口味調整）",
+    "name_original": "鹽",
+    "amount_original": "1小匙（依口味調整）"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "芹菜末",
+    "amount": "少許",
+    "name_original": "芹菜末",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   }
+  ],
+  "steps": [
+   "香菇和蝦米泡軟，香菇切絲；高麗菜切小片，紅蘿蔔切絲。",
+   "鍋中放油，炒香香菇和蝦米，再加入肉絲炒到變色。",
+   "加入高麗菜和紅蘿蔔略炒，倒入水或高湯煮滾。",
+   "放入白飯，用中小火煮約10分鐘，期間常攪拌避免黏鍋，煮到米粒膨脹、湯汁稍微濃稠。",
+   "加鹽和白胡椒調味，起鍋前撒上紅蔥酥和芹菜末。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-21",
+  "name_zh": "高麗菜蛋花湯",
+  "name_original": "高麗菜蛋花湯",
+  "cuisine": "台式",
+  "category": "湯品",
+  "description": "冰箱剩一點高麗菜就能煮的快速湯品，蛋花滑嫩，五分鐘就上桌。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/8顆（約150公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/8顆（約150公克）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆",
+    "name_original": "雞蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "少許",
+    "name_original": "紅蘿蔔",
+    "amount_original": "少許"
+   },
+   {
+    "name": "薑",
+    "amount": "2片",
+    "name_original": "薑",
+    "amount_original": "2片"
+   },
+   {
+    "name": "水或高湯",
+    "amount": "800毫升",
+    "name_original": "水或高湯",
+    "amount_original": "800毫升"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香油",
+    "amount": "少許",
+    "name_original": "香油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   }
+  ],
+  "steps": [
+   "高麗菜切細絲，紅蘿蔔切絲，青蔥切蔥花；雞蛋打散。",
+   "水或高湯加薑片煮滾，放入高麗菜和紅蘿蔔，煮約3分鐘到軟。",
+   "加鹽調味，轉小火，讓湯微微滾動。",
+   "一手用筷子在鍋中畫圈，一手把蛋液以細流慢慢倒入，停幾秒讓蛋花凝固再輕輕攪開。",
+   "熄火，撒白胡椒、蔥花，滴幾滴香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-22",
+  "name_zh": "涼拌高麗菜絲",
+  "name_original": "涼拌高麗菜絲",
+  "cuisine": "台式",
+  "category": "小菜・涼拌",
+  "description": "生高麗菜切細絲泡冰水，口感特別清脆，拌上和風或台式醬汁就是清爽小菜。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/6顆（約200公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/6顆（約200公克）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "少許",
+    "name_original": "紅蘿蔔",
+    "amount_original": "少許"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "1小匙",
+    "name_original": "白芝麻",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "白醋或檸檬汁",
+    "amount": "1大匙",
+    "name_original": "白醋或檸檬汁",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1小匙",
+    "name_original": "糖",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1小匙",
+    "name_original": "香油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "蒜泥（可省略）",
+    "amount": "1/2小匙",
+    "name_original": "蒜泥（可省略）",
+    "amount_original": "1/2小匙"
+   }
+  ],
+  "steps": [
+   "高麗菜用流動的冷開水洗淨，切成極細的絲；紅蘿蔔也切細絲。",
+   "把菜絲泡入冰開水約10分鐘，口感會更脆，撈起後徹底瀝乾或用蔬菜脫水器甩乾。",
+   "醬油、醋、糖、香油和蒜泥攪拌到糖溶化，做成醬汁。",
+   "食用前才把醬汁淋上拌勻，撒上白芝麻（太早拌會出水變軟）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Shredded_Cabbage_(Side_Dish)_in_Taiwan.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：台灣餐廳的生高麗菜絲配菜，看不到醬汁",
+  "image_author": "Ralff Nestor Nacor",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Shredded_Cabbage_(Side_Dish)_in_Taiwan.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-23",
+  "name_zh": "高麗菜炒香腸",
+  "name_original": "高麗菜炒香腸",
+  "cuisine": "台式",
+  "category": "熱炒・豬肉",
+  "description": "台式香腸的甜香油脂和高麗菜一起拌炒，是用剩下香腸變出新菜的好方法。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "台式香腸",
+    "amount": "2條",
+    "name_original": "台式香腸",
+    "amount_original": "2條"
+   },
+   {
+    "name": "蒜苗或青蔥",
+    "amount": "1根",
+    "name_original": "蒜苗或青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1小匙",
+    "name_original": "沙拉油",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "香腸可先蒸或煎熟，斜切成薄片。",
+   "高麗菜切小片；蒜苗斜切，蒜白和蒜綠分開；蒜頭切片。",
+   "鍋中放少許油，下香腸片以中小火煎到出油、邊緣微焦。",
+   "放入蒜片和蒜白炒香，加入高麗菜轉大火翻炒，淋入米酒和水。",
+   "菜葉變軟後加入蒜綠拌炒，試味後看需不需要補鹽（香腸本身有甜鹹味）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Stir-Fried_Cabbage_and_Mixed_Vegetables_with_Sliced_Sausages.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：高麗菜炒雜菜和香腸片，不是台式香腸",
+  "image_author": "Uthman salma",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Stir-Fried_Cabbage_and_Mixed_Vegetables_with_Sliced_Sausages.jpg",
+  "image_match": "相近（非本食譜成品）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-24",
+  "name_zh": "香菇蛋酥滷高麗菜",
+  "name_original": "香菇蛋酥滷高麗菜",
+  "cuisine": "台式",
+  "category": "燉滷・蔬菜",
+  "description": "仿照白菜滷的做法，用香菇、蝦米和蛋酥把高麗菜燉得軟爛鮮甜，配飯很合適。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "半顆（約600公克）",
+    "name_original": "高麗菜",
+    "amount_original": "半顆（約600公克）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "4朵",
+    "name_original": "乾香菇",
+    "amount_original": "4朵"
+   },
+   {
+    "name": "蝦米",
+    "amount": "1大匙",
+    "name_original": "蝦米",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1/4條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1/4條"
+   },
+   {
+    "name": "雞蛋（做蛋酥）",
+    "amount": "2顆",
+    "name_original": "雞蛋（做蛋酥）",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "扁魚乾（可省略）",
+    "amount": "2片",
+    "name_original": "扁魚乾（可省略）",
+    "amount_original": "2片"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "少許",
+    "name_original": "白胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "水（含香菇水）",
+    "amount": "約300毫升",
+    "name_original": "水（含香菇水）",
+    "amount_original": "約300毫升"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "3大匙",
+    "name_original": "沙拉油",
+    "amount_original": "3大匙"
+   }
+  ],
+  "steps": [
+   "香菇、蝦米泡軟，香菇切絲；高麗菜切大片；紅蘿蔔切片；蒜頭拍碎。",
+   "做蛋酥：鍋中放2大匙油燒熱，蛋液打散後透過漏勺細細淋入熱油，炸成金黃細絲後撈起瀝油。",
+   "鍋中留約1大匙油，有扁魚乾可先用小火炸香後切碎。再爆香蒜頭、香菇和蝦米。",
+   "放入高麗菜和紅蘿蔔翻炒，加入醬油和水煮滾。",
+   "放入蛋酥（和扁魚碎），蓋上鍋蓋轉小火燉約15分鐘到高麗菜軟爛。",
+   "加鹽和白胡椒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-25",
+  "name_zh": "高麗菜水煎包",
+  "name_original": "高麗菜水煎包",
+  "cuisine": "台式",
+  "category": "點心・麵點",
+  "description": "底部煎得酥脆、上面鬆軟的水煎包，高麗菜冬粉餡是台灣早餐店和市場的經典口味。",
+  "ingredients": [
+   {
+    "name": "中筋麵粉",
+    "amount": "300公克",
+    "name_original": "中筋麵粉",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "速發酵母",
+    "amount": "3公克",
+    "name_original": "速發酵母",
+    "amount_original": "3公克"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "15公克",
+    "name_original": "細砂糖",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "溫水",
+    "amount": "165毫升",
+    "name_original": "溫水",
+    "amount_original": "165毫升"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "150公克",
+    "name_original": "豬絞肉",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "冬粉",
+    "amount": "1把（約40公克）",
+    "name_original": "冬粉",
+    "amount_original": "1把（約40公克）"
+   },
+   {
+    "name": "鹽（殺菜用）",
+    "amount": "1小匙",
+    "name_original": "鹽（殺菜用）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽（調餡用）",
+    "amount": "1/4小匙",
+    "name_original": "鹽（調餡用）",
+    "amount_original": "1/4小匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/2小匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1大匙",
+    "name_original": "香油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "麵粉水（麵粉1小匙＋水100毫升）",
+    "amount": "1份",
+    "name_original": "麵粉水（麵粉1小匙＋水100毫升）",
+    "amount_original": "1份"
+   },
+   {
+    "name": "白芝麻或黑芝麻",
+    "amount": "少許",
+    "name_original": "白芝麻或黑芝麻",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "麵粉、糖和酵母混合，慢慢加入溫水揉成光滑麵團，蓋上保鮮膜發酵約40分鐘到1.5倍大。",
+   "高麗菜切碎，加1小匙鹽拌勻靜置15分鐘後擠乾水分；冬粉泡軟剪碎。",
+   "絞肉加醬油、鹽、白胡椒拌到有黏性，再拌入高麗菜、冬粉和香油。",
+   "麵團排氣後分成12份，擀成中間厚、邊緣薄的圓片，包入餡料捏緊收口。",
+   "平底鍋抹油，收口朝下排入包子，鬆弛10分鐘，以中火煎到底部微黃。",
+   "倒入麵粉水到包子約1/3高度，蓋上鍋蓋中小火煎約8到10分鐘，水分收乾、底部出現酥脆薄皮。",
+   "開蓋撒上芝麻，再煎1分鐘讓底部更脆即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Taipei_shilin_shuijianbao.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：台北士林的水煎包（照片看不出內餡）",
+  "image_author": "(WT-en) SuperMidget at English Wikivoyage",
+  "image_license": "公有領域（Public domain）",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Taipei_shilin_shuijianbao.jpg",
+  "image_match": "相符",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-26",
+  "name_zh": "油蔥燙高麗菜",
+  "name_original": "油蔥燙高麗菜",
+  "cuisine": "台式",
+  "category": "燙青菜・蔬菜",
+  "description": "小吃攤最常見的燙青菜，高麗菜燙熟後淋上油蔥酥和醬油膏，簡單卻很對味。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "油蔥酥（連油）",
+    "amount": "1大匙",
+    "name_original": "油蔥酥（連油）",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1大匙",
+    "name_original": "醬油膏",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "溫開水",
+    "amount": "1大匙",
+    "name_original": "溫開水",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "數滴",
+    "name_original": "沙拉油",
+    "amount_original": "數滴"
+   }
+  ],
+  "steps": [
+   "高麗菜切或撕成大片，洗淨。",
+   "煮一鍋滾水，加少許鹽和幾滴油，放入高麗菜燙約1到2分鐘到菜梗變軟，撈起盡量瀝乾。",
+   "醬油膏加溫開水調稀。",
+   "高麗菜盛盤，淋上醬油膏，再舀上油蔥酥和一些蔥油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-27",
+  "name_zh": "麻油薑炒高麗菜",
+  "name_original": "麻油薑炒高麗菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "用黑麻油把老薑煸香再炒高麗菜，香氣溫潤，天冷時特別適合。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "半顆（約500公克）",
+    "name_original": "高麗菜",
+    "amount_original": "半顆（約500公克）"
+   },
+   {
+    "name": "老薑",
+    "amount": "1小段（約30公克）",
+    "name_original": "老薑",
+    "amount_original": "1小段（約30公克）"
+   },
+   {
+    "name": "黑麻油",
+    "amount": "1.5大匙",
+    "name_original": "黑麻油",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1大匙",
+    "name_original": "米酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2小匙",
+    "name_original": "鹽",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "枸杞（可省略）",
+    "amount": "1小匙",
+    "name_original": "枸杞（可省略）",
+    "amount_original": "1小匙"
+   }
+  ],
+  "steps": [
+   "高麗菜切小片；老薑連皮洗淨，切薄片；枸杞用水沖一下泡軟。",
+   "冷鍋倒入黑麻油，放入薑片，以小火慢慢煸到薑片邊緣捲起微乾（麻油溫度太高會變苦）。",
+   "轉中大火放入高麗菜翻炒，從鍋邊淋入米酒。",
+   "炒到菜葉變軟，加入枸杞和鹽拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-28",
+  "name_zh": "沙茶牛肉炒高麗菜",
+  "name_original": "沙茶牛肉炒高麗菜",
+  "cuisine": "台式",
+  "category": "熱炒・牛肉",
+  "description": "沙茶醬是台式熱炒的靈魂，牛肉片先過油鎖住肉汁，再和高麗菜一起大火快炒。",
+  "ingredients": [
+   {
+    "name": "牛肉片（火鍋肉片或嫩肩）",
+    "amount": "200公克",
+    "name_original": "牛肉片（火鍋肉片或嫩肩）",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1.5大匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1.5大匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "辣椒",
+    "amount": "半條",
+    "name_original": "辣椒",
+    "amount_original": "半條"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "醬油（醃肉）",
+    "amount": "1小匙",
+    "name_original": "醬油（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "米酒（醃肉）",
+    "amount": "1小匙",
+    "name_original": "米酒（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "太白粉（醃肉）",
+    "amount": "1小匙",
+    "name_original": "太白粉（醃肉）",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2小匙",
+    "name_original": "糖",
+    "amount_original": "1/2小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2大匙",
+    "name_original": "沙拉油",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   }
+  ],
+  "steps": [
+   "牛肉片加醬油、米酒、糖抓勻，再拌入太白粉和少許油，醃約10分鐘。",
+   "高麗菜切小片，蒜頭切片，辣椒斜切，青蔥切段。",
+   "鍋中放1.5大匙油，大火把牛肉片炒到約七分熟，先盛起。",
+   "原鍋補少許油，爆香蒜片、辣椒和蔥白，加入沙茶醬炒香。",
+   "放入高麗菜和水大火翻炒到菜葉變軟。",
+   "牛肉倒回鍋中，加入蔥綠快速拌炒約30秒即可起鍋（牛肉炒太久會變老）。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ },
+ {
+  "id": "tw-cabbage-29",
+  "name_zh": "鹹蛋炒高麗菜",
+  "name_original": "鹹蛋炒高麗菜",
+  "cuisine": "台式",
+  "category": "熱炒・蛋",
+  "description": "鹹蛋黃炒出細沙般的泡沫裹住高麗菜，鹹香濃郁，蛋白切碎也一起入菜不浪費。",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆（約300公克）",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆（約300公克）"
+   },
+   {
+    "name": "鹹鴨蛋",
+    "amount": "2顆",
+    "name_original": "鹹鴨蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "辣椒（可省略）",
+    "amount": "半條",
+    "name_original": "辣椒（可省略）",
+    "amount_original": "半條"
+   },
+   {
+    "name": "米酒",
+    "amount": "1小匙",
+    "name_original": "米酒",
+    "amount_original": "1小匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "水",
+    "amount": "2大匙",
+    "name_original": "水",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "糖",
+    "amount": "少許",
+    "name_original": "糖",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "鹹蛋剝殼，蛋黃和蛋白分開，蛋黃壓碎、蛋白切丁。",
+   "高麗菜切小片，蒜頭切末，辣椒切片。",
+   "鍋中放油以小火炒鹹蛋黃，不停攪拌到冒出細小泡沫、散發香氣。",
+   "加入蒜末和辣椒炒香，轉大火放入高麗菜翻炒，淋入米酒和水。",
+   "菜葉變軟後加入蛋白丁和少許糖拌勻，鹹蛋已經有鹹味，通常不需要再加鹽。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "notes": "份量與火候為撰寫時估計，未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用整顆高麗菜的照片代替",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）",
+  "reference_pages": []
+ }
+]

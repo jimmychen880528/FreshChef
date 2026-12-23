@@ -1,0 +1,115 @@
+FreshChef 官方教材食譜：農業部《國產農漁畜產品教材》（45 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 農業部臺中區農業改良場《國產農漁畜產品教材》胡蘿蔔（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40355
+- 農業部臺中區農業改良場《國產農漁畜產品教材》結球白菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40391
+- 農業部臺中區農業改良場《國產農漁畜產品教材》茄子（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40392
+- 農業部臺南區農業改良場《國產農漁畜產品教材》不結球白菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40390
+- 農業部桃園區農業改良場《國產農漁畜產品教材》蕹菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40376
+- 農業部水產試驗所《國產農漁畜產品教材》白蝦（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40381
+- 農業部桃園區農業改良場《國產農漁畜產品教材》菠菜（2024年9月）：https://fae.moa.gov.tw/files/topics/5026/A02_1.pdf
+- 農業部苗栗區農業改良場《國產農漁畜產品教材》芥菜（2024年9月）：https://fae.moa.gov.tw/files/topics/5021/A02_1.pdf
+- 農業部桃園區農業改良場《國產農漁畜產品教材》竹筍（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40375
+- 農業部桃園區農業改良場《國產農漁畜產品教材》夏南瓜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40352
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》龍鬚菜（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40363
+- 農業部水產試驗所《國產農漁畜產品教材》牡蠣（2024年9月）：https://fae.moa.gov.tw/files/topics/5020/A02_1.pdf
+- 農業部農業試驗所《國產農漁畜產品教材》杏鮑菇（2024年9月）：https://fae.moa.gov.tw/files/topics/5019/A02_1.pdf
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》木耳（2024年9月）：https://fae.moa.gov.tw/files/topics/5014/A02_1.pdf
+- 農業部水產試驗所《國產農漁畜產品教材》金目鱸（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=119975
+- 農業部農業試驗所《國產農漁畜產品教材》香菇（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=119986
+- 行政院農業委員會水產試驗所《國產農漁畜產品教材》虱目魚（2019年12月）：https://fae.moa.gov.tw/redirect_files.php?id=17954
+- 農業部水產試驗所《國產農漁畜產品教材》文蛤（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=18020
+- 行政院農業委員會花蓮區農業改良場《國產農漁畜產品教材》南瓜（2019年12月）：https://fae.moa.gov.tw/redirect_files.php?id=17972
+- 農業部臺中區農業改良場《國產農漁畜產品教材》蘿蔔（2024年9月）：https://fae.moa.gov.tw/files/topics/5035/A02_1.pdf
+- 農業部高雄區農業改良場《國產農漁畜產品教材》黃秋葵（2024年9月）：https://fae.moa.gov.tw/files/topics/5027/A02_1.pdf
+- 農業部畜產試驗所《國產農漁畜產品教材》國產羊肉（2024年9月）：https://fae.moa.gov.tw/files/topics/5016/A02_1.pdf
+- 農業部水產試驗所《國產農漁畜產品教材》七星鱸（2024年9月）：https://fae.moa.gov.tw/files/topics/5011/A02_1.pdf
+- 農業部桃園區農業改良場《國產農漁畜產品教材》莧菜（2024年9月）：https://fae.moa.gov.tw/files/topics/5024/A02_1.pdf
+- 農業部臺南區農業改良場《國產農漁畜產品教材》大蒜（2024年9月）：https://fae.moa.gov.tw/files/topics/5012/A02_1.pdf
+- 農業部種苗改良繁殖場《國產農漁畜產品教材》芥藍（2023年8月）：https://fae.moa.gov.tw/files/topics/3038/A02_1.pdf
+- 農業部水產試驗所《國產農漁畜產品教材》午仔魚（2024年9月）：https://fae.moa.gov.tw/files/topics/5013/A02_1.pdf
+- 農業部臺南區農業改良場《國產農漁畜產品教材》萵苣（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40357
+- 農業部水產試驗所《國產農漁畜產品教材》石斑魚（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=40382
+- 農業部茶及飲料作物改良場《國產農漁畜產品教材》茶（2023年8月）：https://fae.moa.gov.tw/files/topics/3033/A02_1.pdf
+- 農業部高雄區農業改良場《國產農漁畜產品教材》可可（2024年9月）：https://fae.moa.gov.tw/files/topics/5015/A02_1.pdf
+- 農業部臺南區農業改良場《國產農漁畜產品教材》高粱（2024年9月）：https://fae.moa.gov.tw/files/topics/5023/A02_1.pdf
+- 農業部水產試驗所《國產農漁畜產品教材》旗魚（2024年9月）：https://fae.moa.gov.tw/files/topics/5028/A02_1.pdf
+- 農業部種苗改良繁殖場《國產農漁畜產品教材》薑（2024年9月）：https://fae.moa.gov.tw/files/topics/5032/A02_1.pdf
+- 農業部臺東區農業改良場《國產農漁畜產品教材》檸檬香茅（2024年9月）：https://fae.moa.gov.tw/files/topics/5033/A02_1.pdf
+- 農業部水產試驗所《國產農漁畜產品教材》鎖管（2024年9月）：https://fae.moa.gov.tw/files/topics/5034/A02_1.pdf
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》韭菜（2023年8月）：https://fae.moa.gov.tw/files/topics/3028/A02_1.pdf
+- 行政院農業委員會水產試驗所《國產農漁畜產品教材》鯖魚（2019年12月）：https://fae.moa.gov.tw/redirect_files.php?id=17955
+- 農業部水產試驗所《國產農漁畜產品教材》秋刀魚（2024年9月）：https://fae.moa.gov.tw/redirect_files.php?id=18021
+- 農業部花蓮區農業改良場《國產農漁畜產品教材》番茄（2024年9月）：https://fae.moa.gov.tw/files/topics/990/A02_2.pdf
+
+二、讀過但沒收的食譜
+- 鮮乳（畜試所 2019）芋頭排骨牛奶煲：牛乳不在主檔
+- 鴨蛋（畜試所）三色蛋、鹹蛋：只有蛋，沒有主檔食材
+- 《鱻旅奇緣》食魚教材五道：基金會出版，摘要沒有份量
+- 薑（種苗場）薑汁撞奶：鮮奶不在主檔
+- 檸檬香茅（臺東場）香茅火鍋：用到魚板、美白菇，不在主檔
+- 蕎麥、紅薏仁：沒有完整食譜或主食材不在主檔
+- 紫菜（水試所）涼拌紫菜：紫菜不在主檔
+- 辣椒（種苗場）火鍋湯底：是湯底，不是一道菜
+- 李子、桃、高粱烏魚子：李子酒、果汁、烏魚子不在主檔
+- 萵苣（臺南場）食譜一 生菜沙拉：只寫「沙拉適量」
+- 玉米（農試所 2019）：沒有完整食譜
+- 羊乳（畜試所）羊乳山藥排骨：羊乳、蓮子不在主檔
+- 胡瓜（種苗場、臺南場）兩道：原書沒寫份量
+- 南瓜（花蓮場）紅糯米南瓜牛奶：紅糯米、牛奶不在主檔，是甜點
+- 香菇教案（公館國小）：不是農業部教材，也沒有份量
+- 苦瓜（鳳山分所）白玉錦荔枝：用到舞菇、石斛蘭，不在 200 樣主檔
+- 小白菜（臺南場）食譜一 滷肉麵：原書只寫「肉類1,000公克」，部位不明，又有麵條
+- 紅蔥頭（生物多樣性所）油蔥酥：是調味品做法，不是一道菜
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-moa2024-01 紅蘿蔔炒蛋｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-moa2024-02 香菇蝦米炒大白菜｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-moa2024-03 涼拌茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-moa2024-04 青梗白菜東坡肉｜代替圖（豬五花照片）｜作者：Rainer Zenz｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Schweinebauch-2.jpg
+gov-moa2024-05 蝦醬炒空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-moa2024-06 麻油杏鮑菇炒白蝦｜代替圖（白蝦照片）｜作者：Herman Gunawan｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei_specimen.jpg
+gov-moa2024-07 菠菜馬鈴薯烘蛋｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-moa2024-08 芥菜雞湯｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-moa2024-09 薑絲炒芥菜｜代替圖（芥菜照片）｜作者：Walther Otto Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Brassica_juncea_-_Köhler–s_Medizinal-Pflanzen-168.jpg
+gov-moa2024-10 番茄鑲豆腐菠菜｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-moa2024-11 番茄甜椒燉菜｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-moa2024-12 涼筍佐芝麻醬｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-moa2024-13 番茄燉櫛瓜｜代替圖（櫛瓜照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg
+gov-moa2024-14 龍鬚菜炒金針菇｜沒有圖片
+gov-moa2024-15 酥炸蚵仔｜代替圖（牡蠣照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg
+gov-moa2024-16 清蒸杏鮑菇佐山葵醬油｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-moa2024-17 涼拌黑木耳｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-moa2024-18 泰式檸檬鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-moa2024-19 香菇雞腿湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-moa2024-20 乾煎虱目魚｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg
+gov-moa2024-21 文蛤蒸蛋｜代替圖（蛤蜊照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
+gov-moa2024-22 南瓜蒸蛋｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-moa2024-23 涼拌蘿蔔絲｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-moa2024-24 秋葵豬肉捲｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-moa2024-25 沙茶羊肉炒芥藍｜沒有圖片
+gov-moa2024-26 當歸羊肉排骨湯｜沒有圖片
+gov-moa2024-27 泰式檸檬蒸七星鱸｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-moa2024-28 吻仔魚皮蛋莧菜羹｜沒有圖片
+gov-moa2024-29 蒜頭冬瓜雞湯｜代替圖（冬瓜照片）｜作者：Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg
+gov-moa2024-30 清炒芥藍｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
+gov-moa2024-31 蠔油芥藍｜代替圖（芥蘭菜照片）｜作者：Kowloonese｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Gailan.jpg
+gov-moa2024-32 清蒸午仔魚｜代替圖（午仔魚照片）｜作者：BEDO (Thailand)｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg
+gov-moa2024-33 蒜炒萵苣｜代替圖（萵苣照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Kropsla_herfst.jpg
+gov-moa2024-34 電鍋蒸石斑魚｜代替圖（石斑魚照片）｜作者：Raimond Spekking｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Cromileptes_altivelis_-_Paddelbarsch_-_Panther_grouper.jpg
+gov-moa2024-35 茶香菇菇燉雞｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-moa2024-36 可可紅棗雞湯｜代替圖（雞腿照片）｜作者：gran｜授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0/｜https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg
+gov-moa2024-37 高粱酒炒高麗菜五花肉｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-moa2024-38 奶油蒜香煎旗魚｜代替圖（旗魚照片）｜作者：Naturalis Biodiversity Center｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg
+gov-moa2024-39 薑汁地瓜湯｜代替圖（地瓜照片）｜作者：Llez｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG
+gov-moa2024-40 香茅薑黃南瓜雞｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-moa2024-41 蔥爆鎖管｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-moa2024-42 烤肉醬烤透抽｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-moa2024-43 豆豉肉末炒韭菜花｜沒有圖片
+gov-moa2024-44 番茄蒸鯖魚｜代替圖（鯖魚照片）｜作者：Titus Tscharntke｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg
+gov-moa2024-45 番茄洋蔥炒秋刀魚｜代替圖（秋刀魚照片）｜作者：beemartins｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Sanma_by_beemartins_in_Matsushima,_Miyagi.jpg

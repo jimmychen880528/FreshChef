@@ -1,0 +1,1013 @@
+[
+ {
+  "id": "gov-ntuhnet-01",
+  "name_zh": "高麗菜飯",
+  "name_original": "高麗菜飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "電鍋"
+  ],
+  "category": "飯・豬肉",
+  "description": "豬肉絲醃過，和蒜、香菇、高麗菜、紅蘿蔔炒到半熟，鋪在加了香菇水的米上用電鍋煮，燜好拌黑胡椒。",
+  "main_ingredient": "高麗菜",
+  "ingredients": [
+   {
+    "name": "高麗菜",
+    "amount": "1/4顆",
+    "name_original": "高麗菜",
+    "amount_original": "1/4顆"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "120公克",
+    "name_original": "豬肉絲",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "白米",
+    "amount": "120公克",
+    "name_original": "白米",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "半根",
+    "name_original": "紅蘿蔔",
+    "amount_original": "半根"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "10公克",
+    "name_original": "乾香菇",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆（取蛋白醃肉）",
+    "name_original": "雞蛋",
+    "amount_original": "1顆（取蛋白醃肉）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "15公克",
+    "name_original": "大蒜",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "2茶匙",
+    "name_original": "醬油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "0.5茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "0.5茶匙"
+   },
+   {
+    "name": "黑胡椒粒",
+    "amount": "0.5茶匙",
+    "name_original": "黑胡椒粒",
+    "amount_original": "0.5茶匙"
+   },
+   {
+    "name": "水",
+    "amount": "1杯（電鍋外鍋）",
+    "name_original": "水",
+    "amount_original": "1杯（電鍋外鍋）"
+   }
+  ],
+  "steps": [
+   "乾香菇用熱水泡開，香菇水留著，香菇蒂切好。",
+   "香菇、紅蘿蔔、高麗菜切絲，蒜切末。",
+   "豬肉絲加蛋白、醬油、白胡椒粉和香油抓醃。",
+   "熱油爆香蒜末和香菇蒂，炒豬肉絲，再加其他配料炒到半熟。",
+   "米洗好和香菇水放進內鍋鋪平，鋪上炒好的配料，外鍋放1杯水蒸熟。",
+   "開關跳起後再燜10到15分鐘，打開拌入黑胡椒粒。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.149（2018年4月），營養師詹貽婷〈電鍋做高麗菜飯〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no149/%E9%9B%BB%E9%8D%8B%E5%81%9A%E9%AB%98%E9%BA%97%E8%8F%9C%E9%A3%AF.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no149/%E9%9B%BB%E9%8D%8B%E5%81%9A%E9%AB%98%E9%BA%97%E8%8F%9C%E9%A3%AF.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.149（2018年4月），營養師詹貽婷〈電鍋做高麗菜飯〉。步驟由 Claude 改寫。2人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.149（2018年4月），營養師詹貽婷〈電鍋做高麗菜飯〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no149/%E9%9B%BB%E9%8D%8B%E5%81%9A%E9%AB%98%E9%BA%97%E8%8F%9C%E9%A3%AF.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Chou_cabus_blanc_01.jpg",
+  "image_author": "Coyau",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg",
+  "image_match": "代替圖（高麗菜照片）"
+ },
+ {
+  "id": "gov-ntuhnet-02",
+  "name_zh": "鮮蔬蝦泥佐南瓜醬",
+  "name_original": "鮮蔬蝦仁佐南瓜醬",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "電鍋"
+  ],
+  "category": "蒸・蝦",
+  "description": "大白菜和菠菜燙熟打細拌寒天粉，鋪在蝦泥上用電鍋蒸熟，切塊淋南瓜醬。適合咀嚼吞嚥較弱的人。",
+  "main_ingredient": "大白菜",
+  "ingredients": [
+   {
+    "name": "大白菜",
+    "amount": "320公克",
+    "name_original": "大白菜",
+    "amount_original": "320公克"
+   },
+   {
+    "name": "菠菜",
+    "amount": "80公克",
+    "name_original": "菠菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "140公克",
+    "name_original": "蝦仁",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "南瓜",
+    "amount": "80公克",
+    "name_original": "南瓜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "蔥薑汁",
+    "amount": "80毫升",
+    "name_original": "蔥薑汁",
+    "amount_original": "80毫升"
+   },
+   {
+    "name": "米酒",
+    "amount": "60毫升",
+    "name_original": "米酒",
+    "amount_original": "60毫升"
+   },
+   {
+    "name": "寒天粉",
+    "amount": "1.2公克",
+    "name_original": "寒天粉",
+    "amount_original": "1.2公克"
+   },
+   {
+    "name": "老薑",
+    "amount": "少許（薑末）",
+    "name_original": "老薑",
+    "amount_original": "少許（薑末）"
+   }
+  ],
+  "steps": [
+   "燒一鍋熱水，依序燙熟大白菜和菠菜，瀝乾後用調理機打細。",
+   "蔬菜泥拌入寒天粉。",
+   "蝦仁加薑末和鹽，用手持調理機打成泥。",
+   "容器底部先鋪蝦泥，再鋪蔬菜泥，放進電鍋蒸熟。",
+   "南瓜蒸熟打成南瓜醬。",
+   "蒸好的蝦仁蔬菜切成一口大小，淋上南瓜醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「鮮蔬蝦仁佐南瓜醬」，4人份；蔥薑汁和米酒原書沒寫用在哪一步。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Napa_cabbages.png",
+  "image_author": "Bayartai",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Napa_cabbages.png",
+  "image_match": "代替圖（大白菜照片）"
+ },
+ {
+  "id": "gov-ntuhnet-03",
+  "name_zh": "鮭魚舒芙蕾佐山藥醬",
+  "name_original": "鮭魚舒芙蕾佐山藥醬",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱",
+   "電鍋"
+  ],
+  "category": "蒸・魚",
+  "description": "鮭魚用蔥薑汁醃過烤熟剁碎拌進蛋黃，拌入打發的蛋白，用電鍋蒸5到7分鐘，淋山藥醬。",
+  "main_ingredient": "鮭魚",
+  "ingredients": [
+   {
+    "name": "鮭魚",
+    "amount": "60公克",
+    "name_original": "鮭魚",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2顆",
+    "name_original": "雞蛋",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "山藥",
+    "amount": "80公克",
+    "name_original": "山藥",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "蔥薑汁",
+    "amount": "少許",
+    "name_original": "蔥薑汁",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "鮭魚用蔥薑汁醃過，放進烤箱烤熟。",
+   "蛋黃蛋白分開，熟鮭魚剁碎拌進蛋黃。",
+   "蛋白打到濕性發泡，分次拌進蛋黃液。",
+   "倒進模具，放電鍋蒸5到7分鐘。",
+   "山藥蒸熟打成山藥醬，淋在蒸蛋上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉。步驟由 Claude 改寫。4人份；鹽原書沒寫用在哪一步，蔥薑汁原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.158，營養師郭雅婷〈好吞細軟創意料理〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no158/%E5%A5%BD%E5%90%9E%E7%B4%B0%E8%BB%9F%E5%89%B5%E6%84%8F%E6%96%99%E7%90%86.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
+ },
+ {
+  "id": "gov-ntuhnet-04",
+  "name_zh": "梅香山藥豬肉塊",
+  "name_original": "冬梅骰子豕",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "平底鍋"
+  ],
+  "category": "蒸・豬肉",
+  "description": "豬絞肉拌蒜泥、紫蘇梅肉和山藥泥，捏成方塊用電鍋蒸熟，再煎上色切小塊，淋收濃的紫蘇梅汁。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "200公克",
+    "name_original": "豬絞肉",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "山藥",
+    "amount": "90公克",
+    "name_original": "山藥",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "紫蘇梅",
+    "amount": "60公克（取梅肉）",
+    "name_original": "紫蘇梅",
+    "amount_original": "60公克（取梅肉）"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5公克",
+    "name_original": "大蒜",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "紫蘇梅汁",
+    "amount": "20公克",
+    "name_original": "紫蘇梅汁",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許（煎肉用）",
+    "name_original": "沙拉油",
+    "amount_original": "少許（煎肉用）"
+   }
+  ],
+  "steps": [
+   "絞肉再用刀剁一剁；山藥和蒜剁成泥；紫蘇梅去籽。",
+   "絞肉放進大碗，依序加蒜泥、紫蘇梅肉和山藥泥，用手抓勻。",
+   "捏成約3公分見方的肉塊，放電鍋蒸熟。",
+   "小火把肉塊煎到表面上色，再切成小方塊。",
+   "紫蘇梅汁加熱收濃，淋在肉塊上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「冬梅骰子豕」，2人份，是給吞嚥困難者的軟質餐。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhnet-05",
+  "name_zh": "大黃瓜海鮮盅",
+  "name_original": "秋菊海上盅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "湯鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "大黃瓜挖空蒸過，填入鯛魚、干貝、蝦泥和豆腐做的餡，電鍋蒸熟，蒸汁加菊花茶勾芡淋上。",
+  "main_ingredient": "大黃瓜",
+  "ingredients": [
+   {
+    "name": "大黃瓜",
+    "amount": "1條",
+    "name_original": "大黃瓜",
+    "amount_original": "1條"
+   },
+   {
+    "name": "豆腐",
+    "amount": "80公克",
+    "name_original": "豆腐",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "鯛魚",
+    "amount": "60公克",
+    "name_original": "鯛魚",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "干貝",
+    "amount": "40公克",
+    "name_original": "干貝",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "蝦仁",
+    "amount": "40公克",
+    "name_original": "蝦仁",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "菊花",
+    "amount": "15公克（泡100毫升熱水）",
+    "name_original": "菊花",
+    "amount_original": "15公克（泡100毫升熱水）"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "1/8小匙",
+    "name_original": "胡椒鹽",
+    "amount_original": "1/8小匙"
+   },
+   {
+    "name": "蔥薑汁",
+    "amount": "20毫升",
+    "name_original": "蔥薑汁",
+    "amount_original": "20毫升"
+   },
+   {
+    "name": "蝦卵",
+    "amount": "少許",
+    "name_original": "蝦卵",
+    "amount_original": "少許"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "藕粉",
+    "amount": "少許（勾芡）",
+    "name_original": "藕粉",
+    "amount_original": "少許（勾芡）"
+   }
+  ],
+  "steps": [
+   "大黃瓜去皮切段，挖空中間，用電鍋蒸10分鐘。",
+   "豆腐和鯛魚切丁，干貝切碎，蝦仁剁成泥；菊花用熱水泡開。",
+   "蝦泥、干貝和魚丁拌在一起，加蔥薑汁、胡椒鹽和豆腐丁拌成餡。",
+   "大黃瓜內側薄拍太白粉，餡分4份搓圓填進去，放電鍋蒸熟。",
+   "蒸汁倒進鍋裡加菊花茶小火煮滾，用藕粉勾芡淋上，撒蝦卵。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「秋菊海上盅」，4人份；豆腐原書沒寫是哪一種。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cucumis_sativus1.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
+  "image_match": "代替圖（大黃瓜照片）"
+ },
+ {
+  "id": "gov-ntuhnet-06",
+  "name_zh": "三色玉子燒",
+  "name_original": "四季燒玉子",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・蛋",
+  "description": "蛋液分三份，分別拌青花菜泥、紅蘿蔔泥和原味，在鍋裡一層層煎捲成玉子燒再切片。",
+  "main_ingredient": "青花菜",
+  "ingredients": [
+   {
+    "name": "青花菜",
+    "amount": "40公克",
+    "name_original": "青花菜",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克（胡蘿蔔）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "4顆",
+    "name_original": "雞蛋",
+    "amount_original": "4顆"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "紅蘿蔔和青花菜切丁打成泥；蛋加鹽打勻，分成三份。",
+   "一份蛋液拌青花菜泥，一份拌紅蘿蔔泥，一份維持原味。",
+   "熱鍋刷油，倒入青花菜蛋液，半熟時捲起。",
+   "刷油倒入紅蘿蔔蛋液，半熟時捲起；再倒入原味蛋液，煎到半熟捲起。",
+   "煎熟後整形切片。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「四季燒玉子」，4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.166（2019年9月），營養師辜郁晴〈吞嚥困難軟質風味套餐〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no166/%E5%90%9E%E5%9A%A5%E5%9B%B0%E9%9B%A3%E8%BB%9F%E8%B3%AA%E9%A2%A8%E5%91%B3%E5%A5%97%E9%A4%90.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Broccoli_DSC00862.png",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png",
+  "image_match": "代替圖（青花菜照片）"
+ },
+ {
+  "id": "gov-ntuhnet-07",
+  "name_zh": "烤雞胸地瓜沙拉罐",
+  "name_original": "玻璃罐料理",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "沙拉・雞肉",
+  "description": "雞胸肉用蒜、鹽、黑胡椒醃30分鐘，和地瓜一起烤25分鐘，切塊後和小黃瓜、紫甘藍、小番茄、堅果裝進玻璃罐。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "120公克（去皮）",
+    "name_original": "雞胸肉",
+    "amount_original": "120公克（去皮）"
+   },
+   {
+    "name": "地瓜",
+    "amount": "140公克",
+    "name_original": "地瓜",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "140公克",
+    "name_original": "小黃瓜",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "紫甘藍",
+    "amount": "60公克",
+    "name_original": "紫甘藍",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "小番茄",
+    "amount": "160公克",
+    "name_original": "小番茄",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "綜合堅果",
+    "amount": "30公克",
+    "name_original": "綜合堅果",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "5公克",
+    "name_original": "黑胡椒",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "5公克",
+    "name_original": "鹽",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "大蒜",
+    "amount": "10公克",
+    "name_original": "大蒜",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "紅酒醋",
+    "amount": "適量（另外裝）",
+    "name_original": "紅酒醋",
+    "amount_original": "適量（另外裝）"
+   }
+  ],
+  "steps": [
+   "地瓜、小黃瓜、紫甘藍和小番茄洗淨。",
+   "雞胸肉加黑胡椒、鹽、蒜按摩入味，放30分鐘。",
+   "烤箱預熱180度，雞胸肉包鋁箔紙，和地瓜一起烤25分鐘。",
+   "小黃瓜切塊，紫甘藍切絲；烤好的雞胸肉和地瓜放涼切塊。",
+   "依序把小番茄、小黃瓜、地瓜、紫甘藍、雞胸肉和堅果裝進沙拉罐，吃之前淋紅酒醋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「玻璃罐料理」，2罐4人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntuhnet-08",
+  "name_zh": "蘆筍肉捲蔬菜串",
+  "name_original": "烤肉串",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・豬肉",
+  "description": "蘆筍、香菇、櫛瓜拌油和香料，里肌肉片捲蘆筍，和香菇、櫛瓜串在竹籤上烤15分鐘。",
+  "main_ingredient": "豬里肌",
+  "ingredients": [
+   {
+    "name": "豬里肌",
+    "amount": "280公克（肉片）",
+    "name_original": "豬里肌",
+    "amount_original": "280公克（肉片）"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "200公克",
+    "name_original": "蘆筍",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "櫛瓜",
+    "amount": "120公克",
+    "name_original": "櫛瓜",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "2大朵",
+    "name_original": "香菇",
+    "amount_original": "2大朵"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "2公克",
+    "name_original": "鹽",
+    "amount_original": "2公克"
+   },
+   {
+    "name": "義大利香料",
+    "amount": "2公克",
+    "name_original": "義大利香料",
+    "amount_original": "2公克"
+   }
+  ],
+  "steps": [
+   "蘆筍、香菇和櫛瓜洗淨。",
+   "蘆筍去尾對半切，香菇去蒂切四瓣，櫛瓜切塊。",
+   "切好的蔬菜放進大碗，加調味料拌勻。",
+   "里肌肉片捲住蘆筍做成肉捲。",
+   "依序把肉捲、香菇、肉捲、櫛瓜串上竹籤，放進烤箱烤15分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「烤肉串」，8串4人份；烤箱溫度原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》vol.129（2016年8月）〈夏日野餐輕食料理〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no129/%E5%A4%8F%E6%97%A5%E9%87%8E%E9%A4%90%E8%BC%95%E9%A3%9F%E6%96%99%E7%90%86.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhnet-09",
+  "name_zh": "錦繡肉捲",
+  "name_original": "錦繡肉捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "烤箱"
+  ],
+  "category": "烤・豬肉",
+  "description": "里肌肉片用醬油和太白粉醃過，捲入燙熟的香菇、茭白筍和紅蘿蔔烤熟，淋煮溶的醋和代糖。",
+  "main_ingredient": "豬里肌",
+  "ingredients": [
+   {
+    "name": "豬里肌",
+    "amount": "1兩（約37.5公克，肉片）",
+    "name_original": "豬里肌",
+    "amount_original": "1兩（約37.5公克，肉片）"
+   },
+   {
+    "name": "香菇",
+    "amount": "半朵",
+    "name_original": "香菇",
+    "amount_original": "半朵"
+   },
+   {
+    "name": "茭白筍",
+    "amount": "1小條",
+    "name_original": "茭白筍",
+    "amount_original": "1小條"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1小條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1小條"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "太白粉",
+    "amount": "少許",
+    "name_original": "太白粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "白醋",
+    "amount": "適量",
+    "name_original": "白醋",
+    "amount_original": "適量"
+   },
+   {
+    "name": "代糖",
+    "amount": "適量",
+    "name_original": "代糖",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "里肌肉片用少許醬油和太白粉醃過。",
+   "蔬菜洗淨，香菇泡軟切長條。",
+   "香菇、紅蘿蔔和茭白筍燙熟，用肉片捲起來，放進烤箱烤熟。",
+   "醋和代糖煮溶，淋在肉捲上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。1人份減重菜單；醋和代糖原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntuhnet-10",
+  "name_zh": "鮭魚夾豆腐蒸",
+  "name_original": "蒸鮭魚豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・魚",
+  "description": "鮭魚用鹽醃過，夾進橫切的豆腐中間，淋蠔油撒香菜蒸熟。",
+  "main_ingredient": "鮭魚",
+  "ingredients": [
+   {
+    "name": "鮭魚",
+    "amount": "28公克",
+    "name_original": "鮭魚",
+    "amount_original": "28公克"
+   },
+   {
+    "name": "豆腐",
+    "amount": "1小格",
+    "name_original": "豆腐",
+    "amount_original": "1小格"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1/2茶匙",
+    "name_original": "蠔油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "鮭魚用少許鹽醃過。",
+   "豆腐橫切成兩片，把鮭魚夾在中間。",
+   "淋蠔油，撒香菜（或蔥花），放進蒸鍋蒸熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「蒸鮭魚豆腐」，1人份；蠔油原書沒寫何時加，這裡寫在蒸之前；豆腐原書沒寫是哪一種。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Salmo_salar.jpg",
+  "image_author": "Knepp, Timothy",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg",
+  "image_match": "代替圖（鮭魚照片）"
+ },
+ {
+  "id": "gov-ntuhnet-11",
+  "name_zh": "蛤蜊蒸絲瓜",
+  "name_original": "蛤蜊燜絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・蔬菜",
+  "description": "吐好沙的蛤蜊和切條的絲瓜放進盤子，撒薑絲蒸熟。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "150公克",
+    "name_original": "絲瓜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "5顆",
+    "name_original": "蛤蜊",
+    "amount_original": "5顆"
+   },
+   {
+    "name": "老薑",
+    "amount": "少許（薑絲）",
+    "name_original": "老薑",
+    "amount_original": "少許（薑絲）"
+   }
+  ],
+  "steps": [
+   "蛤蜊洗淨吐沙。",
+   "絲瓜去皮切條。",
+   "材料放進盤子，撒上薑絲，放進蒸鍋蒸熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「蛤蜊燜絲瓜」，1人份；作法其實是蒸。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntuhnet-12",
+  "name_zh": "炒珍菇",
+  "name_original": "炒珍菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・菇類",
+  "description": "金針菇、鮑魚菇、洋菇切好，先炒蔥花和辣椒，再下菇類炒熟加鹽。",
+  "main_ingredient": "金針菇",
+  "ingredients": [
+   {
+    "name": "金針菇",
+    "amount": "1把",
+    "name_original": "金針菇",
+    "amount_original": "1把"
+   },
+   {
+    "name": "鮑魚菇",
+    "amount": "5朵",
+    "name_original": "鮑魚菇",
+    "amount_original": "5朵"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "5朵（洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "5朵（洋菇）"
+   },
+   {
+    "name": "辣椒",
+    "amount": "少許（紅辣椒絲）",
+    "name_original": "辣椒",
+    "amount_original": "少許（紅辣椒絲）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "少許（蔥花）",
+    "name_original": "青蔥",
+    "amount_original": "少許（蔥花）"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "少許",
+    "name_original": "沙拉油",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "材料洗淨，洋菇對切，鮑魚菇切成適當大小。",
+   "熱油先炒香蔥花和辣椒絲，再放菇類炒熟。",
+   "加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+  "source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "original_source_url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf",
+  "notes": "【單一官方來源】份量照原書：臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉。步驟由 Claude 改寫。1人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "臺大醫院《台大醫網》2000年9月，營養師孫萍〈低熱量的減肥菜單〉",
+    "url": "https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no01/%e4%bd%8e%e7%86%b1%e9%87%8f%e7%9a%84%e6%b8%9b%e8%82%a5%e8%8f%9c%e5%96%ae.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]

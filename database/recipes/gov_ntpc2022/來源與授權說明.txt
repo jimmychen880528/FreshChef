@@ -1,0 +1,32 @@
+FreshChef 官方教材食譜：新北市政府《幸福好食：新北當令低碳吉食曆》（18 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 新北市政府《幸福好食：新北當令低碳吉食曆》（2022年12月）：https://fae.moa.gov.tw/files/topics/4604/A02_1.pdf
+
+二、讀過但沒收的食譜
+- 新北食曆其他 42 道：主要食材有不在主檔的（例：水果、馬頭魚、九孔、鮑魚、菱角、福菜、花生、海苔），或主要食材沒寫份量
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-ntpc2022-01 豆腐肉末釀香菇｜沒有圖片
+gov-ntpc2022-02 芹菜炒花枝｜代替圖（花枝照片）｜作者：Diego Delso｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sepia_común_(Sepia_officinalis),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_62.jpg
+gov-ntpc2022-03 珠蔥炒蛋｜沒有圖片
+gov-ntpc2022-04 糖醋蘿蔔｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpc2022-05 韭菜煎餅｜代替圖（韭菜照片）｜作者：Krzysztof Ziarnek, Kenraiz｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg
+gov-ntpc2022-06 焗烤番茄杏鮑菇｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpc2022-07 碧螺春蝦仁｜代替圖（蝦仁照片）｜作者：Frank C. Müller｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Garnelen_im_Verkauf_(fcm).jpg
+gov-ntpc2022-08 鐵觀音雞湯｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-ntpc2022-09 茶香豆腐蒸鱸魚｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-ntpc2022-10 電鍋南瓜燒肉｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpc2022-11 焗烤香筍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpc2022-12 海鮮米粉湯｜代替圖（透抽照片）｜作者：Dan Hershman｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Reef_squid.jpg
+gov-ntpc2022-13 韓式味噌白帶魚鍋｜代替圖（白帶魚照片）｜作者：Totti｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_Umitamago.jpg
+gov-ntpc2022-14 荔枝啤酒蝦｜代替圖（白蝦照片）｜作者：Herman Gunawan｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei_specimen.jpg
+gov-ntpc2022-15 金沙茭白筍｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpc2022-16 芋頭燜鴨胸｜沒有圖片
+gov-ntpc2022-17 芙蓉蒸蟹｜沒有圖片
+gov-ntpc2022-18 芝麻醬漬鯖魚｜代替圖（鯖魚照片）｜作者：Titus Tscharntke｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_fish.jpg

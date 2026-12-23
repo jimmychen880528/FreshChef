@@ -91,3 +91,42 @@ def test_unpriced_preview_uses_actual_catalog_and_profile():
     restricted=build_preference_preview(actual,2,[],tools,{t["id"] for t in tools},[{"kind":"allergen","name":"蛤蜊"}],profile,today)
     assert key not in {d["preference_key"] for d in restricted}
     with pytest.raises(NoFeasiblePlan):build_preference_preview(actual,2,[],tools,set(),[],profile,today)
+
+
+def test_m4_real_preference_reader_respects_switch_and_identity(monkeypatch):
+    from backend.preferences import get_preference_reader
+    from backend.recipes import preferences_for
+    from backend import rating_store
+    profile=PreferenceProfile([("high",5,["food:番茄","cuisine:義式"]),
+                               ("low",1,["food:牛肉"])])
+    calls=[]
+    def load(s,uid):
+        calls.append(uid)
+        return profile
+    monkeypatch.setattr(rating_store,"profile_for",load)
+    reader=get_preference_reader()
+    assert preferences_for(None,42,{"apply_preferences":False},reader) is None
+    assert calls==[]
+    prefs=preferences_for(None,42,{"apply_preferences":True},reader)
+    assert calls==[42]
+    high={"title":"同名菜","preference_key":"high","preference_features":["food:番茄"],"cuisine":"義式"}
+    low={"title":"同名菜","preference_key":"low","preference_features":["food:牛肉"]}
+    related={"title":"另一道菜","preference_key":"other","preference_features":["food:番茄"]}
+    assert prefs.star(high)==5 and prefs.hidden(low)
+    assert prefs.star(related) is None and not prefs.hidden(related)
+    assert prefs.rank(high)<prefs.rank(related)
+    assert prefs.decorate(related)["preference_score"]>0
+
+
+def test_live_and_saved_web_recipe_share_rating_key():
+    from scripts.import_official_recipes import load
+    base=load()[0]
+    raw={**base,"source":"web_search","source_url":"https://example.invalid/recipe"}
+    # library_values 的識別欄位由 URL 與菜名生成；不須真的查網路。
+    from hashlib import sha256
+    external_id=sha256((raw["source_url"]+"\n"+raw["title"]).encode()).hexdigest()
+    saved={**raw,"source":"web_library","catalog_source":"web_search","external_id":external_id}
+    params={"servings":1,"difficulty":"all","allow_missing":True,"exclude_dislikes":False}
+    results=catalog_recipes([raw,saved],params,[],[],[],require_stock=False)
+    assert len(results)==2
+    assert results[0]["preference_key"]==results[1]["preference_key"]

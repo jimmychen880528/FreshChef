@@ -1,0 +1,165 @@
+[
+ {
+  "id": "tw-xiao-bai-cai-01",
+  "name_zh": "蒜炒小白菜",
+  "name_original": "蒜炒小白菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "台灣家常餐桌最常見的一盤青菜，蒜頭爆香後大火快炒，梗脆葉軟。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "小白菜",
+    "amount": "300公克",
+    "name_original": "小白菜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許（依口味）",
+    "name_original": "鹽",
+    "amount_original": "少許（依口味）"
+   },
+   {
+    "name": "水",
+    "amount": "1到2大匙（可省略）",
+    "name_original": "水",
+    "amount_original": "1到2大匙（可省略）"
+   }
+  ],
+  "steps": [
+   "小白菜洗淨，切成約3公分段，梗和葉分開放。",
+   "蒜頭拍碎切末。",
+   "鍋子燒熱加油，中小火把蒜末炒到微微金黃、有香味。",
+   "轉大火，先下菜梗拌炒約30秒。",
+   "再下菜葉，大火翻炒約1到2分鐘到葉子變軟；鍋子太乾可以沿鍋邊加一點水。",
+   "撒鹽拌勻，馬上起鍋，炒太久顏色會變黃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "notes": "【份量已核對】300公克、蒜3瓣、油1大匙、炒1到2分鐘對過Bowtie；蒜2到3瓣、梗先下約30秒對過元氣網、香港01和Cookpad；鹽在所有來源都只寫少許或適量。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用小白菜的照片代替",
+  "amount_check": "已核對",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）",
+  "reference_pages": [
+   {
+    "title": "Bowtie：小白菜功效與蒜蓉小白菜食譜",
+    "url": "https://www.bowtie.com.hk/learn/%E5%B0%8F%E7%99%BD%E8%8F%9C/"
+   },
+   {
+    "title": "元氣網（uho優活健康網授權）：薑絲小白菜",
+    "url": "https://health.udn.com/health/story/6036/9445125"
+   },
+   {
+    "title": "香港01：炒小白菜3步驟",
+    "url": "https://www.hk01.com/%E6%95%99%E7%85%AE/953069/"
+   },
+   {
+    "title": "Cookpad：蒜炒小白菜（恐龍媽媽下廚記）",
+    "url": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13933029-%E8%92%9C%E7%82%92%E5%B0%8F%E7%99%BD%E8%8F%9C"
+   },
+   {
+    "title": "Cookpad：古早味炒小白菜",
+    "url": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13551079"
+   },
+   {
+    "title": "農業部臺南區農業改良場（2024）國產農漁畜產品教材：不結球白菜（食譜小白菜用量300公克）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=40390"
+   }
+  ]
+ },
+ {
+  "id": "tw-xiao-bai-cai-02",
+  "name_zh": "薑絲小白菜",
+  "name_original": "薑絲小白菜",
+  "cuisine": "台式",
+  "category": "熱炒・蔬菜",
+  "description": "用薑絲代替蒜頭，再淋一點米酒，味道清爽，帶一點薑香。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "小白菜",
+    "amount": "1把（約300公克）",
+    "name_original": "小白菜",
+    "amount_original": "1把（約300公克）"
+   },
+   {
+    "name": "薑",
+    "amount": "4到8片（切絲）",
+    "name_original": "薑",
+    "amount_original": "4到8片（切絲）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1大匙",
+    "name_original": "沙拉油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許（依口味）",
+    "name_original": "鹽",
+    "amount_original": "少許（依口味）"
+   }
+  ],
+  "steps": [
+   "小白菜洗淨，切成約3公分段，梗和葉分開放。",
+   "薑切薄片，再切成細絲。",
+   "鍋子燒熱加油，全程大火，下薑絲炒到冒泡出香味，約1分鐘。",
+   "下菜梗拌炒約30秒。",
+   "下菜葉，沿鍋邊淋一點米酒，加鹽，大火快炒到葉子變軟、顏色翠綠就起鍋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "Claude 原創撰寫（參考台灣家常做法，未經實際試做）",
+  "source_url": "",
+  "original_source_url": "",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "notes": "【份量部分未確定】元氣網寫小白菜1把、薑8片，Cookpad寫1大把、薑4片；「1把約300公克」是換算估計，米酒和鹽來源只寫適量。未經實際試做，使用前請試做確認。圖片：找不到這道菜的授權照片，先用小白菜的照片代替",
+  "amount_check": "部分未確定",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）",
+  "reference_pages": [
+   {
+    "title": "元氣網（uho優活健康網授權）：薑絲小白菜",
+    "url": "https://health.udn.com/health/story/6036/9445125"
+   },
+   {
+    "title": "Cookpad：古早味炒小白菜",
+    "url": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13551079"
+   },
+   {
+    "title": "香港01：炒小白菜3步驟",
+    "url": "https://www.hk01.com/%E6%95%99%E7%85%AE/953069/"
+   }
+  ]
+ }
+]

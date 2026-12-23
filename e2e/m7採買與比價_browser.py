@@ -15,7 +15,7 @@ sys.path.insert(0,str(ROOT))
 from backend.db import database_url,transaction
 from backend.main import create_app
 from backend.models import User,Recipe,RecipeIngredient,Ingredient,ShoppingItem
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 
 def run():
@@ -60,10 +60,53 @@ def run():
             page.goto(base+"#10/"+str(rid))
             expect(page.locator("#recipe-shopping [name=missing]")).to_be_checked()
             page.locator("#recipe-shopping button[type=submit]").click()
-            expect(page.locator(".shopping-row button")).to_have_text(["標記已買", "編輯", "比價", "刪除"])
-            page.locator("[id^=shop-price-]").click()
-            expect(page.locator("[id^=m7-price-] a[data-store]")).to_have_count(5,timeout=25000)
-            expect(page.locator("[data-db-price]")).to_be_visible()
+            expect(page.locator(".shopping-row button")).to_have_text(["標記已買","編輯","比價","刪除"])
+            page.locator('#shopping-form [name=name]').fill("牛奶")
+            page.locator('#shopping-form [name=unit]').fill("瓶")
+            page.locator('#shopping-form button[type=submit]').click()
+            expect(page.locator(".shopping-row")).to_have_count(2)
+            with transaction() as s:
+                before=s.scalar(text("SELECT count(*) FROM price_comparisons"))
+            page.locator('[data-shop-filter="pending"]').click()
+            expect(page.locator('[data-shop-filter="pending"]')).to_have_attribute("aria-pressed","true")
+            draft=page.locator('#shopping-form [name=name]')
+            draft.fill("未儲存草稿")
+            row=page.locator(".shopping-row").filter(has_text="雞蛋")
+            original=row.text_content()
+            for back in ("link","browser"):
+                row.get_by_role("button",name="比價").click()
+                expect(page.locator("#live-results h2")).to_have_text("雞蛋",timeout=30000)
+                expect(page.locator("a[data-store]")).to_have_count(5,timeout=30000)
+                expect(page.locator("#market-search [name=keyword]")).to_have_value("雞蛋")
+                if back=="link":
+                    queries=[]
+                    page.on("request", lambda req: queries.append(req.url) if "/shopping/live-prices" in req.url else None)
+                    button=page.locator("#market-search button[type=submit]")
+                    store=page.locator("#market-search [name=store]")
+                    page.locator("#market-items").select_option(label="牛奶")
+                    expect(page.locator("#market-search [name=keyword]")).to_have_value("牛奶")
+                    store.select_option(label="全聯福利中心")
+                    expect(page.locator("#live-results article")).to_have_count(0)
+                    assert not queries
+                    button.click()
+                    expect(page.locator("#live-results h2")).to_have_text("牛奶")
+                    expect(page.locator("a[data-store]")).to_have_count(1,timeout=30000)
+                    expect(page.locator("a[data-store]")).to_contain_text("全聯福利中心")
+                    assert len(queries)==1
+                    store.select_option(label="全部賣場")
+                    page.locator("#market-items").select_option(label="全部待採買")
+                    expect(page.locator("#live-results article")).to_have_count(0)
+                    assert len(queries)==1
+                    button.click()
+                    expect(page.locator("a[data-store]")).to_have_count(10,timeout=50000)
+                    expect(page.locator("#live-results article")).to_have_count(2)
+                    page.get_by_role("link",name="返回採買清單").click()
+                    expect(row).to_have_text(original)
+                    expect(draft).to_have_value("未儲存草稿")
+                    expect(page.locator('[data-shop-filter="pending"]')).to_have_attribute("aria-pressed","true")
+            with transaction() as s:
+                assert before==s.scalar(text("SELECT count(*) FROM price_comparisons"))
+            print("Multiple searches, price rows unchanged:",before)
             expect(page.locator("a[data-store]")).to_have_text(["全聯福利中心 ↗","聖德科斯 ↗","萬家福 ↗","好市多 ↗","愛買 ↗"])
             expect(page.locator("a[data-store]").last).to_have_attribute("href","https://ai4.ysdt.com.tw/BW067863")
             expect(page.locator(".listrow").filter(has_text="全佑牧場").first).to_contain_text("暫無報價")
@@ -72,6 +115,25 @@ def run():
                 expect(amart).to_contain_text("暫無此商品")
                 expect(amart).to_contain_text("暫無報價")
             print("AMART",amart.inner_text())
+            page.go_back()
+            expect(row).to_have_text(original)
+            expect(draft).to_have_value("未儲存草稿")
+            page.locator('[data-shop-filter="all"]').click()
+            expect(page.locator('[data-shop-filter="all"]')).to_have_attribute("aria-pressed","true")
+            expect(page.locator(".shopping-row")).to_have_count(2)
+            milk=page.locator(".shopping-row").filter(has_text="牛奶")
+            milk.get_by_role("button",name="刪除").click()
+            dialog=page.get_by_role("dialog")
+            expect(dialog).to_contain_text("牛奶")
+            dialog.get_by_role("button",name="取消").click()
+            expect(milk).to_have_count(1)
+            milk.get_by_role("button",name="刪除").click()
+            dialog.get_by_role("button",name="確認刪除").click()
+            expect(milk).to_have_count(0)
+            expect(row).to_have_count(1)
+            page.reload()
+            expect(row).to_have_count(1)
+            expect(milk).to_have_count(0)
             page.locator("[id^=shop-toggle-]").click()
             expect(page.locator("#m7-restock")).to_be_enabled()
             page.locator("#m7-restock").click()
@@ -82,7 +144,7 @@ def run():
             page.locator("#m7-restock").click()
             page.locator("#m7-form button[type=submit]").click()
             page.locator("[id^=again-]").click()
-            expect(page.locator("[id^=m7-price-] a[data-store]")).to_have_count(5,timeout=25000)
+            expect(page.locator(".shopping-row")).to_have_count(1)
             page.goto(base+"#10/"+str(rid))
             expect(page.locator("#recipe-shopping [name=missing]")).not_to_be_checked()
             with transaction() as s:
@@ -93,7 +155,6 @@ def run():
     finally:
         server.should_exit=True
         thread.join(5)
-        from sqlalchemy import text
         with transaction() as s:
             uid=s.scalar(select(User.id).where(User.email==email))
             if uid:

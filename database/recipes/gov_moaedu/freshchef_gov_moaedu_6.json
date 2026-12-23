@@ -1,0 +1,494 @@
+[
+ {
+  "id": "gov-moaedu-01",
+  "name_zh": "和風豆腐漢堡排",
+  "name_original": "日式漢堡排",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豬肉",
+  "description": "絞肉加洋蔥、紅蘿蔔、板豆腐和泡過豆漿的吐司揉成肉團，中火壓平再小火燜煎。",
+  "main_ingredient": "豬絞肉",
+  "ingredients": [
+   {
+    "name": "豬絞肉",
+    "amount": "300公克（半斤）",
+    "name_original": "豬絞肉",
+    "amount_original": "300公克（半斤）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "100公克",
+    "name_original": "洋蔥",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆",
+    "name_original": "雞蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "90公克",
+    "name_original": "板豆腐",
+    "amount_original": "90公克"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "1/2茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "麵粉",
+    "amount": "2大匙",
+    "name_original": "麵粉",
+    "amount_original": "2大匙"
+   },
+   {
+    "name": "吐司",
+    "amount": "1片",
+    "name_original": "吐司",
+    "amount_original": "1片"
+   },
+   {
+    "name": "豆漿",
+    "amount": "50公克（有糖）",
+    "name_original": "豆漿",
+    "amount_original": "50公克（有糖）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "半碗",
+    "name_original": "沙拉油",
+    "amount_original": "半碗"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "適量",
+    "name_original": "番茄醬",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "洋蔥和紅蘿蔔切碎；吐司撕小塊泡在豆漿裡。",
+   "絞肉從冰箱拿出放進鋼盆，撒鹽後快速揉到有黏性。",
+   "加入洋蔥、紅蘿蔔、蛋、豆腐、黑胡椒、麵粉和泡過豆漿的吐司，朝同一方向攪拌抓捏到成團。",
+   "分成7到8團，在手掌間拍成約掌心大小的肉團。",
+   "平底鍋中火燒乾後加油，油熱放入肉團，每次煎2到3個。",
+   "用鍋鏟壓平到1到2公分厚，轉小火蓋鍋燜煎到金黃；翻面前轉中火，定型後再蓋鍋小火煎熟。",
+   "盛盤，可配番茄醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「日式漢堡排」（臺南市立永康國中教案），7到8人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22193"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-moaedu-02",
+  "name_zh": "馬鈴薯煎餅",
+  "name_original": "馬鈴薯煎餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・蔬菜",
+  "description": "馬鈴薯絲、紅蘿蔔絲、洋蔥丁和蛋、米穀粉拌勻，下鍋煎到兩面金黃。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "3到4顆",
+    "name_original": "馬鈴薯",
+    "amount_original": "3到4顆"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "1條",
+    "name_original": "紅蘿蔔",
+    "amount_original": "1條"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1顆",
+    "name_original": "洋蔥",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "2個",
+    "name_original": "雞蛋",
+    "amount_original": "2個"
+   },
+   {
+    "name": "米穀粉",
+    "amount": "1杯（約80到90公克）",
+    "name_original": "米穀粉",
+    "amount_original": "1杯（約80到90公克）"
+   },
+   {
+    "name": "糙米粉",
+    "amount": "1杯（約80到90公克）",
+    "name_original": "糙米粉",
+    "amount_original": "1杯（約80到90公克）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "胡椒鹽",
+    "amount": "適量",
+    "name_original": "胡椒鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "起司絲",
+    "amount": "適量（可省略）",
+    "name_original": "起司絲",
+    "amount_original": "適量（可省略）"
+   }
+  ],
+  "steps": [
+   "馬鈴薯去皮刨絲，把水分擠乾。",
+   "紅蘿蔔去皮刨絲。",
+   "洋蔥去皮切丁（可先炒到透明再放涼）。",
+   "馬鈴薯絲、紅蘿蔔絲、洋蔥丁、蛋、米穀粉、糙米粉和胡椒鹽放進鋼盆拌勻。",
+   "平底鍋加少許油，油熱後用湯匙舀麵糊下鍋，先大火再轉中小火，煎到兩面金黃；也可以在表面鋪起司絲。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。雲林縣斗南高中國中部教案。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22193"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-moaedu-03",
+  "name_zh": "烤地瓜球",
+  "name_original": "地瓜球",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "烤箱"
+  ],
+  "category": "烤・點心",
+  "description": "蒸熟的地瓜壓泥，拌地瓜粉、糖和油搓成小球，烤箱烤15分鐘。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "600公克",
+    "name_original": "地瓜",
+    "amount_original": "600公克"
+   },
+   {
+    "name": "地瓜粉",
+    "amount": "140公克",
+    "name_original": "地瓜粉",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "砂糖",
+    "amount": "50公克",
+    "name_original": "砂糖",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "40公克",
+    "name_original": "沙拉油",
+    "amount_original": "40公克"
+   }
+  ],
+  "steps": [
+   "地瓜削皮泡水，切小塊，放電鍋蒸15到20分鐘（外鍋1.5杯水），筷子插得進去就熟了，不夠熟再加半杯水蒸。",
+   "取約500公克熟地瓜壓成泥，加地瓜粉、砂糖和油拌勻。",
+   "挖約13公克搓成一顆當大小參考，其餘搓成差不多大小的球。",
+   "放進烤箱中層，上火200℃、下火180℃烤15分鐘，關掉下火再烤3到5分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「地瓜球」（桃園市內壢國中教案），6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22193"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-moaedu-04",
+  "name_zh": "香菇肉絲鹹湯圓",
+  "name_original": "鹹湯圓",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "湯品・米麵",
+  "description": "湯圓先煮到浮起，高湯加爆香的香菇、蝦米、肉絲和茼蒿，再放湯圓。",
+  "main_ingredient": "茼蒿",
+  "ingredients": [
+   {
+    "name": "湯圓",
+    "amount": "900公克",
+    "name_original": "湯圓",
+    "amount_original": "900公克"
+   },
+   {
+    "name": "高湯",
+    "amount": "2000毫升",
+    "name_original": "高湯",
+    "amount_original": "2000毫升"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "8朵",
+    "name_original": "乾香菇",
+    "amount_original": "8朵"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "150公克",
+    "name_original": "豬肉絲",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "茼蒿",
+    "amount": "150公克（或小白菜）",
+    "name_original": "茼蒿",
+    "amount_original": "150公克（或小白菜）"
+   },
+   {
+    "name": "蝦米",
+    "amount": "30公克",
+    "name_original": "蝦米",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（原書寫「調味」）",
+    "name_original": "鹽",
+    "amount_original": "適量（原書寫「調味」）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "乾香菇泡軟切細絲，蝦米泡軟切末，和肉絲一起下鍋爆香；茼蒿洗淨切段。",
+   "另煮一鍋比湯圓多2到3倍的水，水滾放湯圓，全部浮起後撈起瀝乾。",
+   "高湯煮滾調味，放入炒好的料和茼蒿，再滾時放入湯圓，關火即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22193",
+  "notes": "【單一官方來源】份量照原書：農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「鹹湯圓」（新北市板橋國中教案），6人份；原書沒寫調味料份量，肉絲沒寫部位。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "農業部《美好生活的實踐－食農教育教案手冊【國中篇】》（2023年8月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22193"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-moaedu-05",
+  "name_zh": "地瓜飯",
+  "name_original": "地瓜飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "主食・米麵",
+  "description": "白米洗好加水，放入滾刀塊地瓜，電鍋煮好再燜10分鐘。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "1條（約600公克）",
+    "name_original": "地瓜",
+    "amount_original": "1條（約600公克）"
+   },
+   {
+    "name": "白米",
+    "amount": "2.5米杯（370公克）",
+    "name_original": "白米",
+    "amount_original": "2.5米杯（370公克）"
+   },
+   {
+    "name": "水",
+    "amount": "420毫升",
+    "name_original": "水",
+    "amount_original": "420毫升"
+   }
+  ],
+  "steps": [
+   "白米輕輕搓洗、瀝乾，重複2到3次，放進電鍋內鍋。",
+   "內鍋加420毫升水。",
+   "地瓜用刷子把皮上的泥土刷乾淨，削皮，切滾刀塊。",
+   "地瓜放在米上，按下開關。",
+   "跳起後（約30分鐘）用飯匙翻鬆，蓋上再燜約10分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=26423",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=26423",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）。步驟由 Claude 改寫。6人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=26423"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-moaedu-06",
+  "name_zh": "香煎虱目魚肚",
+  "name_original": "香煎虱目魚肚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・海鮮",
+  "description": "虱目魚肚抹鹽和胡椒，皮朝上下鍋中小火煎3分鐘，翻面再煎3到5分鐘。",
+  "main_ingredient": "虱目魚",
+  "ingredients": [
+   {
+    "name": "虱目魚",
+    "amount": "1片（魚肚）",
+    "name_original": "虱目魚",
+    "amount_original": "1片（魚肚）"
+   },
+   {
+    "name": "檸檬",
+    "amount": "1片（可省略）",
+    "name_original": "檸檬",
+    "amount_original": "1片（可省略）"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "適量",
+    "name_original": "沙拉油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "適量",
+    "name_original": "胡椒粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "麵粉",
+    "amount": "適量（可省略）",
+    "name_original": "麵粉",
+    "amount_original": "適量（可省略）"
+   }
+  ],
+  "steps": [
+   "魚肚去掉鰭和鱗，洗淨後用紙巾擦乾。",
+   "兩面均勻抹上鹽和胡椒；想要更酥可以拍一層薄麵粉。",
+   "鍋子擦乾，中火加熱後均勻抹油。",
+   "油熱後把魚皮朝上輕輕放進鍋裡，轉中小火煎約3分鐘。",
+   "魚肉邊緣變白後翻面，再煎3到5分鐘到熟。",
+   "可擠檸檬汁、撒胡椒鹽。魚皮遇熱油容易噴，可蓋上鍋蓋。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=26423",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=26423",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）。步驟由 Claude 改寫。1人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會《美好生活的實踐－食農教育教學知能手冊》（2022年3月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=26423"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chanos_chanos.jpg",
+  "image_author": "Elisabeth Morcel",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg",
+  "image_match": "代替圖（虱目魚照片）"
+ }
+]

@@ -1,0 +1,23 @@
+FreshChef 官方教材食譜：臺北榮民總醫院營養部《老阿祖的年夜飯：適合高齡長輩的軟質年菜》（年份未標）（7 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 臺北榮民總醫院營養部《老阿祖的年夜飯》（適宜高齡長輩年節圍爐的牙齦碎軟質食；頁面未標年份）：https://wd.vghtpe.gov.tw/nutr/files/%E8%80%81%E9%98%BF%E7%A5%96%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF(%E5%AE%9A1).pdf
+
+二、讀過但沒收的食譜
+- 軟排大拼盤：沒寫作法
+- 歸屬（鮭魚薯泥）：菜名看起來不完整
+- 冰糖栗子燕麥羹、黑糖蜜鮮奶酪：甜點
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-vghtpe-01 彩繪野菇魚丁｜代替圖（鱸魚照片）｜作者：Mitch Ames｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg
+gov-vghtpe-02 芋香大蹄膀｜沒有圖片
+gov-vghtpe-03 好彩頭炊粿｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-vghtpe-04 蒜香菠菜｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-vghtpe-05 長年菜蒜頭雞湯｜代替圖（全雞照片）｜作者：Tomás Castelazo｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg
+gov-vghtpe-06 紫蘇梅蒸肉餅｜沒有圖片
+gov-vghtpe-07 南瓜蟹肉蒸蛋｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg

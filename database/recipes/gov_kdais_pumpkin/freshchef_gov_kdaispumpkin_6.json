@@ -1,0 +1,565 @@
+[
+ {
+  "id": "gov-kdaispumpkin-01",
+  "name_zh": "南瓜粉蒸肉",
+  "name_original": "南瓜粉蒸肉",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "蒸籠"
+  ],
+  "category": "蒸・肉類",
+  "description": "薄肉片用醬油蒜頭和蛋白醃過，裹蒸肉粉鋪在南瓜上，蒸8到10分鐘。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "200公克（去籽帶皮）",
+    "name_original": "南瓜",
+    "amount_original": "200公克（去籽帶皮）"
+   },
+   {
+    "name": "牛肉片",
+    "amount": "200公克（或豬小里肌薄片）",
+    "name_original": "牛肉片",
+    "amount_original": "200公克（或豬小里肌薄片）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "3瓣",
+    "name_original": "蒜頭",
+    "amount_original": "3瓣"
+   },
+   {
+    "name": "蒸肉粉",
+    "amount": "2湯匙",
+    "name_original": "蒸肉粉",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1粒（取蛋白，用一半）",
+    "name_original": "雞蛋",
+    "amount_original": "1粒（取蛋白，用一半）"
+   },
+   {
+    "name": "醬油",
+    "amount": "1又1/2湯匙",
+    "name_original": "醬油",
+    "amount_original": "1又1/2湯匙"
+   },
+   {
+    "name": "糖",
+    "amount": "1/2茶匙",
+    "name_original": "糖",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/4茶匙",
+    "name_original": "香油",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "南瓜洗淨連皮切長方塊；蒜頭拍碎；蛋取蛋白。",
+   "肉片加蒜頭、調味料和一半的蛋白拌勻，醃2分鐘。",
+   "肉片兩面沾上蒸肉粉，用手稍微壓緊。",
+   "蒸籠先鋪南瓜，上面放肉片，蒸約8到10分鐘到熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）。步驟由 Claude 改寫。原書用松坂牛肉或豬小里肌肉薄片。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22306"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-kdaispumpkin-02",
+  "name_zh": "南瓜雞肉沙拉",
+  "name_original": "南瓜沙拉",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "電鍋",
+   "湯鍋"
+  ],
+  "category": "涼拌・雞肉",
+  "description": "南瓜和馬鈴薯蒸熟放涼，和雞柳丁、小黃瓜、白煮蛋拌沙拉醬。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "100公克（去籽去皮）",
+    "name_original": "南瓜",
+    "amount_original": "100公克（去籽去皮）"
+   },
+   {
+    "name": "馬鈴薯",
+    "amount": "1個",
+    "name_original": "馬鈴薯",
+    "amount_original": "1個"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "半條",
+    "name_original": "小黃瓜",
+    "amount_original": "半條"
+   },
+   {
+    "name": "雞柳",
+    "amount": "100公克",
+    "name_original": "雞柳",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1粒（白煮蛋）",
+    "name_original": "雞蛋",
+    "amount_original": "1粒（白煮蛋）"
+   },
+   {
+    "name": "美乃滋",
+    "amount": "1湯匙（沙拉醬）＋少許",
+    "name_original": "美乃滋",
+    "amount_original": "1湯匙（沙拉醬）＋少許"
+   },
+   {
+    "name": "細砂糖",
+    "amount": "1/4茶匙",
+    "name_original": "細砂糖",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "南瓜切丁；馬鈴薯去皮切丁；小黃瓜和白煮蛋切小丁。",
+   "南瓜和馬鈴薯蒸熟後放涼。",
+   "雞柳煮熟，放涼後切丁。",
+   "馬鈴薯、小黃瓜、白煮蛋和雞肉放進碗裡，加沙拉醬、糖和胡椒粉拌勻，盛進沙拉碗，加入南瓜，再淋少許沙拉醬。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「南瓜沙拉」；沒寫用什麼蒸，廚具先標電鍋。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22306"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-kdaispumpkin-03",
+  "name_zh": "南瓜蛤蜊鮮味湯",
+  "name_original": "南瓜鮮味湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・海鮮",
+  "description": "紅棗加高湯煮軟，放南瓜煮到半熟，再加蛤蜊和梅花肉片。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "300公克（去籽帶皮）",
+    "name_original": "南瓜",
+    "amount_original": "300公克（去籽帶皮）"
+   },
+   {
+    "name": "高湯",
+    "amount": "4杯",
+    "name_original": "高湯",
+    "amount_original": "4杯"
+   },
+   {
+    "name": "豬梅花",
+    "amount": "50公克（肉片）",
+    "name_original": "豬梅花",
+    "amount_original": "50公克（肉片）"
+   },
+   {
+    "name": "蛤蜊",
+    "amount": "300公克",
+    "name_original": "蛤蜊",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "紅棗",
+    "amount": "10粒",
+    "name_original": "紅棗",
+    "amount_original": "10粒"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/3茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/3茶匙"
+   },
+   {
+    "name": "味精",
+    "amount": "少許",
+    "name_original": "味精",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "南瓜切小塊；紅棗泡軟。",
+   "紅棗加高湯煮到鬆軟，放入南瓜一起煮。",
+   "南瓜半熟時加蛤蜊，蛤蜊開口後放肉片，煮熟後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「南瓜鮮味湯」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22306"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-kdaispumpkin-04",
+  "name_zh": "滑蛋南瓜鯛魚鍋",
+  "name_original": "滑蛋鯛魚燒",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "鍋物・海鮮",
+  "description": "柴魚醬油高湯當鍋底，依序放銀芽、金針菇、南瓜和鯛魚，最後淋蛋液。",
+  "main_ingredient": "鯛魚",
+  "ingredients": [
+   {
+    "name": "鯛魚",
+    "amount": "1片",
+    "name_original": "鯛魚",
+    "amount_original": "1片"
+   },
+   {
+    "name": "南瓜",
+    "amount": "150公克（去籽帶皮）",
+    "name_original": "南瓜",
+    "amount_original": "150公克（去籽帶皮）"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "75公克（銀芽）",
+    "name_original": "綠豆芽",
+    "amount_original": "75公克（銀芽）"
+   },
+   {
+    "name": "金針菇",
+    "amount": "50公克",
+    "name_original": "金針菇",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "100公克（或綠色葉菜）",
+    "name_original": "青花菜",
+    "amount_original": "100公克（或綠色葉菜）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1粒",
+    "name_original": "雞蛋",
+    "amount_original": "1粒"
+   },
+   {
+    "name": "高湯",
+    "amount": "3杯",
+    "name_original": "高湯",
+    "amount_original": "3杯"
+   },
+   {
+    "name": "醬油",
+    "amount": "2湯匙",
+    "name_original": "醬油",
+    "amount_original": "2湯匙"
+   },
+   {
+    "name": "冰糖",
+    "amount": "1湯匙",
+    "name_original": "冰糖",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "1茶匙（屑狀）",
+    "name_original": "柴魚片",
+    "amount_original": "1茶匙（屑狀）"
+   }
+  ],
+  "steps": [
+   "南瓜切厚片；鯛魚斜切成5片；蛋打散。",
+   "醬油、冰糖和柴魚加進高湯煮到香味出來，撈起柴魚，當鍋底。",
+   "依序放入銀芽、金針菇、南瓜、鯛魚和綠色蔬菜。",
+   "湯滾、菜熟後淋入蛋液，蛋凝固就完成，可以邊煮邊吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「滑蛋鯛魚燒」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22306"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Oreochromis-niloticus-Nairobi.JPG",
+  "image_author": "Bjørn Christian Tørrissen",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
+  "image_match": "代替圖（鯛魚照片）"
+ },
+ {
+  "id": "gov-kdaispumpkin-05",
+  "name_zh": "南瓜麻油雞燉飯",
+  "name_original": "麻油雞燉飯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燉飯・雞肉",
+  "description": "麻油雞湯先煮高麗菜，再放白飯和南瓜，最後加雞柳煮熟。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "150公克（去籽帶皮）",
+    "name_original": "南瓜",
+    "amount_original": "150公克（去籽帶皮）"
+   },
+   {
+    "name": "雞柳",
+    "amount": "100公克",
+    "name_original": "雞柳",
+    "amount_original": "100公克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "150公克",
+    "name_original": "高麗菜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "白飯",
+    "amount": "1/2碗",
+    "name_original": "白飯",
+    "amount_original": "1/2碗"
+   },
+   {
+    "name": "麻油雞湯",
+    "amount": "4碗（麻油雞酒湯汁）",
+    "name_original": "麻油雞湯",
+    "amount_original": "4碗（麻油雞酒湯汁）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "味精",
+    "amount": "少許",
+    "name_original": "味精",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "雞柳斜切小塊；高麗菜撕小片；南瓜切成約2公分厚的小塊。",
+   "鍋裡放麻油雞湯，加高麗菜一起煮。",
+   "高麗菜軟了以後加白飯和南瓜，南瓜半熟時加雞柳，調味，雞柳熟了就關火，趁熱吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「麻油雞燉飯」；麻油雞湯要先另外煮好，原書沒寫做法。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22306"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-kdaispumpkin-06",
+  "name_zh": "南瓜皮蛋雞肉粥",
+  "name_original": "南瓜皮蛋瘦肉粥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "粥・雞肉",
+  "description": "高麗菜加高湯煮軟，放白飯和玉米煮成稠粥，加南瓜丁和雞肉絲，配皮蛋蔥花。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "100公克（去籽帶皮）",
+    "name_original": "南瓜",
+    "amount_original": "100公克（去籽帶皮）"
+   },
+   {
+    "name": "白飯",
+    "amount": "2碗",
+    "name_original": "白飯",
+    "amount_original": "2碗"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "150公克",
+    "name_original": "高麗菜",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "雞柳",
+    "amount": "75公克（雞小里肌）",
+    "name_original": "雞柳",
+    "amount_original": "75公克（雞小里肌）"
+   },
+   {
+    "name": "皮蛋",
+    "amount": "2粒",
+    "name_original": "皮蛋",
+    "amount_original": "2粒"
+   },
+   {
+    "name": "玉米",
+    "amount": "30公克（玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "30公克（玉米粒）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1根",
+    "name_original": "青蔥",
+    "amount_original": "1根"
+   },
+   {
+    "name": "高湯",
+    "amount": "6杯",
+    "name_original": "高湯",
+    "amount_original": "6杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "味精",
+    "amount": "少許",
+    "name_original": "味精",
+    "amount_original": "少許"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "少許",
+    "name_original": "胡椒粉",
+    "amount_original": "少許"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "少許",
+    "name_original": "柴魚片",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "高麗菜撕小塊；雞小里肌切絲；南瓜切丁；皮蛋煮熟放涼去殼切丁；蔥切蔥花。",
+   "高麗菜加高湯煮軟，加入白飯和玉米煮到半稠，放南瓜丁煮成粥，再加雞肉煮到全熟，關火後調味。",
+   "皮蛋加蔥花和醬油拌勻。",
+   "粥盛進大碗，加入皮蛋拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=22306",
+  "notes": "【單一官方來源】份量照原書：行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書菜名是「南瓜皮蛋瘦肉粥」，肉用雞小里肌。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "行政院農業委員會高雄區農業改良場《高雄區鄉土食譜系列19－南瓜食譜》（2013年12月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=22306"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ }
+]

@@ -95,3 +95,8 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;paddi
 .rating-stars .rating-star:hover,.rating-stars .rating-star:focus-visible {border-color:#a96908; outline:2px solid #a96908; outline-offset:1px;}
 .rating-stars .rating-star:disabled {opacity:.55; cursor:wait;}
 .recipe-rating small {display:block; font-size:.78rem; overflow-wrap:anywhere;}
+
+/* 推薦結果：卡片寬一點（電腦約每列 3 張），「查看料理」對齊在卡片底部。 */
+.recipe-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.recipe-results .card{display:flex;flex-direction:column}.recipe-results .recipe-art{min-height:72px;font-size:2.2rem}
+.recipe-results .card p{text-wrap:pretty;line-break:strict}.recipe-results .card>.action{margin-top:auto;text-align:center}

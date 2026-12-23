@@ -22,7 +22,7 @@ class RecipeRules(unittest.TestCase):
         self.assertNotIn("ingredient_ids",req())
         self.assertEqual(req(ingredient_ids=[])["ingredient_ids"],[])
     def test_bad_request(self):
-        for data in ({"servings":0},{"servings":True},{"servings":13},{"servings":"2"},{"servings":2,"count":6},{"servings":2,"ingredient_ids":[1,1]},{"servings":2,"ingredient_ids":[True]},{"servings":2,"ingredient_ids":None},{"servings":2,"difficulty":"expert"},{"servings":2,"exclude_dislikes":"true"}):
+        for data in ({"servings":0},{"servings":True},{"servings":13},{"servings":"2"},{"servings":2,"count":11},{"servings":2,"count":0},{"servings":2,"apply_preferences":"true"},{"servings":2,"ingredient_ids":[1,1]},{"servings":2,"ingredient_ids":[True]},{"servings":2,"ingredient_ids":None},{"servings":2,"difficulty":"expert"},{"servings":2,"exclude_dislikes":"true"}):
             with self.subTest(data=data),self.assertRaises(ValidationError): RecipeRequest(**data)
     def test_model_valid(self):
         r=validate();self.assertEqual(r["ingredients"][0]["ingredient_id"],1)
@@ -42,7 +42,10 @@ class RecipeRules(unittest.TestCase):
     def test_wrong_tool_or_difficulty(self):
         self.assertIsNone(validate(tools=[]));self.assertIsNone(validate(data=req(difficulty="hard")))
     def test_missing(self):
-        r=validate(foods=[]);self.assertFalse(r["ingredients"][0]["available"])
+        r=validate(foods=[])
+        # 蛋比照調味料：不列缺料（W2 D-1 附註）；番茄要列
+        self.assertEqual([i["available"] for i in r["ingredients"]],[True,False])
+        self.assertEqual(missing_ingredients(r["ingredients"]),["番茄"])
         self.assertIsNone(validate(data=req(allow_missing=False),foods=[]))
     def test_allergy_not_disabled(self):
         self.assertIsNone(validate(data=req(exclude_dislikes=False),restrictions=[{"kind":"allergen","name":"蛋"}]))

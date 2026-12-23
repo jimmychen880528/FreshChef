@@ -31,7 +31,7 @@ const ctx:ViewContext={root,heading,go,toast,active:n=>n===epoch,bindForm:(id,fn
 const plans=createMealPlans(ctx),nutrition=createNutrition(ctx);
 const inventory=createInventory(ctx),home=createDashboard(ctx,plans),household=createHousehold(ctx),notifications=createNotifications(ctx);
 const recognition=createRecognition(ctx,name=>inventory.prefill(name)),recipes=createRecipes(ctx,()=>user?.id??null);
-const market=createMarket(ctx),shopping=createShopping(ctx,x=>market.prefill(x.name,x.quantity,x.unit));
+const market=createMarket(ctx),shopping=createShopping(ctx);
 function shell(page:string){
   el('who').textContent='👤 '+(user?.display_name||'訪客');
   for(const id of ['alerts','family-link','search'])el<HTMLButtonElement>(id).disabled=!user;
@@ -60,7 +60,7 @@ function render(){
   if(!ready)return;
   const current=++epoch;
   let [page,sub,...extra]=(location.hash.slice(1)||'3').split('/');
-  if(extra.length||(sub&&!((['5','6','10','11','16','17'].includes(page)&&/^[1-9]\d*$/.test(sub))||(page==='4'&&sub==='expiring')||(page==='5'&&sub==='recognize')||(page==='8'&&sub==='catalog')||(['14','15'].includes(page)&&sub.length<=1000)))){go(3);return;}
+  if(extra.length||(sub&&!((['5','6','10','11','13','16','17'].includes(page)&&/^[1-9]\d*$/.test(sub))||(page==='4'&&sub==='expiring')||(page==='5'&&sub==='recognize')||(page==='8'&&sub==='catalog')||(['14','15'].includes(page)&&sub.length<=1000)))){go(3);return;}
   if(!Object.hasOwn(titles,page))page='3';
   if(!user&&!publicPages.includes(page)){go(1);return;}
   if(user&&publicPages.includes(page)){go(3);return;}
@@ -75,12 +75,12 @@ function render(){
   else if(page==='7')void toolsPage(current);
   else if(page==='8'&&sub==='catalog')void recipes.catalog(current);
   else if(page==='8')void recipes.setup(current);
-  else if(page==='9')recipes.result();
+  else if(page==='9')void recipes.setup(current,true);
   else if(page==='10'&&sub)void recipes.detail(current,sub);
   else if(page==='11'&&sub)void recipes.finish(current,sub);
   else if(page==='10'||page==='11')go(8);
   else if(page==='12')void shopping.show(current);
-  else if(page==='13')void market.show(current);
+  else if(page==='13')market.show(current,sub);
   else if(page==='14'&&sub){try{void market.product(current,decodeURIComponent(sub));}catch{go(13);}}
   else if(page==='14')go(13);
   else if(page==='15'){try{void nutrition.show(current,sub?decodeURIComponent(sub):'');}catch{go(15);}}

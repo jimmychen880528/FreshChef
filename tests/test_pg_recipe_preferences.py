@@ -53,6 +53,17 @@ def test_rating_round_trip(monkeypatch):
         row=call("GET","/recipe-catalog?q="+tag,token=u)[0]
         assert row["rating"]==4 and row["id"]==catalog_id
         assert call("GET","/recipe-catalog?q="+tag,token=v)[0]["rating"] is None
+        # M4 正式依賴已連接 M5 的真實會員偏好，不再使用空資料替身。
+        from backend.preferences import get_preference_reader
+        from backend.recipes import preferences_for
+        with transaction() as s:
+            uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":emails[0]})
+            other=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":emails[1]})
+            reader=get_preference_reader()
+            prefs=preferences_for(s,uid,{"apply_preferences":True},reader)
+            assert prefs.star({"preference_key":result["preference_key"]})==4
+            assert preferences_for(s,uid,{"apply_preferences":False},reader) is None
+            assert reader.load(s,other).empty
         tools=call("GET","/kitchenware",token=u)
         pan=next(t for t in tools if t["name"]=="炒鍋")
         call("PUT",f"/kitchenware/{pan['id']}/ownership",{"owned":True},u)

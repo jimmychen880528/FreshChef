@@ -1,0 +1,2085 @@
+[
+ {
+  "id": "gov-ntpcbp-001",
+  "name_zh": "番茄魚片蔬菜麵",
+  "name_original": "番茄魚片蔬菜麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "麵食・海鮮",
+  "description": "麵條另外煮熟撈起，洋蔥和番茄熬成蔬菜高湯，再放麵條和鯛魚片煮熟，加鹽。",
+  "main_ingredient": "鯛魚",
+  "ingredients": [
+   {
+    "name": "乾麵條",
+    "amount": "240公克",
+    "name_original": "乾麵條",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "240公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "240公克（原書寫番茄）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "120公克",
+    "name_original": "洋蔥",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "鯛魚",
+    "amount": "160公克",
+    "name_original": "鯛魚",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "洋蔥去皮切絲、番茄洗淨切塊、鯛魚切片。",
+   "起水鍋，水滾煮麵，麵熟撈起。",
+   "起另一水鍋，加入洋蔥與番茄熬煮蔬菜高湯，再將煮好的麵條與鯛魚放入煮熟，最後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第14頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Oreochromis-niloticus-Nairobi.JPG",
+  "image_author": "Bjørn Christian Tørrissen",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
+  "image_match": "代替圖（鯛魚照片）"
+ },
+ {
+  "id": "gov-ntpcbp-002",
+  "name_zh": "韭菜炒豆干",
+  "name_original": "韭菜炒豆干",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "五香豆干先燙過切絲，蒜末爆香後放豆瓣醬和豆干拌炒，最後放韭菜炒軟。",
+  "main_ingredient": "韭菜",
+  "ingredients": [
+   {
+    "name": "韭菜",
+    "amount": "60公克",
+    "name_original": "韭菜",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "豆干",
+    "amount": "60公克（原書寫五香豆干）",
+    "name_original": "豆干",
+    "amount_original": "60公克（原書寫五香豆干）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5公克",
+    "name_original": "蒜頭",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "2茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "豆瓣醬",
+    "amount": "1茶匙",
+    "name_original": "豆瓣醬",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "韭菜洗淨切段、蒜頭切末備用。",
+   "五香豆干先過熱水汆燙撈起再切絲。",
+   "起油鍋爆香蒜末，加入豆瓣醬及豆干一同拌炒，最後加入韭菜炒至軟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第14頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Allium_tuberosum_kz01.jpg",
+  "image_author": "Krzysztof Ziarnek, Kenraiz",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg",
+  "image_match": "代替圖（韭菜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-003",
+  "name_zh": "香菇絲瓜",
+  "name_original": "香菇絲瓜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "絲瓜切滾刀塊，鮮香菇切絲，鍋裡放薑絲、絲瓜和香菇拌炒，加少許水燜到熟軟，加鹽。",
+  "main_ingredient": "絲瓜",
+  "ingredients": [
+   {
+    "name": "絲瓜",
+    "amount": "300公克",
+    "name_original": "絲瓜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "香菇",
+    "amount": "4朵（原書寫鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "4朵（原書寫鮮香菇）"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10公克（原書寫嫩薑絲）",
+    "name_original": "薑絲",
+    "amount_original": "10公克（原書寫嫩薑絲）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "絲瓜削皮切滾刀塊、鮮香菇洗淨切絲備用。",
+   "炒鍋加薑絲，加入絲瓜與香菇拌炒，再加少許水燜煮至熟軟，最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第14頁。原書沒列油。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Luffa_aegyptica.jpg",
+  "image_author": "Uncle Carl",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg",
+  "image_match": "代替圖（絲瓜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-004",
+  "name_zh": "木須金菇湯",
+  "name_original": "木須金菇湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "木耳、紅蘿蔔切細絲，金針菇切段，全部放進大骨高湯煮熟，加鹽。",
+  "main_ingredient": "金針菇",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "40公克（原書寫濕木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "40公克（原書寫濕木耳）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "25公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "25公克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "40公克",
+    "name_original": "金針菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "大骨高湯",
+    "amount": "適量（原書沒寫量）",
+    "name_original": "大骨高湯",
+    "amount_original": "適量（原書沒寫量）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "木耳和紅蘿蔔切細絲、金針菇切小段備用。",
+   "所有材料加入大骨高湯中煮熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第14頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-005",
+  "name_zh": "蒜蓉蒸小卷",
+  "name_original": "蒜蓉蒸小卷",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "蒸・海鮮",
+  "description": "小卷洗淨放盤，鋪蒜末放電鍋蒸熟，撒蔥花。",
+  "main_ingredient": "透抽",
+  "ingredients": [
+   {
+    "name": "小卷",
+    "amount": "280公克",
+    "name_original": "小卷",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "50公克",
+    "name_original": "蒜頭",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "蔥",
+    "amount": "20公克",
+    "name_original": "蔥",
+    "amount_original": "20公克"
+   }
+  ],
+  "steps": [
+   "蒜頭切末、蔥切蔥花備用。",
+   "小卷洗淨放入盤中，加上蒜末，放入電鍋蒸熟，最後撒上蔥花盛盤即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第15頁。原書沒列調味料。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Reef_squid.jpg",
+  "image_author": "Dan Hershman",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Reef_squid.jpg",
+  "image_match": "代替圖（透抽照片）"
+ },
+ {
+  "id": "gov-ntpcbp-006",
+  "name_zh": "銀芽炒雞絲",
+  "name_original": "銀芽炒雞絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・雞肉",
+  "description": "雞胸肉切絲，豆芽摘頭尾成銀芽，蒜末爆香後炒雞絲到變白，再放蔥花、銀芽和調味料炒入味。",
+  "main_ingredient": "雞胸肉",
+  "ingredients": [
+   {
+    "name": "雞胸肉",
+    "amount": "80公克",
+    "name_original": "雞胸肉",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "80公克（原書寫豆芽菜，摘去兩頭成銀芽）",
+    "name_original": "綠豆芽",
+    "amount_original": "80公克（原書寫豆芽菜，摘去兩頭成銀芽）"
+   },
+   {
+    "name": "蒜末",
+    "amount": "10公克",
+    "name_original": "蒜末",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "15公克",
+    "name_original": "蔥花",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "胡椒粉",
+    "amount": "1/4茶匙",
+    "name_original": "胡椒粉",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "雞肉洗淨切絲，豆芽菜洗淨摘兩頭成銀芽後備用。",
+   "熱鍋，爆香蒜末，放入雞絲炒至顏色變白。",
+   "加入蔥花、銀芽及調味料炒入味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第15頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CHICKEN_BREAST.jpg",
+  "image_author": "MrBeastRapper",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CHICKEN_BREAST.jpg",
+  "image_match": "代替圖（雞胸肉照片）"
+ },
+ {
+  "id": "gov-ntpcbp-007",
+  "name_zh": "蒼蠅頭空心菜",
+  "name_original": "蒼蠅頭空心菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "絞肉用醬油和米酒先醃，空心菜梗切小粒，蒜頭爆香後炒絞肉到變白，再放空心菜梗粒炒軟。",
+  "main_ingredient": "空心菜",
+  "ingredients": [
+   {
+    "name": "空心菜",
+    "amount": "120公克（原書寫空心菜梗）",
+    "name_original": "空心菜",
+    "amount_original": "120公克（原書寫空心菜梗）"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "60公克（原書寫絞肉）",
+    "name_original": "豬絞肉",
+    "amount_original": "60公克（原書寫絞肉）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5公克",
+    "name_original": "蒜頭",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "豆豉",
+    "amount": "1茶匙",
+    "name_original": "豆豉",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "絞肉以醬油及米酒先醃過備用。",
+   "空心菜洗淨留梗切小粒狀備用。",
+   "起油鍋，爆香蒜頭，加入絞肉炒開至顏色變白，再加入空心菜梗粒炒軟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第15頁。原書沒寫豆豉加入的時機；備註說可依個人吃辣程度加新鮮紅辣椒末一起炒。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/N_Ipoa_D1600.JPG",
+  "image_author": "Eric Guinther",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG",
+  "image_match": "代替圖（空心菜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-008",
+  "name_zh": "茭白筍排骨湯",
+  "name_original": "茭白筍排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "大骨熬湯後濾掉湯渣，放薑絲和紅蘿蔔煮二十分鐘，再放茭白筍和調味料煮十分鐘，撒蔥花滴香油。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "300公克",
+    "name_original": "茭白筍",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "大骨",
+    "amount": "1副",
+    "name_original": "大骨",
+    "amount_original": "1副"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "20公克",
+    "name_original": "青蔥",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "水",
+    "amount": "1500cc",
+    "name_original": "水",
+    "amount_original": "1500cc"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1茶匙",
+    "name_original": "鹽",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "1/4茶匙",
+    "name_original": "白胡椒粉",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "將茭白筍切成約3公分長的塊狀，紅蘿蔔削皮也切成3公分長的塊狀。",
+   "薑切絲，青蔥切蔥花備用。",
+   "湯鍋放水1500cc煮沸，放入大排骨熬湯。",
+   "濾掉湯渣，加入薑絲、紅蘿蔔，煮約20分鐘後再放茭白筍塊及調味料，再煮10分鐘。",
+   "最後撒上蔥花、滴入少許香油即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第15頁。原書材料寫「大骨一副」，作法寫「大排骨」，熬湯沒寫時間。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-ntpcbp-009",
+  "name_zh": "醋炒馬鈴薯",
+  "name_original": "醋炒馬鈴薯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "馬鈴薯削皮切絲，蒜末爆香後放馬鈴薯絲拌炒，加鹽和白醋。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "200公克",
+    "name_original": "馬鈴薯",
+    "amount_original": "200公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "3茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "3茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "1.5湯匙",
+    "name_original": "白醋",
+    "amount_original": "1.5湯匙"
+   }
+  ],
+  "steps": [
+   "馬鈴薯洗乾淨削皮切絲、蒜切末。",
+   "起油鍋爆香蒜末，加入馬鈴薯絲拌炒，最後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第16頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-ntpcbp-010",
+  "name_zh": "鮮蚵豆腐",
+  "name_original": "鮮蚵豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燒・海鮮",
+  "description": "鮮蚵沾地瓜粉汆燙後泡冷水，蒜苗、蒜、辣椒和豆豉爆香，放豆腐煨煮，加蠔油勾芡，最後放鮮蚵。",
+  "main_ingredient": "牡蠣",
+  "ingredients": [
+   {
+    "name": "鮮蚵",
+    "amount": "260公克",
+    "name_original": "鮮蚵",
+    "amount_original": "260公克"
+   },
+   {
+    "name": "嫩豆腐",
+    "amount": "280公克",
+    "name_original": "嫩豆腐",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "蒜苗",
+    "amount": "10公克",
+    "name_original": "蒜苗",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5公克",
+    "name_original": "蒜頭",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "5公克",
+    "name_original": "紅辣椒",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "太白粉",
+    "amount": "1湯匙",
+    "name_original": "太白粉",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "地瓜粉",
+    "amount": "3湯匙",
+    "name_original": "地瓜粉",
+    "amount_original": "3湯匙"
+   },
+   {
+    "name": "豆豉",
+    "amount": "20公克（泡水）",
+    "name_original": "豆豉",
+    "amount_original": "20公克（泡水）"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1/2茶匙",
+    "name_original": "蠔油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1茶匙",
+    "name_original": "米酒",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "鮮蚵洗淨黏液，瀝乾水分，沾裹地瓜粉以熱水汆燙，撈起過冷水。",
+   "嫩豆腐切小塊、蒜苗切丁、蒜頭切末、辣椒切丁備用。",
+   "起油鍋，爆香蒜苗丁、蒜末、辣椒丁和豆豉，放入豆腐煨煮。",
+   "以蠔油調味，加入太白粉勾芡收汁，再加少許米酒提味。",
+   "最後加入汆燙好的鮮蚵，起鍋前再倒入少許米酒提味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第16頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Crassostrea_gigas_p1040848.jpg",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg",
+  "image_match": "代替圖（牡蠣照片）"
+ },
+ {
+  "id": "gov-ntpcbp-011",
+  "name_zh": "蠔油茄子",
+  "name_original": "蠔油茄子",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "燙・蔬菜",
+  "description": "茄子切小段汆燙撈起，拌蠔油和香油。",
+  "main_ingredient": "茄子",
+  "ingredients": [
+   {
+    "name": "茄子",
+    "amount": "240公克",
+    "name_original": "茄子",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "蠔油",
+    "amount": "1茶匙",
+    "name_original": "蠔油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "茄子切約2-3公分小段，過水汆燙撈起備用。",
+   "加入蠔油拌勻即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第17頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG",
+  "image_author": "Joydeep",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+  "image_match": "代替圖（茄子照片）"
+ },
+ {
+  "id": "gov-ntpcbp-012",
+  "name_zh": "苦瓜排骨湯",
+  "name_original": "苦瓜排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "電鍋"
+  ],
+  "category": "湯品",
+  "description": "苦瓜切片，排骨燙過，加水淹過放電鍋蒸熟，加鹽。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "300公克",
+    "name_original": "苦瓜",
+    "amount_original": "300公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "800公克",
+    "name_original": "排骨",
+    "amount_original": "800公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "苦瓜切片備用，排骨燙過撈起。",
+   "將材料放入電鍋以水蓋過煮熟，最後調味即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第17頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-013",
+  "name_zh": "紅燒番茄魚",
+  "name_original": "紅燒番茄魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燒・海鮮",
+  "description": "吳郭魚兩面劃刀汆燙，蔥爆香後炒番茄到軟爛，放魚加醬油一起燜燒到熟。",
+  "main_ingredient": "吳郭魚",
+  "ingredients": [
+   {
+    "name": "吳郭魚",
+    "amount": "550公克",
+    "name_original": "吳郭魚",
+    "amount_original": "550公克"
+   },
+   {
+    "name": "牛番茄",
+    "amount": "350公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "350公克（原書寫番茄）"
+   },
+   {
+    "name": "蔥",
+    "amount": "30公克",
+    "name_original": "蔥",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "吳郭魚洗乾淨去內臟，兩面各劃三刀，入滾水快速汆燙撈起備用。",
+   "起油鍋，爆香蔥，加入番茄炒至軟爛後，再放入吳郭魚加上醬油一同燜燒煮熟即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第17頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-014",
+  "name_zh": "日式涼拌韭菜",
+  "name_original": "日式涼拌韭菜",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "韭菜切小段燙過，泡涼開水放涼瀝乾排盤，淋日式醬油、鋪柴魚片。",
+  "main_ingredient": "韭菜",
+  "ingredients": [
+   {
+    "name": "韭菜",
+    "amount": "160公克",
+    "name_original": "韭菜",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "柴魚片",
+    "amount": "30公克",
+    "name_original": "柴魚片",
+    "amount_original": "30公克"
+   },
+   {
+    "name": "日式醬油",
+    "amount": "1茶匙",
+    "name_original": "日式醬油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "韭菜洗乾淨切小段。",
+   "起水鍋，水滾汆燙韭菜，撈起加入涼開水放涼過濾，排盤整齊。",
+   "淋上日式醬油，鋪上柴魚片。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Allium_tuberosum_kz01.jpg",
+  "image_author": "Krzysztof Ziarnek, Kenraiz",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum_kz01.jpg",
+  "image_match": "代替圖（韭菜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-015",
+  "name_zh": "炒敏豆",
+  "name_original": "炒敏豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "敏豆切段，蒜末爆香後放敏豆炒熟，加鹽。",
+  "main_ingredient": "四季豆",
+  "ingredients": [
+   {
+    "name": "四季豆",
+    "amount": "280公克（原書寫敏豆）",
+    "name_original": "四季豆",
+    "amount_original": "280公克（原書寫敏豆）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "4茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "4茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "敏豆洗乾淨切段、蒜頭切末。",
+   "起油鍋，爆香蒜末，加入敏豆拌炒熟後，再調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_match": "代替圖（四季豆照片）"
+ },
+ {
+  "id": "gov-ntpcbp-016",
+  "name_zh": "皇帝豆排骨湯",
+  "name_original": "皇帝豆排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "電鍋"
+  ],
+  "category": "湯品",
+  "description": "皇帝豆去頭尾粗絲洗淨，排骨汆燙去血水，一起放電鍋加水淹過煮熟，加鹽。",
+  "main_ingredient": "皇帝豆",
+  "ingredients": [
+   {
+    "name": "皇帝豆",
+    "amount": "120公克",
+    "name_original": "皇帝豆",
+    "amount_original": "120公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "520公克",
+    "name_original": "排骨",
+    "amount_original": "520公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   }
+  ],
+  "steps": [
+   "皇帝豆去頭尾粗絲，洗淨備用。",
+   "起水鍋，水滾加入排骨汆燙去血水後撈起。",
+   "將皇帝豆與排骨放入電鍋以水蓋過煮熟，最後調味即可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第18頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Phaseoulus_lunatus.jpg",
+  "image_author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Phaseoulus_lunatus.jpg",
+  "image_match": "代替圖（皇帝豆照片）"
+ },
+ {
+  "id": "gov-ntpcbp-017",
+  "name_zh": "韭菜炒粄條",
+  "name_original": "韭菜炒粄條",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・麵食",
+  "description": "肉絲用醬油醃，韭菜、紅蘿蔔、豆芽菜先汆燙，蒜末爆香後放粄條和所有材料拌炒調味到熟。",
+  "main_ingredient": "豬肉絲",
+  "ingredients": [
+   {
+    "name": "粄條",
+    "amount": "420公克",
+    "name_original": "粄條",
+    "amount_original": "420公克"
+   },
+   {
+    "name": "韭菜",
+    "amount": "80公克",
+    "name_original": "韭菜",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "50公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "綠豆芽",
+    "amount": "40公克（原書寫豆芽菜）",
+    "name_original": "綠豆芽",
+    "amount_original": "40公克（原書寫豆芽菜）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "140公克",
+    "name_original": "豬肉絲",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1湯匙",
+    "name_original": "醬油",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "肉絲加醬油醃漬備用。",
+   "韭菜與豆芽菜洗淨後，韭菜切小段，紅蘿蔔削皮切絲，蒜頭切碎。",
+   "各材料可先過水汆燙一下，加速炒菜的速度。",
+   "起油鍋爆香蒜末，加入粄條和其餘材料一起拌炒調味至熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-018",
+  "name_zh": "炒小白菜",
+  "name_original": "炒小白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "小白菜切段，薑絲爆香後放小白菜拌炒，加鹽。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "小白菜",
+    "amount": "240公克",
+    "name_original": "小白菜",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "小白菜洗乾淨切段、薑切絲。",
+   "起油鍋，爆香薑絲，加入小白菜拌炒，最後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第19頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-019",
+  "name_zh": "紅燒番茄雞",
+  "name_original": "紅燒番茄雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "燒・雞肉",
+  "description": "帶骨雞腿汆燙，薑絲爆香後炒番茄到軟，放雞腿一起煮熟，讓雞肉吸收番茄的酸甜味。",
+  "main_ingredient": "雞腿",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "350公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "350公克（原書寫番茄）"
+   },
+   {
+    "name": "雞腿",
+    "amount": "300公克（原書寫帶骨雞腿）",
+    "name_original": "雞腿",
+    "amount_original": "300公克（原書寫帶骨雞腿）"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "帶骨雞腿先汆燙、薑切絲備用。",
+   "起油鍋，爆香薑絲，加入番茄拌炒至軟，再加入雞腿一起烹煮，最後調味至熟，待吸收番茄的酸甜味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第20頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg",
+  "image_author": "gran",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+  "image_match": "代替圖（雞腿照片）"
+ },
+ {
+  "id": "gov-ntpcbp-020",
+  "name_zh": "醋炒豆芽菜",
+  "name_original": "醋炒豆芽菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜末爆香後放豆芽菜拌炒，加鹽和白醋。",
+  "main_ingredient": "綠豆芽",
+  "ingredients": [
+   {
+    "name": "綠豆芽",
+    "amount": "160公克（原書寫炒豆芽菜）",
+    "name_original": "綠豆芽",
+    "amount_original": "160公克（原書寫炒豆芽菜）"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "白醋",
+    "amount": "1湯匙",
+    "name_original": "白醋",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "豆芽菜洗乾淨，蒜頭切末。",
+   "起油鍋，爆香蒜末，加入豆芽菜拌炒再調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第20頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Mung_bean_sprouts.jpg",
+  "image_author": "국립국어원",
+  "image_license": "CC BY-SA 2.0 kr",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg",
+  "image_match": "代替圖（綠豆芽照片）"
+ },
+ {
+  "id": "gov-ntpcbp-021",
+  "name_zh": "茭白筍炒肉絲",
+  "name_original": "茭白筍炒肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "肉絲用醬油、香油、米酒醃十五分鐘，蒜末爆香後炒肉絲到變白撈起，最後放茭白筍和木耳、辣椒炒勻調味。",
+  "main_ingredient": "茭白筍",
+  "ingredients": [
+   {
+    "name": "茭白筍",
+    "amount": "150公克",
+    "name_original": "茭白筍",
+    "amount_original": "150公克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "40公克（原書寫木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "40公克（原書寫木耳）"
+   },
+   {
+    "name": "紅辣椒",
+    "amount": "60公克",
+    "name_original": "紅辣椒",
+    "amount_original": "60公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "10公克",
+    "name_original": "蒜頭",
+    "amount_original": "10公克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "80公克",
+    "name_original": "豬肉絲",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2茶匙",
+    "name_original": "香油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "茭白筍去皮切滾刀塊、木耳洗乾淨切絲、紅辣椒去籽切絲、蒜頭切末。",
+   "肉絲以醃料先醃漬15分鐘。",
+   "起油鍋，爆香蒜末，加入豬肉絲炒至變白撈起備用。",
+   "最後加入茭白筍拌炒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第20頁。原書作法最後一步只寫加入茭白筍，沒寫木耳、辣椒和撈起的肉絲何時放回。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_author": "Fumikas Sagisavas",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg",
+  "image_match": "代替圖（茭白筍照片）"
+ },
+ {
+  "id": "gov-ntpcbp-022",
+  "name_zh": "玉米豆腐湯",
+  "name_original": "玉米豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "水滾放玉米粒，轉中火煮一分鐘，再放嫩豆腐塊煮，加鹽。",
+  "main_ingredient": "玉米",
+  "ingredients": [
+   {
+    "name": "玉米",
+    "amount": "120公克（原書寫玉米粒）",
+    "name_original": "玉米",
+    "amount_original": "120公克（原書寫玉米粒）"
+   },
+   {
+    "name": "嫩豆腐",
+    "amount": "280公克",
+    "name_original": "嫩豆腐",
+    "amount_original": "280公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "嫩豆腐洗淨切塊備用。",
+   "起水鍋，水滾加入玉米粒煮開後轉中火1分鐘，再加入豆腐熬煮調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第20頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-023",
+  "name_zh": "金針菇炒肉絲",
+  "name_original": "金針菇炒肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "肉絲用醬油、香油、米酒醃十五分鐘，蒜末爆香後炒肉絲到變白撈起，原鍋放金針菇和肉絲，加鹽。",
+  "main_ingredient": "金針菇",
+  "ingredients": [
+   {
+    "name": "金針菇",
+    "amount": "80公克（原書註明已泡開）",
+    "name_original": "金針菇",
+    "amount_original": "80公克（原書註明已泡開）"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "100公克（原書寫肉絲）",
+    "name_original": "豬肉絲",
+    "amount_original": "100公克（原書寫肉絲）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "40公克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "5公克",
+    "name_original": "蒜頭",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/2茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2茶匙",
+    "name_original": "香油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "紅蘿蔔洗乾淨削皮切絲、蒜頭拍碎，肉絲以醃料先醃漬15分鐘。",
+   "起油鍋，爆香蒜末，加入豬肉絲拌炒至變白撈起備用。",
+   "原油鍋，加入金針菇再加上肉絲，最後調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第21頁。原書沒寫紅蘿蔔絲何時下鍋；金針菇註明「已泡開」，可能是乾貨。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-024",
+  "name_zh": "豆瓣旗魚丁",
+  "name_original": "豆瓣旗魚丁",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・海鮮",
+  "description": "旗魚丁切小塊，炒鍋加黃豆瓣醬和旗魚一起燒煮，起鍋前放芹菜絲拌炒。",
+  "main_ingredient": "旗魚",
+  "ingredients": [
+   {
+    "name": "旗魚",
+    "amount": "160公克（原書寫旗魚丁）",
+    "name_original": "旗魚",
+    "amount_original": "160公克（原書寫旗魚丁）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "50公克",
+    "name_original": "芹菜",
+    "amount_original": "50公克"
+   },
+   {
+    "name": "黃豆瓣醬",
+    "amount": "1湯匙",
+    "name_original": "黃豆瓣醬",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "旗魚丁切小塊、芹菜洗淨切絲備用。",
+   "起炒鍋，加入黃豆瓣醬及旗魚一起燒煮。",
+   "起鍋前加入芹菜絲拌炒一下。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第21頁。原書沒列油和水。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Xiphias_gladius_Linnaeus%2C_1758_2599925021.jpg",
+  "image_author": "Naturalis Biodiversity Center",
+  "image_license": "CC0",
+  "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Xiphias_gladius_Linnaeus,_1758_2599925021.jpg",
+  "image_match": "代替圖（旗魚照片）"
+ },
+ {
+  "id": "gov-ntpcbp-025",
+  "name_zh": "紫菜豆腐湯",
+  "name_original": "紫菜豆腐湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "水滾放板豆腐塊煮開，再加紫菜粒，最後加鹽。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "紫菜粒",
+    "amount": "15公克",
+    "name_original": "紫菜粒",
+    "amount_original": "15公克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "140公克",
+    "name_original": "板豆腐",
+    "amount_original": "140公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "板豆腐洗淨切塊。",
+   "起水鍋，水滾加入豆腐煮開，再加入紫菜粒，最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第22頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcbp-026",
+  "name_zh": "煎土魠魚",
+  "name_original": "煎土魠魚",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・海鮮",
+  "description": "土魠魚洗過擦乾抹鹽，下油鍋煎到兩面全熟。",
+  "main_ingredient": "土魠魚",
+  "ingredients": [
+   {
+    "name": "土魠魚",
+    "amount": "400公克",
+    "name_original": "土魠魚",
+    "amount_original": "400公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1湯匙",
+    "name_original": "沙拉油",
+    "amount_original": "1湯匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "土魠魚清洗一下擦乾抹鹽。",
+   "起油鍋，煎土魠魚至兩面全熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第22頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-027",
+  "name_zh": "番茄肉片",
+  "name_original": "番茄肉片",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "肉片醃十五分鐘，薑片爆香後炒肉片到變白撈起，原鍋炒番茄到軟爛，再放回肉片加鹽。",
+  "main_ingredient": "豬肉片",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "200公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "200公克（原書寫番茄）"
+   },
+   {
+    "name": "豬肉片",
+    "amount": "140公克（原書寫肉片）",
+    "name_original": "豬肉片",
+    "amount_original": "140公克（原書寫肉片）"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1.5茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1.5茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1/4茶匙",
+    "name_original": "醬油",
+    "amount_original": "1/4茶匙"
+   },
+   {
+    "name": "香油",
+    "amount": "1/2茶匙",
+    "name_original": "香油",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "米酒",
+    "amount": "1湯匙",
+    "name_original": "米酒",
+    "amount_original": "1湯匙"
+   }
+  ],
+  "steps": [
+   "番茄洗乾淨切塊、薑切片，肉片以醃料先醃漬15分鐘。",
+   "起油鍋，爆香薑片，加入豬肉片拌炒至變白撈起備用。",
+   "原油鍋加入番茄炒至軟爛後再加上肉片，最後加入調味料即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第22頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-ntpcbp-028",
+  "name_zh": "蝦米黃瓜湯",
+  "name_original": "黃瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品",
+  "description": "大黃瓜削皮去籽切塊，蝦米泡水，水大火煮開後放大黃瓜和蝦米，加鹽。",
+  "main_ingredient": "大黃瓜",
+  "ingredients": [
+   {
+    "name": "大黃瓜",
+    "amount": "160公克",
+    "name_original": "大黃瓜",
+    "amount_original": "160公克"
+   },
+   {
+    "name": "蝦米",
+    "amount": "5公克",
+    "name_original": "蝦米",
+    "amount_original": "5公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "大黃瓜洗乾淨外皮削皮去籽切塊，蝦米泡水備用。",
+   "起水鍋，以大火煮開，加入大黃瓜及蝦米，最後加鹽調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。菜名是我依內容改短或改寫的。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第23頁。原書菜名是「黃瓜湯」；資料庫已有同名但用雞骨架熬湯的一道，所以我照材料改名。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cucumis_sativus1.jpg",
+  "image_author": "（Commons 未標作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg",
+  "image_match": "代替圖（大黃瓜照片）"
+ },
+ {
+  "id": "gov-ntpcbp-029",
+  "name_zh": "番茄豆腐",
+  "name_original": "番茄豆腐",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燒・豆腐",
+  "description": "番茄、豆腐切塊，薑片爆香後炒番茄到軟，再放豆腐拌炒，加醬油。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "牛番茄",
+    "amount": "200公克（原書寫番茄）",
+    "name_original": "牛番茄",
+    "amount_original": "200公克（原書寫番茄）"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "240公克",
+    "name_original": "板豆腐",
+    "amount_original": "240公克"
+   },
+   {
+    "name": "薑",
+    "amount": "20公克",
+    "name_original": "薑",
+    "amount_original": "20公克"
+   },
+   {
+    "name": "沙拉油",
+    "amount": "1茶匙",
+    "name_original": "沙拉油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "1茶匙",
+    "name_original": "醬油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "番茄洗乾淨切塊、薑切片、豆腐洗淨切塊。",
+   "起油鍋，爆香薑片，加入番茄炒至軟後，再加入豆腐拌炒調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第24頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-ntpcbp-030",
+  "name_zh": "鮮菇排骨湯",
+  "name_original": "鮮菇排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "電鍋"
+  ],
+  "category": "湯品",
+  "description": "各種菇切片，排骨汆燙，全部放電鍋加水淹過煮熟，加鹽。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "杏鮑菇",
+    "amount": "80公克",
+    "name_original": "杏鮑菇",
+    "amount_original": "80公克"
+   },
+   {
+    "name": "秀珍菇",
+    "amount": "40公克",
+    "name_original": "秀珍菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "美人菇",
+    "amount": "40公克",
+    "name_original": "美人菇",
+    "amount_original": "40公克"
+   },
+   {
+    "name": "排骨",
+    "amount": "720公克",
+    "name_original": "排骨",
+    "amount_original": "720公克"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/4茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/4茶匙"
+   }
+  ],
+  "steps": [
+   "各種菇洗淨切片備用，排骨汆燙過撈起。",
+   "將所有材料放入電鍋以水淹蓋過，待煮熟即調味可食用。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+  "source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "original_source_url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf",
+  "notes": "【單一官方來源】份量照原書：新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）。步驟由 Claude 改寫。原書是4人份的一日菜單（銀髮族高血壓），這道是其中一餐的菜；份量照原書，我從原書頁面逐字讀取。原書第24頁。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "新北市政府衛生局《新北四季好食材－銀髮族高血壓食譜》（衛生局網站「食譜專區」）",
+    "url": "https://www.health.ntpc.gov.tw/archive/article/2777/6YqA6auu5peP6auY6KGA5aOT6aOf6K2cLjk3Njk4MzIxNw==.pdf"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ }
+]
