@@ -130,8 +130,17 @@ dialog.photo-intake-dialog{width:min(54rem,calc(100% - 24px));max-height:90dvh;p
 
 /* 食譜資料庫卡片：名稱與食材固定在上、評分貼底，做法收合，卡片高度一致 */
 .catalog-recipe {display:flex; flex-direction:column;}
-/* 推薦卡片：冰箱有、只是這次沒勾的食材，用資訊色（不是缺料的警告色） */
-.tag.in-stock {background:#e3ecf5; color:#34506b;}
+/* 對話推薦的食譜留在對話框：精簡清單；對話框固定高度、自己捲動，頁面不跳動 */
+.chat-log {max-height:max(260px, calc(100vh - 400px));}
+.bubble.bot.has-recipes {max-width:100%; width:100%;}
+.chat-recipes {list-style:none; margin:6px 0 0; padding:0; display:grid; gap:6px;}
+.chat-recipe {background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:7px 9px;}
+.chat-recipe p {margin:2px 0;}
+.chat-recipe-head {display:flex; justify-content:space-between; align-items:flex-start; gap:6px;}
+.chat-recipe-head .tag {flex-shrink:0; white-space:nowrap;}
+.chat-recipe-reason {font-size:12px;}
+.chat-recipe .action {display:inline-block; margin-top:3px; font-size:12px;}
+@media(max-width:768px){.chat-log {max-height:min(70vh, 560px);}}
 #catalog-list {align-items:start;}   /* 打開一張的「看做法」不撐高同一排的其他卡片 */
 .catalog-recipe h2 {font-size:1.2rem; margin-bottom:.35rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .catalog-ingredients {display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; line-height:1.6; min-height:4.8em;}
