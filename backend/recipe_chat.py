@@ -343,16 +343,17 @@ def matched(recipe,wish:Wish):
 _CLAUSE=re.compile("[，,。；;！!？?\n]")
 SEASONINGS=frozenset(norm(x) for x in STAPLES)   # 常備調味料（不含蛋：蛋雖然不算缺料，「番茄炒蛋」的蛋要算）
 
-def _spoken(text:str,extra=())->set:
+def _spoken(text:str,extra=())->tuple[set,str]:
     """句子裡認得的食材名稱（已正規化）：長的名稱先認、認到就從句子拿掉（「雞肉絲」不會再被認成豬肉的「肉絲」，
-    「番茄醬」不會再被認成番茄）。extra 是另外要認得的名稱（庫存品名與它的同義詞，包含「蔥」「蛋」這類單字）。"""
+    「番茄醬」不會再被認成番茄）。extra 是另外要認得的名稱（庫存品名與它的同義詞，包含「蔥」「蛋」這類單字）。
+    回傳 (認到的名稱, 拿掉它們之後剩下的句子)。"""
     names=sorted({*food_names(),*extra},key=lambda n:(-len(n),n))
     rest=norm(text);found=set()
     for name in names:
         key=norm(name)
         if key and key in rest and mentions(rest,key):
             found.add(key);rest=rest.replace(key," ")
-    return found
+    return found,rest
 
 def asked_stock(message:str,stock,keywords=(),avoid=(),via=None):
     """這次的話（只看最新一句，不看 history）說要用來煮的庫存批次 id，依 stock 的順序。
@@ -368,10 +369,11 @@ def asked_stock(message:str,stock,keywords=(),avoid=(),via=None):
     text="，".join(c for c in _CLAUSE.split(text) if not PAST.search(c))
     text=NEGATIVE.sub(" ",text)
     extra={g for f in stock for g in group(f["name"])}
-    found=_spoken(text,extra)
-    said=lambda k:norm(k) in found or bool(group(k)&found)
-    words={w for w in [*found,*(norm(k) for k in keywords if said(k))] if len(w)>=2}
-    refused=_spoken("、".join(avoid),extra) if avoid else set()
+    found,rest=_spoken(text,extra)
+    # 品種只從句子裡「單獨說出」的大類名稱展開（番茄 → 牛番茄、小番茄）。說了「牛番茄」時，AI 常回大類「番茄」：
+    # 那不是使用者說的字，不展開，只加牛番茄。AI 的關鍵字只有在認完的句子裡還找得到時才算是說了。
+    words={w for w in found if len(w)>=2}|{norm(k) for k in keywords if len(norm(k))>=2 and mentions(rest,norm(k))}
+    refused=_spoken("、".join(avoid),extra)[0] if avoid else set()
     refused|={norm(a) for a in avoid if len(a)>=2}
     def kind(name,keys,longer):
         """name 是不是 keys 裡說到的食材（或兩個字以上的名稱的品種）。"""

@@ -169,3 +169,16 @@ def test_detail_and_history_use_current_stock(env):
     plain=next(x for x in call("POST","/recipes/recommendations",data={"servings":2,"count":10,"exclude_titles":[f"{n}料理-{env['tag']}" for n in CHEF_STOCK]})
                if x["title"]==f"鮭魚蛋-{env['tag']}")
     assert all(not i["in_stock_unselected"] for i in call("GET",f"/recipes/{plain['id']}")["ingredients"])
+
+@pytest.mark.parametrize("message,keywords,want",[
+    ("我想煮牛番茄",["番茄"],["牛番茄"]),("我想煮小番茄",["番茄"],["小番茄"]),("我想煮番茄",["番茄"],["牛番茄","小番茄"])])
+def test_tomato_variety_ai_on(env,message,keywords,want):
+    """實測：AI（Qwen）把「牛番茄」解析成大類「番茄」時，不能連小番茄一起勾。"""
+    env["llm"][0]=FakeLLM({"keywords_zh":keywords})
+    try: out=chat(env,message,["雞蛋"])
+    finally: env["llm"][0]=None
+    assert added(out)==[env["ids"][n] for n in want] and out["ranked_by"]=="ai"
+
+@pytest.mark.parametrize("message,want",[("我想煮牛番茄",["牛番茄"]),("我想煮小番茄",["小番茄"]),("我想煮番茄",["牛番茄","小番茄"])])
+def test_tomato_variety_ai_off(env,message,want):
+    assert added(chat(env,message,["雞蛋"]))==[env["ids"][n] for n in want]

@@ -69,3 +69,15 @@ def test_mark_and_reason():
     assert rule_reason(only,{})=="鮭魚冰箱有但這次沒勾"   # 不說「食材齊全」，也不說缺
     assert rule_reason(r,{})=="還缺 2 樣：鮭魚、松露"       # 沒標記時照舊
     assert mark_unselected(r,[])==r
+
+@pytest.mark.parametrize("message,keywords,want",[
+    ("我想煮牛番茄",["番茄"],["牛番茄"]),     # 指名品種：AI 回大類「番茄」也只加牛番茄（實測 Qwen）
+    ("我想煮牛番茄",[],["牛番茄"]),
+    ("我想煮小番茄",["番茄"],["小番茄"]),
+    ("我想煮番茄",["番茄"],["牛番茄","小番茄"]), # 只說大類：兩個品種都加
+    ("我想煮番茄",[],["牛番茄","小番茄"]),
+    ("牛番茄和小番茄",["番茄"],["牛番茄","小番茄"]),
+    ("我想煮大白菜",["白菜"],["大白菜"]),
+])
+def test_exact_variety_vs_general_word(message,keywords,want):
+    assert names(message,keywords=keywords)==want
