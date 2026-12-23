@@ -20,9 +20,9 @@ from .web_recipes import WebSource,get_web_recipe_source,fits,SOURCE as WEB_SOUR
 from .recipe_library import save_web_recipes
 from .preferences import PreferenceReader,get_preference_reader,dish_key
 from .chat_settings import asks_settings,settings,describe
-from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words,amounts,without_amounts
+from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words,amounts,without_amounts,asked_stock
 from .recipe_translate import translate,FAILED_NOTE
-from .synonyms import canonical
+from .synonyms import canonical,same_food
 from .preferences import catalog_key, annotate, features
 from .rating_store import profile_for, rating_for, save_rating, key_for
 
@@ -35,10 +35,22 @@ def restrictions_for(s,uid,member_ids=None):
     if member_ids: q=q.where(MemberFoodRestriction.member_id.in_(member_ids))
     return [{"kind":r.kind,"name":r.name} for r in s.scalars(q.order_by(MemberFoodRestriction.id))]
 
+def stock_pool(s,uid,today):
+    """推薦可用的庫存批次（有剩、沒過期、有到期日），依到期日排序；勾選食材時只能從這裡選。"""
+    return [{"id":r.id,"name":r.name,"expiry_date":r.expiry_date}
+            for r in remaining_batches(s,uid,include_expired=False,today=today)
+            if r.expiry_date is not None]
+
+def mark_unselected(recipe,unselected):
+    """缺的食材其實冰箱有、只是這次沒勾：available 照舊是 false（排序不變），另標 in_stock_unselected，
+    畫面與理由改說「冰箱有，這次沒勾」，不說缺。"""
+    if not unselected: return recipe
+    return {**recipe,"ingredients":[{**i,"in_stock_unselected":True}
+            if not i["available"] and any(same_food(u["name"],i["name"]) for u in unselected) else i
+            for i in recipe["ingredients"]]}
+
 def snapshot(s,uid,data,today):
-    foods=[{"id":r.id,"name":r.name,"expiry_date":r.expiry_date}
-           for r in remaining_batches(s,uid,include_expired=False,today=today)
-           if r.expiry_date is not None]
+    foods=stock_pool(s,uid,today)
     tools=[{"id":r.id,"name":r.name} for r in s.scalars(select(Kitchenware)
            .where(Kitchenware.active.is_(True)).order_by(Kitchenware.id).with_for_update(read=True,of=Kitchenware))]
     owned_tool_ids=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==uid)))
@@ -52,7 +64,8 @@ def save_recipe(s,uid,rec_id,recipe):
         preference_features=recipe.get("preference_features"),**{k:recipe[k] for k in
         ("title","image_url","servings","minutes","difficulty","warnings")})
     s.add(row);s.flush()
-    s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**i) for i in recipe["ingredients"]])
+    s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**{k:v for k,v in i.items() if k!="in_stock_unselected"})
+               for i in recipe["ingredients"]])
     s.add_all([RecipeStep(recipe_id=row.id,step_no=n,instruction=t) for n,t in enumerate(recipe["steps"],1)])
     s.add_all([RecipeKitchenware(recipe_id=row.id,kitchenware_id=i) for i in recipe["tool_ids"]])
     s.flush()
@@ -97,8 +110,10 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
     if avoid: rows=chooser(Wish(avoid=list(avoid)))(rows)   # 找不到想吃的、改用一般推薦時，「不要牛肉」仍然有效
     prefs=preferences_for(s,uid,data,reader)
     order=None if wish is None else lambda r:prefer(r,wish)
+    picked={f["id"] for f in foods}
+    unselected=[f for f in stock_pool(s,uid,today) if f["id"] not in picked] if "ingredient_ids" in data else []
     def pick(require_stock):
-        valid=catalog_recipes(rows,data,foods,tools,restrictions,require_stock=require_stock)
+        valid=[mark_unselected(r,unselected) for r in catalog_recipes(rows,data,foods,tools,restrictions,require_stock=require_stock)]
         if prefs is not None: valid=[prefs.decorate(r) for r in valid if not prefs.hidden(r)]
         return finish(valid,{**data,"count":len(valid)},foods,owned_tool_ids,today,order,prefs)
     out=pick(wish is None)
@@ -220,7 +235,8 @@ def run(claims,data,llm,clock,external,wish=None,version=PROMPT_VERSION,extra=la
         final=refresh(picks,fresh,days_left(fresh_foods,today),data["count"])
         state=preference_state(data,preferences_for(s,u.id,data,reader))
         saved=store_rows(s,u.id,data,model,version if model!=RULE_MODEL else CATALOG_VERSION,final)
-        return [{**row,"reason":r["reason"]+extra(r),"source":r.get("source"),"source_url":r.get("source_url"),
+        return [{**row,"ingredients":[{**i,"in_stock_unselected":bool(src.get("in_stock_unselected"))}
+                                      for i,src in zip(row["ingredients"],r["ingredients"])],"reason":r["reason"]+extra(r),"source":r.get("source"),"source_url":r.get("source_url"),
                  "ranked_by":ranked_by(model),"cuisine":r.get("cuisine"),"preferences":state} for row,r in zip(saved,final)],model,state
 
 GATE_NOTE="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜"
@@ -260,8 +276,10 @@ def chat(body:ChatRequest,claims:Member,
                  [t["name"] for t in tools if t["id"] in (data.get("kitchenware_ids") or ())])
     only=stock_only(body.message,body.history)
     if only: data["allow_missing"]=False   # 說了「用冰箱有的食材」：這次只給食材齊全的菜，即使畫面勾著「允許缺少食材」
+    counted=[]   # 這次的話說要用、但沒勾的庫存名稱：已算進這次的食材
     def reply(result,said,note):
         items,model,state=result
+        if counted: note=f"{note}；已幫你算進冰箱有的：{'、'.join(counted)}" if note else f"已幫你算進冰箱有的：{'、'.join(counted)}"
         if said!=SETTINGS_SAID and not data["allow_missing"]:
             if not items: note=note.replace("以下是一般推薦","食材齊全的菜一道也沒有")
             elif len(items)<data["count"]: note+="；只列食材齊全的菜"
@@ -276,6 +294,17 @@ def chat(body:ChatRequest,claims:Member,
     def hits_for(rows,**change):
         with authorized(claims) as (s,u,_):
             return candidates_for(s,u.id,{**data,**change},clock.today(),rows,wish,reader)[0]
+    def count_asked(wish):
+        """有勾食材時，這句話說要用的庫存也算進來（沒勾＝全部庫存，不必加）。"""
+        nonlocal foods
+        if "ingredient_ids" not in data: return
+        with authorized(claims) as (s,u,_): pool=stock_pool(s,u.id,clock.today())
+        added=[i for i in asked_stock(body.message,pool,wish.keywords_zh,wish.avoid) if i not in data["ingredient_ids"]]
+        if not added: return
+        data["ingredient_ids"]=[*data["ingredient_ids"],*added]
+        applied["ingredient_ids"]=added
+        counted.extend(dict.fromkeys(f["name"] for f in pool if f["id"] in added))
+        foods=[*foods,*(f for f in pool if f["id"] in added)]   # 上網找的詞（search_words）也用得到
     external=[];searched=False
     answer=([],RULE_MODEL,"off")
     if asks_settings(body.message): return reply(answer,SETTINGS_SAID,describe(now))   # 不必等 AI
@@ -288,8 +317,9 @@ def chat(body:ChatRequest,claims:Member,
     prefix=""
     if wish is None:   # AI 沒設定或失敗：認得出食材就用關鍵字比對，否則一般推薦；都不再等 LLM，橫幅與 note 一致顯示「依規則」
         keyword=rule_wish(message)
-        if keyword is None: return reply(general(),"","AI 暫時無法使用，以下是一般推薦")
+        if keyword is None: count_asked(Wish());return reply(general(),"","AI 暫時無法使用，以下是一般推薦")
         wish,llm,prefix=keyword,None,"AI 暫時無法使用，改用關鍵字比對；"
+    count_asked(wish)
     said="、".join(filter(None,[understood(wish),"只用現有食材"*only,
                                 *([f"{applied['servings']} 人份"] if "servings" in applied else []),*([f"{applied['count']} 道"] if "count" in applied else [])]))
     blocked=False;lead=set();lacking=0;tools_needed=[]

@@ -9,7 +9,7 @@ from functools import lru_cache
 from typing import Annotated,Literal
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
 from .llm_client import LLMClient,LLMError,SCHEMAS,TASKS
-from .recipe_rules import norm
+from .recipe_rules import norm,STAPLES
 from .synonyms import group,canonical,SYNONYMS
 from .recipe_sources import SOURCE
 from .food_match import OTHER_EGGS,WHOLE_NAMES,mentions,plain_food,processed_of
@@ -338,3 +338,43 @@ def understood(wish:Wish):
 def matched(recipe,wish:Wish):
     """最終食譜命中的關鍵字（最多 3 個），附在理由後面。"""
     return [k for k in [*wish.keywords_zh,*wish.styles] if hit(recipe,k)][:3]
+
+# ── 對話裡說要用的庫存（有勾選食材時，自動算進這次的食材）──
+_CLAUSE=re.compile("[，,。；;！!？?\n]")
+SEASONINGS=frozenset(norm(x) for x in STAPLES)   # 常備調味料（不含蛋：蛋雖然不算缺料，「番茄炒蛋」的蛋要算）
+
+def _spoken(text:str,extra=())->set:
+    """句子裡認得的食材名稱（已正規化）：長的名稱先認、認到就從句子拿掉（「雞肉絲」不會再被認成豬肉的「肉絲」，
+    「番茄醬」不會再被認成番茄）。extra 是另外要認得的名稱（庫存品名與它的同義詞，包含「蔥」「蛋」這類單字）。"""
+    names=sorted({*food_names(),*extra},key=lambda n:(-len(n),n))
+    rest=norm(text);found=set()
+    for name in names:
+        key=norm(name)
+        if key and key in rest and mentions(rest,key):
+            found.add(key);rest=rest.replace(key," ")
+    return found
+
+def asked_stock(message:str,stock,keywords=(),avoid=()):
+    """這次的話（只看最新一句，不看 history）說要用來煮的庫存批次 id，依 stock 的順序。
+
+    stock：可用的庫存批次（和推薦相同：有剩、沒過期、有到期日），每筆 {"id","name"}。規則：
+    - 先拿掉「不要豬肉」「不想吃鮭魚」這類否定與「昨天吃了…」的子句；avoid（AI 解析的不要）裡的也不算。
+    - 同義詞雙向（想煮豬肉 → 豬絞肉、蔥 → 青蔥、蛋 → 雞蛋）；兩個字以上的食材名稱也算它的品種（番茄 → 小番茄、白菜 → 大白菜）。
+    - 單獨的「肉」「菜」「魚」與「海鮮」「蔬菜」這類大類不算，免得把半個冰箱都勾進來。
+    - 常備調味料（鹽、醬油…）要說出完整名稱、而且是兩個字以上才算（「糖醋」「鹽酥雞」的糖、鹽不算）。
+    - keywords（AI 解析的關鍵字）只有在這句話裡說到時才用（AI 會把 history 的食材合併進來）。"""
+    text=traditional(message)
+    text="，".join(c for c in _CLAUSE.split(text) if not PAST.search(c))
+    text=NEGATIVE.sub(" ",text)
+    extra={g for f in stock for g in group(f["name"])}
+    found=_spoken(text,extra)
+    said=lambda k:norm(k) in found or bool(group(k)&found)
+    words={w for w in [*found,*(norm(k) for k in keywords if said(k))] if len(w)>=2}
+    refused=_spoken("、".join(avoid),extra) if avoid else set()
+    refused|={norm(a) for a in avoid if len(a)>=2}
+    def kind(name,keys,longer):
+        """name 是不是 keys 裡說到的食材（或兩個字以上的名稱的品種）。"""
+        if norm(name) in SEASONINGS: return len(norm(name))>=2 and norm(name) in keys
+        return bool(group(name)&keys) or any(norm(name).endswith(w) and is_food(w) for w in longer)
+    return [f["id"] for f in stock
+            if kind(f["name"],found|words,words) and not kind(f["name"],refused,{w for w in refused if len(w)>=2})]

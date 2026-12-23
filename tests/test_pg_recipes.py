@@ -97,7 +97,7 @@ def test_recipe_workflow(monkeypatch):
         assert recipes[0]["title"]==dish and recipes[0]["reason"]=="用掉 2 天後到期的雞蛋；食材齊全" and llm[0].seen
         assert all(r["reason"]!="備選" for r in recipes)
         assert {r["ranked_by"] for r in recipes}=={"ai"}   # 前端顯示「本機 AI（Qwen）排序」
-        strip=lambda r:{k:v for k,v in r.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")}
+        strip=lambda r:{**{k:v for k,v in r.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")},"ingredients":[{k:v for k,v in i.items() if k!="in_stock_unselected"} for i in r["ingredients"]]}
         rid=recipes[0]["id"];assert call("GET",f"/recipes/{rid}",token=u)==strip(recipes[0])
         # LLM 挑了不存在的候選、或逾時：退回程式分數排序，附規則理由。
         for decide in (lambda c:{"picks":[{"index":999,"reason":"亂編"}]},

@@ -205,3 +205,32 @@ M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排
 - GET /api/v1/ingredients、GET /api/v1/ingredients/{id}：新增 `review_pending`（布林）和 `shelf_life`（包裝保存期限原文，可空），既有欄位不變。
 - PATCH /api/v1/ingredients/{id}：允許 `shelf_life`（可空）及 `review_pending:false`（人工核對完成）；原本的會員隔離與部分更新規則不變。
 - POST /api/v1/ingredients：原本可提供 `shelf_life`，現在持久保存原文；手動新增仍不會標記未修改。
+
+## 對話說要用的庫存自動算進來、冰箱有但沒勾的食材（POST /recipes/chat、POST /recipes/recommendations）
+
+### POST /api/v1/recipes/chat：`applied.ingredient_ids`
+
+回應 `data.applied` 是「這次照對話改了哪些設定」，給前端更新表單：`servings`、`count`（說了「5個人」「7道」才有），以及新增的 `ingredient_ids`。
+
+- 只在請求**有帶** `ingredient_ids`（使用者勾了一些食材）時才會加；沒帶＝全部庫存，什麼都不加。
+- 從可用庫存（和推薦相同：有剩、沒過期、有到期日）找**最新一則** `message` 說要用來煮的食材，加進這次的 `ingredient_ids` 再推薦；`applied.ingredient_ids` 只列**新加的**批次 id（同名的批次全部算），沒有新加時不出現。前端照這個清單幫使用者打勾。
+- `note` 後面加「；已幫你算進冰箱有的：鮭魚、青蔥」（由程式組成）。
+- 規則（`backend/recipe_chat.py` 的 `asked_stock`）：
+  - 只看最新一則 `message`，不看 `history`（話題會換）；AI 解析出的 `keywords_zh` 只有在這則訊息裡說到時才用。AI 停用（關鍵字比對）時一樣有效。
+  - 否定的（「不要豬肉」「不想吃鮭魚」「不要鮭魚跟蝦仁」）、說過去的子句（「昨天吃了鮭魚」）、AI 解析的 `avoid` 都不加。
+  - 同義詞雙向（`synonyms`）：想煮豬肉 → 豬絞肉、蔥 → 青蔥、蛋 → 雞蛋、三文魚 → 鮭魚；兩個字以上的食材名稱也算它的品種（番茄 → 牛番茄、小番茄；白菜 → 大白菜）。長的名稱先認：「雞肉絲」不會被認成豬肉的「肉絲」，「番茄醬」不算番茄，「洋蔥」不算青蔥，「蝦米」不算蝦仁。
+  - 單獨的「肉」「菜」「魚」「雞」與「海鮮」「蔬菜」這類大類不加，免得把半個冰箱勾進來。
+  - 常備調味料要說出完整名稱、而且兩個字以上才加（「想用醬油」會加；「糖醋排骨」「鹽酥雞」的糖、鹽不加，所以單字的「鹽」「糖」永遠不自動加）。蛋不算調味料。
+
+### 每個食材新增 `in_stock_unselected`（boolean，只在 POST 回應）
+
+| 端點 | 位置 |
+|------|------|
+| POST /api/v1/recipes/recommendations | `ingredients[].in_stock_unselected` |
+| POST /api/v1/recipes/chat | `recipes[].ingredients[].in_stock_unselected` |
+
+- `true`＝這個食材冰箱有（可用庫存，同義詞也算），只是這次沒勾。`available` 仍是 `false`，排序不變；`missing_ingredients` 也照舊包含它。前端請用這個欄位改顯示「冰箱有，這次沒勾」而不是「缺」。
+- 其他情形一律 `false`（有勾、真的缺、或請求沒帶 `ingredient_ids`）。
+- 不存進資料庫：GET /recipes/{id}、GET /recipes/history 沒有這個欄位。
+- `reason` 不再把它們算成缺：「還缺 1 樣：松露；鮭魚冰箱有但這次沒勾」；只有這類食材時不說「食材齊全」，只說「鮭魚冰箱有但這次沒勾」。
+
