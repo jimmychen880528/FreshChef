@@ -17,7 +17,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote,urlsplit
 from urllib.request import Request,build_opener,ProxyHandler
 from .ai_provider import NoRedirect,strict_json
-from .llm_client import LLMClient,LLMError,get_ollama_client,is_cooling,cool
+from .llm_client import LLMClient,LLMError,get_ollama_client,is_cooling,cool,TASKS
 from .master_lists import KITCHENWARE,CUISINES
 from .allergen_tags import allergen_tags
 from .synonyms import norm,same_food
@@ -339,3 +339,5 @@ def get_web_recipe_source()->WebSource|None:
     except ValueError: timeout=25.0
     try: return WebRecipeSource(tavily,gemini or None,model,min(max(timeout,5.0),60.0),local=local)
     except ValueError: return None
+
+TASKS[LOCAL_PROMPT]="web_recipe"   # 紀錄用：整理網頁食譜

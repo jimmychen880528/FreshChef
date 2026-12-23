@@ -10,6 +10,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote,urlsplit
 from urllib.request import Request,build_opener,ProxyHandler
 from .ai_provider import NoRedirect,strict_json
+from .observability import CURRENT,emit,utc_now
 
 MAX_RESPONSE=1024*1024
 
@@ -28,6 +29,23 @@ class LLMClient(Protocol):
 # 系統提示詞 → 回答的 JSON 結構。Ollama 照結構產生，小模型就不會把同一個欄位寫兩次（實測「X 可以做什麼」約三成因此被 strict_json 擋下）。
 SCHEMAS:dict[str,dict]={}
 
+# 系統提示詞 → 工作名稱（chat、rerank…），只用在紀錄裡；沒登記的記成 other。
+TASKS:dict[str,str]={}
+
+def logged(name:str,system:str,call):
+    """每次呼叫模型記一行 {"event":"llm",...}：哪個模型、做什麼工作、成功或失敗、花多久。
+    只記固定欄位，不記提示詞、使用者的話或模型的回答（observability 的規則）。"""
+    started=time.monotonic();outcome="failed"
+    try:
+        out=call();outcome="ok"
+        return out
+    finally: llm_event(name,TASKS.get(system,"other"),outcome,round((time.monotonic()-started)*1000))
+
+def llm_event(name:str,task:str,outcome:str,duration_ms:int=0):
+    active=CURRENT.get()
+    emit({"event":"llm","at":utc_now(),"request_id":active[1] if active else None,
+          "model":name[:100],"task":task,"outcome":outcome,"duration_ms":duration_ms})
+
 class OllamaLLMClient:
     """呼叫 Ollama 的 /api/chat，並用 format=json 要求模型只回 JSON。"""
     def __init__(self,base_url:str,model:str,timeout:float=20.0):
@@ -41,6 +59,9 @@ class OllamaLLMClient:
         self.name="ollama:"+model
 
     def chat_json(self,system:str,user:dict)->dict:
+        return logged(self.name,system,lambda:self._chat_json(system,user))
+
+    def _chat_json(self,system:str,user:dict)->dict:
         # keep_alive：模型留在顯示卡 30 分鐘；第一次載入（冷啟動）可能超過逾時，見 .env.example 的預熱說明。
         payload={"model":self.model,"stream":False,"format":SCHEMAS.get(system,"json"),"keep_alive":"30m",
                  "options":{"temperature":0.2},
@@ -75,6 +96,9 @@ class GeminiLLMClient:
         self.name="gemini:"+model
 
     def chat_json(self,system:str,user:dict)->dict:
+        return logged(self.name,system,lambda:self._chat_json(system,user))
+
+    def _chat_json(self,system:str,user:dict)->dict:
         payload={"systemInstruction":{"parts":[{"text":system}]},
                  "contents":[{"role":"user","parts":[{"text":json.dumps(user,ensure_ascii=False)}]}],
                  "generationConfig":{"temperature":0.2,"responseMimeType":"application/json"}}
@@ -120,7 +144,8 @@ class FallbackLLMClient:
     def chat_json(self,system:str,user:dict)->dict:
         last=None
         for i,c in enumerate(self.clients):
-            if is_cooling(c.name) and i<len(self.clients)-1: continue   # 最後一個不跳過
+            if is_cooling(c.name) and i<len(self.clients)-1:   # 最後一個不跳過
+                llm_event(c.name,TASKS.get(system,"other"),"skipped");continue
             try:
                 out=c.chat_json(system,user)
             except LLMError as e:

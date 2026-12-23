@@ -11,7 +11,7 @@ from datetime import date,timedelta
 from typing import Annotated
 from typing import Any
 from pydantic import BaseModel,ConfigDict,Field,ValidationError
-from .llm_client import LLMClient,LLMError
+from .llm_client import LLMClient,LLMError,TASKS
 from .recipe_rules import is_staple,missing_ingredients,CATALOG_MODEL
 from .recipe_schemas import MAX_COUNT
 
@@ -110,3 +110,5 @@ def choose(llm:LLMClient|None,candidates,foods,today:date,data,count):
             # 任何失敗都退回規則推薦，使用者照樣拿到結果。只記錯誤類別與訊息，不記候選或使用者資料。
             log.warning("LLM 退回規則推薦：%s %s",type(e).__name__,short(e))
     return [{**r,"reason":rule_reason(r,left)} for r in candidates[:count]],RULE_MODEL
+
+TASKS[SYSTEM]="rerank"   # 紀錄用：推薦排序

@@ -8,7 +8,7 @@ import logging,re
 from functools import lru_cache
 from typing import Annotated,Literal
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,ValidationError
-from .llm_client import LLMClient,LLMError,SCHEMAS
+from .llm_client import LLMClient,LLMError,SCHEMAS,TASKS
 from .recipe_rules import norm
 from .synonyms import group,canonical,SYNONYMS
 from .recipe_sources import SOURCE
@@ -51,6 +51,7 @@ class Wish(BaseModel):
     avoid:Annotated[list[ZhWord],Field(max_length=5)]=[]
 
 SCHEMAS[SYSTEM]=Wish.model_json_schema()
+TASKS[SYSTEM]="chat"   # 紀錄用：對話解析
 
 def parse(llm:LLMClient|None,message:str,history:list[str],settings:dict|None=None):
     """回傳 Wish；沒設定 LLM 或回答不合格回 None（呼叫端改用關鍵字比對或一般推薦）。settings 是目前勾選的設定。"""
