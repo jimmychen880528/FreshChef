@@ -81,7 +81,8 @@ def test_all_main_dishes_blocked(env,food,why):
         note=out["note"]
         assert note.startswith(ALL_BLOCKED.format(why)),note
         assert "小明" not in note and "為主" not in note and "一般推薦" not in note and note.count("沒有列出")==1
-        assert all("其餘為其他推薦" not in x for x in note.split("；")[1:])   # 補足的說明只在各道菜的理由，不重複放進 note
+        assert "其他推薦" not in note.split("；",1)[-1] and "只有 0 道" not in note   # 補足的說明只在各道菜的理由，不重複放進 note
+        assert all("沒有用到板豆腐的菜，這是其他推薦" in r["reason"] and "只有 0 道" not in r["reason"] for r in out["recipes"])
 
 def test_some_main_dishes_blocked(env):
     """只擋掉一部分（香菇豆腐，因為不喜歡香菇）：用到板豆腐的菜不夠 count 道，原本「另有 N 道…」那句改說是主食材的菜。"""
@@ -107,3 +108,4 @@ def test_recommendations_note_free(env):
     member(env,dislikes=["豆腐"])
     out=env["call"]("POST","/recipes/recommendations",data={"servings":2,"count":4,"exclude_dislikes":True,"ingredient_ids":[env["ids"]["板豆腐"]]})
     assert [r["title"].rsplit("-",1)[0] for r in out if r["title"].endswith(env["tag"])]==["皮蛋拌菜","蒸蛋"]
+    assert all("沒有用到板豆腐的菜，這是其他推薦" in r["reason"] and "只有 0 道" not in r["reason"] for r in out)   # 0 道時的說法（N≥1 見 test_pg_main_ingredients）

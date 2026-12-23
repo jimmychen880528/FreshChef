@@ -127,7 +127,8 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
         # 用到主食材的菜不夠 count 道時，其他菜才補在最後，並在理由說明。
         n=sum(r["priority"]>0 for r in out)
         if n<data["count"]:
-            note=f"用到{'、'.join(dict.fromkeys(f['name'] for f in foods if f['id'] in set(data['ingredient_ids'])))}的只有 {n} 道，其餘為其他推薦"
+            main="、".join(dict.fromkeys(f['name'] for f in foods if f['id'] in set(data['ingredient_ids'])))
+            note=f"用到{main}的只有 {n} 道，其餘為其他推薦" if n else f"沒有用到{main}的菜，這是其他推薦"
             out=[r if r["priority"] else {**r,"notes":[*r.get("notes",()),note]} for r in out]
     if lead: out=by_group([{**r,"group":(False,dish_key(r["title"]) not in lead,*r["group"][1:])} for r in out])
     if wish is None and pad and sum(dish_key(r["title"]) not in seen for r in out)<data["count"] and data["allow_missing"]:
