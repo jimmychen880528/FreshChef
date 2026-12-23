@@ -213,6 +213,12 @@ class FixtureState:
                     row.update(id=self.ident(), checked=False)
                     shopping[row["id"]] = row
                 return ok(list(shopping.values()))
+            if path == "/shopping/live-prices":
+                return ok(dict(observed_at="2026-01-01T00:00:00Z",rows=[
+                    dict(store="全聯福利中心",website="https://example.test/",products=[
+                        dict(product_title="牛番茄",url="https://example.test/item",price=65)
+                    ])
+                ]))
             if path == "/shopping/items":
                 if method == "POST":
                     row = {"id":self.ident(), **body}

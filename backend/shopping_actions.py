@@ -1,5 +1,6 @@
 """M7 member operations. The original shopping endpoints retain their semantics."""
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
+from .inventory_schemas import FoodName
 from sqlalchemy import select
 from . import shopping_live
 from .auth import ok
@@ -21,12 +22,21 @@ def repurchase(data: ShoppingInput, claims: Member):
         return ok(shopping_list(s,u.id))
 
 
+@router.get("/shopping/live-prices", operation_id="m7_price_search")
+def search_prices(keyword: FoodName, claims: Member, response: Response):
+    with authorized(claims):
+        pass
+    response.headers["Cache-Control"] = "no-store"
+    return ok(shopping_live.compare(keyword))
+
+
 @router.get("/shopping/items/{id}/live-prices",operation_id="m7_live_prices")
-def live_prices(id:Ident,claims:Member):
+def live_prices(id:Ident,claims:Member,response:Response):
     with authorized(claims) as (s,u,_):
         name=owned(s,u.id,id).name
     # Never hold the user lock or DB transaction during external I/O.
-    return ok(shopping_live.compare(name))
+    response.headers["Cache-Control"] = "no-store"
+    return ok(dict(shopping_live.compare(name), keyword=name))
 
 
 @router.post("/shopping/restock",status_code=201,operation_id="m7_restock")
