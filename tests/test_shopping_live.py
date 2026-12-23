@@ -91,3 +91,56 @@ def test_amart_empty_and_unpriced(monkeypatch):
     reader.feed('<script type="application/ld+json">{"@type":"Product","name":"雞蛋10顆"}</script>')
     item = live.parse("雞蛋", reader.cards[0])
     assert item["product_title"] == "雞蛋10顆" and item["price"] is None
+
+
+@pytest.mark.parametrize("title", ["高麗菜", "有機高麗菜 1 顆", "台灣高麗菜（約 1.5 公斤／顆）"])
+def test_fresh_cabbage(title):
+    assert live.parse("高麗菜", (title, "60", True))
+
+
+@pytest.mark.parametrize("title", ["高麗菜水餃", "高麗菜 豬肉水餃 30顆", "高麗菜（鍋貼）", "水餃【高麗菜】", "高麗菜乾", "【奇美】冷凍香菇高麗菜包 390gx2包", "【益康泡菜】經典高麗菜 450/瓶"])
+def test_cabbage_processed_food(title):
+    assert live.parse("高麗菜", (title, "60", True)) is None
+
+
+def test_explicit_product():
+    assert live.parse("高麗菜水餃", ("高麗菜水餃 20顆", "80", True))
+    assert live.parse("牛奶", ("牛奶糖 200g", "80", True)) is None
+
+
+def test_wanjiafu_cabbage_weight_tolerance():
+    reader = live.Cards()
+    reader.feed("""<div class="shopcart" data-pid="2200300100101"
+        data-name="高麗菜(每粒約1kg&plusmn;10%)" data-variant="1PC粒 x 1 x 1PC粒"
+        data-price="49.0" data-ifavailable="true"></div>""")
+    item = live.parse("高麗菜", reader.cards[0])
+    assert item["url"] == "/zh/2200300100101.html"
+    assert item["price"] == 49 and item["per_100g"] == 4.9
+    assert item["product_title"] == "高麗菜(每粒約1kg±10%) 1粒"
+    assert live.parse("高麗菜", ("高麗菜水餃(1kg±10%) 1粒", "49", True)) is None
+
+
+@pytest.mark.parametrize("name,title", [
+    ("牛奶", "瑞穗鮮乳-全脂1858ml"), ("雞胸肉", "舒康雞-雞胸肉(300g/包)"),
+    ("紅蘿蔔", "紅蘿蔔（產銷履歷）600g"), ("蘋果", "日本陽光富士蘋果 10公斤"),
+    ("蘋果", "美國華盛頓富士蘋果＃８８ 200g"), ("小黃瓜", "溫室小黃瓜（產銷履歷）300g"),
+])
+def test_fresh_groups(name, title):
+    assert live.parse(name, (title, "$2,349", True))["price"] == 2349
+    assert "86945-243" not in live.listing_url("全聯福利中心", name)
+
+
+@pytest.mark.parametrize("name,title", [
+    ("牛奶", "牛奶布丁"), ("雞蛋", "美心 原味雞蛋卷 448公克"),
+    ("蘋果", "蘋果片 70公克"), ("蘋果", "有機蘋果醋 500ml"),
+    ("雞胸肉", "迷迭香雞胸肉 90g"), ("紅蘿蔔", "紅蘿蔔汁"),
+])
+def test_processed(name, title):
+    assert not live.parse(name, (title, "80", True))
+
+
+def test_mixed_pack_labels():
+    reader = live.Cards()
+    reader.feed('<div class="shopcart" data-name="鮮乳1858ml※實際到貨效期約4天以上" '
+                'data-price="166" data-variant="1858ml毫升 x 1 x 1Bottle瓶"></div>')
+    assert live.parse("牛奶", reader.cards[0])["product_title"] == "鮮乳1858ml"

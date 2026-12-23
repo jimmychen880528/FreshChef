@@ -107,9 +107,12 @@ def run(browser, base, tag, password, admin_name, report):
 
         def inventory():
             expiry = (datetime.now(timezone(timedelta(hours=8))).date()+timedelta(days=1)).isoformat()
+            storage = a.locator("#ingredient-form [name=storage]")
+            storage.select_option("room_temperature")
+            storage.select_option("refrigerated")
+            expect(a.locator("#estimate-result")).to_contain_text("14 天")
             a.locator("#ingredient-form [name=expiry_date]").fill(expiry)
             a.locator("#ingredient-form [name=expiry_source]").select_option("label")
-            a.locator("#ingredient-form [name=storage]").select_option("refrigerated")
             row = action(a,"POST","/ingredients",201,lambda:submit(a,"#ingredient-form"))
             ident = row["id"]
             expect(a.get_by_role("heading",name="食材詳細資料")).to_be_visible()
@@ -155,8 +158,14 @@ def run(browser, base, tag, password, admin_name, report):
             rows = action(a,"POST","/recipes/recommendations",200,lambda:submit(a,"#recipe-form"))
             rid = rows[0]["id"]
             assert rows[0]["title"]==RECIPE_NAME and any(not i["available"] for i in rows[0]["ingredients"])
-            expect(a.get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
-            a.get_by_role("link",name="查看料理",exact=True).click()
+            expect(a.locator("#recipe-results").get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
+            expect(a.locator("#recipe-form [name=consent]")).to_be_checked()   # 結果顯示在同一頁，設定還在
+            assert urlsplit(a.url).fragment=="8"
+            again = action(a,"POST","/recipes/recommendations",200,lambda:a.locator("[data-more]").click())
+            assert again and all(r["title"]!=RECIPE_NAME or "剛才推薦過" in r.get("reason","") or not r.get("reason") for r in again)
+            expect(a.locator("[data-more]")).to_be_enabled()
+            rid = next((r["id"] for r in again if r["title"]==RECIPE_NAME),rid)
+            a.get_by_role("link",name="查看料理",exact=True).first.click()
             expect(a.locator("#recipe-shopping")).to_be_visible()
             assert direct(a,"GET",f"/ingredients/{ingredient_id}",200)["stock_status"]=="remaining"
             return rid
@@ -167,7 +176,7 @@ def run(browser, base, tag, password, admin_name, report):
             row = a.locator(".shopping-row").filter(has_text="番茄")
             expect(row).to_be_visible()
             items = direct(a,"GET","/shopping/items",200)
-            ident = next(x["id"] for x in items if x["name"]=="番茄")
+            ident = next(x["id"] for x in items if x["name"] in ("番茄","牛番茄"))
             action(a,"PATCH",f"/shopping/items/{ident}",200,lambda:a.locator(f"#shop-toggle-{ident}").click())
             expect(row.locator("p")).to_contain_text("已買")
             assert len(direct(a,"GET","/ingredients",200))==1
@@ -184,6 +193,10 @@ def run(browser, base, tag, password, admin_name, report):
             a.get_by_role("link",name="查看料理日記",exact=True).click()
             expect(a.get_by_role("heading",name=RECIPE_NAME)).to_be_visible()
             assert direct(a,"GET","/ingredients",200)==[]
+            goto(a,f"11/{recipe_id}")
+            a.get_by_role("button",name="開始另一次料理",exact=True).click()
+            expect(a.locator("#recipe-form")).to_be_visible()   # 回到智慧料理推薦，不是同一道菜的確認頁
+            assert urlsplit(a.url).fragment=="8"
         step("E2E-08 料理完成、已用完與料理日記",cooking)
 
         def nutrition():
@@ -200,12 +213,11 @@ def run(browser, base, tag, password, admin_name, report):
         def market():
             goto(a,"13")
             a.locator("#market-search [name=keyword]").fill("牛番茄")
-            action(a,"GET","/shopping/prices",200,lambda:submit(a,"#market-search"))
+            action(a,"GET","/shopping/live-prices",200,lambda:submit(a,"#market-search"))
             item=a.locator(".market-grid > article").filter(has=a.get_by_role("heading",name="牛番茄",exact=True))
-            expect(item).to_contain_text("合成展示")
-            item.get_by_role("link",name="商品詳細・整包估價").click()
-            expect(a.locator("#quote-results")).to_contain_text("合成展示估價")
-        step("E2E-10 賣場比價展示價與整包估價",market)
+            expect(item).to_contain_text("全聯福利中心")
+            expect(item).to_contain_text("NT$ 65")
+        step("E2E-10 賣場即時比價",market)
 
         def weekly():
             goto(a,"7")

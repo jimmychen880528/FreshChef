@@ -60,7 +60,7 @@ def test_recipe_workflow(monkeypatch):
             if days is not None: data.update(expiry_date=(today+timedelta(days=days)).isoformat(),expiry_source="label")
             return call("POST","/ingredients",201,data,owner)["id"]
         egg=ingredient("雞蛋");tomato=ingredient("番茄",days=5);expired=ingredient("番茄",days=-1)
-        unknown=ingredient("雞蛋",days=None);other=ingredient("雞蛋",v)
+        unknown=ingredient("未收錄食材",days=None);other=ingredient("雞蛋",v)
         member=call("POST","/family/members",201,{"name":"TEST_PRIVATE_NAME","allergens":["牛奶"],"notes":"TEST_PRIVATE_NOTE"},u)
         tools=call("GET","/kitchenware",token=u);assert tools
         tool=tools[0]["id"];call("PUT",f"/kitchenware/{tool}/ownership",data={"owned":True},token=u)
@@ -94,7 +94,7 @@ def test_recipe_workflow(monkeypatch):
         assert recipes[0]["title"]==dish and recipes[0]["reason"]=="用掉 2 天後到期的雞蛋；食材齊全" and llm[0].seen
         assert all(r["reason"]!="備選" for r in recipes)
         assert {r["ranked_by"] for r in recipes}=={"ai"}   # 前端顯示「本機 AI（Qwen）排序」
-        strip=lambda r:{k:v for k,v in r.items() if k not in ("reason","source","source_url","ranked_by")}
+        strip=lambda r:{k:v for k,v in r.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")}
         rid=recipes[0]["id"];assert call("GET",f"/recipes/{rid}",token=u)==strip(recipes[0])
         # LLM 挑了不存在的候選、或逾時：退回程式分數排序，附規則理由。
         for decide in (lambda c:{"picks":[{"index":999,"reason":"亂編"}]},
@@ -125,7 +125,7 @@ def test_recipe_workflow(monkeypatch):
         assert {r["id"]:r["stock_status"] for r in result["updated_ingredients"]}=={egg:"depleted",tomato:"remaining"}
         assert call("POST",f"/recipes/{rid}/complete",data={**payload,"consumptions":list(reversed(payload["consumptions"]))},token=u)==result
         call("POST",f"/recipes/{rid}/complete",409,{**payload,"consumptions":[{"ingredient_id":egg,"stock_status":"remaining"}]},u)
-        assert call("GET","/recipes/history",token=u)==[strip(recipes[0])]
+        assert call("GET", "/recipes/history", token=u) == [{**strip(recipes[0]), "cooked": True}]
         assert call("GET","/recipes/history",token=v)==[]
         with transaction() as s:
             assert s.scalar(text("SELECT count(*) FROM ingredient_usage_logs WHERE cooking_id=:i"),{"i":result["cooking_id"]})==2

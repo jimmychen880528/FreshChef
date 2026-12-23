@@ -1,0 +1,311 @@
+FreshChef 官方教材食譜：新北市政府衛生局《素食食譜》（153 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 新北市政府衛生局《素食食譜》（衛生局網站「食譜專區」）：https://www.health.ntpc.gov.tw/archive/article/2777/57Sg6aOf6aOf6K2cLjk3Njk3OTA1Mw==.pdf
+
+二、讀過但沒收的食譜
+- 五穀饅頭（第12頁）：市售主食
+- 低糖豆漿（第12頁）：飲品
+- 白飯素香鬆（第14頁）：主食
+- 芭樂（第14頁）：水果
+- 山東饅頭（第15頁）：市售主食
+- 地瓜胚芽飯（第15頁）：主食
+- 紅燒茄子（第16頁）：資料庫已有同名同主食材的一道
+- 奇異果（第17頁）：水果
+- 全麥三明治（第18頁）：主食
+- 低糖米漿（第18頁）：飲品
+- 核桃蒟蒻（第18頁）：主料蒟蒻和核桃都不在主食材名單內
+- 燕麥糙米飯（第19頁）：主食
+- 滷豆干海帶（第19頁）：資料庫已有同名同主食材的一道
+- 小米粥（第20頁）：主食（粥）
+- 香蕉（第20頁）：水果
+- 地瓜條（第21頁）：主食（只有地瓜）
+- 杏仁燕麥奶（第21頁）：飲品
+- 香菇筍丁飯（第22頁）：主食（炒飯）
+- 青江菜飯（第22頁）：主食（炒飯）
+- 炒地瓜葉（第23頁）：資料庫已有同名同主食材的一道
+- 蘋果（第23頁）：水果
+- 香芋燕麥粥（第24頁）：主食（粥）
+- 芝麻素魚乾（第25頁）：主料豆皮麵糊加工品，不是一般家常菜
+- 白飯（第26頁）：主食
+- 彩椒鴻喜菇（第26頁）：資料庫已有同名同主食材的一道
+- 牛番茄（第26頁）：水果
+- 百合小米粥（第27頁）：主食（粥）
+- 草莓（第27頁）：水果
+- 什錦炒飯（第28頁）：主食
+- 枸杞絲瓜（第28頁）：資料庫已有同名同主食材的一道
+- 仙草粉條（第28頁）：甜點
+- 養生天麻湯（第29頁）：用中藥材天麻
+- 鳳梨（第29頁）：水果
+- 香菇粥（第30頁）：主食
+- 蘋果（第30頁）：水果
+- 麻油麵線（第31頁）：主食
+- 愛玉山粉圓（第31頁）：甜點
+- 時蔬堅果炒飯（第32頁）：主食
+- 三杯杏鮑菇（第32頁）：資料庫已有同名同主食材的一道
+- 味噌海帶芽湯（第32頁）：材料只有海帶芽、碧玉筍和芝麻，沒有清單內的主食材，原書材料也沒有味噌
+- 柳丁（第32頁）：水果
+- 香菇芋頭粥（第36頁）：主食
+- 滷紅白蘿蔔海帶結（第36頁）：用中藥材甘草，且原書水量寫 5000cc，疑似印刷錯誤
+- 芒果（第36頁）：水果
+- 燕麥糙米飯（第37頁）：主食
+- 綠豆地瓜湯（第37頁）：甜湯
+- 紅糟麵腸（第37頁）：主角是麵腸，不在 200 項清單內，小黃瓜只是盤飾
+- 堅果黑豆飯（第38頁）：主食
+- 火龍果（第38頁）：水果
+- 青木瓜湯（第39頁）：材料是青木瓜、白木耳、紅棗、蜜棗和枸杞，沒有清單內的主食材
+- 小紫蘇（羅勒籽）（第39頁）：飲品
+- 金針菇炒黃瓜（第39頁）：資料庫已有同名同主食材的一道
+- 地瓜黑木耳粥（第40頁）：主食
+- 荔枝（第41頁）：水果
+- 什錦飯（第41頁）：主食
+- 藥膳食補湯（第41頁）：用中藥材人蔘鬚、淮山、蓮子
+- 蘋果（第42頁）：水果
+- 栗香飯（第43頁）：主食
+- 炒地瓜葉（第43頁）：資料庫已有同名同主食材的一道
+- 檸檬愛玉（第43頁）：甜點
+- 養生蟹黃絲瓜麵（第44頁）：用中藥材當歸
+- 三杯杏鮑菇（第44頁）：資料庫已有同名同主食材的一道
+- 奇異果（第45頁）：水果
+- 紅豆糙米飯（第45頁）：主食
+- 涼拌木耳（第45頁）：資料庫已有同名同主食材的一道
+- 酸梅湯（第46頁）：飲品，用烏梅、洛神花、仙楂、甘草
+- 香蕉（第46頁）：水果
+- 銀耳豆漿（第46頁）：甜品飲品
+- 蔬菜飯（第47頁）：主食
+- 清心小米粥（第48頁）：主食
+- 鳳梨（第48頁）：水果
+- 百菇飯（第49頁）：主食
+- 柳橙汁（第50頁）：飲品
+- 黑豆紫米飯（第50頁）：主食
+- 川芎白芷藥膳湯（第51頁）：用中藥材川芎、白芷
+- 洋菜凍（第51頁）：甜點
+- 全麥三明治（第52頁）：主食
+- 豆漿（第52頁）：飲品
+- 燙空心菜（第52頁）：資料庫已有同名同主食材的一道
+- 香瓜（第52頁）：水果
+- 什錦蔬菜炒麵（第53頁）：主食
+- 蜂蜜火龍果汁（第54頁）：飲品
+- 養生紫米飯（第54頁）：主食，且用中藥材桂圓
+- 山藥枸杞絲瓜（第55頁）：資料庫已有同名同主食材的一道
+- 蜂蜜檸檬（第55頁）：飲品
+- 苦茶油拌麵（第56頁）：主食
+- 燙地瓜葉（第56頁）：資料庫已有同名同主食材的一道
+- 鳳梨（第56頁）：水果
+- 香椿炒飯（第57頁）：主食
+- 炒四季豆（第57頁）：資料庫已有同名同主食材的一道
+- 綠豆仁湯（第57頁）：甜湯
+- 薏仁糙米飯（第58頁）：主食
+- 香蕉（第58頁）：水果
+- 芋頭薏仁粥（第59頁）：主食
+- 涼拌四季豆（第59頁）：資料庫已有同名同主食材的一道
+- 葡萄（第59頁）：水果
+- 養生紫米飯（第60頁）：主食，且用中藥材桂圓
+- 冷筍沙拉（第61頁）：資料庫已有同名同主食材的一道
+- 芒果（第61頁）：水果
+- 蔬菜煎餅（第61頁）：主食（全麥餅皮和麵糊）
+- 枸杞絲瓜（第62頁）：資料庫已有同名同主食材的一道
+- 火龍果（第62頁）：水果
+- 起司夾饅頭（第66頁）：主食
+- 豆漿（第66頁）：飲品
+- 香菇飯（第66頁）：主食
+- 酸菜麵腸（第66頁）：主角是麵腸和酸菜，不在 200 項清單內
+- 甜柿（第67頁）：水果
+- 紅糖薑汁地瓜（第68頁）：甜湯
+- 小米粥（第68頁）：主食
+- 蘿蔔糕（第69頁）：市售品，只要煎
+- 鮮蔬果汁（第69頁）：市售飲品
+- 麵線糊（第69頁）：主食
+- 茄汁烏龍麵（第69頁）：主食
+- 五味肚絲（第70頁）：主角是加工素料素肚，不在 200 項清單內
+- 葡萄（第70頁）：水果
+- 燕麥糙米飯（第71頁）：主食
+- 薑絲紅鳳菜（第71頁）：資料庫已有同名同主食材的一道
+- 青木瓜湯（第71頁）：主食材青木瓜不在 200 項清單內，只有薑片
+- 桂圓紅棗白木耳（第71頁）：甜湯
+- 滷花生（第72頁）：主食材花生不在 200 項清單內
+- 什錦燕麥粥（第72頁）：主食
+- 雪菜百頁（第73頁）：和本書第 58 頁同名同主食材，已收過
+- 金瓜米粉（第73頁）：主食
+- 香蕉（第73頁）：水果
+- 白飯（第74頁）：主食
+- 羅宋湯（第74頁）：資料庫已有同名同主食材的一道
+- 紅豆燕麥片（第75頁）：甜品主食
+- 素筍包（第75頁）：市售包子
+- 黑豆漿（第75頁）：飲品
+- 低脂優酪乳（第76頁）：飲品
+- 鳳梨（第76頁）：水果
+- 五穀飯（第76頁）：主食
+- 首烏杏仁凍（第77頁）：用中藥材何首烏，且是甜點
+- 蔬菜起司素煎餅（第78頁）：主食（麵糊煎餅）
+- 燒海帶素麵筋（第78頁）：主食材海帶、素麵筋不在 200 項清單內
+- 薏仁漿（第78頁）：飲品
+- 什錦絲瓜麵（第78頁）：主食
+- 紅麴杏鮑菇（第79頁）：資料庫已有同名同主食材的一道
+- 聖女番茄（第79頁）：水果
+- 黑豆飯（第80頁）：主食
+- 花生芋圓球（第80頁）：甜湯
+- 三鮮素肉粥（第81頁）：主食
+- 低脂優格（第81頁）：乳品
+- 油條（第81頁）：市售品
+- 鴛鴦飯（第81頁）：主食
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-ntpcveg-001 豆豉苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-002 木耳紅蘿蔔炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-003 滷海龍｜沒有圖片
+gov-ntpcveg-004 咖哩炒麵｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcveg-005 什錦鮮菇｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcveg-006 芹菜炒皮絲｜代替圖（芹菜照片）｜作者：Rasbak｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Snijselderij_Apium_graveolens.jpg
+gov-ntpcveg-007 紫菜味噌湯｜沒有圖片
+gov-ntpcveg-008 山藥沙拉｜沒有圖片
+gov-ntpcveg-009 和風紅蘿蔔蘆筍｜沒有圖片
+gov-ntpcveg-010 蒸南瓜｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-ntpcveg-011 素麻婆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-012 沙茶空心金針菇｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcveg-013 素火腿玉米濃湯｜沒有圖片
+gov-ntpcveg-014 麻醬菠菜麵｜代替圖（菠菜照片）｜作者：Krish Dulal｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_14.jpg
+gov-ntpcveg-015 青椒炒豆包｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-016 香椿煎豆包｜沒有圖片
+gov-ntpcveg-017 清蒸素鱈魚｜沒有圖片
+gov-ntpcveg-018 絲瓜炒素火腿｜代替圖（絲瓜照片）｜作者：Uncle Carl｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+gov-ntpcveg-019 番茄起司｜代替圖（牛番茄照片）｜作者：Softeis｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+gov-ntpcveg-020 炒荷蘭豆｜沒有圖片
+gov-ntpcveg-021 全麥高麗菜煎餅｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-022 紫蘇小番茄｜沒有圖片
+gov-ntpcveg-023 甜豆燒豆腐｜沒有圖片
+gov-ntpcveg-024 芝麻拌海帶芽｜沒有圖片
+gov-ntpcveg-025 四色食蔬｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcveg-026 紫菜豆包湯｜沒有圖片
+gov-ntpcveg-027 素食苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-028 和風杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-029 黃豆芽炒豆干｜沒有圖片
+gov-ntpcveg-030 雙色大豆苗｜沒有圖片
+gov-ntpcveg-031 沙茶百頁豆腐｜沒有圖片
+gov-ntpcveg-032 日式蕎麥冷麵｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcveg-033 糖醋馬鈴薯｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-034 薑汁A菜｜沒有圖片
+gov-ntpcveg-035 黃瓜丸子湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcveg-036 木耳炒薑絲｜代替圖（黑木耳照片）｜作者：트리오구｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg
+gov-ntpcveg-037 香鬆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-038 薑末拍黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-039 梅甘苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-040 彩椒炒美白菇｜代替圖（鴻喜菇照片）｜作者：Akira.Sasaki｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
+gov-ntpcveg-041 竹笙鮮菇湯｜沒有圖片
+gov-ntpcveg-042 三絲炒冬粉｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-043 花生滷麵筋｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcveg-044 素肉絲麻婆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-045 炒龍鬚菜｜沒有圖片
+gov-ntpcveg-046 炒紅蘿蔔豆包絲｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcveg-047 糯米椒炒豆干｜沒有圖片
+gov-ntpcveg-048 涼拌黃豆芽｜沒有圖片
+gov-ntpcveg-049 百合炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-050 清炒大豆苗｜沒有圖片
+gov-ntpcveg-051 紅燒杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-052 薑絲鮑魚菇湯｜沒有圖片
+gov-ntpcveg-053 荷蘭豆炒洋菇｜沒有圖片
+gov-ntpcveg-054 草菇燴菜心｜沒有圖片
+gov-ntpcveg-055 素烤茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcveg-056 枸杞地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpcveg-057 鹹蛋燜豆腐｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-058 彩椒炒百合｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-059 糖醋杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-060 涼拌蘆筍｜沒有圖片
+gov-ntpcveg-061 烤洋芋片｜沒有圖片
+gov-ntpcveg-062 什錦小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-063 豆醬燒百頁｜沒有圖片
+gov-ntpcveg-064 宮保素魷魚｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-065 醋椒洋芋絲｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-066 西芹炒美人腿｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcveg-067 咖哩燉洋芋｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-068 蘆筍炒雪白菇｜沒有圖片
+gov-ntpcveg-069 什錦蔬菜湯｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-070 蘿蔔燉湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-071 涼拌寒天三絲｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-072 豆芽炒彩椒｜代替圖（綠豆芽照片）｜作者：국립국어원｜授權：CC BY-SA 2.0 kr https://creativecommons.org/licenses/by-sa/2.0/kr/｜https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg
+gov-ntpcveg-073 臺式炒鱔糊｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcveg-074 樹籽燜茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcveg-075 五彩時蔬湯｜沒有圖片
+gov-ntpcveg-076 素味小炒｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-077 鹹蛋苦瓜炒豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-078 半天筍燉湯｜沒有圖片
+gov-ntpcveg-079 蠔皇鮑魚菇｜沒有圖片
+gov-ntpcveg-080 美乃拌雙蔬｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcveg-081 香滷豆輪｜代替圖（香菇照片）｜作者：frankenstoen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+gov-ntpcveg-082 樹籽炒山蘇｜沒有圖片
+gov-ntpcveg-083 五色鮮蔬｜代替圖（甜椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-084 番茄高麗菜黃豆芽湯｜沒有圖片
+gov-ntpcveg-085 香芋子排煲｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcveg-086 茭白筍炒荷蘭豆｜沒有圖片
+gov-ntpcveg-087 木耳白菜｜沒有圖片
+gov-ntpcveg-088 鍋巴辣味菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-089 炒花椰菜｜沒有圖片
+gov-ntpcveg-090 涼拌美人腿｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcveg-091 蘆筍炒腰花｜沒有圖片
+gov-ntpcveg-092 大黃瓜海帶豆腐湯｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcveg-093 香烤野菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-094 福菜滷桂竹筍｜沒有圖片
+gov-ntpcveg-095 涼拌過貓菜｜沒有圖片
+gov-ntpcveg-096 塔香海龍｜沒有圖片
+gov-ntpcveg-097 味噌醬烤美人腿｜代替圖（茭白筍照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Peeled_wild_rice_stem_-_Jiaobai.jpg
+gov-ntpcveg-098 馬鈴薯沙拉｜代替圖（馬鈴薯照片）｜作者：Scott Bauer, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Patates.jpg
+gov-ntpcveg-099 時蔬燴竹筍｜代替圖（竹筍照片）｜作者：Ianbu｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg
+gov-ntpcveg-100 糖醋芋捲｜代替圖（芋頭照片）｜作者：Kahuroa｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:TaroAKL.jpg
+gov-ntpcveg-101 鳳梨醬杏鮑菇｜代替圖（杏鮑菇照片）｜作者：Diego Delso｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG
+gov-ntpcveg-102 番茄時蔬湯｜代替圖（大白菜照片）｜作者：Bayartai｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜https://commons.wikimedia.org/wiki/File:Napa_cabbages.png
+gov-ntpcveg-103 雪菜百頁｜沒有圖片
+gov-ntpcveg-104 鮮蔬燴豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-105 蘆筍百合｜沒有圖片
+gov-ntpcveg-106 牛蒡湯｜沒有圖片
+gov-ntpcveg-107 黃瓜燴雙菇｜代替圖（大黃瓜照片）｜作者：（Commons 未標作者）｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Cucumis_sativus1.jpg
+gov-ntpcveg-108 沙茶炒空心菜｜代替圖（空心菜照片）｜作者：Eric Guinther｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG
+gov-ntpcveg-109 薑絲炒水蓮｜沒有圖片
+gov-ntpcveg-110 紅燒素牛腩｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-111 素肉末魚香茄子｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcveg-112 薑絲拌小黃瓜｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-113 紅椒燴洋菇｜沒有圖片
+gov-ntpcveg-114 清炒西洋芹｜代替圖（西洋芹照片）｜作者：Lombroso｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Celery_1.jpg
+gov-ntpcveg-115 木耳炒高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-116 三杯豆皮｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcveg-117 蚵白菜｜沒有圖片
+gov-ntpcveg-118 味噌蘿蔔湯｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-119 香菇苦瓜鑲豆腐｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-ntpcveg-120 塔香山菇｜代替圖（紅蘿蔔照片）｜作者：Evan-Amos｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+gov-ntpcveg-121 番茄烤麩｜沒有圖片
+gov-ntpcveg-122 黃豆芽炒海帶｜沒有圖片
+gov-ntpcveg-123 醃大頭菜｜沒有圖片
+gov-ntpcveg-124 素茶碗蒸｜代替圖（嫩豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-125 雙色花椰｜代替圖（青花菜照片）｜作者：David Monniaux｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Broccoli_DSC00862.png
+gov-ntpcveg-126 拌珊瑚草｜代替圖（小黃瓜照片）｜作者：Stephen Ausmus, USDA ARS｜授權：Public domain ｜https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+gov-ntpcveg-127 高麗菜豆皮｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-128 豆豉麻婆豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-129 樹籽蒸豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+gov-ntpcveg-130 拌地瓜葉｜代替圖（地瓜葉照片）｜作者：FireFeather｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg
+gov-ntpcveg-131 焗烤番茄盅｜沒有圖片
+gov-ntpcveg-132 金菇海帶根｜沒有圖片
+gov-ntpcveg-133 鮮菇菜心湯｜沒有圖片
+gov-ntpcveg-134 豆瓣豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-135 麻醬牛蒡絲｜沒有圖片
+gov-ntpcveg-136 炒紅莧菜｜沒有圖片
+gov-ntpcveg-137 豆皮蘿蔔乾｜代替圖（豆皮照片）｜作者：Andrea Nguyen｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜https://commons.wikimedia.org/wiki/File:Tofu_skin.png
+gov-ntpcveg-138 素蠔汁秋葵｜代替圖（秋葵照片）｜作者：Earth100｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG
+gov-ntpcveg-139 素食關東煮｜代替圖（白蘿蔔照片）｜作者：KimYunmi｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png
+gov-ntpcveg-140 番茄豆包｜沒有圖片
+gov-ntpcveg-141 九香紫茄｜代替圖（茄子照片）｜作者：Joydeep｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG
+gov-ntpcveg-142 紫菜鮮菇湯｜沒有圖片
+gov-ntpcveg-143 白菜魚翅絲｜沒有圖片
+gov-ntpcveg-144 雪菜炒干絲｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-145 滷大溪豆干｜代替圖（豆干照片）｜作者：EHALAM BorG 600M｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:豆干.jpg
+gov-ntpcveg-146 拌三彩蒟蒻｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-147 醋嗆高麗菜｜代替圖（高麗菜照片）｜作者：Coyau｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg
+gov-ntpcveg-148 塔香百頁豆腐｜沒有圖片
+gov-ntpcveg-149 炒百合蘆筍｜沒有圖片
+gov-ntpcveg-150 彩椒素腰花｜代替圖（青椒照片）｜作者：Kham Tran｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg
+gov-ntpcveg-151 白菜鮮菇湯｜沒有圖片
+gov-ntpcveg-152 福菜黃豆芽｜沒有圖片
+gov-ntpcveg-153 黑胡椒鐵板豆腐｜代替圖（板豆腐照片）｜作者：DryPot｜授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/｜https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG

@@ -1,8 +1,8 @@
 """會員食譜星等及穩定偏好識別碼。保留既有料理紀錄。"""
 from alembic import op
 
-revision = "0010"
-down_revision = "0009"
+revision = "0008"
+down_revision = "0007"
 branch_labels = None
 depends_on = None
 

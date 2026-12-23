@@ -1,0 +1,25 @@
+FreshChef 台式毛豆食譜（2 道）來源與授權說明
+整理日期：2026-12-18
+
+一、食譜文字（tw-edamame-01 ~ tw-edamame-02）
+全部由 Claude 用自己的話原創撰寫，沒有轉載任何網站的文字或照片。
+撰寫前在網路上搜尋過台灣常見的家常做法，只當作參考。
+份量、火候和時間已和下面列出的網頁核對（2026-12-18 讀過內文），每道的核對結果寫在備註欄：【份量已核對】表示和至少兩個來源的常見範圍相符；【份量部分未確定】表示只對到一個來源、來源是別種青菜的做法，或有份量是估計的。
+全部未經實際試做，正式使用或展示前請組員試做確認。
+
+核對結果：已核對 0 道、部分未確定 2 道。
+
+二、核對用的參考網頁（內容版權屬原網站，只用來比對份量和火候，沒有轉載文字或照片）：
+- 肥丁手工坊：涼拌蒜香毛豆：https://beanpanda.com/19331
+- 元氣網：毛豆怎麼煮（整理自國民健康署、農業兒童網）：https://health.udn.com/health/story/6037/3856735
+- Flambo：毛豆炒蝦仁：https://flambo.com.tw/blogs/recipes/%E6%AF%9B%E8%B1%86%E7%82%92%E8%9D%A6%E4%BB%81-pan-fried-peeled-shrimp-and-edamame
+- Cookpad：毛豆炒蝦仁（蘇珊廖）：https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11678648
+
+三、圖片（各自授權，使用時必須顯名）
+圖片都來自 Wikimedia Commons（網址由 Commons API 取得），只選用 CC0、公有領域、CC BY、CC BY-SA 授權。
+CC BY / CC BY-SA 的圖片，展示時要寫出作者、授權名稱和授權連結，並註明是否有修改；CC BY-SA 的圖若修改後再分享，要用相同授權。
+相符程度：相符 0 道、相近 1 道（照片不是本食譜成品）、代替圖 1 道。
+整理時這個環境連不到 upload.wikimedia.org，請先打開幾張確認能顯示。
+
+tw-edamame-01 涼拌鹽水毛豆｜相近（非本食譜成品）｜作者：yomi955（Flickr）｜授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Edamame_on_a_bamboo_bowl_by_yomi955.jpg
+tw-edamame-02 毛豆炒蝦仁｜代替圖（毛豆照片）｜作者：Fumikas Sagisavas｜授權：CC0 https://creativecommons.org/publicdomain/zero/1.0/｜來源頁面：https://commons.wikimedia.org/wiki/File:Shelled_edamame_beans.jpg

@@ -1,0 +1,3083 @@
+[
+ {
+  "id": "gov-hpaplant-01",
+  "name_zh": "炒干絲",
+  "name_original": "炒干絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豆製品",
+  "description": "杏鮑菇先煎，再下豆干絲、蘆筍和紅甜椒小火拌炒，淋醬油水，撒七味粉。",
+  "main_ingredient": "豆干絲",
+  "ingredients": [
+   {
+    "name": "豆干絲",
+    "amount": "40克",
+    "name_original": "豆干絲",
+    "amount_original": "40克"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "30克",
+    "name_original": "杏鮑菇",
+    "amount_original": "30克"
+   },
+   {
+    "name": "蘆筍",
+    "amount": "30克（綠蘆筍）",
+    "name_original": "蘆筍",
+    "amount_original": "30克（綠蘆筍）"
+   },
+   {
+    "name": "紅甜椒",
+    "amount": "10克",
+    "name_original": "紅甜椒",
+    "amount_original": "10克"
+   },
+   {
+    "name": "淡醬油",
+    "amount": "5克",
+    "name_original": "淡醬油",
+    "amount_original": "5克"
+   },
+   {
+    "name": "水",
+    "amount": "15c.c.",
+    "name_original": "水",
+    "amount_original": "15c.c."
+   },
+   {
+    "name": "七味粉",
+    "amount": "適量",
+    "name_original": "七味粉",
+    "amount_original": "適量"
+   },
+   {
+    "name": "油",
+    "amount": "少許（原書沒寫份量）",
+    "name_original": "油",
+    "amount_original": "少許（原書沒寫份量）"
+   }
+  ],
+  "steps": [
+   "杏鮑菇、蘆筍和紅甜椒切好。",
+   "淡醬油加15c.c.水調成醬汁。",
+   "鍋裡放少許油，先煎杏鮑菇，再加豆干絲和蔬菜，小火拌炒。",
+   "加入醬汁拌勻，起鍋前撒七味粉。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-02",
+  "name_zh": "皇帝豆冬瓜湯",
+  "name_original": "皇帝豆冬瓜湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・蔬菜",
+  "description": "冬瓜先炒一下，加皇帝豆、豆腐和蓋過食材的水煮開，用鹽和香油調味。",
+  "main_ingredient": "冬瓜",
+  "ingredients": [
+   {
+    "name": "冬瓜",
+    "amount": "40克",
+    "name_original": "冬瓜",
+    "amount_original": "40克"
+   },
+   {
+    "name": "板豆腐",
+    "amount": "80克",
+    "name_original": "板豆腐",
+    "amount_original": "80克"
+   },
+   {
+    "name": "皇帝豆",
+    "amount": "80克",
+    "name_original": "皇帝豆",
+    "amount_original": "80克"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "香油",
+    "amount": "適量",
+    "name_original": "香油",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "冬瓜和豆腐洗淨切塊。",
+   "冬瓜下鍋略炒，加皇帝豆、豆腐和蓋過食材的水，煮滾。",
+   "加鹽和香油調味即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Benincasa_hispida_compose.jpg",
+  "image_author": "Akshay.paramatmuni1987、মৌচুমী、Zhangzhugang（拼圖：RoRo）",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg",
+  "image_match": "代替圖（冬瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-03",
+  "name_zh": "清炒芥蘭",
+  "name_original": "清炒芥蘭",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "芥蘭菜梗切薄片先炒軟，再下葉子，起鍋撒白芝麻。",
+  "main_ingredient": "芥蘭菜",
+  "ingredients": [
+   {
+    "name": "芥蘭菜",
+    "amount": "100克",
+    "name_original": "芥蘭菜",
+    "amount_original": "100克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "3克",
+    "name_original": "白芝麻",
+    "amount_original": "3克"
+   }
+  ],
+  "steps": [
+   "芥蘭菜的梗和葉分開，梗切薄片。",
+   "鍋裡放油，先炒梗到稍軟，再加葉子炒熟。",
+   "盛盤後撒白芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gailan.jpg",
+  "image_author": "Kowloonese",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Gailan.jpg",
+  "image_match": "代替圖（芥蘭菜照片）"
+ },
+ {
+  "id": "gov-hpaplant-04",
+  "name_zh": "豆皮烏龍湯麵",
+  "name_original": "豆皮烏龍湯麵",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "麵・豆製品",
+  "description": "水滾後依序放烏龍麵、豆皮、小白菜和香菇，用鹽和香油調味。",
+  "main_ingredient": "豆皮",
+  "ingredients": [
+   {
+    "name": "烏龍麵",
+    "amount": "120克",
+    "name_original": "烏龍麵",
+    "amount_original": "120克"
+   },
+   {
+    "name": "豆皮",
+    "amount": "45克",
+    "name_original": "豆皮",
+    "amount_original": "45克"
+   },
+   {
+    "name": "香菇",
+    "amount": "50克（鮮香菇）",
+    "name_original": "香菇",
+    "amount_original": "50克（鮮香菇）"
+   },
+   {
+    "name": "小白菜",
+    "amount": "50克",
+    "name_original": "小白菜",
+    "amount_original": "50克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "豆皮對切；小白菜和香菇切好。",
+   "水煮滾，依序放入烏龍麵、豆皮、蔬菜和香菇。",
+   "煮熟後加鹽和香油調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Tofu_skin.png",
+  "image_author": "Andrea Nguyen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tofu_skin.png",
+  "image_match": "代替圖（豆皮照片）"
+ },
+ {
+  "id": "gov-hpaplant-05",
+  "name_zh": "烤竹筴魚",
+  "name_original": "烤竹筴魚",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・海鮮",
+  "description": "竹筴魚用白酒和黑胡椒醃過，放在洋蔥、青椒、小番茄上，200度烤25到30分鐘。",
+  "main_ingredient": "竹筴魚",
+  "ingredients": [
+   {
+    "name": "竹筴魚",
+    "amount": "1尾（110克）",
+    "name_original": "竹筴魚",
+    "amount_original": "1尾（110克）"
+   },
+   {
+    "name": "青椒",
+    "amount": "30克",
+    "name_original": "青椒",
+    "amount_original": "30克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "20克",
+    "name_original": "洋蔥",
+    "amount_original": "20克"
+   },
+   {
+    "name": "小番茄",
+    "amount": "3顆（30克）",
+    "name_original": "小番茄",
+    "amount_original": "3顆（30克）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "大蒜",
+    "amount": "5克",
+    "name_original": "大蒜",
+    "amount_original": "5克"
+   },
+   {
+    "name": "白酒",
+    "amount": "1大匙",
+    "name_original": "白酒",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "少許",
+    "name_original": "黑胡椒",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "烤箱預熱200℃。",
+   "竹筴魚用白酒和黑胡椒醃15到20分鐘。",
+   "洋蔥、青椒和小番茄鋪在烤盤上，放上魚和大蒜，淋油。",
+   "放進烤箱烤25到30分鐘。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-06",
+  "name_zh": "茄汁鷹嘴豆烤蛋",
+  "name_original": "茄汁鷹嘴豆烤蛋",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "炒鍋",
+   "烤箱"
+  ],
+  "category": "烤・蛋",
+  "description": "洋蔥大蒜炒香，加香料、番茄泥、小番茄和鷹嘴豆，打一顆蛋進去烤。",
+  "main_ingredient": "鷹嘴豆",
+  "ingredients": [
+   {
+    "name": "鷹嘴豆",
+    "amount": "40克",
+    "name_original": "鷹嘴豆",
+    "amount_original": "40克"
+   },
+   {
+    "name": "番茄",
+    "amount": "1/2顆（大番茄）",
+    "name_original": "番茄",
+    "amount_original": "1/2顆（大番茄）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1顆",
+    "name_original": "雞蛋",
+    "amount_original": "1顆"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "1/2顆",
+    "name_original": "洋蔥",
+    "amount_original": "1/2顆"
+   },
+   {
+    "name": "小番茄",
+    "amount": "3顆",
+    "name_original": "小番茄",
+    "amount_original": "3顆"
+   },
+   {
+    "name": "大蒜",
+    "amount": "1瓣",
+    "name_original": "大蒜",
+    "amount_original": "1瓣"
+   },
+   {
+    "name": "孜然粉",
+    "amount": "1/2茶匙",
+    "name_original": "孜然粉",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "薑黃粉",
+    "amount": "1/2茶匙",
+    "name_original": "薑黃粉",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "1/2茶匙",
+    "name_original": "鹽",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "1/2茶匙",
+    "name_original": "黑胡椒",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "烤箱預熱200℃。",
+   "洋蔥和大蒜切碎；小番茄對切；大番茄打成泥。",
+   "炒香洋蔥和大蒜，加香料、番茄和鷹嘴豆，調味後倒進烤碗。",
+   "上面打一顆蛋，烤到喜歡的熟度，再撒一點孜然粉。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫烤多久。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-07",
+  "name_zh": "金瓜蔬菜燉飯",
+  "name_original": "金瓜蔬菜燉飯",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "燉飯・蔬菜",
+  "description": "香菇和南瓜炒香，加豆干、蔬菜和糙米，用醬油白胡椒調味，加水煮到米熟收汁。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "40克",
+    "name_original": "南瓜",
+    "amount_original": "40克"
+   },
+   {
+    "name": "豆干",
+    "amount": "50克（小方豆干）",
+    "name_original": "豆干",
+    "amount_original": "50克（小方豆干）"
+   },
+   {
+    "name": "青花菜",
+    "amount": "50克（綠花椰菜）",
+    "name_original": "青花菜",
+    "amount_original": "50克（綠花椰菜）"
+   },
+   {
+    "name": "芹菜",
+    "amount": "30克",
+    "name_original": "芹菜",
+    "amount_original": "30克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "1.5克",
+    "name_original": "乾香菇",
+    "amount_original": "1.5克"
+   },
+   {
+    "name": "糙米",
+    "amount": "60克",
+    "name_original": "糙米",
+    "amount_original": "60克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "適量",
+    "name_original": "蔥花",
+    "amount_original": "適量"
+   },
+   {
+    "name": "醬油",
+    "amount": "1大匙",
+    "name_original": "醬油",
+    "amount_original": "1大匙"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒",
+    "amount": "適量",
+    "name_original": "白胡椒",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "豆干、芹菜、紅蘿蔔和南瓜切丁，青花菜切小朵；乾香菇泡軟切丁，泡香菇的水留著。",
+   "炒香香菇和南瓜，加其他蔬菜和洗好的糙米，用醬油和白胡椒調味。",
+   "加水蓋過食材，邊煮邊攪約5到10分鐘，到米熟、湯汁收乾。",
+   "撒上蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。糙米只煮5到10分鐘照原書寫，實際可能要更久。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-08",
+  "name_zh": "豆芽豆腐味噌湯",
+  "name_original": "豆芽豆腐味噌湯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豆製品",
+  "description": "水滾後依序放豆腐、豆芽、金針菇、味噌和紫菜，煮10分鐘，加鹽和蔥花。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "40克",
+    "name_original": "板豆腐",
+    "amount_original": "40克"
+   },
+   {
+    "name": "金針菇",
+    "amount": "10克",
+    "name_original": "金針菇",
+    "amount_original": "10克"
+   },
+   {
+    "name": "豆芽",
+    "amount": "10克",
+    "name_original": "豆芽",
+    "amount_original": "10克"
+   },
+   {
+    "name": "乾紫菜",
+    "amount": "3克",
+    "name_original": "乾紫菜",
+    "amount_original": "3克"
+   },
+   {
+    "name": "味噌",
+    "amount": "10克",
+    "name_original": "味噌",
+    "amount_original": "10克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "適量",
+    "name_original": "蔥花",
+    "amount_original": "適量"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "豆腐、蔥和金針菇切好。",
+   "水煮滾，依序放豆腐、豆芽、金針菇、味噌和紫菜，攪勻煮10分鐘。",
+   "加鹽調味，撒蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書只寫「豆芽」，沒寫綠豆芽還是黃豆芽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-hpaplant-09",
+  "name_zh": "鯛魚毛豆炊飯",
+  "name_original": "鯛魚毛豆炊飯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "平底鍋",
+   "電鍋"
+  ],
+  "category": "炊飯・海鮮",
+  "description": "鯛魚片兩面煎過，和米、毛豆、牛蒡、鴻喜菇、紅蘿蔔、芋頭加高湯放電鍋煮熟。",
+  "main_ingredient": "鯛魚",
+  "ingredients": [
+   {
+    "name": "鯛魚",
+    "amount": "35克（鯛魚片）",
+    "name_original": "鯛魚",
+    "amount_original": "35克（鯛魚片）"
+   },
+   {
+    "name": "毛豆",
+    "amount": "50克（毛豆仁）",
+    "name_original": "毛豆",
+    "amount_original": "50克（毛豆仁）"
+   },
+   {
+    "name": "牛蒡",
+    "amount": "15克",
+    "name_original": "牛蒡",
+    "amount_original": "15克"
+   },
+   {
+    "name": "鴻喜菇",
+    "amount": "20克",
+    "name_original": "鴻喜菇",
+    "amount_original": "20克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30克（胡蘿蔔）"
+   },
+   {
+    "name": "芋頭",
+    "amount": "30克",
+    "name_original": "芋頭",
+    "amount_original": "30克"
+   },
+   {
+    "name": "糙米",
+    "amount": "40克",
+    "name_original": "糙米",
+    "amount_original": "40克"
+   },
+   {
+    "name": "白米",
+    "amount": "40克",
+    "name_original": "白米",
+    "amount_original": "40克"
+   },
+   {
+    "name": "柴魚昆布高湯",
+    "amount": "適量（原書沒寫份量）",
+    "name_original": "柴魚昆布高湯",
+    "amount_original": "適量（原書沒寫份量）"
+   }
+  ],
+  "steps": [
+   "米洗好瀝乾；蔬菜切好；鯛魚兩面煎過。",
+   "米、蔬菜和高湯放進電鍋內鍋，魚放在最上面。",
+   "蒸到熟即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。高湯原書沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Oreochromis-niloticus-Nairobi.JPG",
+  "image_author": "Bjørn Christian Tørrissen",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG",
+  "image_match": "代替圖（鯛魚照片）"
+ },
+ {
+  "id": "gov-hpaplant-10",
+  "name_zh": "青江炒鮮菇",
+  "name_original": "青江炒鮮菇",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蒜片爆香，加美白菇和青江菜，加一點水和鹽炒熟。",
+  "main_ingredient": "青江菜",
+  "ingredients": [
+   {
+    "name": "青江菜",
+    "amount": "60克",
+    "name_original": "青江菜",
+    "amount_original": "60克"
+   },
+   {
+    "name": "美白菇",
+    "amount": "10克",
+    "name_original": "美白菇",
+    "amount_original": "10克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "2瓣",
+    "name_original": "蒜頭",
+    "amount_original": "2瓣"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "蒜切片；青江菜切好；美白菇剝開。",
+   "油爆香蒜片，加菇和青江菜，加一點水和鹽炒熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Bok_Choy_%2849553125456%29.jpg",
+  "image_author": "spurekar",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bok_Choy_(49553125456).jpg",
+  "image_match": "代替圖（青江菜照片）"
+ },
+ {
+  "id": "gov-hpaplant-11",
+  "name_zh": "涼拌素雞",
+  "name_original": "涼拌素雞",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・豆製品",
+  "description": "素雞燙2分鐘冰鎮，切片和蒜、辣椒拌鹽與白醋，撒香菜。",
+  "main_ingredient": "素雞",
+  "ingredients": [
+   {
+    "name": "素雞",
+    "amount": "55克",
+    "name_original": "素雞",
+    "amount_original": "55克"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "少許",
+    "name_original": "蒜頭",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "辣椒",
+    "amount": "少許",
+    "name_original": "辣椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "白醋",
+    "amount": "少許",
+    "name_original": "白醋",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "素雞燙約2分鐘，冰鎮後瀝乾。",
+   "素雞切片，蒜和辣椒切好，加鹽和白醋拌勻。",
+   "撒上香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-12",
+  "name_zh": "鮮菇炒蛋",
+  "name_original": "鮮菇炒蛋",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蛋",
+  "description": "鴻喜菇和蘑菇乾炒出香味，加油倒入蛋液炒到凝固，撒碎核桃。",
+  "main_ingredient": "鴻喜菇",
+  "ingredients": [
+   {
+    "name": "鴻喜菇",
+    "amount": "20克",
+    "name_original": "鴻喜菇",
+    "amount_original": "20克"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "20克（洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "20克（洋菇）"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "1個",
+    "name_original": "雞蛋",
+    "amount_original": "1個"
+   },
+   {
+    "name": "核桃",
+    "amount": "2粒（核桃仁）",
+    "name_original": "核桃",
+    "amount_original": "2粒（核桃仁）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蘑菇切片，鴻喜菇剝開，下鍋乾炒到香。",
+   "加油，倒入打散的蛋和菇一起炒到凝固。",
+   "撒上壓碎的核桃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hypsizygus_marmoreus.jpg",
+  "image_author": "Akira.Sasaki",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg",
+  "image_match": "代替圖（鴻喜菇照片）"
+ },
+ {
+  "id": "gov-hpaplant-13",
+  "name_zh": "豆包蔬菜麵線",
+  "name_original": "豆包蔬菜麵線",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "湯鍋"
+  ],
+  "category": "麵・豆製品",
+  "description": "麵線燙到快熟沖冷水，香菇和蔬菜炒香加水，用醬油沙茶鹽調味，放麵線煮一下。",
+  "main_ingredient": "豆包",
+  "ingredients": [
+   {
+    "name": "麵線",
+    "amount": "1把（45克）",
+    "name_original": "麵線",
+    "amount_original": "1把（45克）"
+   },
+   {
+    "name": "豆包",
+    "amount": "30克",
+    "name_original": "豆包",
+    "amount_original": "30克"
+   },
+   {
+    "name": "小松菜",
+    "amount": "50克",
+    "name_original": "小松菜",
+    "amount_original": "50克"
+   },
+   {
+    "name": "杏鮑菇",
+    "amount": "20克",
+    "name_original": "杏鮑菇",
+    "amount_original": "20克"
+   },
+   {
+    "name": "黑木耳",
+    "amount": "15克",
+    "name_original": "黑木耳",
+    "amount_original": "15克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "15克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "15克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "5克",
+    "name_original": "乾香菇",
+    "amount_original": "5克"
+   },
+   {
+    "name": "青蔥",
+    "amount": "適量",
+    "name_original": "青蔥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "沙茶醬",
+    "amount": "1/2茶匙",
+    "name_original": "沙茶醬",
+    "amount_original": "1/2茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "乾香菇泡軟切絲；蔬菜和豆包切好。",
+   "麵線燙到快熟，撈起沖冷水。",
+   "炒香蔥、香菇和蔬菜，加水，用醬油、沙茶醬和鹽調味。",
+   "放入麵線稍微煮一下即可。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫油的份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-14",
+  "name_zh": "烤豆腐",
+  "name_original": "烤豆腐",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "烤箱"
+  ],
+  "category": "烤・豆製品",
+  "description": "板豆腐切塊刷醬油，200度烤約12分鐘到酥，撒白芝麻；醬油可換味噌。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "80克",
+    "name_original": "板豆腐",
+    "amount_original": "80克"
+   },
+   {
+    "name": "味噌",
+    "amount": "5克（或用醬油）",
+    "name_original": "味噌",
+    "amount_original": "5克（或用醬油）"
+   },
+   {
+    "name": "白芝麻",
+    "amount": "1克",
+    "name_original": "白芝麻",
+    "amount_original": "1克"
+   }
+  ],
+  "steps": [
+   "豆腐切塊，刷上醬油。",
+   "放進烤箱200℃烤約12分鐘，烤到外酥。",
+   "撒上白芝麻；醬油可以換成味噌。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。作法寫刷醬油，材料只列味噌，醬油沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-hpaplant-15",
+  "name_zh": "南瓜海帶湯",
+  "name_original": "南瓜海帶湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "湯品・蔬菜",
+  "description": "南瓜和海帶結加水蒸20到25分鐘，用蔥花、鹽和香油調味。",
+  "main_ingredient": "南瓜",
+  "ingredients": [
+   {
+    "name": "南瓜",
+    "amount": "85克",
+    "name_original": "南瓜",
+    "amount_original": "85克"
+   },
+   {
+    "name": "海帶結",
+    "amount": "50克",
+    "name_original": "海帶結",
+    "amount_original": "50克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "少許",
+    "name_original": "蔥花",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "南瓜切塊；海帶結洗淨。",
+   "加水剛好蓋過南瓜，蒸20到25分鐘。",
+   "加蔥花、鹽和香油調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Calabaza_%28cuc%C3%BArbita_moschata%29.jpg",
+  "image_author": "Juan Emilio Prades Bel",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg",
+  "image_match": "代替圖（南瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-16",
+  "name_zh": "辣炒黃豆",
+  "name_original": "辣炒黃豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "炒鍋"
+  ],
+  "category": "炒・豆類",
+  "description": "黃豆泡1小時再蒸2小時，和乾辣椒小火炒到金黃，加秋葵和鹽。",
+  "main_ingredient": "黃豆",
+  "ingredients": [
+   {
+    "name": "黃豆",
+    "amount": "30克",
+    "name_original": "黃豆",
+    "amount_original": "30克"
+   },
+   {
+    "name": "秋葵",
+    "amount": "20克",
+    "name_original": "秋葵",
+    "amount_original": "20克"
+   },
+   {
+    "name": "乾辣椒",
+    "amount": "5克",
+    "name_original": "乾辣椒",
+    "amount_original": "5克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "秋葵燙過切片；乾辣椒切段。",
+   "黃豆泡1小時，瀝乾換新水，蒸2小時。",
+   "油爆香辣椒，加黃豆小火炒到金黃，再加秋葵，用鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Soybean.USDA.jpg",
+  "image_author": "USDA（說明頁沒列個人作者）",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Soybean.USDA.jpg",
+  "image_match": "代替圖（黃豆照片）"
+ },
+ {
+  "id": "gov-hpaplant-17",
+  "name_zh": "鮮蚵芋頭糙米粥",
+  "name_original": "鮮蚵芋頭糙米粥",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋",
+   "電鍋"
+  ],
+  "category": "粥・海鮮",
+  "description": "芋頭先煎，再炒薑片和鮮蚵；糙米、高麗菜、紅蘿蔔、芋頭加水煮成粥，最後加鮮蚵、芹菜和鹽。",
+  "main_ingredient": "牡蠣",
+  "ingredients": [
+   {
+    "name": "牡蠣",
+    "amount": "65克（鮮蚵）",
+    "name_original": "牡蠣",
+    "amount_original": "65克（鮮蚵）"
+   },
+   {
+    "name": "芋頭",
+    "amount": "55克",
+    "name_original": "芋頭",
+    "amount_original": "55克"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "50克",
+    "name_original": "高麗菜",
+    "amount_original": "50克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "20克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "20克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "10克",
+    "name_original": "芹菜",
+    "amount_original": "10克"
+   },
+   {
+    "name": "糙米",
+    "amount": "60克",
+    "name_original": "糙米",
+    "amount_original": "60克"
+   },
+   {
+    "name": "薑片",
+    "amount": "1片",
+    "name_original": "薑片",
+    "amount_original": "1片"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "蔬菜和芋頭切好；鮮蚵洗淨。",
+   "先煎芋頭，再炒薑片和鮮蚵。",
+   "糙米、高麗菜、紅蘿蔔和芋頭放進電鍋，加水蓋過，煮熟。",
+   "加入鮮蚵、芹菜和鹽拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Crassostrea_gigas_p1040848.jpg",
+  "image_author": "David Monniaux",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg",
+  "image_match": "代替圖（牡蠣照片）"
+ },
+ {
+  "id": "gov-hpaplant-18",
+  "name_zh": "薑黃紅藜飯捲",
+  "name_original": "薑黃紅藜飯糰",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "電鍋",
+   "平底鍋"
+  ],
+  "category": "飯捲・豬肉",
+  "description": "豬里肌醃過煎熟，和薑黃紅藜飯、生菜、紫高麗菜、堅果用海苔捲起切段。",
+  "main_ingredient": "豬里肌",
+  "ingredients": [
+   {
+    "name": "豬里肌",
+    "amount": "50克（豬里肌肉）",
+    "name_original": "豬里肌",
+    "amount_original": "50克（豬里肌肉）"
+   },
+   {
+    "name": "白米",
+    "amount": "40克",
+    "name_original": "白米",
+    "amount_original": "40克"
+   },
+   {
+    "name": "紅藜",
+    "amount": "20克",
+    "name_original": "紅藜",
+    "amount_original": "20克"
+   },
+   {
+    "name": "海苔",
+    "amount": "1片",
+    "name_original": "海苔",
+    "amount_original": "1片"
+   },
+   {
+    "name": "生菜",
+    "amount": "50克",
+    "name_original": "生菜",
+    "amount_original": "50克"
+   },
+   {
+    "name": "紫高麗菜",
+    "amount": "10克",
+    "name_original": "紫高麗菜",
+    "amount_original": "10克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "番茄醬",
+    "amount": "少許",
+    "name_original": "番茄醬",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "薑黃",
+    "amount": "適量",
+    "name_original": "薑黃",
+    "amount_original": "適量"
+   },
+   {
+    "name": "綜合堅果",
+    "amount": "1茶匙",
+    "name_original": "綜合堅果",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "豬肉用醬油、番茄醬和米酒醃過。",
+   "白米加薑黃和紅藜煮成飯，放涼。",
+   "生菜洗淨擦乾；豬肉煎熟。",
+   "保鮮膜上放海苔，鋪飯，放生菜、豬肉、紫高麗菜和堅果，捲緊後切段。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書菜名是「薑黃紅藜飯糰」，作法是捲起切段。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-19",
+  "name_zh": "毛豆水餃",
+  "name_original": "毛豆水餃",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "水餃・豆類",
+  "description": "毛豆燙過，和豆干、高麗菜、香菇、香菜剁碎拌成餡包水餃。",
+  "main_ingredient": "毛豆",
+  "ingredients": [
+   {
+    "name": "毛豆",
+    "amount": "50克（毛豆仁）",
+    "name_original": "毛豆",
+    "amount_original": "50克（毛豆仁）"
+   },
+   {
+    "name": "豆干",
+    "amount": "20克（小方豆干）",
+    "name_original": "豆干",
+    "amount_original": "20克（小方豆干）"
+   },
+   {
+    "name": "高麗菜",
+    "amount": "60克",
+    "name_original": "高麗菜",
+    "amount_original": "60克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "2克",
+    "name_original": "乾香菇",
+    "amount_original": "2克"
+   },
+   {
+    "name": "香菜",
+    "amount": "2克",
+    "name_original": "香菜",
+    "amount_original": "2克"
+   },
+   {
+    "name": "水餃皮",
+    "amount": "10張",
+    "name_original": "水餃皮",
+    "amount_original": "10張"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "毛豆燙過。",
+   "豆干、高麗菜、泡軟的香菇和香菜剁碎，和毛豆拌成餡，包成水餃。",
+   "水滾放水餃和少許油，煮滾後加冷水，再煮滾到熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫餡料的調味。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Edamame_by_Zesmerelda_in_Chicago.jpg",
+  "image_author": "Tammy Green (aka Zesmerelda)",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg",
+  "image_match": "代替圖（毛豆照片）"
+ },
+ {
+  "id": "gov-hpaplant-20",
+  "name_zh": "鳳梨苦瓜雞湯",
+  "name_original": "鳳梨苦瓜雞湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・雞肉",
+  "description": "雞腿丁汆燙，苦瓜去籽切塊，加蔭鳳梨和水小火燉約30分鐘。",
+  "main_ingredient": "苦瓜",
+  "ingredients": [
+   {
+    "name": "苦瓜",
+    "amount": "80克",
+    "name_original": "苦瓜",
+    "amount_original": "80克"
+   },
+   {
+    "name": "去骨雞腿肉",
+    "amount": "40克（雞腿丁）",
+    "name_original": "去骨雞腿肉",
+    "amount_original": "40克（雞腿丁）"
+   },
+   {
+    "name": "蔭鳳梨",
+    "amount": "10克",
+    "name_original": "蔭鳳梨",
+    "amount_original": "10克"
+   }
+  ],
+  "steps": [
+   "雞腿丁汆燙去血水。",
+   "苦瓜去籽切塊。",
+   "全部放進鍋裡加水蓋過，小火燉約30分鐘，再調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫用什麼調味。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_author": "amantedarmanin",
+  "image_license": "CC BY 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "image_match": "代替圖（苦瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-21",
+  "name_zh": "豆皮蔬菜捲",
+  "name_original": "豆皮蔬菜捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豆製品",
+  "description": "濕豆皮包小黃瓜、秋葵和乳酪絲，煎到金黃撒黑芝麻。",
+  "main_ingredient": "豆皮",
+  "ingredients": [
+   {
+    "name": "豆皮",
+    "amount": "30克（濕豆皮）",
+    "name_original": "豆皮",
+    "amount_original": "30克（濕豆皮）"
+   },
+   {
+    "name": "小黃瓜",
+    "amount": "30克",
+    "name_original": "小黃瓜",
+    "amount_original": "30克"
+   },
+   {
+    "name": "秋葵",
+    "amount": "30克",
+    "name_original": "秋葵",
+    "amount_original": "30克"
+   },
+   {
+    "name": "乳酪絲",
+    "amount": "20克",
+    "name_original": "乳酪絲",
+    "amount_original": "20克"
+   },
+   {
+    "name": "黑芝麻",
+    "amount": "2克",
+    "name_original": "黑芝麻",
+    "amount_original": "2克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "豆皮、小黃瓜和秋葵切條。",
+   "豆皮包入小黃瓜、秋葵和乳酪絲捲起。",
+   "用油煎到金黃，撒黑芝麻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Tofu_skin.png",
+  "image_author": "Andrea Nguyen",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Tofu_skin.png",
+  "image_match": "代替圖（豆皮照片）"
+ },
+ {
+  "id": "gov-hpaplant-22",
+  "name_zh": "蕎麥沾麵",
+  "name_original": "蕎麥沾麵",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "麵・蔬菜",
+  "description": "秀珍菇、紅蘿蔔和秋葵燙熟，蕎麥麵煮5分鐘冰鎮，配醬油味醂蔥花沾醬。",
+  "main_ingredient": "秀珍菇",
+  "ingredients": [
+   {
+    "name": "蕎麥麵條",
+    "amount": "80克",
+    "name_original": "蕎麥麵條",
+    "amount_original": "80克"
+   },
+   {
+    "name": "秀珍菇",
+    "amount": "30克",
+    "name_original": "秀珍菇",
+    "amount_original": "30克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30克"
+   },
+   {
+    "name": "秋葵",
+    "amount": "40克",
+    "name_original": "秋葵",
+    "amount_original": "40克"
+   },
+   {
+    "name": "海苔絲",
+    "amount": "5克",
+    "name_original": "海苔絲",
+    "amount_original": "5克"
+   },
+   {
+    "name": "蔥花",
+    "amount": "適量",
+    "name_original": "蔥花",
+    "amount_original": "適量"
+   },
+   {
+    "name": "淡醬油",
+    "amount": "適量",
+    "name_original": "淡醬油",
+    "amount_original": "適量"
+   },
+   {
+    "name": "味醂",
+    "amount": "適量",
+    "name_original": "味醂",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "淡醬油、味醂和蔥花調成沾醬。",
+   "秀珍菇和紅蘿蔔切絲，和秋葵一起燙熟。",
+   "蕎麥麵煮5分鐘，冰鎮瀝乾。",
+   "麵和配料拌在一起，撒海苔絲，配沾醬吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-23",
+  "name_zh": "竹筍炒黃豆",
+  "name_original": "竹筍炒黃豆",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "黃豆泡2小時蒸熟，竹筍切丁，薑片辣椒爆香後一起炒熟調味。",
+  "main_ingredient": "竹筍",
+  "ingredients": [
+   {
+    "name": "竹筍",
+    "amount": "50克",
+    "name_original": "竹筍",
+    "amount_original": "50克"
+   },
+   {
+    "name": "黃豆",
+    "amount": "20克",
+    "name_original": "黃豆",
+    "amount_original": "20克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "1小支（生辣椒）",
+    "name_original": "辣椒",
+    "amount_original": "1小支（生辣椒）"
+   },
+   {
+    "name": "薑片",
+    "amount": "2片",
+    "name_original": "薑片",
+    "amount_original": "2片"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "糖",
+    "amount": "少許（可省略）",
+    "name_original": "糖",
+    "amount_original": "少許（可省略）"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "黃豆泡2小時後蒸熟。",
+   "竹筍切丁。",
+   "爆香薑片和辣椒，加黃豆、竹筍和調味料炒熟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bamboo_sprouts%2C_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_author": "Ianbu",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Bamboo_sprouts,_Taipei_Times_and_Apple_Daily_Taiwan_20110910.jpg",
+  "image_match": "代替圖（竹筍照片）"
+ },
+ {
+  "id": "gov-hpaplant-24",
+  "name_zh": "千張地瓜捲",
+  "name_original": "千張地瓜捲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "電鍋",
+   "平底鍋"
+  ],
+  "category": "煎・豆製品",
+  "description": "地瓜蒸熟壓泥，鋪在千張上捲起，用油煎到金黃。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "110克",
+    "name_original": "地瓜",
+    "amount_original": "110克"
+   },
+   {
+    "name": "千張",
+    "amount": "1張",
+    "name_original": "千張",
+    "amount_original": "1張"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "地瓜蒸熟壓成泥。",
+   "地瓜泥鋪在千張上捲起。",
+   "用油煎到金黃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-25",
+  "name_zh": "皇帝豆炒肉末",
+  "name_original": "皇帝豆炒肉末",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋",
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "皇帝豆用鹽水燙過，絞肉炒到七分熟，加皇帝豆、蒜和調味料加水煮熟，撒蔥。",
+  "main_ingredient": "皇帝豆",
+  "ingredients": [
+   {
+    "name": "皇帝豆",
+    "amount": "65克",
+    "name_original": "皇帝豆",
+    "amount_original": "65克"
+   },
+   {
+    "name": "豬絞肉",
+    "amount": "35克（絞肉）",
+    "name_original": "豬絞肉",
+    "amount_original": "35克（絞肉）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "少許",
+    "name_original": "青蔥",
+    "amount_original": "少許"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "少許",
+    "name_original": "蒜頭",
+    "amount_original": "少許"
+   },
+   {
+    "name": "醬油",
+    "amount": "少許",
+    "name_original": "醬油",
+    "amount_original": "少許"
+   },
+   {
+    "name": "米酒",
+    "amount": "少許",
+    "name_original": "米酒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "糖",
+    "amount": "少許（可省略）",
+    "name_original": "糖",
+    "amount_original": "少許（可省略）"
+   },
+   {
+    "name": "鹽",
+    "amount": "1小匙（燙豆子用）",
+    "name_original": "鹽",
+    "amount_original": "1小匙（燙豆子用）"
+   },
+   {
+    "name": "植物油",
+    "amount": "2茶匙",
+    "name_original": "植物油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "皇帝豆洗淨瀝乾；蒜和蔥切末。",
+   "皇帝豆放進加了鹽的滾水燙過。",
+   "絞肉炒到七分熟，加皇帝豆、蒜、調味料和水，煮到熟。",
+   "撒上蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。燙豆子的鹽寫在作法裡，材料沒列；加多少水原書沒寫。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Phaseoulus_lunatus.jpg",
+  "image_author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+  "image_license": "CC BY 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Phaseoulus_lunatus.jpg",
+  "image_match": "代替圖（皇帝豆照片）"
+ },
+ {
+  "id": "gov-hpaplant-26",
+  "name_zh": "涼拌木耳蓮藕",
+  "name_original": "涼拌木耳花生",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "木耳、蓮藕、芹菜燙過冰鎮，拌香油、鹽、辣椒、花生和薑絲。",
+  "main_ingredient": "黑木耳",
+  "ingredients": [
+   {
+    "name": "黑木耳",
+    "amount": "90克（木耳）",
+    "name_original": "黑木耳",
+    "amount_original": "90克（木耳）"
+   },
+   {
+    "name": "蓮藕",
+    "amount": "60克",
+    "name_original": "蓮藕",
+    "amount_original": "60克"
+   },
+   {
+    "name": "芹菜",
+    "amount": "20克",
+    "name_original": "芹菜",
+    "amount_original": "20克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "10克",
+    "name_original": "薑絲",
+    "amount_original": "10克"
+   },
+   {
+    "name": "辣椒",
+    "amount": "10克",
+    "name_original": "辣椒",
+    "amount_original": "10克"
+   },
+   {
+    "name": "花生",
+    "amount": "10克",
+    "name_original": "花生",
+    "amount_original": "10克"
+   },
+   {
+    "name": "香油",
+    "amount": "1茶匙",
+    "name_original": "香油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（原書沒寫份量）",
+    "name_original": "鹽",
+    "amount_original": "適量（原書沒寫份量）"
+   }
+  ],
+  "steps": [
+   "材料切好。",
+   "木耳、芹菜和蓮藕燙過，泡冰水。",
+   "瀝乾後拌入香油、鹽、辣椒、花生和薑絲。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書菜名是「涼拌木耳花生」；鹽沒寫份量。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Wood_ear_mushroom_farm.jpg",
+  "image_author": "트리오구",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Wood_ear_mushroom_farm.jpg",
+  "image_match": "代替圖（黑木耳照片）"
+ },
+ {
+  "id": "gov-hpaplant-27",
+  "name_zh": "黃瓜天貝捲",
+  "name_original": "黃瓜天貝捲",
+  "cuisine": "東南亞",
+  "cuisine_w2": "東南亞",
+  "cookware": [
+   "電鍋",
+   "平底鍋"
+  ],
+  "category": "涼拌・豆製品",
+  "description": "天貝蒸或煎到金黃放涼，用小黃瓜片包天貝和泡菜，配香菜辣椒檸檬汁味醂醬。",
+  "main_ingredient": "小黃瓜",
+  "ingredients": [
+   {
+    "name": "小黃瓜",
+    "amount": "40克",
+    "name_original": "小黃瓜",
+    "amount_original": "40克"
+   },
+   {
+    "name": "天貝",
+    "amount": "50克",
+    "name_original": "天貝",
+    "amount_original": "50克"
+   },
+   {
+    "name": "泡菜",
+    "amount": "15克",
+    "name_original": "泡菜",
+    "amount_original": "15克"
+   },
+   {
+    "name": "香菜",
+    "amount": "少許",
+    "name_original": "香菜",
+    "amount_original": "少許"
+   },
+   {
+    "name": "辣椒",
+    "amount": "少許",
+    "name_original": "辣椒",
+    "amount_original": "少許"
+   },
+   {
+    "name": "檸檬",
+    "amount": "1/4顆",
+    "name_original": "檸檬",
+    "amount_original": "1/4顆"
+   },
+   {
+    "name": "味醂",
+    "amount": "1/2大匙",
+    "name_original": "味醂",
+    "amount_original": "1/2大匙"
+   }
+  ],
+  "steps": [
+   "天貝蒸熟或煎到金黃，放涼。",
+   "小黃瓜切薄片；泡菜切碎。",
+   "香菜、辣椒切碎，加檸檬汁和味醂調成醬。",
+   "小黃瓜片捲起天貝和泡菜，用牙籤固定，配醬吃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。天貝是印尼的發酵黃豆。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ARS_cucumber.jpg",
+  "image_author": "Stephen Ausmus, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "image_match": "代替圖（小黃瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-28",
+  "name_zh": "地瓜葉炒肉絲",
+  "name_original": "地瓜葉炒肉絲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・豬肉",
+  "description": "蒜爆香後炒肉絲，再下地瓜葉炒軟，加鹽。",
+  "main_ingredient": "地瓜葉",
+  "ingredients": [
+   {
+    "name": "地瓜葉",
+    "amount": "80克",
+    "name_original": "地瓜葉",
+    "amount_original": "80克"
+   },
+   {
+    "name": "豬肉絲",
+    "amount": "35克",
+    "name_original": "豬肉絲",
+    "amount_original": "35克"
+   },
+   {
+    "name": "植物油",
+    "amount": "2茶匙",
+    "name_original": "植物油",
+    "amount_original": "2茶匙"
+   },
+   {
+    "name": "蒜頭",
+    "amount": "少許",
+    "name_original": "蒜頭",
+    "amount_original": "少許"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "爆香蒜頭，加肉絲炒。",
+   "加地瓜葉炒到軟，用鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sweet_Potato_Leaf%2C_Taichung%2C_Taiwan_02.jpg",
+  "image_author": "FireFeather",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Leaf,_Taichung,_Taiwan_02.jpg",
+  "image_match": "代替圖（地瓜葉照片）"
+ },
+ {
+  "id": "gov-hpaplant-29",
+  "name_zh": "毛豆地瓜堅果碗",
+  "name_original": "毛豆地瓜堅果碗",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "電鍋"
+  ],
+  "category": "沙拉・蔬菜",
+  "description": "毛豆和地瓜蒸熟，地瓜趁熱壓泥，拌蘋果丁、黃甜椒丁、碎核桃、花生和鹽。",
+  "main_ingredient": "地瓜",
+  "ingredients": [
+   {
+    "name": "地瓜",
+    "amount": "110克",
+    "name_original": "地瓜",
+    "amount_original": "110克"
+   },
+   {
+    "name": "毛豆",
+    "amount": "50克（毛豆仁）",
+    "name_original": "毛豆",
+    "amount_original": "50克（毛豆仁）"
+   },
+   {
+    "name": "蘋果",
+    "amount": "130克",
+    "name_original": "蘋果",
+    "amount_original": "130克"
+   },
+   {
+    "name": "黃甜椒",
+    "amount": "30克",
+    "name_original": "黃甜椒",
+    "amount_original": "30克"
+   },
+   {
+    "name": "花生",
+    "amount": "5粒（花生仁）",
+    "name_original": "花生",
+    "amount_original": "5粒（花生仁）"
+   },
+   {
+    "name": "核桃",
+    "amount": "1粒（核桃仁）",
+    "name_original": "核桃",
+    "amount_original": "1粒（核桃仁）"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   }
+  ],
+  "steps": [
+   "毛豆和地瓜蒸熟，地瓜趁熱壓泥。",
+   "蘋果和黃甜椒切丁拌進去。",
+   "加壓碎的核桃、花生和鹽拌勻；想要可以加無糖豆漿。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+  "image_author": "Llez",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "image_match": "代替圖（地瓜照片）"
+ },
+ {
+  "id": "gov-hpaplant-30",
+  "name_zh": "番茄豆腸咖哩飯",
+  "name_original": "番茄豆腸咖哩飯",
+  "cuisine": "日式",
+  "cuisine_w2": "日式",
+  "cookware": [
+   "電鍋",
+   "炒鍋"
+  ],
+  "category": "咖哩・豆製品",
+  "description": "豆腸煎上色，加番茄、紅蘿蔔、馬鈴薯、花椰菜和水燉軟，咖哩塊化開煮稠，淋在飯上。",
+  "main_ingredient": "馬鈴薯",
+  "ingredients": [
+   {
+    "name": "馬鈴薯",
+    "amount": "60克",
+    "name_original": "馬鈴薯",
+    "amount_original": "60克"
+   },
+   {
+    "name": "番茄",
+    "amount": "40克（大番茄）",
+    "name_original": "番茄",
+    "amount_original": "40克（大番茄）"
+   },
+   {
+    "name": "生豆腸",
+    "amount": "30克",
+    "name_original": "生豆腸",
+    "amount_original": "30克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "30克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "30克（胡蘿蔔）"
+   },
+   {
+    "name": "花椰菜",
+    "amount": "30克（原書沒寫綠色還是白色）",
+    "name_original": "花椰菜",
+    "amount_original": "30克（原書沒寫綠色還是白色）"
+   },
+   {
+    "name": "咖哩塊",
+    "amount": "15克",
+    "name_original": "咖哩塊",
+    "amount_original": "15克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白米",
+    "amount": "50克",
+    "name_original": "白米",
+    "amount_original": "50克"
+   }
+  ],
+  "steps": [
+   "白米蒸成飯。",
+   "豆腸煎到上色。",
+   "加蔬菜和蓋過食材的水，煮到軟。",
+   "咖哩塊用少許水化開倒進鍋裡，煮到濃稠，淋在飯上。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg",
+  "image_author": "Scott Bauer, USDA ARS",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+  "image_match": "代替圖（馬鈴薯照片）"
+ },
+ {
+  "id": "gov-hpaplant-31",
+  "name_zh": "蒜味四季豆佐鷹嘴豆",
+  "name_original": "蒜味四季豆佐鷹嘴豆",
+  "cuisine": "西式",
+  "cuisine_w2": "西式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "四季豆和鷹嘴豆燙過冰鎮，拌橄欖油、蒜泥和鹽。",
+  "main_ingredient": "四季豆",
+  "ingredients": [
+   {
+    "name": "四季豆",
+    "amount": "50克",
+    "name_original": "四季豆",
+    "amount_original": "50克"
+   },
+   {
+    "name": "鷹嘴豆",
+    "amount": "55克（熟鷹嘴豆）",
+    "name_original": "鷹嘴豆",
+    "amount_original": "55克（熟鷹嘴豆）"
+   },
+   {
+    "name": "蒜泥",
+    "amount": "適量",
+    "name_original": "蒜泥",
+    "amount_original": "適量"
+   },
+   {
+    "name": "橄欖油",
+    "amount": "1茶匙",
+    "name_original": "橄欖油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量（原書沒寫份量）",
+    "name_original": "鹽",
+    "amount_original": "適量（原書沒寫份量）"
+   }
+  ],
+  "steps": [
+   "四季豆和鷹嘴豆燙過，冰鎮後瀝乾。",
+   "加橄欖油、蒜泥和鹽拌勻。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_author": "Rasbak",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "image_match": "代替圖（四季豆照片）"
+ },
+ {
+  "id": "gov-hpaplant-32",
+  "name_zh": "玉米排骨湯",
+  "name_original": "玉米排骨湯",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "湯品・豬肉",
+  "description": "排骨汆燙，玉米和白蘿蔔切塊，加水煮30分鐘，加鹽和香菜。",
+  "main_ingredient": "排骨",
+  "ingredients": [
+   {
+    "name": "排骨",
+    "amount": "35克",
+    "name_original": "排骨",
+    "amount_original": "35克"
+   },
+   {
+    "name": "玉米",
+    "amount": "90克",
+    "name_original": "玉米",
+    "amount_original": "90克"
+   },
+   {
+    "name": "白蘿蔔",
+    "amount": "30克",
+    "name_original": "白蘿蔔",
+    "amount_original": "30克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "香菜",
+    "amount": "適量",
+    "name_original": "香菜",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "排骨汆燙去雜質。",
+   "玉米和白蘿蔔切塊。",
+   "全部放進鍋裡，加水到約八分滿，煮30分鐘。",
+   "加鹽調味，撒香菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-33",
+  "name_zh": "蔬菜豆腐煎餅",
+  "name_original": "蔬菜豆腐煎餅",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋"
+  ],
+  "category": "煎・豆製品",
+  "description": "板豆腐壓乾捏碎，拌洋蔥、紅蘿蔔、青蔥和蛋，捏成小餅小火煎到兩面金黃。",
+  "main_ingredient": "板豆腐",
+  "ingredients": [
+   {
+    "name": "板豆腐",
+    "amount": "80克",
+    "name_original": "板豆腐",
+    "amount_original": "80克"
+   },
+   {
+    "name": "雞蛋",
+    "amount": "55克",
+    "name_original": "雞蛋",
+    "amount_original": "55克"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "25克",
+    "name_original": "洋蔥",
+    "amount_original": "25克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10克（胡蘿蔔）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "5克",
+    "name_original": "青蔥",
+    "amount_original": "5克"
+   },
+   {
+    "name": "植物油",
+    "amount": "2茶匙",
+    "name_original": "植物油",
+    "amount_original": "2茶匙"
+   }
+  ],
+  "steps": [
+   "豆腐壓出水分後捏碎。",
+   "加切碎的蔬菜和蛋拌勻，捏成直徑約5公分的扁餅。",
+   "小火煎，翻面煎到兩面金黃。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG",
+  "image_author": "DryPot",
+  "image_license": "CC BY-SA 3.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "image_match": "代替圖（板豆腐照片）"
+ },
+ {
+  "id": "gov-hpaplant-34",
+  "name_zh": "水炒紅莧菜",
+  "name_original": "水炒紅莧菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "蔥和香菇炒香，加紅蘿蔔、紅莧菜和泡香菇的水，蓋鍋煮軟。",
+  "main_ingredient": "莧菜",
+  "ingredients": [
+   {
+    "name": "莧菜",
+    "amount": "90克（紅莧菜）",
+    "name_original": "莧菜",
+    "amount_original": "90克（紅莧菜）"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "3克",
+    "name_original": "乾香菇",
+    "amount_original": "3克"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "10克（胡蘿蔔）",
+    "name_original": "紅蘿蔔",
+    "amount_original": "10克（胡蘿蔔）"
+   },
+   {
+    "name": "青蔥",
+    "amount": "1支",
+    "name_original": "青蔥",
+    "amount_original": "1支"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "乾香菇泡軟，泡香菇的水留著。",
+   "香菇、紅蘿蔔和蔥切片。",
+   "炒香蔥和香菇，加紅蘿蔔、莧菜和泡香菇的水，蓋鍋煮到軟。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "",
+  "image_match": "沒有圖片"
+ },
+ {
+  "id": "gov-hpaplant-35",
+  "name_zh": "泡菜豆干鮮蔬拌飯",
+  "name_original": "米豆鮮蔬拌飯",
+  "cuisine": "韓式",
+  "cuisine_w2": "韓式",
+  "cookware": [
+   "電鍋",
+   "炒鍋"
+  ],
+  "category": "拌飯・豆製品",
+  "description": "糙米、米豆、黑豆泡過蒸熟；豆干和蔬菜用香菇水炒過燜2分鐘，加飯和調味料拌炒，關火拌海苔和泡菜。",
+  "main_ingredient": "豆干",
+  "ingredients": [
+   {
+    "name": "豆干",
+    "amount": "60克（小方豆干）",
+    "name_original": "豆干",
+    "amount_original": "60克（小方豆干）"
+   },
+   {
+    "name": "珊瑚菇",
+    "amount": "50克",
+    "name_original": "珊瑚菇",
+    "amount_original": "50克"
+   },
+   {
+    "name": "青花菜",
+    "amount": "35克（綠花椰菜）",
+    "name_original": "青花菜",
+    "amount_original": "35克（綠花椰菜）"
+   },
+   {
+    "name": "紅蘿蔔",
+    "amount": "35克",
+    "name_original": "紅蘿蔔",
+    "amount_original": "35克"
+   },
+   {
+    "name": "乾香菇",
+    "amount": "1.5克",
+    "name_original": "乾香菇",
+    "amount_original": "1.5克"
+   },
+   {
+    "name": "韓式泡菜",
+    "amount": "40克",
+    "name_original": "韓式泡菜",
+    "amount_original": "40克"
+   },
+   {
+    "name": "海苔片",
+    "amount": "2.5克",
+    "name_original": "海苔片",
+    "amount_original": "2.5克"
+   },
+   {
+    "name": "糙米",
+    "amount": "40克",
+    "name_original": "糙米",
+    "amount_original": "40克"
+   },
+   {
+    "name": "米豆",
+    "amount": "40克",
+    "name_original": "米豆",
+    "amount_original": "40克"
+   },
+   {
+    "name": "黑豆",
+    "amount": "25克",
+    "name_original": "黑豆",
+    "amount_original": "25克"
+   },
+   {
+    "name": "醬油膏",
+    "amount": "1茶匙",
+    "name_original": "醬油膏",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白芝麻油",
+    "amount": "1茶匙",
+    "name_original": "白芝麻油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "白胡椒粉",
+    "amount": "適量",
+    "name_original": "白胡椒粉",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "糙米和豆子至少泡12小時，再蒸熟。",
+   "蔬菜和豆干切碎；乾香菇泡軟，水留著。",
+   "用香菇水炒蔬菜，蓋鍋燜2分鐘。",
+   "加一碗煮好的飯和調味料拌炒，關火後拌入海苔條和泡菜。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書菜名是「米豆鮮蔬拌飯」；作法裡的飯只寫一碗。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%E8%B1%86%E5%B9%B2.jpg",
+  "image_author": "EHALAM BorG 600M",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:豆干.jpg",
+  "image_match": "代替圖（豆干照片）"
+ },
+ {
+  "id": "gov-hpaplant-36",
+  "name_zh": "薑絲炒小白菜",
+  "name_original": "炒小白菜",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "薑絲爆香，加小白菜和一點水，稍微蓋鍋，加鹽。",
+  "main_ingredient": "小白菜",
+  "ingredients": [
+   {
+    "name": "小白菜",
+    "amount": "100克",
+    "name_original": "小白菜",
+    "amount_original": "100克"
+   },
+   {
+    "name": "薑絲",
+    "amount": "5克",
+    "name_original": "薑絲",
+    "amount_original": "5克"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許",
+    "name_original": "鹽",
+    "amount_original": "少許"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   }
+  ],
+  "steps": [
+   "小白菜洗淨切段。",
+   "油爆香薑絲，加小白菜和少許水，蓋鍋一下。",
+   "加鹽調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書菜名是「炒小白菜」。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/%E5%B0%8F%E7%99%BD%E8%8F%9C01.jpg",
+  "image_author": "Honmingjun",
+  "image_license": "CC BY-SA 4.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:小白菜01.jpg",
+  "image_match": "代替圖（小白菜照片）"
+ },
+ {
+  "id": "gov-hpaplant-37",
+  "name_zh": "百香果涼拌蓮藕",
+  "name_original": "百香果涼拌蓮藕",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "湯鍋"
+  ],
+  "category": "涼拌・蔬菜",
+  "description": "蓮藕切片泡水，鹽水燙過沖涼，拌百香果、白醋和鹽，冰一晚更好吃。",
+  "main_ingredient": "蓮藕",
+  "ingredients": [
+   {
+    "name": "蓮藕",
+    "amount": "100克",
+    "name_original": "蓮藕",
+    "amount_original": "100克"
+   },
+   {
+    "name": "百香果",
+    "amount": "2顆",
+    "name_original": "百香果",
+    "amount_original": "2顆"
+   },
+   {
+    "name": "白醋",
+    "amount": "1/2杯",
+    "name_original": "白醋",
+    "amount_original": "1/2杯"
+   },
+   {
+    "name": "鹽",
+    "amount": "少許＋1茶匙（燙蓮藕用）",
+    "name_original": "鹽",
+    "amount_original": "少許＋1茶匙（燙蓮藕用）"
+   }
+  ],
+  "steps": [
+   "蓮藕切片，泡水防止變黑。",
+   "放進加了1茶匙鹽的滾水燙過，沖涼瀝乾。",
+   "全部拌在一起；冰一晚更入味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。燙蓮藕的鹽寫在作法裡，材料沒列。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Lotus_root.jpg",
+  "image_author": "FotoosRobin",
+  "image_license": "CC BY-SA 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg",
+  "image_match": "代替圖（蓮藕照片）"
+ },
+ {
+  "id": "gov-hpaplant-38",
+  "name_zh": "海鮮豆腐煲",
+  "name_original": "海鮮豆腐煲",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "平底鍋",
+   "湯鍋"
+  ],
+  "category": "鍋物・海鮮",
+  "description": "蛤蜊吐沙，草蝦去腸泥，透抽切好；雞蛋豆腐煎黃，和海鮮放進滾水蓋鍋煮5到10分鐘，撒蔥花。",
+  "main_ingredient": "透抽",
+  "ingredients": [
+   {
+    "name": "蛤蜊",
+    "amount": "80克（文蛤）",
+    "name_original": "蛤蜊",
+    "amount_original": "80克（文蛤）"
+   },
+   {
+    "name": "草蝦",
+    "amount": "2隻",
+    "name_original": "草蝦",
+    "amount_original": "2隻"
+   },
+   {
+    "name": "透抽",
+    "amount": "60克",
+    "name_original": "透抽",
+    "amount_original": "60克"
+   },
+   {
+    "name": "雞蛋豆腐",
+    "amount": "50克",
+    "name_original": "雞蛋豆腐",
+    "amount_original": "50克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "蔥花",
+    "amount": "適量",
+    "name_original": "蔥花",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "蛤蜊泡鹽水吐沙後洗淨；草蝦去腸泥；透抽切好。",
+   "雞蛋豆腐切片，兩面煎黃。",
+   "海鮮和豆腐放進滾水，蓋鍋煮5到10分鐘。",
+   "撒上蔥花。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。原書沒寫鹽。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Reef_squid.jpg",
+  "image_author": "Dan Hershman",
+  "image_license": "CC BY 2.0",
+  "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:Reef_squid.jpg",
+  "image_match": "代替圖（透抽照片）"
+ },
+ {
+  "id": "gov-hpaplant-39",
+  "name_zh": "蕈菇櫛瓜百頁結",
+  "name_original": "蕈菇櫛瓜百頁結",
+  "cuisine": "台式",
+  "cuisine_w2": "台式",
+  "cookware": [
+   "炒鍋"
+  ],
+  "category": "炒・蔬菜",
+  "description": "洋蔥炒軟，加櫛瓜、百頁結和蘑菇，蓋鍋一下，用鹽和黑胡椒調味。",
+  "main_ingredient": "櫛瓜",
+  "ingredients": [
+   {
+    "name": "櫛瓜",
+    "amount": "80克",
+    "name_original": "櫛瓜",
+    "amount_original": "80克"
+   },
+   {
+    "name": "百頁結",
+    "amount": "50克",
+    "name_original": "百頁結",
+    "amount_original": "50克"
+   },
+   {
+    "name": "蘑菇",
+    "amount": "50克（洋菇）",
+    "name_original": "蘑菇",
+    "amount_original": "50克（洋菇）"
+   },
+   {
+    "name": "洋蔥",
+    "amount": "20克",
+    "name_original": "洋蔥",
+    "amount_original": "20克"
+   },
+   {
+    "name": "植物油",
+    "amount": "1茶匙",
+    "name_original": "植物油",
+    "amount_original": "1茶匙"
+   },
+   {
+    "name": "鹽",
+    "amount": "適量",
+    "name_original": "鹽",
+    "amount_original": "適量"
+   },
+   {
+    "name": "黑胡椒",
+    "amount": "適量",
+    "name_original": "黑胡椒",
+    "amount_original": "適量"
+   }
+  ],
+  "steps": [
+   "櫛瓜、蘑菇和洋蔥切丁。",
+   "用油把洋蔥炒軟，加櫛瓜、百頁結和蘑菇，蓋鍋一下。",
+   "加鹽和黑胡椒調味。"
+  ],
+  "translated": false,
+  "steps_from_summary": false,
+  "source": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+  "source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "original_source_url": "https://fae.moa.gov.tw/redirect_files.php?id=39042",
+  "notes": "【單一官方來源】份量照原書：衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）。步驟由 Claude 改寫。原書是一日菜單裡的一人份，沒寫幾人份。未經實際試做，使用前請試做確認。",
+  "amount_check": "單一官方來源",
+  "reference_pages": [
+   {
+    "title": "衛生福利部國民健康署《愛地球・護健康 植物為主飲食手冊》（2022年5月）",
+    "url": "https://fae.moa.gov.tw/redirect_files.php?id=39042"
+   }
+  ],
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/CSA-Striped-Zucchini.jpg",
+  "image_author": "Evan-Amos",
+  "image_license": "Public domain",
+  "image_license_url": "",
+  "image_file_page": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
+  "image_match": "代替圖（櫛瓜照片）"
+ }
+]

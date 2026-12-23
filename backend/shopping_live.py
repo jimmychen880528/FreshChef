@@ -1,5 +1,7 @@
 """Five-store online results are transient and never mixed with demo/verified rows."""
 import json
+from threading import BoundedSemaphore
+import unicodedata
 import re
 from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import datetime, timezone
@@ -8,7 +10,7 @@ from http.client import HTTPSConnection
 from urllib.parse import quote, urljoin, urlsplit
 
 SITES = {
-    "全聯福利中心": "https://shop.pxgo.com.tw/hourArrive/category/86945-243",
+    "全聯福利中心": "https://shop.pxgo.com.tw/hourArrive/category/{}",
     "聖德科斯": "https://shop.santacruz.com.tw/search?q={}",
     "萬家福": "https://online.uni-prosperity.com.tw/zh/search/?q={}",
     "好市多": "https://www.costco.com.tw/search?text={}",
@@ -26,14 +28,60 @@ EGGS = {
 }
 
 
+# PXGo renders a limited product list per public category.
+PX_GROUPS = (
+    ("蛋$|蛋品", "86945-243"),
+    ("鮮乳|牛奶|鮮奶", "87126-801001"),
+    ("豆漿|米漿", "86982-283"),
+    ("豆腐|豆干|豆皮", "86964-786"),
+    ("雞|鴨|鵝", "86968-270"),
+    ("豬", "86971-269"), ("牛", "86966-268"), ("羊", "86967-346"),
+    ("魚|鮭|鱈", "86962-778"), ("蝦|蟹", "87066-779002"),
+    ("菇|木耳", "87058-261001"), ("(?<!洋)蔥|薑|蒜", "87056-262001"),
+    ("花椰|花菜|芽菜", "87057-260001"),
+    ("西瓜|哈密瓜|木瓜|香瓜|水果|蘋果|芭樂|莓|梨|香蕉|葡萄|桃|橘|橙|柑|鳳梨|芒果|奇異果|檸檬|酪梨", "86961-263"),
+    ("高麗菜|甘藍|瓜|蘿蔔|茄|地瓜$|馬鈴薯|洋蔥|玉米|椒|筍", "87055-259001"),
+    ("菜|葉|萵苣", "87059-258001"),
+)
+MILK = ("牛奶", "鮮乳", "鮮奶")
+
+
+def matches_product(name: str, title: str) -> bool:
+    """Allow brand/origin prefixes and pack sizes, but not another food after the keyword."""
+    keyword = unicodedata.normalize("NFKC", name).strip().casefold()
+    product = unicodedata.normalize("NFKC", title).casefold()
+    if keyword in MILK:
+        product = re.sub("|".join(MILK), keyword, product)
+    if not keyword or keyword not in product:
+        return False
+    prefix, _, suffix = product.rpartition(keyword)
+    if re.search(r"水餃|鍋貼|煎餃|餡餅|包子|泡麵|餅乾|風味|口味", prefix):
+        return False
+    if re.search(r"泡菜|醃漬|酸菜|乾燥|罐頭|熟食|香草|調味|舒肥|煙燻|胡椒味|巧克力|草莓味|香燻|鹹水|迷迭香|舒迷輕食", prefix):
+        return False
+    if suffix.startswith("片") and not re.search("肉|魚", keyword):
+        return False
+    if suffix.startswith("包") or (keyword == "高麗菜" and re.search("瓶|罐|醃|漬", suffix)):
+        return False
+    suffix = re.sub(r"#\s*\d+|產銷履歷|非基因改造|裸賣|貼體|真空包裝", "", suffix)
+    if keyword in MILK:
+        suffix = re.sub("全脂|低脂|脫脂|無乳糖", "", suffix)
+    suffix = re.sub(r"±\s*\d+(?:\.\d+)?\s*%", "", suffix)
+    suffix = re.sub(r"[\s·・/×*()+\-±~.,:【】\[\]約共每]+", "", suffix)
+    return re.fullmatch(
+        r"(?:\d|kg|mg|ml|lb|g|l|x|公斤|公克|斤|克|毫升|公升|顆|粒|個|入|包|袋|盒|罐|瓶|箱|杯|片|條|支|尾|隻|塊|串|把|束|棵|份|台斤|裝|冷藏|冷凍|常溫|台灣產|台灣|臺灣|國產|有機|大顆|小顆)*",
+        suffix,
+    ) is not None
+
+
 def parse(name, card):
     title, price, stock, *links = card
     if name == "雞蛋":
         if not re.search("雞蛋|殼蛋|洗選蛋|動福蛋|走地蛋|好蛋|伊利蛋|放牧蛋|平飼蛋", title):
             return None
-        if re.search("麵|沙琪瑪|餅|粉|保鮮盒|鐵蛋|收納|調理|蛋液|蒸蛋|雞蛋豆|熟蛋|雞蛋包|蛋黃酥|皮蛋|鴨蛋|蛋捲|蛋糕|布丁|雞蛋花|雞蛋仔|蛋盒|蛋架|水餃|茶葉蛋|醬油|零食|玩具", title):
+        if re.search("麵|沙琪瑪|餅|粉|保鮮盒|鐵蛋|收納|調理|蛋液|蒸蛋|雞蛋豆|熟蛋|雞蛋包|蛋黃酥|皮蛋|鴨蛋|蛋捲|蛋卷|蛋糕|布丁|雞蛋花|雞蛋仔|蛋盒|蛋架|水餃|茶葉蛋|醬油|零食|玩具", title):
             return None
-    elif name not in title:
+    elif not matches_product(name, title):
         return None
     money = re.fullmatch(r"\s*(?:NT\$?|TWD|\$)?\s*([\d,]+)(?:\.00?)?\s*元?\s*", price, re.I)
     listed = (int(money[1].replace(",", "")) or None) if money else None
@@ -58,7 +106,15 @@ class Cards(HTMLParser):
         if tag == "script":
             self.json_ld = a.get("type") == "application/ld+json"
         if "shopcart" in (a.get("class") or "").split():
-            title = (a.get("data-name") or "")+" "+re.sub(r"g克.*$", "g", a.get("data-variant") or "")
+            variant = re.sub(r"g克.*$", "g", a.get("data-variant") or "")
+            variant = re.sub(r"(\d+)PC(粒|顆|入|棵|個)", r"\1\2", variant, flags=re.I)
+            variant = re.sub(r"^1([粒顆入棵個])\s*x\s*1\s*x\s*1\1$", r"1\1", variant)
+            variant = re.sub(r"(?i)(?<=\d)(?:bottle|box|pack|bag|pc|can|pkg|bt|pk)(?=[瓶盒包袋粒顆罐個入]|$)", "", variant)
+            variant = re.sub(r"(?i)(ml|kg|g)(?:毫升|公斤|克)", r"\1", variant)
+            variant = re.sub(r"(?i)\s*x\s*1\s*x\s*1[瓶盒包袋粒顆罐個入]?$", "", variant)
+            title = re.split("※(?:因配送|實際到貨|到貨效期)", a.get("data-name") or "")[0].strip()
+            if not title.casefold().endswith(variant.casefold()):
+                title += " " + variant
             title = re.sub(r"(\d+(?:\.\d+)?g)\s+\1$", r"\1", title.strip(), flags=re.I)
             if title:
                 self.cards.append((title.strip(),a.get("data-price") or "",a.get("data-ifavailable")!="false", "/zh/"+a["data-pid"]+".html" if (a.get("data-pid") or "").isdigit() else ""))
@@ -105,11 +161,48 @@ def embedded_cards(host, html):
 
 
 def listing_url(store, name):
+    if store == "全聯福利中心":
+        for pattern, code in PX_GROUPS:
+            if re.search(pattern, name):
+                return SITES[store].format(code)
+        return "https://shop.pxgo.com.tw/hourArrive/search?keyword=" + quote(name, safe="")
     return SITES[store].format(quote(name, safe=""))
+
+
+_browser_slots = BoundedSemaphore(2)
+
+
+def costco_cards(url, name):
+    """Read rendered listings, excluding the separate per-unit price."""
+    from playwright.sync_api import sync_playwright
+
+    with _browser_slots, sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel="chrome", timeout=4000)
+        try:
+            page = browser.new_page()
+            page.goto(url, wait_until="domcontentloaded", timeout=9500)
+            cards = page.locator("li.product-list-item")
+            cards.locator('a[href*="/p/"]').first.wait_for(state="attached", timeout=9500)
+            rows = cards.evaluate_all("""items => items.map(el => {
+                const link = [...el.querySelectorAll('a[href*="/p/"]')]
+                    .find(a => a.innerText.trim());
+                const price = [...el.querySelectorAll('span.notranslate')]
+                    .find(s => s.innerText.trim().startsWith('$'));
+                return [link?.innerText.trim() || '', price?.innerText.trim() || '',
+                        !el.innerText.includes('缺貨'), link?.href || ''];
+            })""")
+            return [q for row in rows if (q := parse(name, row))]
+        finally:
+            browser.close()
 
 
 def fetch(store, name):
     target=urlsplit(listing_url(store, name))
+    if store == "好市多":
+        try:
+            return costco_cards(target.geturl(), name)
+        except ImportError:
+            pass
     for _ in range(3):
         status, value = request_page(target, name)
         if status == 200:
@@ -149,14 +242,17 @@ _pool=ThreadPoolExecutor(max_workers=10,thread_name_prefix="m7-price")
 
 def compare(name):
     jobs={_pool.submit(fetch,store,name):store for store in SITES}
-    done,pending=wait(jobs,timeout=15)
+    done,pending=wait(jobs,timeout=20)
     for job in pending:
         job.cancel()
     products={store:[] for store in SITES}
     for job in done:
         if not job.cancelled() and job.exception() is None:
             products[jobs[job]]=job.result()
+    live_titles = {"".join(q["product_title"].split()) for q in products["好市多"]}
     for title, path in EGGS.items():
+        if "".join(title.split()) in live_titles:
+            continue
         item = parse(name, (title, "", None, WAREHOUSE + path))
         if item:
             products["好市多"].append(dict(item, warehouse=True))

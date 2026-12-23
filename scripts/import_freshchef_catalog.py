@@ -1,4 +1,4 @@
-"""匯入 FreshChef-recipes-db 原始 1723 道食譜。預設驗證；--apply 寫入，不刪除任何資料。"""
+"""M5 舊匯入命令相容入口：使用 main 修正後的官方目錄，包含所有主檔內外食材；不刪除資料。"""
 from pathlib import Path
 import argparse
 import json
@@ -31,25 +31,19 @@ def read_catalog(path=DEFAULT):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--missing-only", action="store_true")
     args = ap.parse_args()
     rows = read_catalog()
     print(f"來源資料驗證完成：{len(rows)} 道，識別碼唯一")
     if not args.apply:
         print("尚未寫入；加 --apply 匯入")
         return
-    from sqlalchemy.dialects.postgresql import insert
-    from backend.db import transaction
-    from backend.models import RecipeCatalog
-    with transaction() as s:
-        for row in rows:
-            stmt = insert(RecipeCatalog).values(**row)
-            if args.missing_only:
-                s.execute(stmt.on_conflict_do_nothing(index_elements=["source", "external_id"]))
-                continue
-            s.execute(stmt.on_conflict_do_update(index_elements=["source", "external_id"],
-                set_={k: getattr(stmt.excluded, k) for k in FIELDS if k not in ("source", "external_id")}))
-    print(f"匯入完成：{len(rows)} 道（新增或更新，不刪除既有食譜及評價）")
+    # 與 main 使用同一份修正後來源、正規化及過敏標記規則，避免舊匯入器覆蓋新資料。
+    from scripts.import_official_recipes import load, validate, write
+    converted = load()
+    errors = validate(converted)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(write(converted))
 
 
 if __name__ == "__main__":

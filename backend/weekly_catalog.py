@@ -2,7 +2,7 @@
 from decimal import Decimal, ROUND_UP
 from sqlalchemy import select
 from .models import RecipeCatalog
-from .recipe_rules import conflict
+from .recipe_rules import conflict, CHECK_AMOUNT_TAG
 from .master_lists import ALLERGEN_CATEGORIES
 
 # (unit, package quantity, demo TWD). Never inserted into price_comparisons.
@@ -35,7 +35,7 @@ ALIASES = {
     "沙拉油": "食用油", "植物油": "食用油", "大豆沙拉油": "食用油",
     "蔥": "青蔥", "蔥花": "青蔥", "青蔥末": "青蔥", "蔥段": "青蔥",
     "大蒜": "蒜頭", "蒜末": "蒜頭", "蒜瓣": "蒜頭", "蒜": "蒜頭",
-    "薑末": "薑", "薑絲": "薑", "生薑": "薑", "薑片": "薑",
+    "薑末": "薑", "薑絲": "薑", "生薑": "薑", "老薑": "薑", "薑片": "薑",
     "胡蘿蔔": "紅蘿蔔", "甘藍菜": "高麗菜", "番薯": "地瓜", "花椰菜（綠）": "青花菜",
     "蛋": "雞蛋", "食鹽": "鹽", "精鹽": "鹽", "砂糖": "糖", "白砂糖": "糖",
     "蕃茄": "牛番茄", "番茄": "牛番茄", "牛蕃茄": "牛番茄",
@@ -45,6 +45,9 @@ SPOONS = {"茶匙":5, "小匙":5, "小勺":5, "大匙":15, "湯匙":15, "大勺"
 GRAMS_PER_TSP = {"胡椒粉":2, "白胡椒粉":2, "鹽":5, "糖":4, "太白粉":3, "黑胡椒":2, "蒜頭":3, "薑":3}
 LIQUID = {"蠔油","醬油膏","白醋","鮮奶","食用油","醬油","香油","橄欖油","米酒"}
 ESTIMATES = {
+    ("辣椒","根"): (10,"克"), ("紅辣椒","根"): (10,"克"),
+    ("香茅","根"): (15,"克"), ("紅蔥頭","瓣"): (5,"克"),
+    ("豆豉","大匙"): (10,"克"),
     ("白胡椒粉","適量"): (1,"克"), ("胡椒粉","適量"): (1,"克"),
     ("米酒","適量"): (10,"毫升"), ("九層塔","適量"): (5,"克"),
     ("青蔥","支"): (15,"克"), ("空心菜","把"): (250,"克"),
@@ -72,6 +75,9 @@ def measure(item, quotes):
     unit = item["unit"].strip().lower()
     q = Decimal(str(item["quantity"]))
     unit = {"公克":"克", "g":"克", "cc":"毫升", "ml":"毫升", "毫公升":"毫升"}.get(unit,unit)
+    if unit in ("台斤","臺斤","斤","台兩","臺兩","兩"):
+        q *= Decimal("600" if unit.endswith("斤") else "37.5")
+        unit = "克"
     if unit in ("公斤","kg","公升","l"):
         q *= 1000
         unit = "克" if unit in ("公斤","kg") else "毫升"
@@ -106,6 +112,8 @@ def load_catalog(session, offers, demo=False):
 
 def catalog_options(rows, tools, restrictions, quotes, people):
     for row in rows:
+        if CHECK_AMOUNT_TAG in row["tags"]:
+            continue
         if not set(row["tools"]) <= tools or not row["servings"] or not row["steps"]:
             continue
         if any(t in row["title"] for t in ("蛋糕","布丁","餅乾","飲料","甜湯","冰淇淋","雞蛋糕")):

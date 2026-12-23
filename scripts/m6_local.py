@@ -65,6 +65,28 @@ def ensure_ollama():
     print("Ollama is not ready. Rule-based planning is available.")
 
 
+def sync_catalog():
+    """Reuse main's converters while keeping rated rows and existing IDs intact."""
+    from sqlalchemy.dialects.postgresql import insert
+    from backend.db import transaction
+    from backend.models import RecipeCatalog
+    from scripts import import_official_recipes as official, import_recipe_library as library
+
+    with transaction() as session:
+        for source in (official, library):
+            rows = source.load()
+            errors = source.validate(rows)
+            if errors:
+                raise ValueError(errors[:5])
+            for start in range(0, len(rows), 100):
+                batch = [{k: row[k] for k in source.FIELDS} for row in rows[start:start+100]]
+                stmt = insert(RecipeCatalog).values(batch)
+                session.execute(stmt.on_conflict_do_update(
+                    index_elements=["source", "external_id"],
+                    set_={k: getattr(stmt.excluded, k) for k in source.FIELDS if k not in ("source","external_id")}))
+            print(f"M6 catalog: {len(rows)} {rows[0]['source']}", flush=True)
+
+
 def main():
     LOCAL.mkdir(parents=True, exist_ok=True)
     os.chdir(ROOT)
@@ -104,12 +126,13 @@ def main():
                 s.connection().exec_driver_sql((ROOT/"database/seed.sql").read_text(encoding="utf8").replace("%","%%"))
             (LOCAL/"seeded").touch()
 
-        if not (LOCAL/"freshchef-catalog-seeded").exists():
-            run(sys.executable, "-X", "utf8", "scripts/import_freshchef_catalog.py", "--apply", "--missing-only")
-            (LOCAL/"freshchef-catalog-seeded").touch()
         if not (LOCAL/"catalog-seeded").exists():
             run(sys.executable, "-X", "utf8", "scripts/import_curated_recipes.py", "--apply")
             (LOCAL/"catalog-seeded").touch()
+
+        if not (LOCAL/"official-f843c84").exists():
+            sync_catalog()
+            (LOCAL/"official-f843c84").touch()
 
         @app.get("/m6-ready", include_in_schema=False)
         def ready():

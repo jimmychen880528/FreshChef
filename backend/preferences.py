@@ -1,4 +1,53 @@
-"""會員食譜偏好：穩定識別碼、食材/菜系特徵與可解釋分數。不依賴 LLM。"""
+"""M4 偏好開關與 M5 會員星等記憶；忌口與過敏篩選永遠優先。"""
+from dataclasses import dataclass,field
+from typing import Protocol
+from sqlalchemy.orm import Session
+from .synonyms import norm
+
+HIDDEN_MAX=2   # 1–2 星不出現
+LIKED_MIN=4    # 4–5 星排前面
+
+def dish_key(title:str)->str:
+    """一道菜的識別：正規化後的菜名（B-M5-1 是對「一道菜」評分，不是對某一次推薦）。"""
+    return norm(title)
+
+@dataclass(frozen=True)
+class Preferences:
+    cuisines:frozenset[str]=frozenset()             # 喜歡的菜系（master_lists.CUISINES 的寫法）
+    stars:dict[str,int]=field(default_factory=dict)   # dish_key(菜名) → 1～5 星
+
+    @property
+    def empty(self)->bool: return not self.cuisines and not self.stars
+
+    def star(self,recipe)->int|None: return self.stars.get(dish_key(recipe["title"]))
+
+    def decorate(self,recipe): return recipe
+
+    def hidden(self,recipe)->bool:
+        n=self.star(recipe)
+        return n is not None and n<=HIDDEN_MAX
+
+    def rank(self,recipe)->tuple:
+        """排序鍵，小的在前：5 星 → 4 星 → 喜歡的菜系 → 其他。"""
+        n=self.star(recipe) or 0
+        return (-(n if n>=LIKED_MIN else 0),recipe.get("cuisine") not in self.cuisines)
+
+    def reason(self,recipe)->str:
+        n=self.star(recipe) or 0
+        parts=[f"你給過 {n} 星"] if n>=LIKED_MIN else []
+        if recipe.get("cuisine") in self.cuisines: parts.append(f"你喜歡的菜系：{recipe['cuisine']}")
+        return "、".join(parts)
+
+class PreferenceReader(Protocol):
+    def load(self,session:Session,user_id:int)->Preferences:
+        """讀這位使用者的偏好；沒有資料時回空的 Preferences()，不回 None。"""
+        ...
+
+class NoPreferences:
+    """無偏好資料的替身，可供離線測試。"""
+    def load(self,session,user_id): return Preferences()
+
+
 import hashlib
 import json
 from collections import defaultdict
@@ -51,3 +100,40 @@ class PreferenceProfile:
 def annotate(recipe, profile):
     key = recipe.get("preference_key")
     return {**recipe, "rating": profile.stars.get(key), "preference_score": profile.score(key, recipe.get("preference_features"))}
+
+
+class RatingPreferences(Preferences):
+    """以來源與食譜 ID 辨認評價；未評價菜使用相關食材及菜系分數。"""
+    def __init__(self,profile):
+        super().__init__(frozenset(f[8:] for f,v in profile.affinity.items()
+                                   if f.startswith("cuisine:") and v>0),profile.stars)
+        object.__setattr__(self,"profile",profile)
+
+    def star(self,recipe):
+        return self.profile.stars.get(recipe.get("preference_key"))
+
+    def decorate(self,recipe):
+        return annotate(recipe,self.profile)
+
+    def rank(self,recipe):
+        n=self.star(recipe) or 0
+        if self.empty: return ()
+        return (-(n if n>=LIKED_MIN else 0),-self.profile.score(recipe.get("preference_key"),recipe.get("preference_features")),
+                recipe.get("cuisine") not in self.cuisines)
+
+    def reason(self,recipe):
+        if recipe.get("cuisine") in self.cuisines:
+            return f"你喜歡的菜系：{recipe['cuisine']}"
+        if self.star(recipe) is None and self.profile.score(recipe.get("preference_key"),recipe.get("preference_features"))>0:
+            return "符合你過去喜歡的食材或菜系"
+        return ""
+
+
+class StoredPreferences:
+    def load(self,session,user_id):
+        from .rating_store import profile_for
+        return RatingPreferences(profile_for(session,user_id))
+
+
+def get_preference_reader()->PreferenceReader:
+    return StoredPreferences()

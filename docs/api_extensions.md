@@ -9,7 +9,7 @@
 ### GET /api/v1/recipe-catalog
 
 - 會員登入後讀取共用的匯入食譜（`recipe_catalog`，不綁定會員），供食譜資料庫頁與 AI 未設定時的推薦使用。
-- 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～200，預設 100），依 `id` 排序。
+- 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～1000，預設 100；W2 起食譜庫超過 800 道，上限由 200 調高）、`offset`（選填，預設 0，分批讀取用），依 `id` 排序。
 - 回應：`data` 為陣列，每筆含 `id`、`title`、`cuisine_tag`、`tags`、`ingredients`、`steps`、`source_text`、`required_kitchenware`、`servings`、`minutes`、`difficulty`、`source`、`source_url`、`source_license`。
 
 ## POST /api/v1/recipes/recommendations：AI 未設定時改由食譜資料庫推薦
@@ -23,7 +23,7 @@
 
 ### 常備調味料
 
-後端只有一份清單（`backend/recipe_rules.py` 的 `STAPLES`）：水、冷開水、清水、鹽、食鹽、醬油、生抽、老抽、食用油、油、沙拉油、橄欖油、香油、麻油、白醋、醋、米酒、料酒、砂糖、白糖、糖、胡椒粉、黑胡椒、白胡椒、黑胡椒粉、白胡椒粉（NFKC＋casefold 比對）。常備調味料視為家中都有：`available` 一律為 true，不算缺料，也不計入已有食材比例。
+後端只有一份清單（`backend/recipe_rules.py` 的 `STAPLES`）：水、冷開水、清水、鹽、食鹽、醬油、生抽、老抽、食用油、油、沙拉油、橄欖油、香油、麻油、白醋、醋、米酒、料酒、砂糖、白糖、糖、胡椒粉、黑胡椒、白胡椒、黑胡椒粉、白胡椒粉（NFKC＋casefold 比對）。W2 起再加入食譜庫用到的醬料、香料、麵粉、枸杞等（完整清單以程式為準），蛋類（`EGGS`）也比照：不算齊全、不列缺料。常備調味料視為家中都有：`available` 一律為 true，不算缺料，也不計入已有食材比例。
 
 ### 不再有「主要食材」
 
@@ -42,7 +42,7 @@
 3. 部分食材且廚具齊全
 4. 部分食材且缺廚具
 
-「食材齊全」＝除常備調味料外的食材都有庫存。組內依序比較：非調味料的已有食材比例（高→低）→ 勾選 `prioritize_expiring` 時的即期食材數（3 天內到期）→ 非調味料的已有食材數 → 難度（easy→hard）；同分時維持原順序。最後取前 `count` 筆。有 LLM 重排時，LLM 只影響**組內**順序（以及最後一個放不滿的組要挑哪幾道），不能把較好組別的菜剔除（見「LLM 重排」）。
+「食材齊全」＝除常備調味料與提味的辛香料（`AROMATICS`：青蔥、珠蔥、大蒜、蒜苗、老薑、嫩薑、辣椒、香菜、九層塔、紅蔥頭）外的食材都有庫存。只缺辛香料的菜不會被排到「缺食材」那組，但 `missing_ingredients` 與理由照樣列出；菜名就寫著的（蔥爆牛肉的蔥）算主要食材。同一組裡完全不缺的一定在只缺辛香料的前面。組內再依序比較：主要食材的已有比例（高→低）→ 勾選 `prioritize_expiring` 時的即期食材數（3 天內到期）→ 非調味料的已有食材數 → 難度（easy→hard）；同分時維持原順序。最後取前 `count` 筆。有 LLM 重排時，LLM 只影響**組內**順序（以及最後一個放不滿的組要挑哪幾道），不能把較好組別的菜剔除（見「LLM 重排」）。
 
 ### 回應欄位（每道菜）
 
@@ -65,12 +65,13 @@
 
 ## LLM 重排（POST /api/v1/recipes/recommendations）
 
-流程：程式先從 `recipe_catalog`（加上啟用時的 TheMealDB）篩出候選 → 依上一節四組排序，取前 12 道 → 交給地端 LLM（Ollama，例如 Qwen）依偏好排出最多 `count` 道的順序 → 等待結束後重新讀取庫存、限制與廚具，再檢查一次才存檔。
+流程：程式先從 `recipe_catalog`（加上啟用時的 TheMealDB）篩出候選 → 依上一節四組排序，取前 max(12, `count`＋5) 道 → 交給 LLM（開了 `GEMINI_LLM_ENABLED` 時先用 Gemini，失敗再用地端 Ollama 的 Qwen）依偏好排出最多 `count` 道的順序 → 等待結束後重新讀取庫存、限制與廚具，再檢查一次才存檔。
 
-- **設定（`.env`）**：`OLLAMA_BASE_URL`（例：`http://127.0.0.1:11434`，只接受 http/https、不可含帳密）、`OLLAMA_MODEL`（例：`qwen2.5:7b`）、`OLLAMA_TIMEOUT_SECONDS`（1～120，預設 20）。前兩項任一留空＝不用 LLM。
+- **設定（`.env`）**：`OLLAMA_BASE_URL`（例：`http://127.0.0.1:11434`，只接受 http/https、不可含帳密）、`OLLAMA_MODEL`（例：`qwen2.5:7b`）、`OLLAMA_TIMEOUT_SECONDS`（1～120，預設 20）。前兩項任一留空＝不用 Qwen。
+- **先用 Gemini（`.env`）**：`GEMINI_LLM_ENABLED=1` 且有 `GEMINI_API_KEY` 時，解析需求、排序、翻譯都先呼叫 Gemini；`GEMINI_LLM_MODEL`（預設 `gemini-3.5-flash-lite`，可用逗號列最多 3 個依序嘗試）、`GEMINI_LLM_TIMEOUT_SECONDS`（1～120，預設 15）。回 429、503 或逾時 → 改用 Qwen，Gemini 冷卻 5 分鐘（跨請求共用）；回答格式不對 → 這次改用 Qwen，不冷卻。都失敗 → 規則排序。`recipe_recommendations.model` 記實際回答的模型。開啟後對話內容、食材名稱、廚具與飲食限制會送到 Google（不送姓名、帳密、使用者 ID）。
 - **第一次較慢（冷啟動）**：第一次呼叫要先把模型載入，可能超過 1 分鐘，超過逾時就會退回規則推薦。可以先執行 `ollama run qwen2.5:7b` 預熱；後端每次呼叫都帶 `keep_alive: "30m"`，30 分鐘內模型會保持載入。
 - **安全**：過敏、忌口、難度、廚具都由程式在產生候選時檢查，LLM 看不到被排除的菜。送給 LLM 的只有候選菜名、食材名、剩餘天數與偏好，不含人名或帳號。LLM 只能回候選編號：不存在或重複的編號會被略過、挑太多只取前 `count` 道，保留其餘有效的；一個有效的都不剩、或多出欄位，整份回答才作廢，並在後端 log 記一行 `LLM 退回規則推薦：<錯誤類別> <訊息>`（不含候選或使用者資料）。LLM 挑的少於 `count` 道也接受。
-- **退回行為**：沒設定 LLM、連不上、逾時或回答不合格時，直接用程式的四組排序取前 `count` 道，理由同下方「推薦理由」。此時 `recipe_recommendations.model` 記 `recipe-catalog`、`prompt_version` 記 `catalog-v1`；有用 LLM 時記 `ollama:<模型>`、`rerank-v2`（v2 起不請 LLM 寫理由）。
+- **退回行為**：沒設定 LLM、連不上、逾時或回答不合格時，直接用程式的四組排序取前 `count` 道，理由同下方「推薦理由」。此時 `recipe_recommendations.model` 記 `recipe-catalog`、`prompt_version` 記 `catalog-v1`；有用 LLM 時記 `ollama:<模型>`、`rerank-v3`（v2 起不請 LLM 寫理由；v3 改為最多 10 道）。
 - **排序與入選**：LLM 只提供偏好順序，不決定誰入選。全部候選依（四組組別, LLM 名次（沒挑到＝排在挑到的後面）, 規則名次）排序後取前 `count` 道，所以較好組別的菜一定在前面（例：唯一食材齊全的菜即使 LLM 沒挑，也排第 1）。等待期間庫存變動導致組別改變，存檔前會再依四組排一次。
 - **推薦理由**：一律由程式用真實資料產生，LLM 只排序；LLM 回答裡若帶理由（可能寫錯日期或用簡體字）會被忽略，不會給使用者看。格式以「；」分段：3 天內到期的庫存（最早的 2 樣，「今天／明天／N 天後到期」）、缺料數量與前 3 樣（或「食材齊全」）、缺廚具提醒。例：「用掉今天到期的板豆腐；還缺 1 樣：青蔥」「用掉 2 天後到期的雞蛋；食材齊全；需要：炒鍋（你目前沒有）」。理由在存檔前依最新庫存重新產生。
 - **翻譯**：外部（英文）食譜被挑中時，請同一個 LLM 翻譯菜名與步驟；步驟數不同或失敗就保留英文，並在 `warnings` 加「翻譯暫時無法使用，以下為英文原文。」食材名稱不交給 LLM 翻譯。
@@ -80,9 +81,9 @@
 | 欄位 | 型別 | 說明 |
 |------|------|------|
 | `reason` | string | 推薦理由（程式依庫存效期、缺料與廚具產生，見上方） |
-| `source` | string | 食譜來源：`recipe-catalog`（食譜資料庫）或 `themealdb` |
-| `source_url` | string \| null | 外部食譜的原始網址；資料庫食譜為 null |
-| `ranked_by` | string | `ai`：本機 LLM（Qwen）排序；`rule`：沒設定 LLM、或 LLM 失敗而改用規則排序。同一次回應每筆都相同，前端據此顯示橫幅 |
+| `source` | string | 食譜來源：`recipe-catalog`（食譜資料庫）、`themealdb`、`web_search`（這次上網找到）或 `web_library`（之前上網找到、已收進食譜庫） |
+| `source_url` | string \| null | 外部與網路食譜的原始網址；其他為 null |
+| `ranked_by` | string | `ai`：LLM（Gemini 或 Qwen）排序；`rule`：沒設定 LLM、或 LLM 失敗而改用規則排序。同一次回應每筆都相同，前端據此顯示橫幅 |
 
 這四個欄位**不存進資料庫**，所以 GET /recipes/{id} 與 GET /recipes/history 不會有；其餘欄位兩者相同。
 
@@ -97,7 +98,7 @@
 
 ## 對話推薦：POST /api/v1/recipes/chat（新增端點，operationId `post_recipes_chat`）
 
-使用者用一句話描述想煮什麼（例：「想喝清淡的湯，15 分鐘內」），先找食譜庫，不夠再找 TheMealDB。回覆一律是食譜清單：Qwen 只把描述解析成關鍵字，不回自由文字。
+使用者用一句話描述想煮什麼（例：「想喝清淡的湯，15 分鐘內」），先找食譜庫，不夠再找 TheMealDB，還是不夠或沒有一道符合全部條件就上網找。回覆一律是食譜清單：LLM 只把描述解析成關鍵字，不回自由文字。
 
 **請求**：`POST /recipes/recommendations` 的全部欄位與規則，另加：
 
@@ -113,18 +114,19 @@
 | 欄位 | 型別 | 說明 |
 |------|------|------|
 | `recipes` | array | 每筆與今日推薦相同（含已存檔的 `id`、`reason`、`source`、`source_url`、`ranked_by`），可直接走既有詳細與完成流程。食譜庫命中的菜，`reason` 後面會加「；符合：湯、蛋」 |
-| `understood` | string | 程式用 Qwen 解析出的關鍵字組成，例：「湯、清淡、15 分鐘內、不要辣」；解析失敗時為空字串 |
+| `understood` | string | 程式用 LLM 解析出的關鍵字組成，例：「湯、清淡、15 分鐘內、不要辣」；解析失敗時為空字串 |
 | `note` | string | 下列其中之一（見流程） |
 | `ranked_by` | `ai` \| `rule` | 同今日推薦 |
 
 **流程**：
-1. 本機 Qwen 把 `message`＋`history` 解析成 `{"keywords_zh":[≤5],"styles":[≤3],"keywords_en":[≤3],"max_minutes":整數或null,"avoid":[≤5]}`（`keywords_zh` 是菜名或食材，`styles` 是清淡、辣、快速這類口味或做法偏好）。合併 `history` 時以最新的 `message` 為準：換了新的菜或主要食材就丟掉舊的，條件衝突照最新的。以 Pydantic（`extra=forbid`）驗證；英文詞只能有字母、空白、連字號。提示詞版本 `chat-v1`。沒設定 LLM 或解析失敗 → 一般推薦（不再呼叫 LLM，依規則排序），note「AI 暫時無法使用，以下是一般推薦」。
+1. LLM（先 Gemini，失敗再本機 Qwen）把 `message`＋`history` 解析成 `{"keywords_zh":[≤5],"styles":[≤3],"keywords_en":[≤3],"max_minutes":整數或null,"avoid":[≤5]}`（`keywords_zh` 是菜名或食材，`styles` 是清淡、辣、快速這類口味或做法偏好）。合併 `history` 時以最新的 `message` 為準：換了新的菜或主要食材就丟掉舊的，條件衝突照最新的。以 Pydantic（`extra=forbid`）驗證；英文詞只能有字母、空白、連字號。提示詞版本 `chat-v2`（見下方「W2 M4」）。沒設定 LLM 或解析失敗 → 用程式關鍵字比對，note「AI 暫時無法使用，改用關鍵字比對；…」；連關鍵字都認不出來才是一般推薦，note「AI 暫時無法使用，以下是一般推薦」。
 2. 食譜庫比對：關鍵字（只展開 `synonyms` 同義詞，不用過敏用的衍生品別名，否則豆腐會展開成大豆）出現在菜名、標籤（不含「過敏原:X」）、食材或步驟就算命中；單字關鍵字（例「湯」）不比對步驟，避免「一湯匙」誤中。關鍵字之間是「任一命中」；完全找不到食譜的關鍵字當軟條件，不擋其他關鍵字。`styles` 不決定是否命中，只讓同組內命中較多關鍵字與口味的菜排前面。指名的菜**不要求有庫存食材**（例：豆腐過期了，想吃豆腐仍會列出豆腐料理並標「還缺」）。`max_minutes`：超過上限的排除；沒標時間的算符合（食譜庫只有約 1/3 標了時間），同組內排在有標時間的後面，note 後面加「；部分食譜未標示時間」。`avoid` 只看菜名、標籤、食材，只會縮小範圍；過敏、忌口照常由程式檢查，不會放寬。命中的菜照四組排序與 Qwen 排序（同今日推薦），note「從你的食譜庫找到 N 道」。
 3. 命中少於 `count` 且有 `keywords_en` 時，依英文菜名查 TheMealDB（`search.php?s=`，網址編碼），補上的菜照樣翻譯，note「食譜庫不夠，另從外部食譜補 N 道」。
 4. **有任何飲食限制時不查外部**（主管決定 1A）：適用成員只要有任何過敏、忌口或不喜歡就不查，note「家中有過敏／忌口設定，為了安全沒有搜尋外部食譜」。原因同「TheMealDB 來源」：限制是自由輸入，中文詞比不到英文食材名稱。
-5. 食譜庫和外部都沒有 → 一般推薦（今日推薦的流程），note「找不到符合「…」的食譜，以下是一般推薦」；若同時被第 4 點擋下，兩句以「；」相接。
+5. 開了 `WEB_RECIPES_ENABLED`，且道數仍不夠或沒有一道符合全部關鍵字與口味時，上網找（見 `docs/W2_M4_今日推薦.md`），照樣檢查忌口、廚具與菜系；比食譜庫更符合描述的排最前面。note「食譜庫不夠，另由 AI 上網找到 N 道（已檢查忌口、廚具與菜系）」，有新收錄時加「；已把上網找到的 N 道存進食譜庫」。
+6. 食譜庫和外部都沒有 → 一般推薦（今日推薦的流程），note「找不到符合「…」的食譜，以下是一般推薦」；若同時被第 4 點擋下，兩句以「；」相接。
 
-**安全與隱私**：描述只送本機 Qwen（不含使用者 ID、姓名），不寫進 log，也不存進 `recipe_recommendations.request_json`。比對在 Python 中進行，沒有組字串的 SQL。理由仍由程式產生（見「LLM 重排」）。有 LLM 時 `prompt_version` 記 `chat-v1`，依規則時記 `catalog-v1`。
+**安全與隱私**：描述只送設定的 LLM（先 Gemini、失敗再本機 Qwen；上網搜尋只送關鍵字、口味與食材名稱；不含使用者 ID、姓名），不寫進 log，也不存進 `recipe_recommendations.request_json`。比對在 Python 中進行，沒有組字串的 SQL。理由仍由程式產生（見「LLM 重排」）。有 LLM 時 `prompt_version` 記 `chat-v2`，依規則時記 `catalog-v1`。
 
 ## 食材同義詞（不改任何欄位，只改比對方式）
 
@@ -161,7 +163,31 @@
 - 換算在存檔前完成，所以推薦結果、GET /recipes/{id} 與料理日記的數量一致。
 - 加入採買清單（POST /shopping/from-recipe）時 `quantity` 仍必須是大於 0 的數字（不可送 null）；遇到「適量」請由使用者輸入，預設 1。
 
-## M1：會員星等與偏好記憶（2026-12-22）
+## W2 M4：今日推薦第二週（細節與決定見 `docs/W2_M4_今日推薦.md`）
+
+`POST /recipes/recommendations` 與 `POST /recipes/chat` 的請求：
+
+| 欄位 | 變更 |
+|------|------|
+| `count` | 1～10（原 1～8）；超過回 400 `VALIDATION_ERROR` |
+| `apply_preferences` | **新增**，boolean，預設 false。true 時喜歡的菜系與 4～5 星的菜排前面，1～2 星的菜不出現；忌口與過敏永遠優先 |
+
+回應每道菜（只在 POST 回應，不存進資料庫）：
+
+| 欄位 | 說明 |
+|------|------|
+| `cuisine` | 菜系（固定 6 項之一）；TheMealDB 食譜可能為 null |
+| `preferences` | `off` 沒開、`applied` 已套用、`no_data` 有開但還沒有評分或喜歡的菜系 |
+| `source` | 多一種值 `web_search`：AI 上網找到的食譜，`source_url` 是原網頁 |
+
+- **換一批**：選填 `exclude_titles`（string[]，最多 200 個菜名，超過回 400），帶上這幾輪看過的菜。先給沒看過的；沒看過的不夠時才用看過的補，排最後並在 `reason` 註明「沒看過的不夠了，這道剛才推薦過」。只用來挑菜，不存進 `request_json`。外部英文食譜每次翻譯的菜名可能不同，不保證不重複。
+- **對話說明忌口**：符合描述的菜全被忌口或過敏擋下時，`note` 為「符合「蝦」的 N 道都含有家人的忌口或過敏（甲殼類），為了安全沒有列出；以下是一般推薦」；只有其中一個關鍵字被擋、或因此不夠道數時，在 `note` 後面說明。只說道數與忌口名稱，不列出被擋的菜。
+- **AI 不能用時的對話**：認得單字食材（雞、魚、蝦、蛋…）與菜的形式（湯、粥、麵、飯、羹）；形式和食材一起說時（番茄湯）兩個都要符合。食譜庫完全沒有的說法（麵、清淡）會在 `note` 說明沒有套用。「湯」不再把「鍋具:湯鍋」標籤和高湯算進去（AI 開著時也一樣）。
+- **湊滿道數**：允許缺料時，用得到庫存的菜不到 `count` 道，就補「沒有庫存食材」的菜，排在最後並在 `reason` 註明。
+- **同組內做法分散**：同一組裡菜名開頭或結尾相同的菜，每 2 道後往後排，避免一次出現一整排「照燒○○」。
+- **問設定**：對話問「我現在勾了什麼」時回 `recipes: []`，`note` 由程式列出目前的開關、道數、人數、食材與廚具（不靠模型記憶，所以不會答錯）。
+
+## M5：會員星等與偏好記憶（2026-12-22）
 
 - `PUT /api/v1/recipes/{id}/rating`：評價會員自己的推薦/日記快照。
 - `PUT /api/v1/recipe-catalog/{id}/rating`：從共用食譜資料庫直接評價；首次建立會員料理快照。
@@ -171,4 +197,6 @@
 - `POST /api/v1/recipes/recommendations`、`GET /api/v1/recipes/{id}`、`GET /api/v1/recipes/history` 回應新增 `preference_key`、`rating`；history 追加已評價料理，並以 `cooked` 區分是否曾完成。
 - `POST /api/v1/meal-plans`、`GET /api/v1/meal-plans/{id}` 回應 days 新增目前會員的 `preference_key`、`rating`；原預算與報價快照不受評價修改影響。新計畫會使用最新偏好。
 - `POST /api/v1/meal-plans/preference-preview`：body 為 `{"people":2}`（1～12），回應 data 為七天目錄食譜陣列（day,title,tool,catalog_id,ingredients,steps,preference_key,rating）。採用全部家庭限制、已擁有廚具、評價偏好；不估價、不保存週計畫、不修改庫存。直接以 catalog_id 評價日菜色。
-- 原始 60 項契約檔及 baseline SQL 不做覆寫；擴充由 M6 整合版 Alembic 0010 與後端實作管理。
+- 原始 60 項契約檔及 baseline SQL 不做覆寫；擴充由 Alembic 0008 與後端實作管理。
+
+M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排序或排除，但仍顯示會員星等；開啟時將已評價 1–2 星的食譜排除，4–5 星優先，並參考相關食材與菜系。一週食譜保留原 M5 偏好規則。

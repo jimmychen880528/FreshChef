@@ -117,3 +117,14 @@ def test_m5_rating_changes_weekly_selection_within_budget():
         return {d["preference_key"] for d in days}
     assert key in choose(5)
     assert key not in choose(1)
+
+
+def test_main_catalog_units_and_unverified_amounts():
+    from backend.weekly_catalog import catalog_options, measure
+    quotes = {("辣椒","克"), ("薑","克")}
+    assert measure(dict(name="老薑", quantity=2, unit="片"), quotes) == ("薑",6,"克",True)
+    assert measure(dict(name="辣椒", quantity=1, unit="根"), quotes) == ("辣椒",10,"克",True)
+    assert measure(dict(name="青菜", quantity=0.5, unit="台斤"), quotes)[1] == 300
+    row = dict(title="炒菜",tools=[],servings=1,steps=["炒熟"],tags=["份量待確認"],
+               ingredients=[dict(name="辣椒", quantity=1, unit="根")])
+    assert not list(catalog_options([row], set(), [], quotes, 1))

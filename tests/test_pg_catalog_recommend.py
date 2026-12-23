@@ -59,7 +59,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         assert mine["ingredients"][1]["ingredient_id"] is None and mine["ingredients"][1]["available"] is True
         # 推薦回應多了 reason／source／source_url（不存資料庫），其餘欄位與 GET /recipes/{id} 相同。
         assert mine["reason"]==f"用掉 2 天後到期的{egg}；食材齊全；需要：炒鍋（你目前沒有）" and mine["source"]==CATALOG_MODEL and mine["source_url"] is None and mine["ranked_by"]=="rule"
-        mine={k:v for k,v in mine.items() if k not in ("reason","source","source_url","ranked_by")}
+        mine={k:v for k,v in mine.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")}
         assert call("GET",f"/recipes/{mine['id']}",token=u)==mine
         with transaction() as s:
             models=set(s.scalars(text("SELECT model FROM recipe_recommendations WHERE user_id=(SELECT id FROM users WHERE email=:e)"),{"e":email}))
@@ -73,7 +73,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         fry=next(r for r in picked if r["title"]==f"炒蛋-{tag}")
         assert fry["missing_kitchenware"]==["炒鍋"] and fry["warnings"][-1]=="需要：炒鍋（未勾選）"
         assert next(r for r in picked if r["title"]==f"蒸蛋-{tag}")["missing_kitchenware"]==[]
-        assert call("GET",f"/recipes/{fry['id']}",token=u)=={k:v for k,v in fry.items() if k not in ("reason","source","source_url","ranked_by")}
+        assert call("GET",f"/recipes/{fry['id']}",token=u)=={k:v for k,v in fry.items() if k not in ("reason","source","source_url","ranked_by","cuisine","preferences")}
 
         # 過敏排除：成員對花生過敏 →「花生蛋」不再出現（食材與 catalog 過敏原標籤都會比對）。
         member=call("POST","/family/members",201,{"name":"過敏測試","allergens":["花生"]},u)
@@ -85,7 +85,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         result=call("POST",f"/recipes/{mine['id']}/complete",data=payload,token=u)
         assert [(r["id"],r["stock_status"]) for r in result["updated_ingredients"]]==[(food,"depleted")]
         # 已擁有炒鍋，詳細／日記依推薦當時（未勾選）重算 missing_kitchenware，仍與推薦回應一致。
-        assert call("GET","/recipes/history",token=u)==[{**mine,"missing_kitchenware":[]}]
+        assert call("GET", "/recipes/history", token=u) == [{**mine, "missing_kitchenware": [], "cooked": True}]
         call("DELETE",f"/family/members/{member['id']}",token=u)
     finally:
         with transaction() as s:

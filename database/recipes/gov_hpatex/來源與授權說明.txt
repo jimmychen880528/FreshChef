@@ -1,0 +1,23 @@
+FreshChef 官方教材食譜：國民健康署《高齡營養飲食質地衛教手冊－吃進健康，營養新食代》（2019）（7 道）來源與授權說明
+整理日期：2026-12-22
+
+一、份量來源
+每道食譜的食材與份量照下列政府機關出版的教材（單一官方來源，依 Jimmy 2026-12-21 選的標準）。
+步驟文字由 Claude 用自己的話改寫；原書沒印菜名的，菜名是依作法取的。全部未經實際試做。
+
+- 衛生福利部國民健康署《高齡營養飲食質地衛教手冊（吃進健康，營養新食代）》（2019年12月第一版，與長庚科技大學合作；國健署〈高齡飲食質地新觀念〉新聞稿附件）：https://www.mohw.gov.tw/dl-58219-1f17128b-48a3-42b0-9d8b-0629487ac2a6.html
+
+二、讀過但沒收的食譜
+- 煎蛋吐司、糙米飯、地瓜飯、海苔飯捲、芝麻牛奶、杏仁牛奶、水果：主食、飲品或水果
+- 鳳梨炒木耳、鳳梨雞丁：鳳梨不在主檔
+- 味噌牛奶鍋：以烏龍麵為主，材料多處只寫少許
+
+三、圖片
+有圖的都是 Wikimedia Commons 上主食材的照片（代替圖，不是成品），CC BY / CC BY-SA 要顯名。
+gov-hpatex-01 蒜淋苦瓜｜代替圖（苦瓜照片）｜作者：amantedarmanin｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg
+gov-hpatex-02 山藥排骨湯｜沒有圖片
+gov-hpatex-03 嫩煎雞翅｜沒有圖片
+gov-hpatex-04 南瓜起司湯麵｜代替圖（南瓜照片）｜作者：Juan Emilio Prades Bel｜授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/｜https://commons.wikimedia.org/wiki/File:Calabaza_(cucúrbita_moschata).jpg
+gov-hpatex-05 清蒸虱目魚肚｜代替圖（虱目魚照片）｜作者：Elisabeth Morcel｜授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/｜https://commons.wikimedia.org/wiki/File:Chanos_chanos.jpg
+gov-hpatex-06 炒莧菜｜沒有圖片
+gov-hpatex-07 番茄蔬菜湯｜沒有圖片
