@@ -233,15 +233,18 @@ M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排
   - 單獨的「肉」「菜」「魚」「雞」與「海鮮」「蔬菜」這類大類不加，免得把半個冰箱勾進來。
   - 常備調味料要說出完整名稱、而且兩個字以上才加（「想用醬油」會加；「糖醋排骨」「鹽酥雞」的糖、鹽不加，所以單字的「鹽」「糖」永遠不自動加）。蛋不算調味料。
 
-### 每個食材新增 `in_stock_unselected`（boolean，只在 POST 回應）
+### 每個食材新增 `in_stock_unselected`（boolean）
 
 | 端點 | 位置 |
 |------|------|
 | POST /api/v1/recipes/recommendations | `ingredients[].in_stock_unselected` |
 | POST /api/v1/recipes/chat | `recipes[].ingredients[].in_stock_unselected` |
+| GET /api/v1/recipes/{id} | `ingredients[].in_stock_unselected` |
+| GET /api/v1/recipes/history | 每一筆的 `ingredients[].in_stock_unselected` |
 
 - `true`＝這個食材冰箱有（可用庫存，同義詞也算），只是這次沒勾。`available` 仍是 `false`，排序不變；`missing_ingredients` 也照舊包含它。前端請用這個欄位改顯示「冰箱有，這次沒勾」而不是「缺」。
 - 其他情形一律 `false`（有勾、真的缺、或請求沒帶 `ingredient_ids`）。
-- 不存進資料庫：GET /recipes/{id}、GET /recipes/history 沒有這個欄位。
+- 不存進資料庫，每次讀取時重新計算：依那次推薦存下的勾選（`request_json.ingredient_ids`）和**現在**的可用庫存（同義詞、可以代替的也算）。所以食材剛買回來，詳細頁會從「缺」變成「冰箱有，這次沒勾」；用完了則變回缺。推薦當下 POST 回應與 GET 相同。
+- 推薦時沒有勾食材（沒送 `ingredient_ids`）、或食譜不是來自推薦（例如在食譜庫直接評分存下的），全部為 `false`。
 - `reason` 不再把它們算成缺：「還缺 1 樣：松露；鮭魚冰箱有但這次沒勾」；只有這類食材時不說「食材齊全」，只說「鮭魚冰箱有但這次沒勾」。
 

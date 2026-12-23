@@ -41,13 +41,15 @@ def stock_pool(s,uid,today):
             for r in remaining_batches(s,uid,include_expired=False,today=today)
             if r.expiry_date is not None]
 
+def unticked(ingredient,unselected):
+    """缺的食材其實冰箱有（同義詞、可以代替的也算），只是這次沒勾。"""
+    return not ingredient["available"] and any(same_food(u["name"],ingredient["name"]) or substitute(u["name"],ingredient["name"]) for u in unselected)
+
 def mark_unselected(recipe,unselected):
     """缺的食材其實冰箱有、只是這次沒勾：available 照舊是 false（排序不變），另標 in_stock_unselected，
     畫面與理由改說「冰箱有，這次沒勾」，不說缺。"""
     if not unselected: return recipe
-    return {**recipe,"ingredients":[{**i,"in_stock_unselected":True}
-            if not i["available"] and any(same_food(u["name"],i["name"]) or substitute(u["name"],i["name"]) for u in unselected) else i
-            for i in recipe["ingredients"]]}
+    return {**recipe,"ingredients":[{**i,"in_stock_unselected":True} if unticked(i,unselected) else i for i in recipe["ingredients"]]}
 
 def snapshot(s,uid,data,today):
     foods=stock_pool(s,uid,today)
@@ -237,8 +239,7 @@ def run(claims,data,llm,clock,external,wish=None,version=PROMPT_VERSION,extra=la
         final=refresh(picks,fresh,days_left(fresh_foods,today),data["count"])
         state=preference_state(data,preferences_for(s,u.id,data,reader))
         saved=store_rows(s,u.id,data,model,version if model!=RULE_MODEL else CATALOG_VERSION,final)
-        return [{**row,"ingredients":[{**i,"in_stock_unselected":bool(src.get("in_stock_unselected"))}
-                                      for i,src in zip(row["ingredients"],r["ingredients"])],"reason":r["reason"]+extra(r),"source":r.get("source"),"source_url":r.get("source_url"),
+        return [{**row,"reason":r["reason"]+extra(r),"source":r.get("source"),"source_url":r.get("source_url"),
                  "ranked_by":ranked_by(model),"cuisine":r.get("cuisine"),"preferences":state} for row,r in zip(saved,final)],model,state
 
 GATE_NOTE="家中有過敏／忌口設定，為了安全沒有搜尋外部食譜"
@@ -461,7 +462,8 @@ def rate_catalog(id:Ident,body:RecipeRatingInput,claims:Member):
         row=owned_recipe(s,u.id,saved["id"])
         return ok(save_rating(s,row,body.stars,saved["ingredients"]))
 
-def details(s,row):
+def details(s,row,pools=None):
+    """pools：同一個請求裡共用的庫存快取（料理日記一次讀很多道，庫存只查一次）。"""
     # 「適量」保存原始數字，但回應 quantity 為 null，畫面只顯示「適量」。
     ingredients=[{"ingredient_id":r.ingredient_id,"name":r.name,"quantity":None if r.unit==TO_TASTE else float(r.quantity),
                   "unit":r.unit,"available":r.available}
@@ -474,6 +476,14 @@ def details(s,row):
     # 可用廚具＝擁有且在推薦時勾選（沒勾選＝擁有的全部）；推薦與詳細都用推薦當時的勾選，結果一致。
     request=s.scalar(select(Recommendation.request_json).where(Recommendation.id==row.recommendation_id)) if row.recommendation_id else None
     usable=usable_tools(owned,(request or {}).get("kitchenware_ids"))
+    # 推薦時有勾食材：沒勾、但「現在」冰箱有的（同義詞、可以代替的也算）標 in_stock_unselected，和 POST 回應相同。
+    ticked=(request or {}).get("ingredient_ids")
+    unselected=[]
+    if ticked:
+        pools=pools if pools is not None else {}
+        if row.user_id not in pools: pools[row.user_id]=stock_pool(s,row.user_id,today_tw())
+        unselected=[f for f in pools[row.user_id] if f["id"] not in set(ticked)]
+    for i in ingredients: i["in_stock_unselected"]=unticked(i,unselected)
     tools=[name for _,name in tool_rows]
     missing_tools=[name for ident,name in tool_rows if ident not in usable]
     out={k:getattr(row,k) for k in ("id","title","image_url","servings","base_servings","difficulty")}
@@ -495,10 +505,10 @@ def history(claims:Member):
             (CookingHistory.recipe_id==Recipe.id)&(CookingHistory.user_id==Recipe.user_id))
             .where(Recipe.user_id==u.id).order_by(CookingHistory.created_at.desc(),CookingHistory.id.desc())))
         cooked_counts=Counter(key_for(r) for r in completed)
-        rated_keys={r.preference_key for r in ratings}
-        result=[{**details(s,owned_recipe(s,u.id,r.recipe_id)),"cooked":r.preference_key in cooked_counts,"cooked_count":cooked_counts[r.preference_key]}
+        rated_keys={r.preference_key for r in ratings};pools={}
+        result=[{**details(s,owned_recipe(s,u.id,r.recipe_id),pools),"cooked":r.preference_key in cooked_counts,"cooked_count":cooked_counts[r.preference_key]}
                 for r in ratings]
-        result.extend({**details(s,r),"cooked":True} for r in completed if key_for(r) not in rated_keys)
+        result.extend({**details(s,r,pools),"cooked":True} for r in completed if key_for(r) not in rated_keys)
         return ok(result)
 
 @router.put("/recipes/{id}/rating",operation_id="put_recipe_rating")
