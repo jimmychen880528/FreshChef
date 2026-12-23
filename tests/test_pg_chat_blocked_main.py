@@ -179,3 +179,17 @@ def test_note_uses_new_scope(env):
     out=chat(env,"我想煮豆腐")
     assert "豆腐蒸蛋" in titles(env,out) and "皮蛋豆腐" not in titles(env,out)
     assert "用到板豆腐的另有 1 道因為家人不喜歡皮蛋（忌口／過敏設定）沒有列出" in out["note"],out["note"]
+
+def test_allergen_beef_keeps_pork_dishes(env):
+    """過敏牛肉：牛絞肉、牛肉片的菜不列出；豬絞肉、豬肉片的菜照常推薦（以前「肉絲」「絞肉」讓它們也被擋）。過敏豬肉同理不擋雞腿。"""
+    env["add"](("豬絞肉蒸蛋",["豬絞肉","雞蛋"]),("豬肉片炒蛋",["豬肉片","雞蛋"]),("牛絞肉蒸蛋",["牛絞肉","雞蛋"]),
+               ("牛肉片炒蛋",["牛肉片","雞蛋"]),("雞腿蒸蛋",["雞腿","雞蛋"]))
+    def got():
+        out=env["call"]("POST","/recipes/recommendations",data={"servings":2,"count":10,"allow_missing":True})
+        return {r["title"].rsplit("-",1)[0] for r in out if r["title"].endswith(env["tag"])}
+    member(env,allergens=["牛肉"])
+    titles=got()
+    assert {"豬絞肉蒸蛋","豬肉片炒蛋","雞腿蒸蛋"}<=titles and not {"牛絞肉蒸蛋","牛肉片炒蛋"}&titles
+    member(env,allergens=["豬肉"])   # 第二位家人：現在牛肉、豬肉都過敏
+    titles=got()
+    assert "雞腿蒸蛋" in titles and not {"豬絞肉蒸蛋","豬肉片炒蛋","牛絞肉蒸蛋","牛肉片炒蛋"}&titles

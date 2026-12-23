@@ -142,6 +142,52 @@ def _disliked_in(texts,name):
         if any(w in t for w in words): return True
     return False
 
+# ── 過敏：不同的肉不互擋（主管 2026-12-24 核可）。豬肉的同義詞裡有「肉絲」「里肌肉」這類通用詞，以前的雙向包含比對
+# 讓過敏牛肉擋到豬肉絲、過敏豬肉擋到牛肉絲與雞里肌肉。限制是某一種肉時：明確是別種肉的食材不比對，
+# 句子裡別種肉的名稱先遮掉；只寫「絞肉」「肉絲」這類看不出是哪種肉的，照舊從嚴擋。
+ANIMALS=("豬肉","雞肉","牛肉","羊肉","鴨肉","鵝肉")
+AMBIGUOUS_MEAT=frozenset(norm(x) for x in ("絞肉","肉絲","瘦肉片","肉片","肉丁","肉末"))
+
+@lru_cache(maxsize=1)
+def _animal_names():
+    """每種肉的名稱：同義詞整組、VARIETIES、補充品項（品種與加工品）。"""
+    out={}
+    for a in ANIMALS:
+        names=set(group(a))|{norm(v) for v in VARIETIES.get(a,())}
+        names|={g for x in allergen_supplement.extra(a) for g in group(x)}
+        out[a]=frozenset(names-AMBIGUOUS_MEAT)
+    return out
+
+@lru_cache(maxsize=4096)
+def animal(name):
+    """明確是哪一種肉（ANIMALS 之一）；看不出來或不是肉回 None。"""
+    n=norm(name)
+    if n in AMBIGUOUS_MEAT: return None
+    hits=[a for a,names in _animal_names().items() if n in names or canonical(n) in names]
+    return hits[0] if len(hits)==1 else None
+
+@lru_cache(maxsize=256)
+def _other_meat_decoys(name):
+    """過敏 name（某一種肉）要先遮掉的別種肉名稱：含 name 要擋的詞、本身不是這種肉的（過敏豬肉時的牛肉絲、雞里肌肉）。"""
+    mine=animal(name);keys,extra=blocked(name)
+    words=keys|extra
+    out={m for a,names in _animal_names().items() if a!=mine for m in names
+         if m not in words and any(w in m for w in words if w)}
+    return tuple(sorted(out,key=lambda m:(-len(m),m)))
+
+def _allergen_texts(texts,name):
+    """過敏是某一種肉時：拿掉別種肉的食材，遮掉句子裡別種肉的名稱；其他過敏原照舊。"""
+    mine=animal(name)
+    if mine is None: return texts
+    decoys=_other_meat_decoys(name);out=[]
+    for t in texts:
+        if animal(t) not in (None,mine): continue
+        t=norm(t)
+        for d in decoys:
+            if d in t: t=t.replace(d,"\x00")
+        out.append(t)
+    return out
+
 # 只因為名稱有相同的字而誤擋的組合（Jimmy 2026-12-22 同意放寬，只限這三種；其他一律照舊寧可多擋）。
 # 用標準名查，所以忌口寫「蔥」「豬絞肉」也適用。
 NOT_WHEN_ALONE={"亞硫酸鹽類":("鹽",),"亞硫酸鹽":("鹽",),"洋蔥":tuple(group("青蔥"))}   # 整段文字就是這個詞時不擋
@@ -166,7 +212,7 @@ def conflict(texts,restrictions,kind=None):
             if _disliked_in(texts,r['name']): return True
             continue
         keys,extra=blocked(r['name'])
-        for t in without_lookalikes(texts,r['name']):
+        for t in without_lookalikes(_allergen_texts(texts,r['name']),r['name']):
             if any(a and any(a in b or b in a for b in keys) for a in terms(t)): return True
             if extra and any(b in norm(t) for b in extra): return True
     return False
