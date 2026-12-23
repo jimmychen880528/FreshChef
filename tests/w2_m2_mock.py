@@ -2,19 +2,14 @@
 import base64
 from io import BytesIO
 import json
-from pathlib import Path
 from os import environ
-from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
 
 from PIL import Image
 
-from backend import ai_provider
 from backend.main import create_app
 from backend.m2_host import build_service
-from backend.m2_usage import LocalUsageLedger
 
-_TEMP = TemporaryDirectory(prefix="freshchef-w2-offline-")
 
 
 def fake_transport(url, payload, headers, *, timings=None):
@@ -40,14 +35,7 @@ def fake_transport(url, payload, headers, *, timings=None):
         "candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": json.dumps(raw)}]}}]}
 
 
-def fake_legacy(_prompt, context, *, image=None):
-    assert context == {"mode": "receipt"} and image
-    return {"items":[{"name":"鮮奶","confidence":0.7,"alternatives":[],"expiry_date":None}]},"offline-fixture"
-
-
-ai_provider.generate = fake_legacy
-app = create_app(m2_service=build_service(api_key="synthetic-non-key", transport=fake_transport,
-    ledger=LocalUsageLedger(Path(_TEMP.name) / "usage.sqlite3")))
+app = create_app(m2_service=build_service(api_key="synthetic-non-key", model=environ.get("M2_GEMINI_MODEL") or "gemini-test-fixture", transport=fake_transport))
 
 
 @app.get("/api/v1/w2-offline-fixture", include_in_schema=False)

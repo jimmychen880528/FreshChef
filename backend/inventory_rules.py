@@ -30,7 +30,12 @@ def _food_key(name, foods):
     candidate=canonical(normalized)
     # Some recipe equivalences are intentionally broader than a preservation
     # catalog entry (for example, chicken breast versus generic chicken).
-    return candidate if candidate in foods else normalized
+    if candidate in foods:
+        return candidate
+    # 只有新版 M3 無本名規則時，沿用 W2 已驗收的保存對照。
+    if normalized == "豬五花肉片" and normalized not in foods:
+        return "豬肉片"
+    return normalized
 
 
 def _storage_data():

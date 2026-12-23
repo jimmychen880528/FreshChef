@@ -2,25 +2,24 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 from urllib.error import HTTPError
 
-from .m2.gemini_e_core import infer, post_gemini_json
-from .m2.team_recognition import CatalogMatch, TeamRecognition, TeamRecognitionResult
-from .m2_usage import LocalUsageLedger
 from .db import transaction
 from .models import FoodCatalog, FoodCatalogCategory, FoodCategory
 from .synonyms import canonical
 from sqlalchemy import select
+from .m2.camera_image import prepare_mobile_image
+from .m2.gemini_e_core import UNIFIED_INTAKE_PROMPT, gemini_endpoint, infer, post_gemini_json
+from .recognition_rules import clean_image
+from .m2.team_recognition import CatalogMatch, TeamRecognition, TeamRecognitionResult
 
 _recognition = TeamRecognition()
 _FAILURES = {
-    "provider_disabled": (503, "SERVICE_UNAVAILABLE", "Gemini 食材辨識尚未啟用"),
-    "budget_blocked": (429, "M2_BUDGET_BLOCKED", "帳本已暫停、達到上限或此圖片已送出，請聯絡維運人員"),
+    "provider_disabled": (503, "SERVICE_UNAVAILABLE", "Gemini 辨識尚未啟用或模型設定不合法"),
     "quota_exceeded": (429, "M2_QUOTA_EXCEEDED", "Gemini 額度不足，請聯絡維運人員"),
     "api_timeout": (504, "M2_TIMEOUT", "Gemini 辨識逾時，請稍後再試"),
     "provider_auth": (503, "M2_PROVIDER_AUTH", "Gemini 服務端憑證或權限有誤，請聯絡維運人員"),
-    "ledger_error": (503, "M2_LEDGER_UNAVAILABLE", "用量帳本暫時無法使用"),
+    "input_error": (415, "UNSUPPORTED_MEDIA_TYPE", "影像格式無效或處理後超過限制"),
     "image_not_approved": (400, "M2_CONSENT_REQUIRED", "請確認這張圖片可傳給 Gemini"),
 }
 
@@ -45,11 +44,20 @@ def _host_transport(transport, url, payload, headers, *, timings=None):
         raise
 
 
-def build_service(*, api_key=None, transport=post_gemini_json, ledger=None):
+def _prepare_receipt(source):
+    # 沿用收據長邊 2400／JPEG 92，避免模型切換時同時犧牲小字細節。
+    _, jpeg = clean_image(source)
+    return jpeg, {"processing": "receipt_jpeg92", "input_bytes": len(jpeg)}
+
+
+def build_service(*, api_key=None, model=None, transport=post_gemini_json):
     # 僅後端環境提供金鑰；空白關閉。單筆勾選授權綁定當前會員請求與原始位元組。
     key = (os.getenv("GEMINI_API_KEY", "") if api_key is None else api_key).strip()
-    if ledger is None:
-        ledger = LocalUsageLedger(Path(os.getenv("M2_USAGE_PATH", "instance/m2/usage.sqlite3")))
+    model = (os.getenv("M2_GEMINI_MODEL", "") if model is None else model).strip()
+    try:
+        gemini_endpoint(model)
+    except ValueError:
+        model = None
 
     def lookup_catalog(name):
         """Resolve known M2 names and aliases against the shared food master."""
@@ -68,8 +76,8 @@ def build_service(*, api_key=None, transport=post_gemini_json, ledger=None):
             # Recognition remains available when the optional master lookup is unavailable.
             return None
 
-    def recognize(source, consent):
-        if not key:
+    def recognize(source, consent, mode="food"):
+        if not key or model is None:
             status = "provider_disabled"
         elif not consent:
             status = "image_not_approved"
@@ -79,9 +87,11 @@ def build_service(*, api_key=None, transport=post_gemini_json, ledger=None):
                 return _host_transport(transport, url, payload, headers, timings=timings)
 
             report = infer(source, authorize=lambda digest: digest == approved_digest,
-                           ledger=ledger, transport=host_transport, api_key=key)
+                           transport=host_transport, api_key=key, model=model,
+                           prompt=UNIFIED_INTAKE_PROMPT, mode=mode,
+                           prepare_image=_prepare_receipt if mode == "receipt" else prepare_mobile_image)
             status = report["status"]
-            if status != "ledger_error" and report["http_status"] in (401, 403):
+            if report["http_status"] in (401, 403):
                 status = "provider_auth"
             if status not in _FAILURES:
                 return _recognition.adapt(report,lookup_catalog=lookup_catalog)

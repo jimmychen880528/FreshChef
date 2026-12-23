@@ -12,7 +12,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const src=process.argv[1],out=process.argv[2];
-for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','recipes','ratings','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices']){
+for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','photo-intake','ingredient-art','ingredient-art-map','intake-storage','recipes','ratings','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices']){
   const plain=stripTypeScriptTypes(readFileSync(join(src,n+'.ts'),'utf8'),{mode:'transform'})
     .replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm,'')
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
@@ -31,7 +31,10 @@ console.log('PASS 5 顆星、目前星等、同食譜同步與 HTML 跳脫');
 const {listQuery,formPayload}=await import(pathToFileURL(join(out,'inventory.mjs')));
 const {servingsPayload,memberPayload,changedFields}=await import(pathToFileURL(join(out,'household.mjs')));
 const {notificationQuery}=await import(pathToFileURL(join(out,'notifications.mjs')));
-const {recognitionForm}=await import(pathToFileURL(join(out,'recognition.mjs')));
+const {recognitionForm,suggestedCategoryNames}=await import(pathToFileURL(join(out,'recognition.mjs')));
+const {photoPayload,reviewItem}=await import(pathToFileURL(join(out,'photo-intake.mjs')));
+const {recognizedStorage}=await import(pathToFileURL(join(out,'intake-storage.mjs')));
+const {ingredientArtSources}=await import(pathToFileURL(join(out,'ingredient-art.mjs')));
 const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
@@ -68,8 +71,40 @@ assert.equal(notificationQuery('5',true),'/notifications?days=5&unread_only=true
 assert.equal(notificationQuery('1',false),'/notifications?days=1&unread_only=false');
 console.log('PASS 通知查詢篩選');
 const rf=new FormData();rf.set('file',new File(['test'],'x.png',{type:'image/png'}));rf.set('mode','receipt');assert.throws(()=>recognitionForm(rf));rf.set('consent','on');
-const upload=recognitionForm(rf);assert.equal(upload.mode,'receipt');assert.deepEqual([...upload.data.keys()],['file']);
+const upload=recognitionForm(rf);assert.equal(upload.mode,'receipt');assert.deepEqual([...upload.data.keys()],['file','consent']);
+const cameraPhoto=new File(['camera'],'camera.jpg',{type:'image/jpeg'});
+assert.equal(recognitionForm(rf,cameraPhoto).data.get('file').name,'x.png');
+rf.set('mode','food');
+const foodUpload=recognitionForm(rf,cameraPhoto);
+assert.equal(foodUpload.data.get('file').name,'camera.jpg');
+assert.deepEqual([...foodUpload.data.keys()],['file','consent']);
+assert.throws(()=>recognitionForm(rf,new File([new Uint8Array(5*1024*1024+1)],'big.jpg')));
 console.log('PASS 辨識圖片告知與單一 multipart 檔案');
+const suggestions=[{name:'雞蛋',categories:['蛋']},{name:'香菇',categories:['蔬菜']}];
+assert.deepEqual(suggestedCategoryNames('香菇','雞蛋','蛋',suggestions),['蔬菜']);
+assert.deepEqual(suggestedCategoryNames('其他','雞蛋','蛋',suggestions),[]);
+assert.deepEqual(suggestedCategoryNames('雞蛋','雞蛋','蛋'),['蛋']);
+assert.deepEqual(suggestedCategoryNames('香菇','雞蛋','蛋'),[]);
+console.log('PASS 候選分類與確認頁使用相同分類建議');
+const photoDraft={name:'番茄',category:'蔬菜',purchaseDate:'2026-12-22',expiry_date:'2026-12-24',
+  storage_method:null,shelf_life:'5 天',choices:['番茄']};
+assert.deepEqual(photoPayload([reviewItem(photoDraft)], [{id:2,name:'蔬菜',active:true}]).items[0],{
+  name:'番茄',purchase_date:'2026-12-22',expiry_date:'2026-12-24',shelf_life:'5 天',storage:null,category_ids:[2],
+});
+assert.equal(recognizedStorage('請冷藏於2°C至5°C以下'),'refrigerated');
+assert.equal(recognizedStorage('請勿冷凍'),null);
+assert.equal(recognizedStorage('冷藏或冷凍'),null);
+const estimated=reviewItem({...photoDraft,expiry_date:null});
+estimated.storage='refrigerated';estimated.date='2026-12-24';
+assert.equal(photoPayload([estimated],[]).items[0].expiry_date,null);
+assert.equal(photoPayload([estimated],[]).items[0].estimate_expiry,true);
+assert.deepEqual(ingredientArtSources('番茄','蔬菜'),ingredientArtSources('牛番茄','蔬菜'));
+assert.deepEqual(ingredientArtSources('未收錄品名','蔬菜').map(path=>path.split('/').at(-1)),['vegetable_generic.webp','ingredient_generic.webp']);
+assert.equal(ingredientArtSources('constructor')[0],'/assets/ingredients/ingredient_generic.webp');
+assert.equal(ingredientArtSources('豬五花肉片','肉')[0],'/assets/ingredients/pork_belly_slice.webp');
+assert.equal(ingredientArtSources('鯖魚切片','海鮮')[0],'/assets/ingredients/fish_mackerel_fillet.webp');
+assert.deepEqual(ingredientArtSources('胡蘿蔔','蔬菜'),ingredientArtSources('紅蘿蔔','蔬菜'));
+console.log('PASS 批次入庫保留購買日、包裝效期及缺值，插圖共用不影響名稱');
 const rec=new FormData();rec.set('servings','4');rec.set('count','3');rec.set('difficulty','easy');rec.set('consent','on');rec.append('ingredient_ids','1');rec.append('ingredient_ids','1');rec.set('exclude_dislikes','on');
 assert.ok(!('primary_ingredient_id' in recipePayload(rec)));
 rec.set('primary_ingredient_id','2');assert.ok(!('primary_ingredient_id' in recipePayload(rec)));rec.delete('primary_ingredient_id');

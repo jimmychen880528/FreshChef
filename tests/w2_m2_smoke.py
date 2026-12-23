@@ -1,5 +1,6 @@
 """對本機 W2 測試站驗收；--mock 只可對合成傳輸站執行。"""
 import argparse
+from datetime import datetime, timedelta, timezone
 import json
 import secrets
 import struct
@@ -37,10 +38,10 @@ def run(origin, mock):
         raw = kind + data
         return struct.pack(">I", len(data)) + raw + struct.pack(">I", zlib.crc32(raw))
 
-    def recognize(status, rgb, *, consent=True, mode="food"):
+    def recognize(status, rgb, *, consent=True, mode="food", width=None):
         boundary = b"W2OfflineMultipart"
         # 增加尺寸變化，讓每次執行使用不同的合成圖。
-        n = 32 + secrets.randbelow(800)
+        n = width if width is not None else 32 + secrets.randbelow(800)
         png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", n, 8, 8, 2, 0, 0, 0))
                + chunk(b"IDAT", zlib.compress((b"\x00" + bytes(rgb) * n) * 8)) + chunk(b"IEND", b""))
         data = boundary.join((b"--", b'\r\nContent-Disposition: form-data; name="file"; filename="synthetic.png"\r\n'
@@ -58,7 +59,22 @@ def run(origin, mock):
         return
     assert recognize(400, (120, 120, 120), consent=False)["code"] == "M2_CONSENT_REQUIRED"
     before = call("/ingredients", 200)
-    items = recognize(200, (120,120,120))["items"]
+    taipei = timezone(timedelta(hours=8))
+    before_date = datetime.now(taipei).date().isoformat()
+    width = 32 + secrets.randbelow(800)
+    recognition = recognize(200, (120,120,120), width=width)
+    repeated = recognize(200, (120,120,120), width=width)
+    assert repeated["items"] == recognition["items"]
+    assert repeated["category_suggestions"] == recognition["category_suggestions"]
+    items = recognition["items"]
+    assert recognition["purchase_date"] in (before_date, datetime.now(taipei).date().isoformat())
+    assert recognition["category_suggestions"] == [
+        [{"name": "雞蛋", "categories": ["蛋"]}, {"name": "鴨蛋", "categories": ["蛋"]}],
+        [{"name": "板豆腐", "categories": ["豆"]}],
+    ]
+    active_categories = call("/ingredients/categories?scope=recognition", 200)
+    assert [entry["name"] for entry in active_categories] == ["蛋", "豆", "海鮮", "肉", "蔬菜"]
+    egg_id = active_categories[0]["id"]
     assert len(items) == 2
     egg = items[0]
     assert set(egg) == {"name", "alternatives", "category", "expiry_date", "storage_method", "shelf_life"}
@@ -68,17 +84,20 @@ def run(origin, mock):
     assert call("/ingredients", 200) == before
     saved = call("/ingredients", 201, "POST", {
         "name": egg["alternatives"][0], "storage": "refrigerated", "purchase_date": "2026-12-18",
+        "category_ids": [egg_id],
         "expiry_date": egg["expiry_date"], "expiry_source": "label", "shelf_life": egg["shelf_life"],
     })
     assert (saved["name"], saved["expiry_date"], saved["batch_source"]) == (
         "鴨蛋", "2026-12-30", "confirmed_intake")
-    receipt = recognize(200, (120,120,120), consent=False, mode="receipt")["items"]
-    assert receipt[0]["confidence"] == 0.7
+    assert recognize(400, (120,120,120), consent=False, mode="receipt", width=width)["code"] == "M2_CONSENT_REQUIRED"
+    assert saved["purchase_date"] == "2026-12-18" and saved["category_ids"] == [egg_id]
+    receipt = recognize(200, (120,120,120), mode="receipt", width=width)
+    assert receipt["items"] == items and "confidence" not in receipt["items"][0]
+    assert recognize(200, (120,120,120), mode="receipt", width=width)["items"] == items
     assert recognize(503, (255,0,0))["code"] == "M2_PROVIDER_AUTH"
     assert recognize(504, (0,255,0))["code"] == "M2_TIMEOUT"
     assert recognize(429, (0,0,255))["code"] == "M2_QUOTA_EXCEEDED"
-    assert recognize(429, (120,120,120))["code"] == "M2_BUDGET_BLOCKED"
-    print("Mock six fields, no auto-intake, edited intake, receipt, invalid credential, timeout and quota passed.")
+    print("Mock same-photo resubmission, six fields, intake, receipt and provider errors passed.")
 
 
 if __name__ == "__main__":

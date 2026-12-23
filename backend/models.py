@@ -97,6 +97,8 @@ class Ingredient(Base):
     name: Mapped[str]=mapped_column(String(80))
     storage: Mapped[str|None]=mapped_column(String(32))
     batch_source: Mapped[str|None]=mapped_column(String(32))
+    review_pending: Mapped[bool]=mapped_column(Boolean,server_default="false")
+    shelf_life: Mapped[str|None]=mapped_column(String(40))
     stock_status: Mapped[str]=mapped_column(String(32),server_default="remaining")
     purchase_date: Mapped[date|None]=mapped_column(Date)
     expiry_date: Mapped[date|None]=mapped_column(Date)

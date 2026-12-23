@@ -9,7 +9,8 @@ def client():
 
 def test_openapi(client):
     spec=client.get("/openapi.json").json()
-    assert len([o for methods in spec["paths"].values() for o in methods.values() if isinstance(o,dict) and "operationId" in o])==60
+    assert len([o for methods in spec["paths"].values() for o in methods.values() if isinstance(o,dict) and "operationId" in o])==61
+    assert spec["paths"]["/ingredients/photo-intake"]["post"]["operationId"]=="post_ingredients_photo_intake"
     assert client.get("/openapi.yaml").status_code==200
 
 @pytest.mark.parametrize("method,path",[
@@ -23,7 +24,7 @@ def test_openapi(client):
     ("GET","/admin/categories"),("POST","/admin/categories"),("PATCH","/admin/categories/1"),("DELETE","/admin/categories/1"),
     ("GET","/family/members"),("POST","/family/members"),("PATCH","/family/members/1"),("DELETE","/family/members/1"),
     ("GET","/family/settings"),("PUT","/family/settings"),("GET","/notifications"),("PATCH","/notifications/1"),("POST","/notifications/read-all"),
-    ("POST","/ingredients/recognize"),("POST","/recipes/recommendations"),("GET","/recipes/1"),("POST","/recipes/1/complete"),("GET","/recipes/history"),
+    ("POST","/ingredients/recognize"),("POST","/ingredients/photo-intake"),("POST","/recipes/recommendations"),("GET","/recipes/1"),("POST","/recipes/1/complete"),("GET","/recipes/history"),
     ("GET","/shopping/items"),("POST","/shopping/items"),("PATCH","/shopping/items/1"),("DELETE","/shopping/items/1"),("POST","/shopping/from-recipe"),
     ("GET","/nutrition?q=雞蛋"),("POST","/meal-plans"),("GET","/meal-plans/1"),("POST","/meal-plans/1/shopping"),
     ("GET","/admin/price-offers"),("PUT","/admin/price-offers"),

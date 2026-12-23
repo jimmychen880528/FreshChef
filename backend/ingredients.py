@@ -6,8 +6,9 @@ from sqlalchemy import select, delete, text, func
 from .auth import ok, message, utc
 from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
+from .recognition_categories import OFFICIAL_CATEGORIES
 from .inventory_rules import estimate_expiry as suggest_expiry, expiry_status, normalize_food_name, storage_rule, today_tw
-from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
+from .inventory_schemas import IngredientCreate, IngredientPatch, PhotoIntakeBatch, Consume, Estimate, Status
 from .synonyms import canonical
 
 router=APIRouter(prefix="/api/v1")
@@ -15,7 +16,7 @@ Member=Annotated[Claims,Depends(require("user"))]
 Ident=Annotated[int,Path(ge=1,lt=2**63)]
 QueryID=Annotated[int|None,Query(ge=1,lt=2**63)]
 STATUSES=("expired","expiring","fresh","unknown","depleted")
-COLUMNS=("id","name","catalog_id","purchase_date","expiry_date","opened_date","expiry_source","batch_source","storage","notes","stock_status","updated_at")
+COLUMNS=("id","name","catalog_id","purchase_date","expiry_date","opened_date","expiry_source","batch_source","storage","notes","stock_status","updated_at","review_pending","shelf_life")
 
 def days_value(days:int=Query(3)):
     if days not in (1,3,5): invalid("days 僅接受 1、3、5")
@@ -90,10 +91,10 @@ def estimate_values(name,storage,purchase_date,opened_date=None,shelf_life=None)
     chosen_storage=storage or (rule["storage"] if rule else None)
     return suggest_expiry(name,chosen_storage,purchase_date,opened_date,shelf_life)
 
-def create_batch(session,uid,values,source="confirmed_intake"):
+def create_batch(session,uid,values,source="confirmed_intake",*,estimate_missing=None):
     """Create one stock batch through the M3-owned inventory path."""
     values=dict(values)
-    shelf_life=values.pop("shelf_life",None)
+    shelf_life=values.get("shelf_life")
     normalized_name=normalize_food_name(values["name"])
     canonical_name=canonical(normalized_name)
     if canonical_name!=normalized_name and values.get("expiry_date") is None:
@@ -108,16 +109,21 @@ def create_batch(session,uid,values,source="confirmed_intake"):
             return match
     if values.get("purchase_date") is None:
         values["purchase_date"]=today_tw()
-    if values.get("storage") is None:
+    if values.get("storage") is None and estimate_missing is not False:
         rule=storage_rule(values["name"])
         if rule is not None:
             values["storage"]=rule["storage"]
-    if values.get("expiry_date") is None:
-        suggestion=estimate_values(values["name"],values.get("storage"),values["purchase_date"],
-                                   values.get("opened_date"),shelf_life)
+    should_estimate = estimate_missing is not False
+    if values.get("expiry_date") is None and should_estimate:
+        try:
+            suggestion=estimate_values(values["name"],values.get("storage"),values["purchase_date"],
+                                       values.get("opened_date"),shelf_life)
+        except OverflowError:
+            invalid("估算日期超出範圍")
         values["expiry_date"]=suggestion["estimated_date"]
         values["expiry_source"]="estimated" if suggestion["estimated_date"] else "unknown"
-    elif values.get("expiry_date") is not None and values.get("expiry_source","unknown")=="unknown":
+    elif (estimate_missing is not False and values.get("expiry_date") is not None
+          and values.get("expiry_source","unknown")=="unknown"):
         values["expiry_source"]="label"
     checked_refs(session,values)
     categories=values.pop("category_ids",[])
@@ -180,6 +186,23 @@ def create(data:IngredientCreate,claims:Member):
         row=create_batch(s,u.id,values)
         return ok(single(s,u.id,row))
 
+# Each confirmed photo page is one transaction; errors roll back the whole page.
+@router.post("/ingredients/photo-intake",status_code=201,operation_id="post_ingredients_photo_intake")
+def photo_intake(data:PhotoIntakeBatch,claims:Member):
+    with authorized(claims) as (s,u,_):
+        result=[]
+        for item in data.items:
+            values=item.model_dump()
+            estimate_missing=values.pop("estimate_expiry")
+            values["review_pending"]=True
+            values["expiry_source"]="label" if item.expiry_date and estimate_missing is not False else "unknown"
+            # 新確認頁的 M3 日期由伺服器重算，沿用庫存既有 estimated 標記。
+            if estimate_missing is None:
+                estimate_missing=bool(values.get("shelf_life"))
+            row=create_batch(s,u.id,values,estimate_missing=estimate_missing)
+            result.append(single(s,u.id,row))
+        return ok(result)
+
 # 固定字串路由必須在 /ingredients/{id} 之前註冊。
 @router.get("/ingredients/expiring",operation_id="get_ingredients_expiring")
 def expiring(claims:Member,days:int=Depends(days_value)):
@@ -190,9 +213,14 @@ def expiring(claims:Member,days:int=Depends(days_value)):
         return ok([serialize(r,cats[r.id],today,days) for r in rows])
 
 @router.get("/ingredients/categories",operation_id="get_ingredients_categories")
-def categories(claims:Member):
+def categories(claims:Member, scope:Literal["all","recognition"]="all"):
     with authorized(claims) as (s,_,__):
-        return ok([{"id":r.id,"name":r.name,"active":r.active} for r in s.scalars(select(FoodCategory).where(FoodCategory.active.is_(True)).order_by(FoodCategory.id))])
+        query = select(FoodCategory).where(FoodCategory.active.is_(True)).order_by(FoodCategory.id)
+        rows = list(s.scalars(query))
+        if scope == "recognition":
+            by_name = {row.name: row for row in rows}
+            rows = [by_name[name] for name in OFFICIAL_CATEGORIES if name in by_name]
+        return ok([{"id":row.id,"name":row.name,"active":row.active} for row in rows])
 
 @router.get("/ingredients/catalog",operation_id="get_ingredients_catalog")
 def catalog(claims:Member,keyword:str="",category_id:QueryID=None):
