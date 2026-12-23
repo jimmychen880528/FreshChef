@@ -41,15 +41,15 @@ def stock_pool(s,uid,today):
             for r in remaining_batches(s,uid,include_expired=False,today=today)
             if r.expiry_date is not None]
 
-def unticked(ingredient,unselected):
-    """缺的食材其實冰箱有（同義詞、可以代替的也算），只是這次沒勾。"""
-    return not ingredient["available"] and any(same_food(u["name"],ingredient["name"]) or substitute(u["name"],ingredient["name"]) for u in unselected)
+def priority_foods(foods,data):
+    """這次的主食材：批次 id → 哪一種食材（標準名）。勾選的（或對話裡說的）食材，同一種食材的其他批次也算
+    （食譜會連到最早到期的那一批）。沒有勾選時是空的。"""
+    ids=set(data.get("ingredient_ids") or ())
+    keys={canonical(f["name"]) for f in foods if f["id"] in ids}
+    return {f["id"]:canonical(f["name"]) for f in foods if f["id"] in ids or canonical(f["name"]) in keys}
 
-def mark_unselected(recipe,unselected):
-    """缺的食材其實冰箱有、只是這次沒勾：available 照舊是 false（排序不變），另標 in_stock_unselected，
-    畫面與理由改說「冰箱有，這次沒勾」，不說缺。"""
-    if not unselected: return recipe
-    return {**recipe,"ingredients":[{**i,"in_stock_unselected":True} if unticked(i,unselected) else i for i in recipe["ingredients"]]}
+def priority_ids(foods,data):
+    return set(priority_foods(foods,data))
 
 def snapshot(s,uid,data,today):
     foods=stock_pool(s,uid,today)
@@ -58,10 +58,10 @@ def snapshot(s,uid,data,today):
     owned_tool_ids=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==uid)))
     for key,rows in (("ingredient_ids",foods),("kitchenware_ids",tools)):
         if key in data and not set(data[key])<={r["id"] for r in rows}: invalid(key+" 包含不可使用項目")
-    selected_foods=[r for r in foods if "ingredient_ids" not in data or r["id"] in data["ingredient_ids"]]
-    return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
+    # 可用庫存全部都算有；ingredient_ids 只是「這次想優先用的」（priority_ids），不再限制只能用勾選的。
+    return (foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
 
-INGREDIENT_COLUMNS=("ingredient_id","name","quantity","unit","available")   # 其他鍵（in_stock_unselected、substitute）只在回應或理由用
+INGREDIENT_COLUMNS=("ingredient_id","name","quantity","unit","available")   # 其他鍵（substitute）只在理由用
 
 def save_recipe(s,uid,rec_id,recipe):
     row=Recipe(user_id=uid,recommendation_id=rec_id,base_servings=recipe.get("base_servings"),preference_key=recipe.get("preference_key"),
@@ -114,13 +114,21 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
     if avoid: rows=chooser(Wish(avoid=list(avoid)))(rows)   # 找不到想吃的、改用一般推薦時，「不要牛肉」仍然有效
     prefs=preferences_for(s,uid,data,reader)
     order=None if wish is None else lambda r:prefer(r,wish)
-    picked={f["id"] for f in foods}
-    unselected=[f for f in stock_pool(s,uid,today) if f["id"] not in picked] if "ingredient_ids" in data else []
+    prio=priority_foods(foods,data)
     def pick(require_stock):
-        valid=[mark_unselected(r,unselected) for r in catalog_recipes(rows,data,foods,tools,restrictions,require_stock=require_stock)]
+        valid=catalog_recipes(rows,data,foods,tools,restrictions,require_stock=require_stock)
+        # 勾選（或對話裡說）的是這次的主食材：priority＝用到幾種主食材。用到的菜全部排在其他菜前面（finish 組別鍵第二個值），
+        # 同一組裡用到越多種的越前面（組別鍵在四組之後）。
+        if prio: valid=[{**r,"priority":len({prio[i["ingredient_id"]] for i in r["ingredients"] if i["ingredient_id"] in prio})} for r in valid]
         if prefs is not None: valid=[prefs.decorate(r) for r in valid if not prefs.hidden(r)]
         return finish(valid,{**data,"count":len(valid)},foods,owned_tool_ids,today,order,prefs)
     out=pick(wish is None)
+    if prio:
+        # 用到主食材的菜不夠 count 道時，其他菜才補在最後，並在理由說明。
+        n=sum(r["priority"]>0 for r in out)
+        if n<data["count"]:
+            note=f"用到{'、'.join(dict.fromkeys(f['name'] for f in foods if f['id'] in set(data['ingredient_ids'])))}的只有 {n} 道，其餘為其他推薦"
+            out=[r if r["priority"] else {**r,"notes":[*r.get("notes",()),note]} for r in out]
     if lead: out=by_group([{**r,"group":(False,dish_key(r["title"]) not in lead,*r["group"][1:])} for r in out])
     if wish is None and pad and sum(dish_key(r["title"]) not in seen for r in out)<data["count"] and data["allow_missing"]:
         have={dish_key(r["title"]) for r in out}
@@ -217,7 +225,8 @@ def general_external(claims,data,clock,source,web,reader,avoid=()):
     結果是繁體中文，和食譜庫走同一套忌口檢查，所以有飲食限制時也能用。查詢失敗回空清單，照樣用規則推薦。"""
     with authorized(claims) as (s,u,_):
         foods,_,_,restrictions=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
-    names=[f["name"] for f in foods]
+    prio=priority_ids(foods,data)
+    names=[f["name"] for f in foods if f["id"] in prio] or [f["name"] for f in foods]   # 有優先食材時用它們找，否則用全部庫存
     rows=list(source.search(names)) if source is not None and use_external(restrictions) else []
     if web is not None and names:
         with authorized(claims) as (s,u,_):
@@ -275,14 +284,14 @@ def chat(body:ChatRequest,claims:Member,
     data.update(applied)
     with authorized(claims) as (s,u,_):
         foods,tools,_,restrictions=snapshot(s,u.id,data,clock.today())
-    now=settings(data,[f["name"] for f in foods] if "ingredient_ids" in data else [],
+    now=settings(data,[f["name"] for f in foods if f["id"] in data.get("ingredient_ids",())],
                  [t["name"] for t in tools if t["id"] in (data.get("kitchenware_ids") or ())])
     only=stock_only(body.message,body.history)
     if only: data["allow_missing"]=False   # 說了「用冰箱有的食材」：這次只給食材齊全的菜，即使畫面勾著「允許缺少食材」
-    counted=[]   # 這次的話說要用、但沒勾的庫存名稱：已算進這次的食材
+    counted=[]   # 這次的話說要用的庫存名稱：這次以它們為主（優先食材）
     def reply(result,said,note):
         items,model,state=result
-        if counted: note=f"{note}；已幫你算進冰箱有的：{'、'.join(counted)}" if note else f"已幫你算進冰箱有的：{'、'.join(counted)}"
+        if counted: note=f"{note}；以你說的{'、'.join(counted)}為主" if note else f"以你說的{'、'.join(counted)}為主"
         if said!=SETTINGS_SAID and not data["allow_missing"]:
             if not items: note=note.replace("以下是一般推薦","食材齊全的菜一道也沒有")
             elif len(items)<data["count"]: note+="；只列食材齊全的菜"
@@ -298,17 +307,13 @@ def chat(body:ChatRequest,claims:Member,
         with authorized(claims) as (s,u,_):
             return candidates_for(s,u.id,{**data,**change},clock.today(),rows,wish,reader)[0]
     def count_asked(wish):
-        """有勾食材時，這句話說要用的庫存也算進來（沒勾＝全部庫存，不必加）。"""
-        nonlocal foods
-        if "ingredient_ids" not in data: return
-        with authorized(claims) as (s,u,_): pool=stock_pool(s,u.id,clock.today())
+        """這句話說要用的庫存（asked_stock）就是這次的優先食材，取代表單的勾選；沒說到任何庫存時沿用表單的勾選。
+        全部庫存本來就算有，這裡只影響排序，不改表單（不回傳 ingredient_ids）。"""
         via={}
-        added=[i for i in asked_stock(body.message,pool,wish.keywords_zh,wish.avoid,via) if i not in data["ingredient_ids"]]
-        if not added: return
-        data["ingredient_ids"]=[*data["ingredient_ids"],*added]
-        applied["ingredient_ids"]=added
-        counted.extend(dict.fromkeys(f["name"]+(f"（代替{via[f['id']]}）" if f["id"] in via else "") for f in pool if f["id"] in added))
-        foods=[*foods,*(f for f in pool if f["id"] in added)]   # 上網找的詞（search_words）也用得到
+        asked=asked_stock(body.message,foods,wish.keywords_zh,wish.avoid,via)
+        if not asked: return
+        data["ingredient_ids"]=asked
+        counted.extend(dict.fromkeys(f["name"]+(f"（代替{via[f['id']]}）" if f["id"] in via else "") for f in foods if f["id"] in asked))
     external=[];searched=False
     answer=([],RULE_MODEL,"off")
     if asks_settings(body.message): return reply(answer,SETTINGS_SAID,describe(now))   # 不必等 AI
@@ -396,7 +401,9 @@ def finish(valid,data,foods,owned_tool_ids,today,prefer=None,prefs=None):
         liked=prefs.rank(r) if prefs is not None else ()
         score=(-r.get("preference_score",0),) if has_scores else ()
         why=prefs.reason(r) if prefs is not None else ""
-        return {**r,"group":(False,*liked,*rank_group(r,usable),*score),**({"notes":[why]} if why else {})}
+        # 第二個值：沒用到這次主食材（priority 為 False）的排在用到的後面；沒有主食材時全部 False，排序照舊。
+        prio=r.get("priority")   # None＝這次沒有主食材
+        return {**r,"group":(False,prio==0,*liked,*rank_group(r,usable),-(prio or 0),*score),**({"notes":[why]} if why else {})}
     out=[tagged(r) for r in rank_recipes(valid,{**data,"count":len(valid)},foods,today,usable)]
     if prefer is None: out=by_group(out)
     else: out=sorted(out,key=lambda r:(r["group"],prefer(r)))
@@ -462,8 +469,7 @@ def rate_catalog(id:Ident,body:RecipeRatingInput,claims:Member):
         row=owned_recipe(s,u.id,saved["id"])
         return ok(save_rating(s,row,body.stars,saved["ingredients"]))
 
-def details(s,row,pools=None):
-    """pools：同一個請求裡共用的庫存快取（料理日記一次讀很多道，庫存只查一次）。"""
+def details(s,row):
     # 「適量」保存原始數字，但回應 quantity 為 null，畫面只顯示「適量」。
     ingredients=[{"ingredient_id":r.ingredient_id,"name":r.name,"quantity":None if r.unit==TO_TASTE else float(r.quantity),
                   "unit":r.unit,"available":r.available}
@@ -476,14 +482,6 @@ def details(s,row,pools=None):
     # 可用廚具＝擁有且在推薦時勾選（沒勾選＝擁有的全部）；推薦與詳細都用推薦當時的勾選，結果一致。
     request=s.scalar(select(Recommendation.request_json).where(Recommendation.id==row.recommendation_id)) if row.recommendation_id else None
     usable=usable_tools(owned,(request or {}).get("kitchenware_ids"))
-    # 推薦時有勾食材：沒勾、但「現在」冰箱有的（同義詞、可以代替的也算）標 in_stock_unselected，和 POST 回應相同。
-    ticked=(request or {}).get("ingredient_ids")
-    unselected=[]
-    if ticked:
-        pools=pools if pools is not None else {}
-        if row.user_id not in pools: pools[row.user_id]=stock_pool(s,row.user_id,today_tw())
-        unselected=[f for f in pools[row.user_id] if f["id"] not in set(ticked)]
-    for i in ingredients: i["in_stock_unselected"]=unticked(i,unselected)
     tools=[name for _,name in tool_rows]
     missing_tools=[name for ident,name in tool_rows if ident not in usable]
     out={k:getattr(row,k) for k in ("id","title","image_url","servings","base_servings","difficulty")}
@@ -505,10 +503,10 @@ def history(claims:Member):
             (CookingHistory.recipe_id==Recipe.id)&(CookingHistory.user_id==Recipe.user_id))
             .where(Recipe.user_id==u.id).order_by(CookingHistory.created_at.desc(),CookingHistory.id.desc())))
         cooked_counts=Counter(key_for(r) for r in completed)
-        rated_keys={r.preference_key for r in ratings};pools={}
-        result=[{**details(s,owned_recipe(s,u.id,r.recipe_id),pools),"cooked":r.preference_key in cooked_counts,"cooked_count":cooked_counts[r.preference_key]}
+        rated_keys={r.preference_key for r in ratings}
+        result=[{**details(s,owned_recipe(s,u.id,r.recipe_id)),"cooked":r.preference_key in cooked_counts,"cooked_count":cooked_counts[r.preference_key]}
                 for r in ratings]
-        result.extend({**details(s,r,pools),"cooked":True} for r in completed if key_for(r) not in rated_keys)
+        result.extend({**details(s,r),"cooked":True} for r in completed if key_for(r) not in rated_keys)
         return ok(result)
 
 @router.put("/recipes/{id}/rating",operation_id="put_recipe_rating")

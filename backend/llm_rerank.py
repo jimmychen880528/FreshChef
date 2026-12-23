@@ -50,14 +50,10 @@ def rule_reason(recipe,left):
     if urgent:
         items=[f"{when(d)}到期的{name}" for d,name in urgent[:2]]
         parts.append("用掉"+(" " if items[0][0].isdigit() else "")+"、".join(items))
-    # 冰箱有、只是這次沒勾的（in_stock_unselected）不說缺，另外說明。
-    unticked=[i["name"] for i in recipe["ingredients"] if not i["available"] and i.get("in_stock_unselected")]
-    missing=[n for n in missing_ingredients([i for i in recipe["ingredients"] if not i.get("in_stock_unselected")])]
-    if missing: parts.append(f"還缺 {len(missing)} 樣：{'、'.join(missing[:3])}{'等' if len(missing)>3 else ''}")
-    elif not unticked: parts.append("食材齊全")
+    missing=missing_ingredients(recipe["ingredients"])
+    parts.append(f"還缺 {len(missing)} 樣：{'、'.join(missing[:3])}{'等' if len(missing)>3 else ''}" if missing else "食材齊全")
     subs=list(dict.fromkeys(f"{i['name']}用{i['substitute']}代替" for i in recipe["ingredients"] if i.get("substitute") and i["available"]))
     if subs: parts.append("、".join(subs[:3]))
-    if unticked: parts.append(f"{'、'.join(unticked[:3])}{'等' if len(unticked)>3 else ''}冰箱有但這次沒勾")
     parts+=[w for w in recipe.get("warnings") or () if w.startswith("需要：")][:1]   # kitchenware_note 產生的缺廚具提醒
     if recipe.get("rating") is not None: parts.append(f"你的評價：{recipe['rating']} 星")
     elif recipe.get("preference_score",0)>0: parts.append("符合你評價過的食材或菜系")

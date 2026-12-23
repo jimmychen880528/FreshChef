@@ -1,7 +1,7 @@
-"""對話裡說要用的庫存（asked_stock）與「冰箱有、這次沒勾」的標記與理由（不連資料庫）。"""
+"""對話裡說要用的庫存（asked_stock）與優先食材的排序（不連資料庫）。"""
 import pytest
 from backend.recipe_chat import asked_stock
-from backend.recipes import mark_unselected
+from backend.recipes import priority_ids,priority_foods
 from backend.llm_rerank import rule_reason
 
 # chef 示範帳號的庫存品名（scripts 種子清單）
@@ -56,19 +56,23 @@ def test_llm_keywords_and_avoid():
     assert names("想煮鮭魚",avoid=["鮭魚"])==[]
     assert names("番茄料理",avoid=["小番茄"])==["牛番茄"]
 
-def recipe(*rows):
-    return {"ingredients":[{"ingredient_id":i,"name":n,"available":a} for n,i,a in rows],"warnings":[]}
+def recipe(*rows,**kw):
+    return {"title":"菜","tool_ids":[],"ingredients":[{"ingredient_id":i,"name":n,"available":a} for n,i,a in rows],"warnings":[],**kw}
 
-def test_mark_and_reason():
-    r=recipe(("雞蛋",1,True),("鮭魚",None,False),("松露",None,False))
-    marked=mark_unselected(r,[{"id":8,"name":"三文魚"}])   # 同義詞也算
-    flags=[i.get("in_stock_unselected",False) for i in marked["ingredients"]]
-    assert flags==[False,True,False] and [i["available"] for i in marked["ingredients"]]==[True,False,False]
-    assert rule_reason(marked,{})=="還缺 1 樣：松露；鮭魚冰箱有但這次沒勾"
-    only=mark_unselected(recipe(("雞蛋",1,True),("鮭魚",None,False)),[{"id":8,"name":"鮭魚"}])
-    assert rule_reason(only,{})=="鮭魚冰箱有但這次沒勾"   # 不說「食材齊全」，也不說缺
-    assert rule_reason(r,{})=="還缺 2 樣：鮭魚、松露"       # 沒標記時照舊
-    assert mark_unselected(r,[])==r
+def test_priority_ids_cover_all_batches_of_the_food():
+    foods=[{"id":1,"name":"鮭魚"},{"id":2,"name":"三文魚"},{"id":3,"name":"雞蛋"}]
+    assert priority_ids(foods,{"ingredient_ids":[2]})=={1,2}      # 食譜連到最早到期的那一批，同一種都算
+    assert priority_ids(foods,{})==set() and priority_ids(foods,{"ingredient_ids":[]})==set()
+
+def test_priority_foods_group_batches_by_food():
+    """用到幾種主食材用標準名算：同一種食材的兩批（鮭魚、三文魚）只算一種。"""
+    foods=[{"id":1,"name":"鮭魚"},{"id":2,"name":"三文魚"},{"id":3,"name":"雞蛋"},{"id":4,"name":"板豆腐"}]
+    got=priority_foods(foods,{"ingredient_ids":[2,4]})
+    assert set(got)=={1,2,4} and got[1]==got[2]!=got[4]
+
+def test_reason_has_no_unticked_wording():
+    assert rule_reason(recipe(("雞蛋",1,True),("松露",None,False)),{})=="還缺 1 樣：松露"
+    assert rule_reason(recipe(("雞蛋",1,True)),{})=="食材齊全"
 
 @pytest.mark.parametrize("message,keywords,want",[
     ("我想煮牛番茄",["番茄"],["牛番茄"]),     # 指名品種：AI 回大類「番茄」也只加牛番茄（實測 Qwen）

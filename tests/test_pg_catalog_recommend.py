@@ -55,7 +55,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         mine=by_title["炒蛋"]
         assert mine["missing_kitchenware"]==["炒鍋"] and mine["warnings"][-1]=="需要：炒鍋（你目前沒有）"
         assert "minutes" not in mine and CATALOG_NOTE in mine["warnings"]
-        assert mine["ingredients"][0]=={"ingredient_id":food,"name":egg,"quantity":2.0,"unit":"顆","available":True,"in_stock_unselected":False}
+        assert mine["ingredients"][0]=={"ingredient_id":food,"name":egg,"quantity":2.0,"unit":"顆","available":True}
         assert mine["ingredients"][1]["ingredient_id"] is None and mine["ingredients"][1]["available"] is True
         # 推薦回應多了 reason／source／source_url（不存資料庫），其餘欄位與 GET /recipes/{id} 相同。
         assert mine["reason"]==f"用掉 2 天後到期的{egg}；食材齊全；需要：炒鍋（你目前沒有）" and mine["source"]==CATALOG_MODEL and mine["source_url"] is None and mine["ranked_by"]=="rule"

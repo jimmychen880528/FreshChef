@@ -82,7 +82,7 @@ def test_recipe_chat(monkeypatch):
         # 1. 食譜庫命中：關鍵字＝這次測試的 tag，只會命中測試資料；只送描述與先前描述給 Qwen
         out,titles=ask("想吃蛋",{"keywords_zh":[tag]},history=["昨天吃麵"])
         assert sorted(titles)==["炒蛋","蒸蛋","蛋花湯"] and out["ranked_by"]=="ai"
-        assert out["note"]=="從你的食譜庫找到 3 道" and out["understood"]==tag
+        assert out["note"]=="從你的食譜庫找到 3 道；以你說的雞蛋為主" and out["understood"]==tag   # 說到庫存的雞蛋：它是這次的主食材
         sent=llm[0].parsed[0]   # 只送描述、先前描述與目前勾選的設定，沒有使用者資料
         assert len(llm[0].parsed)==1 and set(sent)=={"history","message","settings"}
         assert (sent["history"],sent["message"],sent["settings"]["推薦道數"])==(["昨天吃麵"],"想吃蛋",3)

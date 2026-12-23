@@ -52,13 +52,13 @@ def test_substitutes(monkeypatch):
              for n in ("鮪魚罐頭","甜椒","雞蛋")}
         def dish(out,name): return next(r for r in out if r["title"]==f"{name}料理-{tag}")
 
-        # 對話：勾雞蛋、說「我想煮鮪魚」→ 鮪魚罐頭自動算進來，note 說明是代替
+        # 對話：勾雞蛋、說「我想煮鮪魚」→ 鮪魚罐頭是這次的主食材（不改表單），note 說明是代替
         out=call("POST","/recipes/chat",data={"servings":2,"count":10,"message":"我想煮鮪魚","ingredient_ids":[ids["雞蛋"]]})
-        assert out["applied"]["ingredient_ids"]==[ids["鮪魚罐頭"]]
-        assert out["note"].endswith("已幫你算進冰箱有的：鮪魚罐頭（代替鮪魚）")
+        assert "ingredient_ids" not in out["applied"]
+        assert out["note"].endswith("以你說的鮪魚罐頭（代替鮪魚）為主")
         r=dish(out["recipes"],"鮪魚")
         food=r["ingredients"][0]
-        assert (food["name"],food["ingredient_id"],food["available"],food["in_stock_unselected"])==("鮪魚",ids["鮪魚罐頭"],True,False)
+        assert (food["name"],food["ingredient_id"],food["available"])==("鮪魚",ids["鮪魚罐頭"],True) and "in_stock_unselected" not in food
         assert r["missing_ingredients"]==[] and r["reason"].startswith("食材齊全；鮪魚用鮪魚罐頭代替")
         assert "可用鮪魚罐頭代替鮪魚，份量與味道請自行調整。" in r["warnings"]
         assert call("GET",f"/recipes/{r['id']}")["warnings"]==r["warnings"]   # 詳細頁也看得到（存在 warnings）

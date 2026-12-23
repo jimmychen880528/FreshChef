@@ -3,7 +3,7 @@ import pytest
 from backend.synonyms import same_food,substitute,substitute_map
 from backend.recipe_rules import catalog_recipes,conflict
 from backend.recipe_chat import asked_stock
-from backend.recipes import mark_unselected
+from backend.recipes import priority_ids
 from backend.llm_rerank import rule_reason
 
 DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"difficulty":"all"}
@@ -65,6 +65,7 @@ def test_chat_adds_substitute():
     via={}   # 同一種的有庫存時不拿代替的
     assert asked_stock("想煮鮪魚",[*stock,{"id":4,"name":"鮪魚"}],via=via)==[4] and via=={}
 
-def test_unticked_substitute_is_flagged():
-    r={"ingredients":[{"ingredient_id":None,"name":"鮪魚","available":False}],"warnings":[]}
-    assert mark_unselected(r,[{"id":1,"name":"鮪魚罐頭"}])["ingredients"][0]["in_stock_unselected"] is True
+def test_substitute_counts_as_priority():
+    """對話說「鮪魚」、用鮪魚罐頭代替：罐頭那一批是優先食材，食譜的「鮪魚」連到它，所以這道菜排前面。"""
+    r=recipe_for("鮪魚",["鮪魚罐頭"])
+    assert r["ingredients"][0]["ingredient_id"] in priority_ids([{"id":1,"name":"鮪魚罐頭"}],{"ingredient_ids":[1]})

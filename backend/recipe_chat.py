@@ -339,7 +339,7 @@ def matched(recipe,wish:Wish):
     """最終食譜命中的關鍵字（最多 3 個），附在理由後面。"""
     return [k for k in [*wish.keywords_zh,*wish.styles] if hit(recipe,k)][:3]
 
-# ── 對話裡說要用的庫存（有勾選食材時，自動算進這次的食材）──
+# ── 對話裡說要用的庫存（這次的主食材）──
 _CLAUSE=re.compile("[，,。；;！!？?\n]")
 SEASONINGS=frozenset(norm(x) for x in STAPLES)   # 常備調味料（不含蛋：蛋雖然不算缺料，「番茄炒蛋」的蛋要算）
 
