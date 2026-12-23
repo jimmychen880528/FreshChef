@@ -6,6 +6,7 @@ from PIL import Image
 from fastapi.testclient import TestClient
 from sqlalchemy import text,insert,delete
 from backend.main import create_app
+from backend.m2.team_recognition import TeamRecognition
 from backend.db import database_url,transaction
 from backend.inventory_rules import today_tw
 from backend.models import RecipeCatalog
@@ -44,8 +45,8 @@ def test_recipe_workflow(monkeypatch):
     with transaction() as s:
         s.execute(insert(RecipeCatalog),[entry(1,dish,["雞蛋","番茄"]),entry(2,milk_dish,["雞蛋","奶油"]),
                                          entry(3,other_dish,["雞蛋","番茄","青蔥"])])
-    def call(method,path,status=200,data=None,token=None,files=None):
-        r=client.request(method,"/api/v1"+path,json=data,files=files,headers={"Authorization":"Bearer "+token} if token else {})
+    def call(method,path,status=200,data=None,token=None,files=None,form=None):
+        r=client.request(method,"/api/v1"+path,json=data,data=form,files=files,headers={"Authorization":"Bearer "+token} if token else {})
         assert r.status_code==status,(method,path,r.status_code,r.text)
         assert r.json()["success"]==(status<400)
         return r.json().get("data")
@@ -73,11 +74,13 @@ def test_recipe_workflow(monkeypatch):
         png=io.BytesIO();Image.new("RGB",(10,10)).save(png,"PNG");raw=png.getvalue()
         call("POST","/ingredients/recognize",503,token=u,files={"file":("test.png",raw,"image/png")})
         call("POST","/ingredients/recognize",415,token=u,files={"file":("fake.jpg",b"not image","image/jpeg")})
-        def mock_generate(system,context,image=None):
-            assert image is not None and image[0]=="image/jpeg"
-            return {"items":[{"name":"雞蛋","confidence":0.5,"alternatives":["鴨蛋"],"expiry_date":None}]},"test-double"
-        monkeypatch.setattr("backend.ai_provider.generate",mock_generate)
-        monkeypatch.setattr("backend.ai_provider.configured",lambda vision=False:True)  # 以測試替身模擬「AI 已設定」
+        def mock_receipt(image, consent, mode):
+            assert image and consent and mode == "receipt"
+            return TeamRecognition().adapt({
+                "status": "ok", "http_status": 200, "finish_reason": "STOP",
+                "raw": {"ingredients": [{"candidates": ["雞蛋", "鴨蛋"]}]},
+            })
+        monkeypatch.setattr(app.state, "m2_food", mock_receipt)
         def pick(context):
             titles=[c["title"] for c in context["candidates"]]
             # 過敏（成員對牛奶過敏，奶油是乳製品）由程式先排除，LLM 根本看不到。
@@ -87,7 +90,7 @@ def test_recipe_workflow(monkeypatch):
             return {"picks":[{"index":titles.index(dish),"reason":"用掉明天到期的雞蛋"},
                              *({"index":i,"reason":"備選"} for i in others)]}
         before=call("GET","/ingredients",token=u)
-        assert call("POST","/ingredients/recognize?mode=receipt",token=u,files={"file":("test.png",raw,"image/png")})["items"][0]["alternatives"]==["鴨蛋"]
+        assert call("POST","/ingredients/recognize?mode=receipt",token=u,files={"file":("test.png",raw,"image/png")},form={"consent":"1"})["items"][0]["alternatives"]==["鴨蛋"]
         # LLM 挑的順序會照用，但理由一律由程式產生（LLM 寫的「明天」是錯的：雞蛋 2 天後到期）；回應多 reason／source（不存資料庫）。
         llm[0]=FakeLLM(pick)
         recipes=call("POST","/recipes/recommendations",data=data,token=u)

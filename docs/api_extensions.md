@@ -200,3 +200,8 @@
 - 原始 60 項契約檔及 baseline SQL 不做覆寫；擴充由 Alembic 0008 與後端實作管理。
 
 M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排序或排除，但仍顯示會員星等；開啟時將已評價 1–2 星的食譜排除，4–5 星優先，並參考相關食材與菜系。一週食譜保留原 M5 偏好規則。
+## W2 照片入庫確認與人工核對
+- POST /api/v1/ingredients/photo-intake：會員確認後最多 6 筆一次入庫、同一交易，資料初始 `review_pending=true`。保存方式可未知；未標示的效期不捏造。傳入包裝保存期限時沿用 M3 明確數值日數規則。
+- GET /api/v1/ingredients、GET /api/v1/ingredients/{id}：新增 `review_pending`（布林）和 `shelf_life`（包裝保存期限原文，可空），既有欄位不變。
+- PATCH /api/v1/ingredients/{id}：允許 `shelf_life`（可空）及 `review_pending:false`（人工核對完成）；原本的會員隔離與部分更新規則不變。
+- POST /api/v1/ingredients：原本可提供 `shelf_life`，現在持久保存原文；手動新增仍不會標記未修改。

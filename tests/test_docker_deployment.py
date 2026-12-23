@@ -29,7 +29,8 @@ def test_shared_db_and_dependencies():
     assert base["name"] == "freshchef-modern"
     assert base["services"]["postgres"]["volumes"] == ["pg_data:/var/lib/postgresql/data"]
     assert "postgres" not in s
-    assert yaml.safe_load(read("compose.full.yaml"))["volumes"] == {"m2_usage": None}
+    assert "volumes" not in yaml.safe_load(read("compose.full.yaml"))
+    assert "M2_USAGE_PATH" not in s["api"]["environment"]
     assert s["migrate"]["depends_on"]["postgres"]["condition"] == "service_healthy"
     assert s["api"]["depends_on"]["migrate"]["condition"] == "service_completed_successfully"
     assert s["web"]["depends_on"]["api"]["condition"] == "service_healthy"

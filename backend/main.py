@@ -100,7 +100,28 @@ def create_app(*, m2_service=None):
         if "/ingredients/recognize" in spec["paths"]:
             m2_contract = yaml.safe_load((CONTRACT.parent / "W2_M2_API.yaml").read_text(encoding="utf-8"))
             spec["paths"]["/ingredients/recognize"]["post"] = m2_contract["operation"]
+            category_operation = spec["paths"]["/ingredients/categories"]["get"]
+            category_operation.setdefault("parameters", []).append({
+                "name": "scope", "in": "query", "description": "recognition 只回傳五種辨識入庫分類",
+                "schema": {"type": "string", "enum": ["all", "recognition"], "default": "all"},
+            })
             spec["components"]["schemas"].update(m2_contract["schemas"])
+        if ("/ingredients/photo-intake","post") in implemented:
+            contract=yaml.safe_load((CONTRACT.parent / "W2_PHOTO_INTAKE_API.yaml").read_text(encoding="utf-8"))
+            spec["paths"]["/ingredients/photo-intake"]={"post":contract["operation"]}
+            schemas=spec["components"]["schemas"]
+            schemas.update(contract["schemas"])
+            estimate_request=schemas["ExpiryEstimate"]
+            estimate_request["required"].remove("storage")
+            estimate_request["properties"]["storage"]["nullable"]=True
+            estimate_request["properties"]["shelf_life"]={"type":"string","maxLength":40,"nullable":True}
+            schemas["ExpiryResult"]["properties"]["recommended_storage"]={
+                "type":"string","enum":["room_temperature","refrigerated","frozen",None],"nullable":True,
+            }
+            for model in ("Ingredient","IngredientCreate","IngredientUpdate"):
+                schemas[model]["properties"]["shelf_life"]={"type":"string","maxLength":40,"nullable":True}
+            schemas["Ingredient"]["properties"]["review_pending"]={"type":"boolean","default":False}
+            schemas["IngredientUpdate"]["properties"]["review_pending"]={"type":"boolean","enum":[False]}
         spec["servers"]=[{"url":"/api/v1"}]
         app.openapi_schema=spec
         return spec
