@@ -78,5 +78,5 @@ npm.cmd run build
 - 1,723/1,723 道目錄食譜可轉成推薦候選，來源 JSON 與使用者提供檔案逐位元相同。
 - 422 個 pytest 測試通過，19 個需隔離 PostgreSQL 的測試略過，另有 247 個 subtests 通過。
 - TypeScript 型別檢查、Vite production build、前端離線邏輯檢查，以及 60/60 原始 API 靜態契約檢查通過。
-- M6 整合版沿用 main 的 0008，週計畫欄位接續使用 0009 和 0010。
+- M6 整合版沿用 main 的 0008，M2 使用 0009、0010，週計畫欄位接續使用 0011 和 0012。
 - 測試使用可用的已安裝依賴；受網路限制未重新下載完整鎖檔依賴。未修改 uv.lock 或 package-lock.json。

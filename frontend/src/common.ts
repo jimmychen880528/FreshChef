@@ -1,5 +1,6 @@
 import './style.css';
 import './integration.css';
+import {ApiError} from './api';
 export function el<T extends HTMLElement=HTMLElement>(id: string): T {
   const node=document.getElementById(id);
   if (!node) throw new Error('缺少 UI: '+id);
@@ -9,9 +10,7 @@ export function escape(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] ?? c));
 }
 export const errorBlock='<p class="error" role="alert" data-error></p>';
-export function errorText(e:unknown):string {
-  return e instanceof Error ? e.message : '操作失敗';
-}
+export function errorText(e:unknown):string {return e instanceof ApiError && e.requestId ? e.message+'（請求編號：'+e.requestId+'）' : e instanceof Error?e.message:'操作失敗';}
 export function value(form:FormData,name:string):string {return String(form.get(name)??'');}
 export type Page = string|number;
 export interface ViewContext {

@@ -1,12 +1,21 @@
 import './weekly_history.css';
 import {ratingWidget,updateRating,type Rated,type RatingResult} from './ratings';
 /** UI-016/017：保存報價快照；W2 先預覽再確認。 */
-import {api,token} from './api';
+import {api as request,ApiError,token} from './api';
 import {escape as E,errorBlock,errorText,value,type ViewContext} from './common';
 import {quantity,safeSource,type PriceOffer} from './market_rules';
 
 import type {ShoppingDraft} from './shopping';
 import {weekDates} from './dashboard';
+// Keep diagnostic IDs out of M6 messages without changing shared error handling.
+async function api<T>(...args:Parameters<typeof request>):Promise<T>{
+  try{return await request<T>(...args);}
+  catch(error){
+    if(error instanceof ApiError)throw new Error(error.message);
+    throw error;
+  }
+}
+
 export interface PlanDay extends Rated {main_group?:string;catalog_id?:number;recipe_id?:number;source_url?:string;license?:string;demo_portions?:boolean;fresh?:string[];missing_groups?:string[];day:number;title:string;tool:string;ingredients:(Omit<ShoppingDraft,"checked">&{checked?:boolean})[];steps:string[]}
 type WeeklyOffer=Omit<PriceOffer,'source_type'> & {source_type:PriceOffer['source_type']|'live'|'wholesale'|'reference';product_title?:string};
 export interface PlanPurchase {name:string;quantity:number;unit:string;offer:WeeklyOffer;packs:number;total:number}
@@ -40,7 +49,7 @@ export function planShoppingPayload(p:MealPlan,f:FormData){
   })};
 }
 export const money=(n:number)=>'NT$ '+n.toLocaleString('zh-TW',{maximumFractionDigits:0});
-export const difference=(p:MealPlan)=>Math.round(p.budget)-Math.round(p.estimated_total);
+export const difference=(p:MealPlan)=>Math.round((p.budget-p.estimated_total)*100)/100;
 export const hasDemo=(p:MealPlan)=>p.purchases.some(x=>x.offer.source_type==='demo');
 const disclaimer='<p class="notice">七天七餐晚餐的採買預算估算，非全日飲食、健康或減重計畫。依預算、廚具與選用條件排列，不為湊預算縮減份量，只扣抵採買需求，不更動冰箱紀錄。請核對食材與調味料成分、交叉接觸，報價及供貨不代表現況。估價不含運費、促銷或其他餐次。</p>';
 const link=(p:string|number,label:string)=>'<a class="action" href="#'+E(p)+'">'+E(label)+'</a>';

@@ -1,0 +1,59 @@
+operation:
+  tags: [Ingredients]
+  summary: 照片食材一批入庫（最多六種）
+  description: 會員確認後才寫入；每批使用同一資料庫交易。新增資料的 review_pending 為 true。未取得保存方式時允許 null。
+  operationId: post_ingredients_photo_intake
+  security:
+    - BearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/PhotoIntakeBatch'
+  responses:
+    '201':
+      description: 整批儲存成功
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [success, data]
+            properties:
+              success: {type: boolean, enum: [true]}
+              data:
+                type: array
+                items: {$ref: '#/components/schemas/Ingredient'}
+    '400': {$ref: '#/components/responses/E400'}
+    '401': {$ref: '#/components/responses/E401'}
+    '403': {$ref: '#/components/responses/E403'}
+    '500': {$ref: '#/components/responses/E500'}
+schemas:
+  PhotoIntakeBatch:
+    type: object
+    additionalProperties: false
+    required: [items]
+    properties:
+      items:
+        type: array
+        minItems: 1
+        maxItems: 6
+        items:
+          $ref: '#/components/schemas/PhotoIntakeItem'
+  PhotoIntakeItem:
+    type: object
+    additionalProperties: false
+    required: [name, purchase_date]
+    properties:
+      name: {type: string, minLength: 1, maxLength: 80}
+      purchase_date: {type: string, format: date}
+      expiry_date: {type: string, format: date, nullable: true}
+      estimate_expiry:
+        type: boolean
+        nullable: true
+        description: 日期缺失時，true 由 M3 計算。false 使用人工指定的日期（來源記為未知），空白則保留缺值。省略沿用既有包裝處理。
+      shelf_life: {type: string, maxLength: 40, nullable: true}
+      storage: {type: string, enum: [refrigerated, frozen, room_temperature, null], nullable: true}
+      category_ids:
+        type: array
+        items: {type: integer, minimum: 1}

@@ -2,7 +2,7 @@ operation:
   tags:
   - Ingredients
   summary: 辨識食材或收據
-  description: food 回傳 M2 六欄，首選加備選最多三個。receipt 保留既有收據契約。由使用者核對後另送入庫。
+  description: food 與 receipt 共用六欄，首選加備選最多三個。購買日期為辨識請求當下的台灣日期預設，入庫時可修改。
   operationId: post_ingredients_recognize
   x-priority: P1
   x-implementation-status: planned
@@ -19,18 +19,18 @@ operation:
                 enum:
                 - true
               data:
-                anyOf:
-                - $ref: '#/components/schemas/FoodRecognition'
-                - $ref: '#/components/schemas/Recognition'
+                $ref: '#/components/schemas/FoodRecognition'
             required:
             - success
             - data
           example:
             success: true
             data:
+              purchase_date: '2026-12-10'
+              category_suggestions: [[{name: 雞蛋, categories: [蛋]}, {name: 鴨蛋, categories: [蛋]}]]
               items:
               - name: 雞蛋
-                category: 蛋類
+                category: 蛋
                 storage_method: 冷藏
                 shelf_life: null
                 alternatives:
@@ -47,7 +47,7 @@ operation:
     '415':
       $ref: '#/components/responses/E415'
     '429':
-      description: Gemini 額度或本機帳本暫停
+      description: Gemini 額度不足
     '504':
       description: Gemini 等候逾時
     '500':
@@ -79,9 +79,10 @@ operation:
               type: string
               enum:
               - '1'
-              description: food 模式啟用時須確認這張圖可外送，receipt 沿用原流程。
+              description: 兩種模式都必須由使用者確認此圖可外送。
           required:
           - file
+          - consent
   x-api-id: API-021
   x-week: W4
   x-module: Ingredients
@@ -91,7 +92,28 @@ schemas:
     type: object
     required:
     - items
+    - purchase_date
+    - category_suggestions
     properties:
+      purchase_date:
+        type: string
+        format: date
+        description: API 收到圖片請求時的台灣日期，使用者在入庫前可以修改。
+      category_suggestions:
+        type: array
+        description: 與 items 同序，每組按候選名稱提供主站分類建議。
+        items:
+          type: array
+          items:
+            type: object
+            required: [name, categories]
+            properties:
+              name:
+                type: string
+              categories:
+                type: array
+                items:
+                  type: string
       items:
         type: array
         items:

@@ -380,7 +380,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         }
       };
       if(pending){
-        root.innerHTML=heading(11,'先處理尚未確認結果的料理請求')+'<div class="card"><p>上一筆料理可能已完成。請先查看料理日記，或重送原請求以查詢結果。</p><form id="retry-complete">'+errorBlock+'<button class="primary" type="submit">重送原請求</button></form><div class="bar">'+link(21,'先查看料理日記')+'<button id="discard" type="button">放棄本機重送紀錄</button></div><p>若查驗紀錄後確定不再重送，才放棄；這不會復原資料庫已提交的料理。</p></div>';
+        root.innerHTML=heading(11,'先處理尚未確認結果的料理請求')+'<div class="card"><p>上一筆可能已成功，不要重新建立 UUID。請用相同內容重送，後端會回原結果。</p><p class="muted">請求識別碼：'+E(pending.request_id)+'</p><form id="retry-complete">'+errorBlock+'<button class="primary" type="submit">重送原請求</button></form><div class="bar">'+link(21,'先查看料理日記')+'<button id="discard" type="button">放棄本機重送紀錄</button></div><p>若查驗紀錄後確定不再重送，才放棄；這不會復原資料庫已提交的料理。</p></div>';
         bindForm('retry-complete',(_,alive)=>submit(pending,alive));el('discard').onclick=()=>{if(confirm('已查看料理日記並確認不再重送？放棄不會復原資料庫紀錄。')){savePending(id,null);go('11/'+id);}};return;
       }
       const all=await api<Ingredient[]>('member','/ingredients');if(!active(n))return;

@@ -13,6 +13,7 @@ EXPECTED={
 EXTENSION_ROUTES={
     ("/recipe-catalog","get"):"get_recipe_catalog",
     ("/recipes/chat","post"):"post_recipes_chat",
+    ("/ingredients/photo-intake","post"):"post_ingredients_photo_intake",
     ("/recipes/{id}/rating","put"):"put_recipe_rating",
     ("/recipe-catalog/{id}/rating","put"):"put_recipe_catalog_rating",
     ("/meal-plans/{id}/days/{day}/rating","put"):"put_meal_plan_day_rating",
@@ -21,6 +22,7 @@ EXTENSION_ROUTES={
 # 原 60 項中只新增「選填欄位」的端點：路由與 operationId 不變（仍算原 60 項），擴充內容須記載於 docs/api_extensions.md。
 FIELD_EXTENSIONS={
     ("/recipes/recommendations","post"),("/recipes/{id}","get"),("/recipes/history","get"),("/meal-plans","post"),("/meal-plans/{id}","get"),
+    ("/ingredients","get"),("/ingredients","post"),("/ingredients/{id}","get"),("/ingredients/{id}","patch"),
 }
 EXTENSIONS_DOC="docs/api_extensions.md"
 

@@ -33,7 +33,7 @@ export function createAdminStatus(ctx:{root:HTMLElement;active:(n:number)=>boole
       if(!ctx.active(n))return;
       const count=s.requests.status_classes;
       const services=Object.entries(s.services).map(([key,v])=>'<tr><td>'+E(name[key]??key)+'</td><td>'+E(configLabel[s.configuration[key]]??'未知')+'</td><td>'+E(v.ok)+'</td><td>'+E(v.unavailable+v.failed)+'</td><td>'+E(v.last_outcome?outcomeLabel[v.last_outcome]??'未知':'尚未呼叫')+'</td><td>'+when(v.last_at)+'</td></tr>').join('');
-      const recent=s.recent.map(v=>'<tr><td>'+when(v.at)+'</td><td>'+E(v.method)+'</td><td class="ops-route">'+E(v.route)+'</td><td>'+E(v.status===0?'未回應':v.status)+(v.stream_failed?'（串流中斷）':'')+'</td><td>'+millis(v.duration_ms)+'</td></tr>').join('');
+      const recent=s.recent.map(v=>'<tr><td>'+when(v.at)+'</td><td>'+E(v.method)+'</td><td class="ops-route">'+E(v.route)+'</td><td>'+E(v.status===0?'未回應':v.status)+(v.stream_failed?'（串流中斷）':'')+'</td><td>'+millis(v.duration_ms)+'</td><td><code class="ops-id">'+E(v.request_id)+'</code></td></tr>').join('');
       ctx.root.innerHTML=heading+
         '<div class="bar"><span class="muted">更新於 '+when(new Date().toISOString())+'</span><button id="ops-refresh" type="button">重新整理</button></div>'+
         '<div class="ops-grid">'+metric('PostgreSQL',E(dbLabel[s.database.status]??'未知'),'僅連線與 migration；非完整資料驗收')+
@@ -44,8 +44,8 @@ export function createAdminStatus(ctx:{root:HTMLElement;active:(n:number)=>boole
         metric('P95 回應時間',millis(s.requests.p95_ms),'最近 '+s.requests.p95_sample_size+' 筆樣本')+'</div>'+
         '<section class="card"><h2>HTTP 狀態分布</h2><div class="bar ops-status-counts">'+Object.entries(count).map(([k,v])=>'<span><strong>'+E(k==='other'?'其他／未回應':k)+'</strong> '+E(v)+'</span>').join('')+'</div></section>'+
         '<section class="card"><h2>外部服務</h2><p class="muted">本機設定檢查不會主動呼叫 AI 或寄信。次數為此程序實際服務嘗試，成功不代表輸出正確。</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">服務</th><th scope="col">設定</th><th scope="col">成功</th><th scope="col">不可用／失敗</th><th scope="col">最近結果</th><th scope="col">時間（台北）</th></tr></thead><tbody>'+services+'</tbody></table></div></section>'+
-        '<section class="card"><h2>最近請求（最多 20 筆）</h2><p class="muted">僅保留路由範本、狀態、時間、耗時。不顯示帳號、密碼或原始網址。</p>'+
-        (recent?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">時間（台北）</th><th scope="col">方法</th><th scope="col">路由範本</th><th scope="col">狀態</th><th scope="col">耗時</th></tr></thead><tbody>'+recent+'</tbody></table></div>':'<p>尚無請求紀錄。</p>')+'</section>';
+        '<section class="card"><h2>最近請求（最多 20 筆）</h2><p class="muted">僅保留路由範本、狀態、時間、耗時、請求編號；不顯示帳號、密碼或原始網址。</p>'+
+        (recent?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">時間（台北）</th><th scope="col">方法</th><th scope="col">路由範本</th><th scope="col">狀態</th><th scope="col">耗時</th><th scope="col">請求編號</th></tr></thead><tbody>'+recent+'</tbody></table></div>':'<p>尚無請求紀錄。</p>')+'</section>';
       el('ops-refresh').onclick=()=>ctx.go('status');
     }catch(e){
       if(!ctx.active(n))return;

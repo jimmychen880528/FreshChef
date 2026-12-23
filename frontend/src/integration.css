@@ -100,3 +100,30 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;paddi
 .recipe-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .recipe-results .card{display:flex;flex-direction:column}.recipe-results .recipe-art{min-height:72px;font-size:2.2rem}
 .recipe-results .card p{text-wrap:pretty;line-break:strict}.recipe-results .card>.action{margin-top:auto;text-align:center}
+/* 六格確認以每批六筆為上限，窄螢幕依可用空間調整欄數。 */
+dialog.photo-intake-dialog{width:min(54rem,calc(100% - 24px));max-height:90dvh;padding:clamp(10px,3vw,22px);overflow:auto}
+.intake-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.intake-heading h2{margin:0}
+.photo-intake-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.photo-intake-card{min-width:0;padding:10px;display:grid;align-content:start;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ingredient-art-frame{display:grid;place-items:center;min-height:64px;border-radius:8px;background:var(--surface)}
+.ingredient-art-frame img,.ingredient-editor-art{width:min(100%,108px);aspect-ratio:1;object-fit:contain}
+.ingredient-art-frame:has(img[hidden])::after{content:'無插圖';color:var(--muted)}
+.photo-intake-name{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;text-align:center}
+.photo-intake-name h3{margin:0;max-width:100%;overflow-wrap:anywhere;font-size:1rem}
+.intake-category{padding:3px 9px;border-radius:999px;background:#e0e4ec;color:#2d3853;font-size:.8rem;font-weight:700}
+.intake-category[data-category="蛋"]{background:#f6d993;color:#533409}
+.intake-category[data-category="豆"]{background:#e8d5ed;color:#513354;border-radius:5px}
+.intake-category[data-category="海鮮"]{background:#d0e9f7;color:#144656;border-radius:5px 13px}
+.intake-category[data-category="肉"]{background:#f6d1cf;color:#6e2929;border-radius:8px}
+.intake-category[data-category="蔬菜"]{background:#d8ebc9;color:#305229;border-radius:14px 5px}
+.photo-intake-card label{min-width:0;display:grid;gap:3px;color:var(--muted);font-size:.8rem}
+.photo-intake-card label :is(input,select){box-sizing:border-box;min-width:0;width:100%;padding:6px;font-size:.9rem}
+.intake-expiry-status{margin:0;font-size:.75rem;overflow-wrap:anywhere}
+.photo-intake-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--surface);padding:10px 0 2px}
+.photo-intake-actions .muted{margin-right:auto}
+.review-tag{background:#f3e5c7;color:#70521b;text-decoration:underline;font-weight:600}
+.review-tag:focus-visible{outline:2px solid var(--primary)}
+@media(max-width:720px){.photo-intake-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:335px){.photo-intake-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:500px){.ingredient-art-frame img{width:min(100%,76px)}}
