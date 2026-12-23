@@ -52,7 +52,7 @@ def merge_pending(s,uid,items):
         key=(canonical(item.name),item.unit)
         wanted[key]=max(wanted.get(key,0),item.quantity)
     rows=list(s.scalars(select(ShoppingItem).where(ShoppingItem.user_id==uid,
-        ShoppingItem.checked.is_(False)).order_by(ShoppingItem.id).with_for_update()))
+        ShoppingItem.checked.is_(False)).order_by(ShoppingItem.quantity.desc(),ShoppingItem.id).with_for_update()))
     for (name,unit),qty in wanted.items():
         row=next((candidate for candidate in rows
                   if candidate.unit==unit and canonical(candidate.name)==name),None)

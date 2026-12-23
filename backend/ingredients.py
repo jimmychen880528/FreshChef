@@ -96,10 +96,10 @@ def create_batch(session,uid,values,source="confirmed_intake"):
     shelf_life=values.pop("shelf_life",None)
     normalized_name=normalize_food_name(values["name"])
     canonical_name=canonical(normalized_name)
-    if canonical_name!=normalized_name:
+    if canonical_name!=normalized_name and values.get("expiry_date") is None:
         # An alias recognized from intake must not create a second stock entry
-        # when its canonical food is already present. Canonical-name purchases
-        # still create distinct batches as before.
+        # when its canonical food is already present. An explicitly supplied
+        # expiry identifies a separate batch and must always be retained.
         existing=list(session.scalars(select(Ingredient).where(
             Ingredient.user_id==uid,Ingredient.deleted_at.is_(None),
             Ingredient.stock_status=="remaining").order_by(Ingredient.expiry_date,Ingredient.id)))
