@@ -6,8 +6,9 @@ from sqlalchemy import select, delete, text, func
 from .auth import ok, message, utc
 from .security import Claims, authorized, require, invalid, fail, now
 from .models import Ingredient, IngredientCategory, FoodCategory, FoodCatalog, FoodCatalogCategory
-from .inventory_rules import estimate_expiry as suggest_expiry, expiry_status, storage_rule, today_tw
+from .inventory_rules import estimate_expiry as suggest_expiry, expiry_status, normalize_food_name, storage_rule, today_tw
 from .inventory_schemas import IngredientCreate, IngredientPatch, Consume, Estimate, Status
+from .synonyms import canonical
 
 router=APIRouter(prefix="/api/v1")
 Member=Annotated[Claims,Depends(require("user"))]
@@ -93,9 +94,25 @@ def create_batch(session,uid,values,source="confirmed_intake"):
     """Create one stock batch through the M3-owned inventory path."""
     values=dict(values)
     shelf_life=values.pop("shelf_life",None)
+    normalized_name=normalize_food_name(values["name"])
+    canonical_name=canonical(normalized_name)
+    if canonical_name!=normalized_name:
+        # An alias recognized from intake must not create a second stock entry
+        # when its canonical food is already present. Canonical-name purchases
+        # still create distinct batches as before.
+        existing=list(session.scalars(select(Ingredient).where(
+            Ingredient.user_id==uid,Ingredient.deleted_at.is_(None),
+            Ingredient.stock_status=="remaining").order_by(Ingredient.expiry_date,Ingredient.id)))
+        match=next((row for row in existing if canonical(row.name)==canonical_name),None)
+        if match is not None:
+            return match
     if values.get("purchase_date") is None:
         values["purchase_date"]=today_tw()
-    if values.get("expiry_date") is None and shelf_life:
+    if values.get("storage") is None:
+        rule=storage_rule(values["name"])
+        if rule is not None:
+            values["storage"]=rule["storage"]
+    if values.get("expiry_date") is None:
         suggestion=estimate_values(values["name"],values.get("storage"),values["purchase_date"],
                                    values.get("opened_date"),shelf_life)
         values["expiry_date"]=suggestion["estimated_date"]
@@ -183,7 +200,12 @@ def catalog(claims:Member,keyword:str="",category_id:QueryID=None):
         q=select(FoodCatalog)
         if keyword:
             if "\x00" in keyword: invalid("keyword 不合法")
-            q=q.where(func.strpos(func.lower(FoodCatalog.name),keyword.strip().lower())>0)
+            clean=keyword.strip()
+            normalized=canonical(clean)
+            if normalized!=clean.casefold():
+                q=q.where(func.lower(FoodCatalog.name)==normalized.lower())
+            else:
+                q=q.where(func.strpos(func.lower(FoodCatalog.name),clean.lower())>0)
         if category_id is not None:
             q=q.where(select(FoodCatalogCategory.catalog_id).join(FoodCategory,FoodCategory.id==FoodCatalogCategory.category_id).where(FoodCatalogCategory.catalog_id==FoodCatalog.id,FoodCategory.id==category_id,FoodCategory.active.is_(True)).exists())
         items=[]

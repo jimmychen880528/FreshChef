@@ -6,7 +6,7 @@ from .security import authorized,invalid,fail
 from .ingredients import Member,Ident
 from .models import ShoppingItem,Recipe,RecipeIngredient
 from .shopping_schemas import ShoppingInput,ShoppingPatch,ShoppingFromRecipe
-from .shopping_rules import confirmed_quantities
+from .synonyms import canonical
 
 router=APIRouter(prefix="/api/v1")
 
@@ -46,13 +46,22 @@ def delete_item(id:Ident,claims:Member):
     return message()
 
 def merge_pending(s,uid,items):
-    """給食譜及未來週晚餐共用。取待買同名同單位最大需求，不累加，不改已買。"""
-    for (name,unit),qty in confirmed_quantities(items).items():
-        row=s.scalar(select(ShoppingItem).where(ShoppingItem.user_id==uid,ShoppingItem.checked.is_(False),
-            ShoppingItem.name==name,ShoppingItem.unit==unit)
-            .order_by(ShoppingItem.quantity.desc(),ShoppingItem.id).limit(1).with_for_update())
-        if row is None:s.add(ShoppingItem(user_id=uid,name=name,unit=unit,quantity=qty,checked=False))
-        elif row.quantity<qty:row.quantity=qty
+    """取同義名稱與單位的待買項目最大需求，不累加、不改已買。"""
+    wanted={}
+    for item in items:
+        key=(canonical(item.name),item.unit)
+        wanted[key]=max(wanted.get(key,0),item.quantity)
+    rows=list(s.scalars(select(ShoppingItem).where(ShoppingItem.user_id==uid,
+        ShoppingItem.checked.is_(False)).order_by(ShoppingItem.id).with_for_update()))
+    for (name,unit),qty in wanted.items():
+        row=next((candidate for candidate in rows
+                  if candidate.unit==unit and canonical(candidate.name)==name),None)
+        if row is None:
+            row=ShoppingItem(user_id=uid,name=name,unit=unit,quantity=qty,checked=False)
+            s.add(row)
+            rows.append(row)
+        elif row.quantity<qty:
+            row.quantity=qty
     s.flush()
 
 @router.post("/shopping/from-recipe",operation_id="post_shopping_from_recipe")
@@ -60,10 +69,10 @@ def from_recipe(data:ShoppingFromRecipe,claims:Member):
     with authorized(claims) as (s,u,_):
         recipe=s.scalar(select(Recipe.id).where(Recipe.id==data.recipe_id,Recipe.user_id==u.id).with_for_update())
         if recipe is None:fail(404,"NOT_FOUND","食譜不存在或不可存取")
-        missing={(name,unit) for name,unit in s.execute(select(RecipeIngredient.name,RecipeIngredient.unit).where(
+        missing={(canonical(name),unit) for name,unit in s.execute(select(RecipeIngredient.name,RecipeIngredient.unit).where(
             RecipeIngredient.user_id==u.id,RecipeIngredient.recipe_id==recipe,RecipeIngredient.available.is_(False)))}
         # 驗證整批，僅接受已保存的缺料名稱及單位，數量由使用者確認。
-        if any((x.name,x.unit) not in missing for x in data.items):
+        if any((canonical(x.name),x.unit) not in missing for x in data.items):
             invalid("採買項目不在此食譜缺料清單")
         merge_pending(s,u.id,data.items)
         return ok(shopping_list(s,u.id))
