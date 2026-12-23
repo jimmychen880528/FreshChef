@@ -35,7 +35,7 @@ const {recognitionForm,suggestedCategoryNames}=await import(pathToFileURL(join(o
 const {photoPayload,reviewItem}=await import(pathToFileURL(join(out,'photo-intake.mjs')));
 const {recognizedStorage}=await import(pathToFileURL(join(out,'intake-storage.mjs')));
 const {ingredientArtSources}=await import(pathToFileURL(join(out,'ingredient-art.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,addIngredients,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,addIngredients,stockLine,stockTag,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -128,6 +128,13 @@ assert.ok(completenessBadge({missing_ingredients:['青蔥']}).includes('缺 1 �
 assert.ok(completenessBadge({missing_ingredients:['青蔥'],ingredients:[ing('青蔥','true')]}).includes('缺 1 項：青蔥'));
 assert.ok(completenessBadge({missing_ingredients:[],ingredients:[ing('青蔥',true)]}).includes('✅ 食材齊全'));
 console.log('PASS 缺料與「冰箱有，這次沒勾」分開顯示（沒標記時全部算缺）');
+const have={available:true},gap={available:false},cold={available:false,in_stock_unselected:true};
+assert.equal(stockLine([have,have,have,have,cold,cold,gap,gap,gap]),'6 項有庫存（2 項這次沒勾）／9 項食材');
+assert.equal(stockLine([have,gap]),'1 項有庫存／2 項食材');assert.equal(stockLine([]),'0 項有庫存／0 項食材');
+assert.equal(stockLine([have,{available:false,in_stock_unselected:'true'}]),'1 項有庫存／2 項食材');
+assert.equal(stockTag(have),'<span class="tag">有庫存</span>');assert.equal(stockTag(cold),'<span class="tag in-stock">冰箱有，這次沒勾</span>');
+assert.equal(stockTag(gap),'<span class="tag warn">缺少</span>');assert.equal(stockTag({available:true,in_stock_unselected:true}),'<span class="tag">有庫存</span>');
+console.log('PASS 庫存行與詳細頁標籤：沒勾的算有庫存（沒標記時照舊）');
 assert.deepEqual(addIngredients([3],[5,3,9,'7',1.5,-1],[1,3,5,7]),[3,5]);
 assert.deepEqual(addIngredients([3],undefined,[3,5]),[3]);assert.deepEqual(addIngredients([],null,[1]),[]);assert.deepEqual(addIngredients([2],[1],[1,2]),[2,1]);
 console.log('PASS 對話自動勾選的食材（applied.ingredient_ids）併入這次的勾選');

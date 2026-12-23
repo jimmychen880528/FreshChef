@@ -33,6 +33,17 @@ export function servingsText(r:{servings:unknown;base_servings?:unknown}):string
   const b=r.base_servings;
   return typeof b==='number'&&b>0&&b!==r.servings?'已依 '+E(r.servings)+' 人份換算（原食譜 '+E(b)+' 人份）':E(r.servings)+' 人份';
 }
+/** 冰箱有、只是這次沒勾（只在推薦、對話與詳細頁的回應裡；沒有這個欄位＝false）。 */
+const unticked=(i:{available?:unknown;in_stock_unselected?:unknown})=>!i.available&&i.in_stock_unselected===true;
+/** 卡片的庫存行：「6 項有庫存（2 項這次沒勾）／9 項食材」；沒勾的算有庫存，K=0 時不加括號。 */
+export function stockLine(items:{available?:unknown;in_stock_unselected?:unknown}[]):string{
+  const k=items.filter(unticked).length,have=items.filter(i=>i.available===true).length+k;
+  return have+' 項有庫存'+(k?'（'+k+' 項這次沒勾）':'')+'／'+items.length+' 項食材';
+}
+/** 詳細頁每一列食材的標籤：有庫存／冰箱有，這次沒勾／缺少。 */
+export function stockTag(i:{available?:unknown;in_stock_unselected?:unknown}):string{
+  return i.available===true?'<span class="tag">有庫存</span>':unticked(i)?'<span class="tag in-stock">冰箱有，這次沒勾</span>':'<span class="tag warn">缺少</span>';
+}
 /** 缺少廚具時顯示「🍳 需要：A、B（你目前沒有）」；空陣列、欄位不存在或格式不符時回傳空字串。 */
 export function kitchenwareLine(r:{missing_kitchenware?:unknown}):string{
   const m=r.missing_kitchenware;
@@ -361,7 +372,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
     }catch(e){failure(8,n,e);}
   }
   function cards(items:Recipe[]):string{
-    return '<div class="grid recipe-results">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+reasonLine(r)+externalTag(r)+completenessBadge(r)+kitchenwareLine(r)+'<p>'+r.ingredients.filter(i=>i.available).length+' 項有庫存／'+r.ingredients.length+' 項食材（推薦當時）</p><p class="muted">'+r.ingredients.map(ingredientLine).join('、')+'</p>'+(r.cooked!==undefined?'<p class="muted">'+(r.cooked?'已完成料理'+(r.cooked_count?' · '+E(r.cooked_count)+' 次':''):'僅評價・未記錄完成料理')+'</p>':'')+ratingWidget(r,'/recipes/'+r.id+'/rating')+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
+    return '<div class="grid recipe-results">'+items.map(r=>'<article class="card"><div class="recipe-art" aria-hidden="true">🍳</div><h3>'+E(r.title)+'</h3><p>'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+reasonLine(r)+externalTag(r)+completenessBadge(r)+kitchenwareLine(r)+'<p>'+stockLine(r.ingredients)+'（推薦當時）</p><p class="muted">'+r.ingredients.map(ingredientLine).join('、')+'</p>'+(r.cooked!==undefined?'<p class="muted">'+(r.cooked?'已完成料理'+(r.cooked_count?' · '+E(r.cooked_count)+' 次':''):'僅評價・未記錄完成料理')+'</p>':'')+ratingWidget(r,'/recipes/'+r.id+'/rating')+link('10/'+r.id,'查看料理')+'</article>').join('')+'</div>';
   }
   /** 推薦結果的「換一批」：套用畫面上「現在」的勾選與道數，帶上看過的菜名（對話的「換一批」走 send）。 */
   async function more(button:HTMLButtonElement){
@@ -387,7 +398,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       if(!active(n))return;
       const stocked=new Set(inventory.filter(x=>!['expired','depleted'].includes(x.status)).map(x=>x.name));
       root.innerHTML=heading(10,r.title)+'<div class="card"><div class="recipe-art" aria-hidden="true">🍲</div><h2>'+E(r.title)+'</h2><p>'+servingsText(r)+' · '+E(r.minutes??'—')+' 分鐘 · '+E(difficulty[r.difficulty])+'</p>'+completenessBadge(r)+kitchenwareLine(r)+
-        '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(recipeAmount(i))+'</span><span class="tag '+(i.available?'':'warn')+'">'+(i.available?'有庫存':'缺少')+'</span></div>').join('')+'</div>'+
+        '<h3>所需食材（推薦當時）</h3><div class="recipe-ingredients">'+r.ingredients.map(i=>'<div class="listrow"><span>'+E(i.name)+'</span><span>'+E(recipeAmount(i))+'</span>'+stockTag(i)+'</div>').join('')+'</div>'+
         '<h3>所需廚具</h3><p>'+E((r.required_kitchenware??[]).join('、')||'無指定')+'</p>'+(r.missing_kitchenware?.length?'<div class="notice"><strong>提醒：目前缺少必要廚具</strong><p class="tag warn">'+E(r.missing_kitchenware.join('、'))+'</p></div>':'')+'<h3>料理步驟</h3><ol>'+r.steps.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+warn(r)+ratingWidget(r,'/recipes/'+r.id+'/rating')+
         '<div class="bar">'+link('11/'+id,'料理完成確認')+link(9,'回推薦結果')+link(21,'料理日記')+'</div><p class="muted">圖片目前使用原介面圖示，未生成料理照片。</p></div>'+
         (r.ingredients.some(i=>!i.available)?'<form id="recipe-shopping" class="card form"><h2>確認缺料轉採買</h2><p class="muted">依推薦時的缺料紀錄，請核對現有庫存與實際需求。待買同名同單位取較大數量，不累加、不入庫。</p>'+r.ingredients.map((i,k)=>i.available?'':'<div class="filter-grid"><label class="check-row"><input type="checkbox" name="missing" value="'+k+'" '+(stocked.has(i.name)?'':'checked')+'>'+ingredientLine(i)+(stocked.has(i.name)?' · 目前已有，可再買':'')+'</label><label>確認需求（'+E(i.unit)+'）<input type="number" name="missing-qty-'+k+'" min="0.001" max="999999" step="0.001" required value="'+E(i.quantity??1)+'"></label></div>').join('')+errorBlock+'<button type="submit" class="primary">加入採買清單</button>'+link(9,'否，返回推薦')+'</form>':'<p class="card">此食譜推薦時沒有缺料。</p>');
