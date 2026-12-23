@@ -54,7 +54,11 @@ def env(monkeypatch):
         expiry=(today+timedelta(days=5)).isoformat()
         ids={n:call("POST","/ingredients",201,{"name":n,"storage":"refrigerated","expiry_source":"label","expiry_date":expiry})["id"]
              for n in ("板豆腐","皮蛋","雞蛋")}
-        yield dict(call=call,ids=ids,tag=tag)
+        serial=iter(range(100,1000))
+        def add(*rows):
+            with transaction() as s:
+                s.execute(insert(RecipeCatalog),[entry(next(serial),t,names) for t,names in rows])
+        yield dict(call=call,ids=ids,tag=tag,add=add)
     finally:
         with transaction() as s:
             s.execute(delete(RecipeCatalog).where(RecipeCatalog.source==source))
@@ -109,3 +113,32 @@ def test_recommendations_note_free(env):
     out=env["call"]("POST","/recipes/recommendations",data={"servings":2,"count":4,"exclude_dislikes":True,"ingredient_ids":[env["ids"]["板豆腐"]]})
     assert [r["title"].rsplit("-",1)[0] for r in out if r["title"].endswith(env["tag"])]==["皮蛋拌菜","蒸蛋"]
     assert all("沒有用到板豆腐的菜，這是其他推薦" in r["reason"] and "只有 0 道" not in r["reason"] for r in out)   # 0 道時的說法（N≥1 見 test_pg_main_ingredients）
+
+
+THREE={"allergens":["花生"],"avoid_foods":["牛肉"],"dislikes":["豆腐"]}
+
+def test_only_restrictions_that_explain_the_blocked_dishes(env):
+    """實測：家人對花生過敏、忌口牛肉、不喜歡豆腐。有的豆腐菜也含花生或牛肉，但「不喜歡豆腐」已經擋掉全部，只說它。"""
+    env["add"](("花生牛肉豆腐",["板豆腐","花生","牛肉"]),("牛肉燴豆腐",["板豆腐","牛肉"]))
+    member(env,**THREE)
+    for out in (chat(env,"我想煮豆腐"),chat(env,"隨便",ingredient_ids=[env["ids"]["板豆腐"]])):
+        assert out["note"].startswith(ALL_BLOCKED.format("不喜歡豆腐")+"；"),out["note"]
+        assert "花生" not in out["note"] and "牛肉" not in out["note"]
+
+def test_partial_lists_only_needed_restrictions(env):
+    """部分被擋：香菇豆腐與香菇牛肉豆腐都被「不喜歡香菇」擋掉（後者也含牛肉，但不必再說）；花生無關。
+    另一道只被牛肉擋掉時，兩個都要說（照設定的先後：過敏、忌口、不喜歡）。"""
+    env["add"](("香菇牛肉豆腐",["板豆腐","香菇","牛肉"]))
+    member(env,allergens=["花生"],avoid_foods=["牛肉"],dislikes=["香菇"])
+    note=chat(env,"我想煮豆腐")["note"]
+    assert "；用到板豆腐的另有 2 道因為家人不喜歡香菇（忌口／過敏設定）沒有列出；" in note and "花生" not in note and "牛肉" not in note,note
+    env["add"](("牛肉豆腐煲",["板豆腐","牛肉"]))
+    note=chat(env,"我想煮豆腐")["note"]
+    assert "；用到板豆腐的另有 3 道因為家人忌口牛肉、不喜歡香菇（忌口／過敏設定）沒有列出；" in note and "花生" not in note,note
+
+def test_general_held_sentence_only_relevant(env):
+    """較早的說法（沒有主食材，說的不是庫存，例如香菇）：「「香菇」的菜因為家人的忌口或過敏（…）」也只列擋掉它們需要的限制。"""
+    env["add"](("香菇牛肉豆腐",["板豆腐","香菇","牛肉"]),("花生香菇",["香菇","花生"]))
+    member(env,allergens=["花生"],avoid_foods=["牛肉"],dislikes=["香菇"])
+    note=chat(env,"想吃香菇")["note"]
+    assert "家人的忌口或過敏（香菇）" in note and "花生" not in note and "牛肉" not in note,note

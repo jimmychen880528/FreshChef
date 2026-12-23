@@ -141,6 +141,17 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
         out+=[{**r,"group":(SEEN,*r["group"][1:]),"notes":[*r.get("notes",()),SEEN_NOTE]} for r in again]
     return out[:candidate_limit(data["count"])],foods
 
+def needed_restrictions(gone,lost,restrictions,titles):
+    """擋掉 gone 這些菜「需要」的限制：每次挑能說明最多道還沒說明的那一個（同分取設定的先後），直到每道都說明了；照設定的先後回傳。
+    例：不喜歡豆腐已經擋掉全部豆腐菜，就不再列出也擋到其中幾道的花生、牛肉。titles(rows,limits)＝只套用 limits 時留下的菜名。"""
+    blocks=[(r,gone-titles(lost,[r])) for r in restrictions]
+    left=set(gone);out=[]
+    while left:
+        r,hit=max(blocks,key=lambda b:len(b[1]&left))
+        if not hit&left: break   # 剩下的要多個限制一起才擋得掉（單一限制都擋不掉）：不再細分
+        out.append(r);left-=hit
+    return [r for r in restrictions if r in out]   # 照設定的先後列出
+
 def held_back(s,uid,data,today,external_rows,wish):
     """符合描述、但因為忌口或過敏沒有列出的菜：(道數, 是哪幾項忌口, 完全被擋掉的關鍵字)；沒有就回 None。只用來說明原因，不回傳菜。"""
     foods,tools,_,restrictions=snapshot(s,uid,data,today)
@@ -151,7 +162,7 @@ def held_back(s,uid,data,today,external_rows,wish):
     allowed=titles(rows,restrictions);gone=titles(rows,[])-allowed
     if not gone: return None
     lost=[r for r in rows if r["title"] in gone];kept=[r for r in rows if r["title"] in allowed]
-    names=[r["name"] for r in restrictions if len(titles(lost,[r]))<len(gone)]
+    names=[r["name"] for r in needed_restrictions(gone,lost,restrictions,titles)]
     words=[k for k in wish.keywords_zh if any(hit(r,k) for r in lost) and not any(hit(r,k) for r in kept)]
     return len(gone),list(dict.fromkeys(names)),words
 
@@ -170,7 +181,7 @@ def main_blocked(s,uid,data,today,external_rows):
     gone=titles(rows,[])-titles(rows,restrictions)
     if not gone: return None
     lost=[r for r in rows if r["title"] in gone]
-    by=[(r["kind"],r["name"]) for r in restrictions if len(titles(lost,[r]))<len(gone)]
+    by=[(r["kind"],r["name"]) for r in needed_restrictions(gone,lost,restrictions,titles)]
     why="、".join(RESTRICTION_WORDS.get(k,"忌口{}").format(n) for k,n in dict.fromkeys(by))
     ids=set(data.get("ingredient_ids") or ())
     return "、".join(dict.fromkeys(f["name"] for f in foods if f["id"] in ids)),len(gone),f"家人{why}（忌口／過敏設定）"
