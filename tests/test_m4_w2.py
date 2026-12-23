@@ -7,7 +7,7 @@ from backend.chat_settings import asks_settings,describe,settings
 from backend.food_match import mentions,plain_food
 from backend.llm_rerank import LLMPicks,choose,rule_reason
 from backend.master_lists import ALLERGEN_CATEGORIES
-from backend.preferences import NoPreferences,Preferences,dish_key,get_preference_reader
+from backend.preferences import StoredPreferences,RatingPreferences,PreferenceProfile,Preferences,dish_key,get_preference_reader
 from backend.recipe_chat import Wish,chooser,hit,parse,prefer,rule_wish,SYSTEM
 from backend.recipe_rules import conflict,catalog_recipes,missing_ingredients,rank_group,rank_recipes
 from backend.recipe_schemas import RecipeRequest
@@ -75,8 +75,8 @@ class PreferenceSwitch(unittest.TestCase):
         out=catalog_recipes(self.ROWS,DATA,FOODS,[],[{"kind":"allergen","name":"豬肉"}])
         self.assertNotIn("五星番茄",titles(out))
     def test_no_data_yet(self):
-        self.assertIsInstance(get_preference_reader(),NoPreferences)
-        empty=get_preference_reader().load(None,1)
+        self.assertIsInstance(get_preference_reader(),StoredPreferences)
+        empty=RatingPreferences(PreferenceProfile())
         self.assertTrue(empty.empty);self.assertEqual(titles(ranked(self.ROWS,empty)),titles(ranked(self.ROWS)))
         self.assertEqual([preference_state({"apply_preferences":a},p) for a,p in ((False,None),(True,empty),(True,self.PREFS))],
                          ["off","no_data","applied"])

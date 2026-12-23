@@ -189,6 +189,7 @@ def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
     另外：至少一項食材要和庫存相符（require_stock；對話推薦指名的菜不要求，缺料照常標示）；catalog 標記的「過敏原:X」也視為過敏衝突；
     勾選 low_oil_low_salt 時只保留 health_rules 判定為少油少鹽的食譜（AI 路徑不受影響）。
     """
+    from .preferences import catalog_key, identity, features
     out=[]
     for row in rows:
         if data.get("low_oil_low_salt") and not is_low_oil_low_salt(row): continue
@@ -209,6 +210,14 @@ def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
         recipe['source']=row.get('source') or CATALOG_MODEL
         recipe['source_url']=row.get('source_url')
         recipe['needs_translation']=bool(row.get('needs_translation'))
+        if row.get("catalog_source") and row.get("external_id"):
+            recipe["preference_key"]=catalog_key({"source":row["catalog_source"],"external_id":row["external_id"]})
+        elif row.get("source") == "web_search" and row.get("source_url"):
+            external_id=hashlib.sha256((row["source_url"]+"\n"+row["title"]).encode()).hexdigest()
+            recipe["preference_key"]=catalog_key({"source":row["source"],"external_id":external_id})
+        elif row.get("source"):
+            recipe["preference_key"]=identity("external",row["source"],row.get("source_url") or row["title"])
+        recipe["preference_features"]=features(row["ingredients"],row.get("cuisine_tag"))
         recipe['cuisine']=row.get('cuisine_tag')   # 套用偏好（喜歡的菜系）用
         # 外部食譜（有 source）沒有可信的份量：base_servings 為 null，不換算。
         base=None if row.get('source') else row.get('servings')

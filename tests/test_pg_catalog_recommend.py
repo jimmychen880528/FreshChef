@@ -85,7 +85,7 @@ def test_catalog_recommendation_workflow(monkeypatch):
         result=call("POST",f"/recipes/{mine['id']}/complete",data=payload,token=u)
         assert [(r["id"],r["stock_status"]) for r in result["updated_ingredients"]]==[(food,"depleted")]
         # 已擁有炒鍋，詳細／日記依推薦當時（未勾選）重算 missing_kitchenware，仍與推薦回應一致。
-        assert call("GET","/recipes/history",token=u)==[{**mine,"missing_kitchenware":[]}]
+        assert call("GET", "/recipes/history", token=u) == [{**mine, "missing_kitchenware": [], "cooked": True}]
         call("DELETE",f"/family/members/{member['id']}",token=u)
     finally:
         with transaction() as s:

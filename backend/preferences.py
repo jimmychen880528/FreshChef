@@ -1,11 +1,4 @@
-"""「套用偏好」（B-M4-3）：喜歡的菜系與 4–5 星排前面、1–2 星不出現；開關沒開就完全不套用。
-
-評分與菜系的資料不屬於 M4：星等由 M5（B-M5-1／B-M5-5 get_preference_summary）、喜歡的菜系由 M1（B-M1-2 get_cuisines）提供。
-這裡只定義 M4 需要的介面 PreferenceReader。那兩張票合併前，正式環境用 NoPreferences（沒有資料，開關打開也不改變結果，
-畫面會說明「還沒有評分或口味資料」）。接上時新增一個實作，並改 get_preference_reader() 一行，其他程式不用動。
-
-忌口永遠優先：偏好只在忌口檢查之後排序與排除，5 星的菜含忌口一樣不會出現。
-"""
+"""M4 偏好開關與 M5 會員星等記憶；忌口與過敏篩選永遠優先。"""
 from dataclasses import dataclass,field
 from typing import Protocol
 from sqlalchemy.orm import Session
@@ -28,6 +21,8 @@ class Preferences:
 
     def star(self,recipe)->int|None: return self.stars.get(dish_key(recipe["title"]))
 
+    def decorate(self,recipe): return recipe
+
     def hidden(self,recipe)->bool:
         n=self.star(recipe)
         return n is not None and n<=HIDDEN_MAX
@@ -49,9 +44,96 @@ class PreferenceReader(Protocol):
         ...
 
 class NoPreferences:
-    """M5／M1 的資料還沒接上時使用。"""
+    """無偏好資料的替身，可供離線測試。"""
     def load(self,session,user_id): return Preferences()
 
+
+import hashlib
+import json
+from collections import defaultdict
+from .synonyms import canonical
+from .recipe_rules import is_staple
+
+
+def identity(namespace, *values):
+    return hashlib.sha256(json.dumps([namespace, *values], ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def catalog_key(row):
+    return identity("catalog", row["source"], row["external_id"])
+
+
+def legacy_key(title):
+    return identity("weekly-legacy", title)
+
+
+def snapshot_key(recipe_id):
+    return identity("legacy-snapshot", recipe_id)
+
+
+def features(ingredients, cuisine=None):
+    names = sorted({canonical(i["name"]) for i in ingredients if not is_staple(canonical(i["name"]))})
+    return ["food:" + n for n in names] + (["cuisine:" + cuisine] if cuisine and cuisine not in ("其他", "未分類") else [])
+
+
+class PreferenceProfile:
+    """評價最新值取代舊值；1、2 星降權，3 星中性，4、5 星加權。
+    未評價食譜從相關食材及菜系學習，單次評價的相關分數有縮減。
+    """
+    def __init__(self, ratings=()):
+        self.stars = {}
+        votes = defaultdict(list)
+        for key, stars, fs in ratings:
+            self.stars[key] = stars
+            for f in set(fs or []):
+                votes[f].append(stars - 3)
+        self.affinity = {f: sum(v) / (len(v) + 1) for f, v in votes.items()}
+
+    def score(self, key, fs):
+        if key in self.stars:
+            return 4 * (self.stars[key] - 3)
+        food = [self.affinity[f] for f in set(fs or []) if f.startswith("food:") and f in self.affinity]
+        cuisine = [self.affinity[f] for f in set(fs or []) if f.startswith("cuisine:") and f in self.affinity]
+        return round((sum(food) / len(food) if food else 0) * 2 + (sum(cuisine) / len(cuisine) if cuisine else 0), 4)
+
+
+def annotate(recipe, profile):
+    key = recipe.get("preference_key")
+    return {**recipe, "rating": profile.stars.get(key), "preference_score": profile.score(key, recipe.get("preference_features"))}
+
+
+class RatingPreferences(Preferences):
+    """以來源與食譜 ID 辨認評價；未評價菜使用相關食材及菜系分數。"""
+    def __init__(self,profile):
+        super().__init__(frozenset(f[8:] for f,v in profile.affinity.items()
+                                   if f.startswith("cuisine:") and v>0),profile.stars)
+        object.__setattr__(self,"profile",profile)
+
+    def star(self,recipe):
+        return self.profile.stars.get(recipe.get("preference_key"))
+
+    def decorate(self,recipe):
+        return annotate(recipe,self.profile)
+
+    def rank(self,recipe):
+        n=self.star(recipe) or 0
+        if self.empty: return ()
+        return (-(n if n>=LIKED_MIN else 0),-self.profile.score(recipe.get("preference_key"),recipe.get("preference_features")),
+                recipe.get("cuisine") not in self.cuisines)
+
+    def reason(self,recipe):
+        if recipe.get("cuisine") in self.cuisines:
+            return f"你喜歡的菜系：{recipe['cuisine']}"
+        if self.star(recipe) is None and self.profile.score(recipe.get("preference_key"),recipe.get("preference_features"))>0:
+            return "符合你過去喜歡的食材或菜系"
+        return ""
+
+
+class StoredPreferences:
+    def load(self,session,user_id):
+        from .rating_store import profile_for
+        return RatingPreferences(profile_for(session,user_id))
+
+
 def get_preference_reader()->PreferenceReader:
-    """FastAPI Depends 用的工廠。M5 的 provides.py 合併後，在這裡換成讀它的實作。"""
-    return NoPreferences()
+    return StoredPreferences()

@@ -147,7 +147,7 @@ class Notification(Base):
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
 
 # Batch 04：料理推薦、完成與辨識結果；仍使用原 29 表基線。
-from sqlalchemy import Integer, Numeric, CHAR, Index
+from sqlalchemy import Integer, Numeric, CHAR, Index, ForeignKeyConstraint, CheckConstraint
 from sqlalchemy.dialects.postgresql import JSONB
 from decimal import Decimal
 
@@ -171,10 +171,26 @@ class Recipe(Base):
     servings: Mapped[int]=mapped_column(Integer)
     # migration 0007：食譜資料庫的原始份量；外部食譜、AI 生成為 NULL（不換算）。
     base_servings: Mapped[int|None]=mapped_column(Integer)
+    preference_key: Mapped[str|None]=mapped_column(String(64))
+    preference_features: Mapped[list|None]=mapped_column(JSONB)
     minutes: Mapped[int|None]=mapped_column(Integer)
     difficulty: Mapped[str]=mapped_column(String(32))
     warnings: Mapped[list|None]=mapped_column(JSONB)
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
+
+class RecipeRating(Base):
+    """一位會員對同一穩定食譜識別碼僅有一筆最新星等。"""
+    __tablename__ = "recipe_ratings"
+    __table_args__ = (
+        ForeignKeyConstraint(["user_id", "recipe_id"], ["recipes.user_id", "recipes.id"]),
+        CheckConstraint("stars BETWEEN 1 AND 5"),
+    )
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    preference_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    recipe_id: Mapped[int] = mapped_column(BigInteger)
+    stars: Mapped[int] = mapped_column(SmallInteger)
+    features: Mapped[list] = mapped_column(JSONB)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 class RecipeCatalog(Base):
     """共用食譜資料；不綁定會員，匯入資料會保留來源與授權資訊。"""

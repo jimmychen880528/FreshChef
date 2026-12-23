@@ -8,6 +8,7 @@ import {createHousehold} from './household';
 import {createNotifications} from './notifications';
 import {createRecognition} from './recognition';
 import {createRecipes} from './recipes';
+import {installRatingControls} from './ratings';
 import {createShopping} from './shopping';
 import {createMarket} from './market';
 import {createNutrition} from './nutrition';
@@ -18,6 +19,7 @@ const navs:[number,string][]=[[3,'⌂'],[16,'📅'],[4,'🥬'],[8,'🍳'],[12,'�
 const migrated=[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21];
 const publicPages=['1','2','forgot','reset'];
 const root=el('app');
+installRatingControls(root,toast);
 let user:User|null=null,epoch=0,ready=false,loginEmail='';
 let toolQuery='',toolOwned='';
 function go(page:Page):void{const hash='#'+page;if(location.hash===hash)render();else location.hash=hash;}

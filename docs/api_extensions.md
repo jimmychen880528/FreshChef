@@ -186,3 +186,17 @@
 - **湊滿道數**：允許缺料時，用得到庫存的菜不到 `count` 道，就補「沒有庫存食材」的菜，排在最後並在 `reason` 註明。
 - **同組內做法分散**：同一組裡菜名開頭或結尾相同的菜，每 2 道後往後排，避免一次出現一整排「照燒○○」。
 - **問設定**：對話問「我現在勾了什麼」時回 `recipes: []`，`note` 由程式列出目前的開關、道數、人數、食材與廚具（不靠模型記憶，所以不會答錯）。
+
+## M5：會員星等與偏好記憶（2026-12-22）
+
+- `PUT /api/v1/recipes/{id}/rating`：評價會員自己的推薦/日記快照。
+- `PUT /api/v1/recipe-catalog/{id}/rating`：從共用食譜資料庫直接評價；首次建立會員料理快照。
+- `PUT /api/v1/meal-plans/{id}/days/{day}/rating`：評價會員已保存的一週預算計畫第 1～7 天。
+- 上述三端點 body 為 `{"stars":5}`（嚴格整數 1～5，不接受 0、字串或小數）；回傳 `data: {"preference_key":"…","rating":5,"recipe_id":123}`。同會員同來源食譜 upsert，不建立重複評價、不扣庫存；會員間隔離。
+- `GET /api/v1/recipe-catalog` 新增 `offset`（0 起）、`q`（菜名搜尋）選填參數，回應增加 `preference_key` 與 `rating`（尚未評價為 null）。
+- `POST /api/v1/recipes/recommendations`、`GET /api/v1/recipes/{id}`、`GET /api/v1/recipes/history` 回應新增 `preference_key`、`rating`；history 追加已評價料理，並以 `cooked` 區分是否曾完成。
+- `POST /api/v1/meal-plans`、`GET /api/v1/meal-plans/{id}` 回應 days 新增目前會員的 `preference_key`、`rating`；原預算與報價快照不受評價修改影響。新計畫會使用最新偏好。
+- `POST /api/v1/meal-plans/preference-preview`：body 為 `{"people":2}`（1～12），回應 data 為七天目錄食譜陣列（day,title,tool,catalog_id,ingredients,steps,preference_key,rating）。採用全部家庭限制、已擁有廚具、評價偏好；不估價、不保存週計畫、不修改庫存。直接以 catalog_id 評價日菜色。
+- 原始 60 項契約檔及 baseline SQL 不做覆寫；擴充由 Alembic 0008 與後端實作管理。
+
+M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排序或排除，但仍顯示會員星等；開啟時將已評價 1–2 星的食譜排除，4–5 星優先，並參考相關食材與菜系。一週食譜保留原 M5 偏好規則。

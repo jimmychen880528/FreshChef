@@ -85,6 +85,17 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;paddi
 .ops-route,.ops-id{overflow-wrap:anywhere;word-break:break-word}
 .ops-id{font-size:.78rem}
 
+/* 會員個人五星評價 */
+.recipe-rating {margin: .85rem 0; padding: .7rem .8rem; border: 1px solid var(--line, #ded8ce); border-radius: 12px;}
+.rating-label {display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-size:.88rem; font-weight:600;}
+.rating-label span {font-size:.82rem; font-weight:400;}
+.rating-stars {display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:.35rem 0;}
+.rating-stars .rating-star {padding:0; min-width:36px; min-height:40px; background:transparent; color:#887f70; border:1px solid transparent; font-size:1.75rem; line-height:1; border-radius:7px; box-shadow:none;}
+.rating-stars .rating-star.filled {color:#a96908;}
+.rating-stars .rating-star:hover,.rating-stars .rating-star:focus-visible {border-color:#a96908; outline:2px solid #a96908; outline-offset:1px;}
+.rating-stars .rating-star:disabled {opacity:.55; cursor:wait;}
+.recipe-rating small {display:block; font-size:.78rem; overflow-wrap:anywhere;}
+
 /* 推薦結果：卡片寬一點（電腦約每列 3 張），「查看料理」對齊在卡片底部。 */
 .recipe-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .recipe-results .card{display:flex;flex-direction:column}.recipe-results .recipe-art{min-height:72px;font-size:2.2rem}
