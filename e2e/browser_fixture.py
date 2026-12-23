@@ -126,7 +126,8 @@ class FixtureState:
                     return ok(row, 201)
                 return ok([r for r in items.values() if r["stock_status"] == "remaining" or query.get("include_depleted") == ["true"]])
             if path == "/ingredients/recognize":
-                return ok({"items": [{"name": "雞蛋", "confidence": 0.5, "alternatives": ["鴨蛋"], "expiry_date": None}]})
+                return ok({"items": [{"name": "雞蛋", "alternatives": ["鴨蛋"], "category": "蛋類",
+                                      "expiry_date": None, "storage_method": None, "shelf_life": None}]})
             if path.startswith("/ingredients/") and path.split("/")[-1].isdigit():
                 ident = int(path.split("/")[-1])
                 if ident not in items:
@@ -212,6 +213,12 @@ class FixtureState:
                     row.update(id=self.ident(), checked=False)
                     shopping[row["id"]] = row
                 return ok(list(shopping.values()))
+            if path == "/shopping/live-prices":
+                return ok(dict(observed_at="2026-01-01T00:00:00Z",rows=[
+                    dict(store="全聯福利中心",website="https://example.test/",products=[
+                        dict(product_title="牛番茄",url="https://example.test/item",price=65)
+                    ])
+                ]))
             if path == "/shopping/items":
                 if method == "POST":
                     row = {"id":self.ident(), **body}

@@ -1,0 +1,7 @@
+services:
+  api:
+    image: freshchef-w2-api:local
+  migrate:
+    image: freshchef-w2-api:local
+  web:
+    image: freshchef-w2-web:local

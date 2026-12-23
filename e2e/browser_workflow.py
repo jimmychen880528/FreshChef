@@ -99,9 +99,9 @@ def run(browser, base, tag, password, admin_name, report):
             a.locator("#recognize-form [name=file]").set_input_files({"name":"test.png","mimeType":"image/png","buffer":synthetic_png()})
             a.locator("#recognize-form [name=consent]").check()
             action(a,"POST","/ingredients/recognize",200,lambda:submit(a,"#recognize-form"))
-            expect(a.locator("#candidate-0-0")).to_have_text("雞蛋")
+            expect(a.locator("#recognized article").first).to_contain_text("食材名稱：雞蛋")
             assert direct(a,"GET","/ingredients",200) == []
-            a.locator("#candidate-0-0").click()
+            a.locator("#recognized article").first.get_by_role("button",name="核對後入庫").click()
             expect(a.locator("#ingredient-form [name=name]")).to_have_value("雞蛋")
         step("E2E-02 圖片候選與確認前不入庫（AI替身）",recognize)
 
@@ -210,12 +210,11 @@ def run(browser, base, tag, password, admin_name, report):
         def market():
             goto(a,"13")
             a.locator("#market-search [name=keyword]").fill("牛番茄")
-            action(a,"GET","/shopping/prices",200,lambda:submit(a,"#market-search"))
+            action(a,"GET","/shopping/live-prices",200,lambda:submit(a,"#market-search"))
             item=a.locator(".market-grid > article").filter(has=a.get_by_role("heading",name="牛番茄",exact=True))
-            expect(item).to_contain_text("合成展示")
-            item.get_by_role("link",name="商品詳細・整包估價").click()
-            expect(a.locator("#quote-results")).to_contain_text("合成展示估價")
-        step("E2E-10 賣場比價展示價與整包估價",market)
+            expect(item).to_contain_text("全聯福利中心")
+            expect(item).to_contain_text("NT$ 65")
+        step("E2E-10 賣場即時比價",market)
 
         def weekly():
             goto(a,"7")
