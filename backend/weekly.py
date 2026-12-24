@@ -8,7 +8,6 @@ import time
 import os
 from .weekly_catalog import canonical, load_catalog
 from .weekly_preferences import weekly_profile, blocked
-from .recipe_rules import conflict
 from .weekly_stock import fridge, applied
 from .weekly_prices import live_prices
 
@@ -21,7 +20,7 @@ from .ingredients import Member
 from .inventory_rules import today_tw
 from .inventory_schemas import StrictBody
 from .llm_client import get_llm_client, LLMError
-from .meal_plan_rules import build_plan, reprice, BudgetShortfall, NoFeasiblePlan
+from .meal_plan_rules import build_plan, reprice, saved_day_conflicts, BudgetShortfall, NoFeasiblePlan
 from .meal_plan_schemas import MealPlanInput
 from .models import Ingredient, Kitchenware, UserKitchenware, WeeklyMealDay, WeeklyMealPlan
 from .prices import get_offers
@@ -240,8 +239,7 @@ def confirm(data: Confirmation, claims: Member):
         profile = weekly_profile(s, user.id, False)
         restrictions = weekly_restrictions(s, user.id, payload["exclude"])
         for day in plan["days"]:
-            texts = [day["title"], *day["steps"], *(i["name"] for i in day["ingredients"])]
-            if blocked(profile, day.get("preference_key"), day["title"]) or conflict(texts, restrictions):
+            if blocked(profile, day.get("preference_key"), day["title"]) or saved_day_conflicts(day, restrictions):
                 fail(422, "PLAN_CHANGED", "評價或家庭限制已變更，請重新產生草稿。")
         row = WeeklyMealPlan(**plan, draft_signature=data.signature)
         s.add(row)

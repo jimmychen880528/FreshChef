@@ -10,6 +10,18 @@ def meals():
             for i in range(7)]
 
 
+def test_egg_restriction_only_ignores_appended_notice():
+    from backend.meal_plan_rules import COOKING_NOTICE, saved_day_conflicts
+
+    restrictions = [{"kind": "allergen", "name": "雞蛋"}]
+    day = dict(title="白飯", steps=["煮熟。", COOKING_NOTICE], ingredients=[{"name": "白米"}])
+    assert not saved_day_conflicts(day, restrictions)
+    assert saved_day_conflicts(dict(day, title="雞蛋炒飯"), restrictions)
+    assert saved_day_conflicts(dict(day, ingredients=[{"name": "雞蛋"}]), restrictions)
+    assert saved_day_conflicts(dict(day, steps=["拌入雞蛋。", COOKING_NOTICE]), restrictions)
+    assert saved_day_conflicts(dict(day, recipe_id=1), restrictions)
+
+
 def test_expiry_precedes_llm_order():
     client = Mock()
     client.chat_json.return_value = {"order": list(reversed(range(7)))}

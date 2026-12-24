@@ -21,6 +21,21 @@ class BudgetShortfall(NoFeasiblePlan):
 
 
 # 取自 V1.3.5 展示版 market.js；每人原始份量，不按預算縮減。
+COOKING_NOTICE = "使用食用油與鹽適量調味；食材與調味料須人工核對過敏原，肉品及蛋務必煮熟。"
+
+
+def meal_conflicts(title, steps, names, restrictions):
+    return conflict([title, *steps, *names], restrictions)
+
+
+def saved_day_conflicts(day, restrictions):
+    steps = day["steps"]
+    # Only built-in meals append this display notice. Keep all catalog instructions.
+    if "recipe_id" not in day and steps and steps[-1] == COOKING_NOTICE:
+        steps = steps[:-1]
+    return meal_conflicts(day["title"], steps, (i["name"] for i in day["ingredients"]), restrictions)
+
+
 POOL = [
  ('番茄雞蛋豆腐飯','炒鍋',[('白米',90,'克'),('牛番茄',120,'克'),('雞蛋',2,'顆'),('板豆腐',150,'克'),('青花菜',100,'克')],['用炒鍋加水煮飯。','番茄、豆腐與蛋炒熟，青花菜汆燙搭配。']),
  ('雞胸高麗菜飯','炒鍋',[('白米',90,'克'),('雞胸肉',130,'克'),('高麗菜',180,'克')],['用炒鍋加水煮飯。','雞肉切片炒熟，高麗菜炒熟。']),
@@ -86,7 +101,7 @@ def build_plan(budget, people, tools, restrictions, offers, legacy_catalog=None,
     available = set(quotes) | set(stock or {})
     for title,tool,needs,steps in POOL:
         needs=[*needs,('食用油',10,'毫升'),('鹽',1,'克')]
-        if tool in tools and not conflict([title,*steps,*[n for n,_,_ in needs]],restrictions) and all((n,u) in available for n,_,u in needs):
+        if tool in tools and not meal_conflicts(title, steps, (n for n,_,_ in needs), restrictions) and all((n,u) in available for n,_,u in needs):
             pool.append((title,tool,needs,steps))
     pool = [(title, tool, [(n,q*people,u) for n,q,u in needs], steps)
             for title,tool,needs,steps in pool]
@@ -197,7 +212,7 @@ def build_plan(budget, people, tools, restrictions, offers, legacy_catalog=None,
             title,tool,needs,steps=pool[i]
             days.append(dict(day=len(days)+1,title=title,tool=tool,
                 ingredients=[dict(name=n,quantity=float(q),unit=u) for n,q,u in needs],
-                steps=[*steps,'使用食用油與鹽適量調味；食材與調味料須人工核對過敏原，肉品及蛋務必煮熟。']))
+                steps=[*steps, COOKING_NOTICE]))
             days[-1].update(metadata[title])
             if groups:
                 days[-1]["main_group"] = groups[i]
