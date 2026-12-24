@@ -20,9 +20,10 @@ from .web_recipes import WebSource,get_web_recipe_source,fits,SOURCE as WEB_SOUR
 from .recipe_library import save_web_recipes
 from .preferences import PreferenceReader,get_preference_reader,dish_key
 from .chat_settings import asks_settings,settings,describe
-from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words
+from .recipe_chat import CHAT_PROMPT_VERSION,parse,rule_wish,chooser,understood,matched,prefer,hit,is_food,repair,Wish,DISH_FORMS,stock_only,without_stock_words,amounts,without_amounts,asked_stock,FILLER
 from .recipe_translate import translate,FAILED_NOTE
-from .synonyms import canonical
+from .synonyms import canonical,same_food,substitute
+from . import diets
 from .preferences import catalog_key, annotate, features
 from .rating_store import profile_for, rating_for, save_rating, key_for
 
@@ -35,24 +36,41 @@ def restrictions_for(s,uid,member_ids=None):
     if member_ids: q=q.where(MemberFoodRestriction.member_id.in_(member_ids))
     return [{"kind":r.kind,"name":r.name} for r in s.scalars(q.order_by(MemberFoodRestriction.id))]
 
+def stock_pool(s,uid,today):
+    """推薦可用的庫存批次（有剩、沒過期、有到期日），依到期日排序；勾選食材時只能從這裡選。"""
+    return [{"id":r.id,"name":r.name,"expiry_date":r.expiry_date}
+            for r in remaining_batches(s,uid,include_expired=False,today=today)
+            if r.expiry_date is not None]
+
+def priority_foods(foods,data):
+    """這次的主食材：批次 id → 哪一種食材（標準名）。勾選的（或對話裡說的）食材，同一種食材的其他批次也算
+    （食譜會連到最早到期的那一批）。沒有勾選時是空的。"""
+    ids=set(data.get("ingredient_ids") or ())
+    keys={canonical(f["name"]) for f in foods if f["id"] in ids}
+    return {f["id"]:canonical(f["name"]) for f in foods if f["id"] in ids or canonical(f["name"]) in keys}
+
+def priority_ids(foods,data):
+    return set(priority_foods(foods,data))
+
 def snapshot(s,uid,data,today):
-    foods=[{"id":r.id,"name":r.name,"expiry_date":r.expiry_date}
-           for r in remaining_batches(s,uid,include_expired=False,today=today)
-           if r.expiry_date is not None]
+    foods=stock_pool(s,uid,today)
     tools=[{"id":r.id,"name":r.name} for r in s.scalars(select(Kitchenware)
            .where(Kitchenware.active.is_(True)).order_by(Kitchenware.id).with_for_update(read=True,of=Kitchenware))]
     owned_tool_ids=set(s.scalars(select(UserKitchenware.kitchenware_id).where(UserKitchenware.user_id==uid)))
     for key,rows in (("ingredient_ids",foods),("kitchenware_ids",tools)):
         if key in data and not set(data[key])<={r["id"] for r in rows}: invalid(key+" 包含不可使用項目")
-    selected_foods=[r for r in foods if "ingredient_ids" not in data or r["id"] in data["ingredient_ids"]]
-    return (selected_foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
+    # 可用庫存全部都算有；ingredient_ids 只是「這次想優先用的」（priority_ids），不再限制只能用勾選的。
+    return (foods,tools,owned_tool_ids,restrictions_for(s,uid,data.get("member_ids")))
+
+INGREDIENT_COLUMNS=("ingredient_id","name","quantity","unit","available")   # 其他鍵（substitute）只在理由用
 
 def save_recipe(s,uid,rec_id,recipe):
     row=Recipe(user_id=uid,recommendation_id=rec_id,base_servings=recipe.get("base_servings"),preference_key=recipe.get("preference_key"),
         preference_features=recipe.get("preference_features"),**{k:recipe[k] for k in
         ("title","image_url","servings","minutes","difficulty","warnings")})
     s.add(row);s.flush()
-    s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**i) for i in recipe["ingredients"]])
+    s.add_all([RecipeIngredient(user_id=uid,recipe_id=row.id,**{k:i[k] for k in INGREDIENT_COLUMNS})
+               for i in recipe["ingredients"]])
     s.add_all([RecipeStep(recipe_id=row.id,step_no=n,instruction=t) for n,t in enumerate(recipe["steps"],1)])
     s.add_all([RecipeKitchenware(recipe_id=row.id,kitchenware_id=i) for i in recipe["tool_ids"]])
     s.flush()
@@ -97,11 +115,22 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
     if avoid: rows=chooser(Wish(avoid=list(avoid)))(rows)   # 找不到想吃的、改用一般推薦時，「不要牛肉」仍然有效
     prefs=preferences_for(s,uid,data,reader)
     order=None if wish is None else lambda r:prefer(r,wish)
+    prio=priority_foods(foods,data)
     def pick(require_stock):
         valid=catalog_recipes(rows,data,foods,tools,restrictions,require_stock=require_stock)
+        # 勾選（或對話裡說）的是這次的主食材：priority＝用到幾種主食材。用到的菜全部排在其他菜前面（finish 組別鍵第二個值），
+        # 同一組裡用到越多種的越前面（組別鍵在四組之後）。
+        if prio: valid=[{**r,"priority":len({prio[i["ingredient_id"]] for i in r["ingredients"] if i["ingredient_id"] in prio})} for r in valid]
         if prefs is not None: valid=[prefs.decorate(r) for r in valid if not prefs.hidden(r)]
         return finish(valid,{**data,"count":len(valid)},foods,owned_tool_ids,today,order,prefs)
     out=pick(wish is None)
+    if prio:
+        # 用到主食材的菜不夠 count 道時，其他菜才補在最後，並在理由說明。
+        n=sum(r["priority"]>0 for r in out)
+        if n<data["count"]:
+            main="、".join(dict.fromkeys(f['name'] for f in foods if f['id'] in set(data['ingredient_ids'])))
+            note=f"用到{main}的只有 {n} 道，其餘為其他推薦" if n else f"沒有用到{main}的菜，這是其他推薦"
+            out=[r if r["priority"] else {**r,"notes":[*r.get("notes",()),note]} for r in out]
     if lead: out=by_group([{**r,"group":(False,dish_key(r["title"]) not in lead,*r["group"][1:])} for r in out])
     if wish is None and pad and sum(dish_key(r["title"]) not in seen for r in out)<data["count"] and data["allow_missing"]:
         have={dish_key(r["title"]) for r in out}
@@ -113,6 +142,17 @@ def candidates_for(s,uid,data,today,external_rows,wish=None,reader=None,pad=True
         out+=[{**r,"group":(SEEN,*r["group"][1:]),"notes":[*r.get("notes",()),SEEN_NOTE]} for r in again]
     return out[:candidate_limit(data["count"])],foods
 
+def needed_restrictions(gone,lost,restrictions,titles):
+    """擋掉 gone 這些菜「需要」的限制：每次挑能說明最多道還沒說明的那一個（同分取設定的先後），直到每道都說明了；照設定的先後回傳。
+    例：不喜歡豆腐已經擋掉全部豆腐菜，就不再列出也擋到其中幾道的花生、牛肉。titles(rows,limits)＝只套用 limits 時留下的菜名。"""
+    blocks=[(r,gone-titles(lost,[r])) for r in restrictions]
+    left=set(gone);out=[]
+    while left:
+        r,hit=max(blocks,key=lambda b:len(b[1]&left))
+        if not hit&left: break   # 剩下的要多個限制一起才擋得掉（單一限制都擋不掉）：不再細分
+        out.append(r);left-=hit
+    return [r for r in restrictions if r in out]   # 照設定的先後列出
+
 def held_back(s,uid,data,today,external_rows,wish):
     """符合描述、但因為忌口或過敏沒有列出的菜：(道數, 是哪幾項忌口, 完全被擋掉的關鍵字)；沒有就回 None。只用來說明原因，不回傳菜。"""
     foods,tools,_,restrictions=snapshot(s,uid,data,today)
@@ -123,9 +163,29 @@ def held_back(s,uid,data,today,external_rows,wish):
     allowed=titles(rows,restrictions);gone=titles(rows,[])-allowed
     if not gone: return None
     lost=[r for r in rows if r["title"] in gone];kept=[r for r in rows if r["title"] in allowed]
-    names=[r["name"] for r in restrictions if len(titles(lost,[r]))<len(gone)]
+    names=[r["name"] for r in needed_restrictions(gone,lost,restrictions,titles)]
     words=[k for k in wish.keywords_zh if any(hit(r,k) for r in lost) and not any(hit(r,k) for r in kept)]
     return len(gone),list(dict.fromkeys(names)),words
+
+RESTRICTION_WORDS={"dislike":"不喜歡{}","avoid":"忌口{}","allergen":"對{}過敏"}
+
+def main_blocked(s,uid,data,today,external_rows):
+    """這次的主食材（對話說的或表單勾的）有菜、但被家人的忌口／過敏擋掉的：(主食材名稱, 被擋的道數, 原因)；沒有就回 None。
+    原因只說「家人不喜歡豆腐」這類（不說是哪位家人），依擋掉這些菜的限制組成。只用來說明，不回傳菜。"""
+    foods,tools,_,restrictions=snapshot(s,uid,data,today)
+    prio=priority_foods(foods,data)
+    if not prio or not restrictions: return None
+    rows=catalog_rows(s)+list(external_rows)
+    def titles(rows,limits):
+        return {r["title"] for r in catalog_recipes(rows,data,foods,tools,limits,require_stock=False)
+                if any(i["ingredient_id"] in prio for i in r["ingredients"])}
+    gone=titles(rows,[])-titles(rows,restrictions)
+    if not gone: return None
+    lost=[r for r in rows if r["title"] in gone]
+    by=[(r["kind"],r["name"]) for r in needed_restrictions(gone,lost,restrictions,titles)]
+    why="、".join(RESTRICTION_WORDS.get(k,"忌口{}").format(n) for k,n in dict.fromkeys(by))
+    ids=set(data.get("ingredient_ids") or ())
+    return "、".join(dict.fromkeys(f["name"] for f in foods if f["id"] in ids)),len(gone),f"家人{why}（忌口／過敏設定）"
 
 def unknown_words(s,external_rows,wish):
     """描述裡食譜庫完全沒有的說法（例：麵、清淡）：要告訴使用者這個條件沒有套用。"""
@@ -198,8 +258,10 @@ def general_external(claims,data,clock,source,web,reader,avoid=()):
     結果是繁體中文，和食譜庫走同一套忌口檢查，所以有飲食限制時也能用。查詢失敗回空清單，照樣用規則推薦。"""
     with authorized(claims) as (s,u,_):
         foods,_,_,restrictions=snapshot(s,u.id,data,clock.today())   # 先驗證 ID，並取得庫存名稱給外部搜尋
-    names=[f["name"] for f in foods]
+    prio=priority_ids(foods,data)
+    names=[f["name"] for f in foods if f["id"] in prio] or [f["name"] for f in foods]   # 有優先食材時用它們找，否則用全部庫存
     rows=list(source.search(names)) if source is not None and use_external(restrictions) else []
+    if data.get("diets"): names=[n for n in names if diets.food_ok(n,data["diets"])]
     if web is not None and names:
         with authorized(claims) as (s,u,_):
             enough=unseen(candidates_for(s,u.id,data,clock.today(),rows,reader=reader,pad=False,avoid=avoid)[0])>=data["count"]
@@ -251,19 +313,46 @@ def chat(body:ChatRequest,claims:Member,
     """對話推薦：描述想煮什麼 → AI（先 Gemini、再本機 Qwen）解析成關鍵字 → 先找食譜庫，不夠且沒有任何飲食限制時再依菜名找 TheMealDB，
     還是不夠就 AI 上網找（檢查通過才列出）。問「我現在勾了什麼」時由程式回答目前設定，不推薦食譜。
     回覆的文字一律由程式組成（Qwen 不回自由文字）；解析失敗時改用關鍵字比對或一般推薦，並在 note 說明。"""
-    data=request_data(body,exclude={"message","history"})   # 描述只給 AI（先 Gemini、再本機 Qwen），不存進資料庫
+    data=request_data(body,exclude={"message","history","diets"})   # 描述只給 AI（先 Gemini、再本機 Qwen），不存進資料庫
+    applied=amounts(body.message)   # 「4人份」「5道」：這次照說的改，回傳給前端更新表單
+    data.update(applied)
+    # 飲食限制（清真、吃素、過敏…）：由程式篩（catalog_recipes），不當成菜名關鍵字；data["diets"] 不存進資料庫（store_rows）。
+    limits,denied=diets.resolve(body.message,body.history,body.diets)
+    data["diets"]=limits
     with authorized(claims) as (s,u,_):
         foods,tools,_,restrictions=snapshot(s,u.id,data,clock.today())
-    now=settings(data,[f["name"] for f in foods] if "ingredient_ids" in data else [],
+    now=settings(data,[f["name"] for f in foods if f["id"] in data.get("ingredient_ids",())],
                  [t["name"] for t in tools if t["id"] in (data.get("kitchenware_ids") or ())])
     only=stock_only(body.message,body.history)
     if only: data["allow_missing"]=False   # 說了「用冰箱有的食材」：這次只給食材齊全的菜，即使畫面勾著「允許缺少食材」
+    counted=[]   # 這次的話說要用的庫存名稱：這次以它們為主（優先食材）
+    external=[];held_notes=[]   # held_notes：「另有 N 道因為家人的忌口…」這類句子，主食材被擋時改用 main_blocked 的說法
     def reply(result,said,note):
         items,model,state=result
+        blocked_main=None
+        if said!=SETTINGS_SAID and data.get("ingredient_ids"):
+            prio=priority_ids(foods,data)
+            n_main=sum(any(i["ingredient_id"] in prio for i in r["ingredients"]) for r in items)
+            if n_main<data["count"]:
+                with authorized(claims) as (s,u,_): blocked_main=main_blocked(s,u.id,data,clock.today(),external)
+        if blocked_main:
+            names,gone,why=blocked_main
+            for x in held_notes: note=note.replace("；"+x,"").replace(x,"")
+            if n_main==0:   # 用到主食材的菜一道都沒有：放在最前面說清楚，不再說「以你說的…為主」
+                note=note.replace("；以下是一般推薦","").replace("，以下是一般推薦","").replace("以下是一般推薦","").strip("；")
+                note=f"用到{names}的菜都因為{why}沒有列出，以下是其他推薦"+(f"；{note}" if note else "")
+                counted.clear()
+            else:
+                note+=f"；用到{names}的另有 {gone} 道因為{why}沒有列出"
+        if counted: note=f"{note}；以你說的{'、'.join(counted)}為主" if note else f"以你說的{'、'.join(counted)}為主"
         if said!=SETTINGS_SAID and not data["allow_missing"]:
             if not items: note=note.replace("以下是一般推薦","食材齊全的菜一道也沒有")
             elif len(items)<data["count"]: note+="；只列食材齊全的菜"
-        return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model),"preferences":state})
+        if limits and said==SETTINGS_SAID: note+=f"對話裡說的飲食限制：{'、'.join(map(diets.label,diets.shown(limits)))}。"
+        elif limits:
+            if not items: note=note.replace("以下是一般推薦","也沒有其他符合飲食限制的菜")
+            note+=f"；{diets.note(limits)}"
+        return ok({"recipes":items,"understood":said,"note":note,"ranked_by":ranked_by(model),"preferences":state,"applied":applied,"diets":limits})
     def general():
         # 已經依描述上網找過就不再找第二次，免得使用者等太久。
         avoid=wish.avoid if wish is not None else ()
@@ -274,20 +363,38 @@ def chat(body:ChatRequest,claims:Member,
     def hits_for(rows,**change):
         with authorized(claims) as (s,u,_):
             return candidates_for(s,u.id,{**data,**change},clock.today(),rows,wish,reader)[0]
+    def count_asked(wish):
+        """這句話說要用的庫存（asked_stock）就是這次的優先食材，取代表單的勾選；沒說到任何庫存時沿用表單的勾選。
+        全部庫存本來就算有，這裡只影響排序，不改表單（不回傳 ingredient_ids）。"""
+        via={}
+        asked=asked_stock(diets.without_words(body.message),foods,wish.keywords_zh,wish.avoid,via)
+        if not asked: return
+        data["ingredient_ids"]=asked
+        counted.extend(dict.fromkeys(f["name"]+(f"（代替{via[f['id']]}）" if f["id"] in via else "") for f in foods if f["id"] in asked))
     external=[];searched=False
     answer=([],RULE_MODEL,"off")
     if asks_settings(body.message): return reply(answer,SETTINGS_SAID,describe(now))   # 不必等 AI
-    message=without_stock_words(body.message)
-    wish=parse(llm,message,[h for h in map(without_stock_words,body.history) if h],now) if message else Wish()
+    def clean(t):
+        t=without_stock_words(t)
+        if t: t=without_amounts(t)
+        rest=diets.without_words(t)
+        return t if rest==t else rest.strip() if FILLER.sub("",rest) else ""
+    message=clean(body.message);history=[h for h in map(clean,body.history) if h]
+    # 先說「想吃豆腐」、再說「我吃素」：延續上一句想吃的，只加上限制；吃素時上一句是葷的就不延續。
+    if not message and history and limits and not (diets.meatless(limits) and diets.meaty(history[-1])): message=history.pop()
+    wish=parse(llm,message,history,now) if message else Wish()
+    if wish is not None: diets.from_model(wish.diets,"\n".join([*body.history,body.message]),limits,denied)   # 程式認不出的說法才靠 AI，只會變嚴
     if wish is not None and asks_settings(body.message,wish.intent): return reply(answer,SETTINGS_SAID,describe(now))
     if wish is not None and wish.intent=="settings":   # 不是在問設定，是模型判斷錯：照一般描述處理，不然會變成沒有條件
         wish=repair(wish.model_copy(update={"intent":"recipe"}),message,body.history)
     prefix=""
     if wish is None:   # AI 沒設定或失敗：認得出食材就用關鍵字比對，否則一般推薦；都不再等 LLM，橫幅與 note 一致顯示「依規則」
         keyword=rule_wish(message)
-        if keyword is None: return reply(general(),"","AI 暫時無法使用，以下是一般推薦")
+        if keyword is None: count_asked(Wish());return reply(general(),"","AI 暫時無法使用，以下是一般推薦")
         wish,llm,prefix=keyword,None,"AI 暫時無法使用，改用關鍵字比對；"
-    said="、".join(filter(None,[understood(wish),"只用現有食材"*only]))
+    count_asked(wish)
+    said="、".join(filter(None,[*map(diets.label,diets.shown(limits)),understood(wish),"只用現有食材"*only,
+                                *([f"{applied['servings']} 人份"] if "servings" in applied else []),*([f"{applied['count']} 道"] if "count" in applied else [])]))
     blocked=False;lead=set();lacking=0;tools_needed=[]
     hits=hits_for([])
     if unseen(hits)<data["count"] and wish.keywords_en and source is not None:
@@ -305,7 +412,7 @@ def chat(body:ChatRequest,claims:Member,
     if wants and web is not None and (unseen(hits)<data["count"] or best<len(wants)):
         blocked=False   # 網路食譜是中文，忌口檢查得到，有飲食限制也能查
         none=[k for k in wants if not any(hit(r,k) for r in hits)]   # 食譜庫一道都沒有的條件
-        found=web.search_dishes(search_words(wants,foods,data));searched=True
+        found=web.search_dishes([*["素食"]*diets.meatless(limits),*search_words(wants,foods,data)][:3]);searched=True
         if found:
             external+=found;hits=hits_for(external)
             lead={dish_key(r["title"]) for r in found if meets(r)>best or any(hit(r,k) for k in none)} or lead
@@ -321,7 +428,8 @@ def chat(body:ChatRequest,claims:Member,
             if absent and prefix: unknown=unknown_words(s,external,wish)
     why=f"家人的忌口或過敏（{'、'.join(held[1])}）" if held and held[1] else ""
     if not hits and why:
-        return reply(general(),said,f"{prefix}符合「{said}」的 {held[0]} 道都含有{why}，為了安全沒有列出；以下是一般推薦")
+        held_notes.append(f"符合「{said}」的 {held[0]} 道都含有{why}，為了安全沒有列出")
+        return reply(general(),said,f"{prefix}{held_notes[-1]}；以下是一般推薦")
     if not hits:
         miss=f"找不到符合「{said}」的食譜，以下是一般推薦" if said else "找不到符合的食譜，以下是一般推薦"
         if lacking: miss=f"上網找到 {lacking} 道，但都缺食材，勾選「允許推薦缺少的食材」就會列出；以下是一般推薦"
@@ -338,8 +446,9 @@ def chat(body:ChatRequest,claims:Member,
     if len(items)<data["count"]: note+=f"；符合的只有 {len(items)} 道，少於你選的 {data['count']} 道"
     if lacking: note+=f"；另外上網找到 {lacking} 道，但都缺食材"
     if kept: note+=f"；已把上網找到的 {kept} 道存進食譜庫"
-    if why and held[2]: note+=f"；「{'、'.join(held[2])}」的菜因為{why}沒有列出"
-    elif why and len(items)<data["count"]: note+=f"；另有 {held[0]} 道因為{why}沒有列出"
+    if why and held[2]: held_notes.append(f"「{'、'.join(held[2])}」的菜因為{why}沒有列出")
+    elif why and len(items)<data["count"]: held_notes.append(f"另有 {held[0]} 道因為{why}沒有列出")
+    note+="".join("；"+x for x in held_notes)
     if unknown: note+=f"；食譜庫沒有標示「{'、'.join(unknown)}」，這個條件沒有套用"
     if data.get("exclude_titles") and not unseen(hits): note+="；符合的都看過了，從頭再列一次"
     if wish.max_minutes is not None and any(r.get("minutes") is None for r in items): note+="；部分食譜未標示時間"
@@ -358,7 +467,9 @@ def finish(valid,data,foods,owned_tool_ids,today,prefer=None,prefs=None):
         liked=prefs.rank(r) if prefs is not None else ()
         score=(-r.get("preference_score",0),) if has_scores else ()
         why=prefs.reason(r) if prefs is not None else ""
-        return {**r,"group":(False,*liked,*rank_group(r,usable),*score),**({"notes":[why]} if why else {})}
+        # 第二個值：沒用到這次主食材（priority 為 False）的排在用到的後面；沒有主食材時全部 False，排序照舊。
+        prio=r.get("priority")   # None＝這次沒有主食材
+        return {**r,"group":(False,prio==0,*liked,*rank_group(r,usable),-(prio or 0),*score),**({"notes":[why]} if why else {})}
     out=[tagged(r) for r in rank_recipes(valid,{**data,"count":len(valid)},foods,today,usable)]
     if prefer is None: out=by_group(out)
     else: out=sorted(out,key=lambda r:(r["group"],prefer(r)))
@@ -371,7 +482,7 @@ def finish(valid,data,foods,owned_tool_ids,today,prefer=None,prefs=None):
     return unique[:data["count"]]
 
 def store_rows(s,uid,data,model,version,final):
-    rec=Recommendation(user_id=uid,request_json={k:v for k,v in data.items() if k!="exclude_titles"},model=model,prompt_version=version,
+    rec=Recommendation(user_id=uid,request_json={k:v for k,v in data.items() if k not in ("exclude_titles","diets")},model=model,prompt_version=version,
                        status="success" if final else "empty")
     s.add(rec);s.flush()
     return [save_recipe(s,uid,rec.id,r) for r in final]
@@ -485,13 +596,14 @@ def complete(id:Ident,body:CompleteRecipe,claims:Member):
         recipe=details(s,owned_recipe(s,u.id,id,True))
         restrictions=restrictions_for(s,u.id)
         names={canonical(r["name"]) for r in recipe["ingredients"]}
+        usable=lambda name:canonical(name) in names or any(substitute(name,n) for n in names)   # 鮪魚罐頭可以完成「鮪魚」的食譜
         if conflict([r["name"] for r in recipe["ingredients"]]+[recipe["title"],*recipe["steps"]],restrictions,{"allergen"}):
             invalid("食譜可能含家庭過敏食材，不能完成料理")
         today=today_tw();rows=[]
         # 全部檢查通過後才寫入，並依 ID 鎖定，任一失敗交易回滾。
         for ident in sorted(changes):
             food=owned(s,u.id,ident,True)
-            if canonical(food.name) not in names or food.stock_status!="remaining" or food.expiry_date is None or food.expiry_date<today:
+            if not usable(food.name) or food.stock_status!="remaining" or food.expiry_date is None or food.expiry_date<today:
                 invalid("食材不在食譜、已用完、已過期或效期未確認")
             if conflict([food.name],restrictions,{"allergen"}): invalid("含家庭過敏食材")
             rows.append(food)

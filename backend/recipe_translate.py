@@ -6,7 +6,7 @@
 """
 from typing import Annotated
 from pydantic import BaseModel,ConfigDict,StringConstraints,ValidationError
-from .llm_client import LLMClient,LLMError
+from .llm_client import LLMClient,LLMError,TASKS
 
 FAILED_NOTE="翻譯暫時無法使用，以下為英文原文。"
 
@@ -30,3 +30,5 @@ def translate(llm:LLMClient|None,recipe:dict)->dict:
         except (LLMError,ValidationError,ValueError,TypeError):
             pass
     return {**recipe,"warnings":[*recipe["warnings"],FAILED_NOTE]}
+
+TASKS[SYSTEM]="translate"   # 紀錄用：翻譯外部食譜

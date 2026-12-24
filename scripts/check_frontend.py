@@ -114,6 +114,8 @@ for(const n of ['0','11','2.5','']){rec.set('count',n);assert.throws(()=>recipeP
 rec.set('count','3');rec.set('apply_preferences','on');assert.equal(recipePayload(rec).apply_preferences,true);rec.delete('apply_preferences');
 assert.equal(preferenceBanner('off'),'');assert.equal(preferenceBanner(undefined),'');
 assert.ok(preferenceBanner('applied').includes('已套用偏好'));assert.ok(preferenceBanner('no_data').includes('還沒有評分'));
+const none=new FormData();for(const [k,v] of rec)if(k!=='ingredient_ids')none.append(k,v);
+assert.ok(!('ingredient_ids' in recipePayload(none)));assert.ok(!('ingredient_ids' in chatPayload(none,'湯',[])));
 console.log('PASS 推薦選擇、人數、難度及布林值');
 assert.equal(completenessBadge({}),'');assert.equal(completenessBadge({missing_ingredients:null}),'');assert.equal(completenessBadge({missing_ingredients:[1]}),'');
 assert.ok(completenessBadge({missing_ingredients:[]}).includes('✅ 食材齊全'));
@@ -132,6 +134,7 @@ assert.equal(reasonLine({reason:'用掉今天到期的<豆腐>'}),'<p class="rea
 console.log('PASS 推薦理由：有值才顯示且跳脫');
 const chat=chatPayload(rec,'  想吃清淡的湯  ',['a','b','c','d','e','f']);
 assert.equal(chat.message,'想吃清淡的湯');assert.deepEqual(chat.history,['b','c','d','e','f']);assert.equal(chat.servings,4);assert.equal(chat.exclude_dislikes,true);
+assert.ok(!('diets' in chat));assert.deepEqual(chatPayload(rec,'湯',[],['halal','allergy:蝦']).diets,['halal','allergy:蝦']);assert.deepEqual(morePayload(rec,chatPayload(rec,'湯',[],['halal'])).diets,['halal']);
 // 換一批：問完才改的勾選與道數要生效，那句話與先前描述不變
 const changed=new FormData();for(const [k,v] of rec)if(k!=='allow_missing'&&k!=='count')changed.append(k,v);changed.append('count','9');
 const again=morePayload(changed,chat);assert.equal(again.count,9);assert.equal(again.allow_missing,false);assert.equal(again.message,chat.message);assert.deepEqual(again.history,chat.history);

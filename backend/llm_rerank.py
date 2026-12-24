@@ -11,7 +11,7 @@ from datetime import date,timedelta
 from typing import Annotated
 from typing import Any
 from pydantic import BaseModel,ConfigDict,Field,ValidationError
-from .llm_client import LLMClient,LLMError
+from .llm_client import LLMClient,LLMError,TASKS
 from .recipe_rules import is_staple,missing_ingredients,CATALOG_MODEL
 from .recipe_schemas import MAX_COUNT
 
@@ -52,6 +52,8 @@ def rule_reason(recipe,left):
         parts.append("用掉"+(" " if items[0][0].isdigit() else "")+"、".join(items))
     missing=missing_ingredients(recipe["ingredients"])
     parts.append(f"還缺 {len(missing)} 樣：{'、'.join(missing[:3])}{'等' if len(missing)>3 else ''}" if missing else "食材齊全")
+    subs=list(dict.fromkeys(f"{i['name']}用{i['substitute']}代替" for i in recipe["ingredients"] if i.get("substitute") and i["available"]))
+    if subs: parts.append("、".join(subs[:3]))
     parts+=[w for w in recipe.get("warnings") or () if w.startswith("需要：")][:1]   # kitchenware_note 產生的缺廚具提醒
     if recipe.get("rating") is not None: parts.append(f"你的評價：{recipe['rating']} 星")
     elif recipe.get("preference_score",0)>0: parts.append("符合你評價過的食材或菜系")
@@ -110,3 +112,5 @@ def choose(llm:LLMClient|None,candidates,foods,today:date,data,count):
             # 任何失敗都退回規則推薦，使用者照樣拿到結果。只記錯誤類別與訊息，不記候選或使用者資料。
             log.warning("LLM 退回規則推薦：%s %s",type(e).__name__,short(e))
     return [{**r,"reason":rule_reason(r,left)} for r in candidates[:count]],RULE_MODEL
+
+TASKS[SYSTEM]="rerank"   # 紀錄用：推薦排序

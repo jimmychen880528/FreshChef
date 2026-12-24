@@ -82,7 +82,7 @@ def test_recipe_chat(monkeypatch):
         # 1. 食譜庫命中：關鍵字＝這次測試的 tag，只會命中測試資料；只送描述與先前描述給 Qwen
         out,titles=ask("想吃蛋",{"keywords_zh":[tag]},history=["昨天吃麵"])
         assert sorted(titles)==["炒蛋","蒸蛋","蛋花湯"] and out["ranked_by"]=="ai"
-        assert out["note"]=="從你的食譜庫找到 3 道" and out["understood"]==tag
+        assert out["note"]=="從你的食譜庫找到 3 道；以你說的雞蛋為主" and out["understood"]==tag   # 說到庫存的雞蛋：它是這次的主食材
         sent=llm[0].parsed[0]   # 只送描述、先前描述與目前勾選的設定，沒有使用者資料
         assert len(llm[0].parsed)==1 and set(sent)=={"history","message","settings"}
         assert (sent["history"],sent["message"],sent["settings"]["推薦道數"])==(["昨天吃麵"],"想吃蛋",3)
@@ -90,11 +90,11 @@ def test_recipe_chat(monkeypatch):
         assert r["id"] and r["ranked_by"]=="ai" and r["source"]=="recipe-catalog"
         assert r["reason"].startswith("用掉明天到期的雞蛋；食材齊全") and r["reason"].endswith("；符合："+tag)
         assert call("GET",f"/recipes/{r['id']}",token=u)["title"]==r["title"]   # 可走既有詳細／完成流程
-        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v2
+        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v3
             uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":email})
             rec=s.scalars(select(Recommendation).where(Recommendation.user_id==uid).order_by(Recommendation.id.desc())).first()
             assert "message" not in rec.request_json and "history" not in rec.request_json
-            assert rec.prompt_version=="chat-v2"
+            assert rec.prompt_version=="chat-v3"
 
         # 1b. 實測：豆腐過期（沒有庫存）時，指名的豆腐菜仍要列出並標缺料，不能因「至少一項有庫存」被濾掉
         out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"styles":["清淡"]})
