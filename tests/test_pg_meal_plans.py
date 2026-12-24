@@ -66,6 +66,7 @@ def test_weekly_plan_workflow(monkeypatch):
         assert call("POST",route+"/shopping",data=body,token=u)==merged
         assert call("GET","/ingredients",token=u)==before
         assert call("GET","/shopping/items",token=v)==[]
+        verify_egg_allergy(call, u, request, monkeypatch)
         # 改變家庭限制及廚具不影響已儲存快照；新計畫則應拒絕無可行條件。
         call("POST","/family/members",201,{"name":"測試","allergens":["鹽"]},u)
         call("POST",path,422,request,u)
@@ -82,6 +83,34 @@ def test_weekly_plan_workflow(monkeypatch):
                 for table in ("recipe_ratings","recipe_ingredients","recipes","family_members","weekly_meal_plans","shopping_items","notifications","ingredients","user_kitchenware","user_sessions","password_resets","family_settings"):
                     s.execute(text(f"DELETE FROM {table} WHERE user_id=:uid"),{"uid":uid})
                 s.execute(text("DELETE FROM users WHERE id=:uid"),{"uid":uid})
+
+def verify_egg_allergy(call, token, request, monkeypatch):
+    from datetime import date, timedelta
+    from backend import meal_plan_rules, weekly
+
+    start = date.today() + timedelta(days=7-date.today().weekday())
+    data = dict(request, week_start=start.isoformat())
+    safe = [(f"米飯{i}", "炒鍋", [("白米", 90, "克")], ["將白米煮熟。"]) for i in range(7)]
+    unsafe = [
+        ("炒飯", "炒鍋", [("白米", 90, "克"), ("雞蛋", 1, "顆")], ["炒熟。"]),
+        ("拌飯", "炒鍋", [("白米", 90, "克")], ["拌入雞蛋後煮熟。"]),
+    ]
+    with monkeypatch.context() as patch:
+        patch.setattr(weekly, "load_catalog", lambda *args: [])
+        patch.setattr(meal_plan_rules, "POOL", safe[:5] + unsafe)
+        def draft():
+            result = call("POST", "/meal-plans/draft", data=data, token=token)
+            return {k: result[k] for k in ("signature", "snapshot")}
+
+        original = draft()
+        call("POST", "/family/members", 201, {"name":"測試過敏","allergens":["雞蛋"]}, token)
+        call("POST", "/meal-plans/confirm", 422, original, token)
+        patch.setattr(meal_plan_rules, "POOL", safe + unsafe)
+        ident = call("POST", "/meal-plans/confirm", 201, draft(), token)["id"]
+        days = call("GET", f"/meal-plans/{ident}", token=token)["days"]
+        assert {day["title"] for day in days} == {row[0] for row in safe}
+        assert all("肉品及蛋務必煮熟" in day["steps"][-1] for day in days)
+
 
 def verify_w2(client, call, u, v, request, monkeypatch, email):
     from datetime import date, timedelta
