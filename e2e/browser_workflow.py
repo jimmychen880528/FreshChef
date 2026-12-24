@@ -158,8 +158,7 @@ def run(browser, base, tag, password, admin_name, report):
             food = a.locator(f"#recipe-form [name=ingredient_ids][value='{ingredient_id}']")
             expect(food).not_to_be_checked()
             a.locator("#recipe-form [name=consent]").check()
-            submit(a,"#recipe-form")
-            expect(a.locator("#recipe-form [data-error]")).to_have_text("請至少勾選一樣食材")
+            assert action(a,"POST","/recipes/recommendations",200,lambda:submit(a,"#recipe-form"))   # 食材可不勾：用全部有效庫存
             food.check()
             rows = action(a,"POST","/recipes/recommendations",200,lambda:submit(a,"#recipe-form"))
             rid = rows[0]["id"]
