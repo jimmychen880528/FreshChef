@@ -90,11 +90,11 @@ def test_recipe_chat(monkeypatch):
         assert r["id"] and r["ranked_by"]=="ai" and r["source"]=="recipe-catalog"
         assert r["reason"].startswith("用掉明天到期的雞蛋；食材齊全") and r["reason"].endswith("；符合："+tag)
         assert call("GET",f"/recipes/{r['id']}",token=u)["title"]==r["title"]   # 可走既有詳細／完成流程
-        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v2
+        with transaction() as s:   # 描述不存資料庫；有 LLM 時記 chat-v3
             uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":email})
             rec=s.scalars(select(Recommendation).where(Recommendation.user_id==uid).order_by(Recommendation.id.desc())).first()
             assert "message" not in rec.request_json and "history" not in rec.request_json
-            assert rec.prompt_version=="chat-v2"
+            assert rec.prompt_version=="chat-v3"
 
         # 1b. 實測：豆腐過期（沒有庫存）時，指名的豆腐菜仍要列出並標缺料，不能因「至少一項有庫存」被濾掉
         out,titles=ask("想吃豆腐",{"keywords_zh":[f"豆腐煲-{tag[::-1]}"],"styles":["清淡"]})

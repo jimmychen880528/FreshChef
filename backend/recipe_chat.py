@@ -15,19 +15,23 @@ from .recipe_sources import SOURCE
 from .food_match import OTHER_EGGS,WHOLE_NAMES,mentions,plain_food,processed_of
 from .allergen_supplement import SPECIES_EXTRA
 from . import ingredient_master
+from .diets import KEYS as DIET_KEYS
 
-CHAT_PROMPT_VERSION="chat-v2"   # v2：食材不可寫成加工品（番茄≠番茄醬）；帶入目前勾選的設定；intent 分辨「問設定」
+CHAT_PROMPT_VERSION="chat-v3"   # v3：多了 diets（飲食限制），只幫忙聽懂，能不能吃由 diets.py 判斷；v2：食材不可寫成加工品（番茄≠番茄醬）；帶入目前勾選的設定；intent 分辨「問設定」
 log=logging.getLogger(__name__)
 
 SYSTEM='''你是料理需求解析器。使用者用中文描述今天想煮什麼；message 是這次的描述，history 是先前的描述（由舊到新）。
 settings 是使用者在畫面上目前勾選的設定（排除忌口、套用偏好、推薦道數、用餐人數等）；程式會自己套用，不要把設定寫進 keywords_zh。
-只輸出 JSON：{"intent":"recipe","keywords_zh":[],"styles":[],"keywords_en":[],"max_minutes":null,"avoid":[]}
+只輸出 JSON：{"intent":"recipe","keywords_zh":[],"styles":[],"keywords_en":[],"max_minutes":null,"avoid":[],"diets":[]}
 - intent：使用者在問目前勾了什麼、設定是什麼時填 "settings"（其他欄位留空）；其餘一律填 "recipe"。
 - keywords_zh：最多 5 個繁體中文的菜名或食材（例如豆腐、雞肉、咖哩、湯）。
 - styles：最多 3 個口味或做法的偏好（例如清淡、辣、快速、蒸）；不是菜名或食材的詞放這裡。
 - keywords_en：最多 3 個英文詞，用來搜尋英文食譜網站的菜名（例如 soup、chicken）；只能有英文字母、空白、連字號。
 - max_minutes：使用者有說時間上限才填整數分鐘，否則 null。
-- avoid：最多 5 個使用者說不要的東西（例如「不要湯」→「湯」）。
+- avoid：最多 5 個使用者說不要、不能吃或過敏的東西（例如「不要湯」→「湯」）；這些絕對不可以放進 keywords_zh。
+- diets：使用者或一起吃飯的人有的飲食限制，只能用這些代號，沒有就留空，不要猜：
+  halal 清真或穆斯林、kosher 猶太潔食、no_beef 不吃牛或印度教、no_pork 不吃豬、jain 耆那教、plain 吃素、vegan 全素、pesc 吃海鮮不吃肉、no_alcohol 不碰酒、
+  pregnant 懷孕、gout 痛風、low_sugar 糖尿病或控糖、low_salt 高血壓或少鹽、gluten_free 無麩質、dairy_free 乳糖不耐、kidney 腎臟病。
 食材照使用者說的寫，指的是新鮮食材本身，不要換成加工品或調味料：
 - 「番茄可以做什麼」→ keywords_zh 是 ["番茄"]，keywords_en 是 ["tomato"]；不可以寫番茄醬、番茄汁或 ketchup。
 - 「花生」不是花生醬，「玉米」不是玉米粉。使用者自己說「番茄醬」時才寫番茄醬。
@@ -49,6 +53,7 @@ class Wish(BaseModel):
     keywords_en:Annotated[list[EnWord],Field(max_length=3)]=[]
     max_minutes:Annotated[int,Field(ge=1,le=600,strict=True)]|None=None
     avoid:Annotated[list[ZhWord],Field(max_length=5)]=[]
+    diets:Annotated[list[Literal[DIET_KEYS]],Field(max_length=5)]=[]
 
 SCHEMAS[SYSTEM]=Wish.model_json_schema()
 TASKS[SYSTEM]="chat"   # 紀錄用：對話解析
@@ -92,6 +97,8 @@ MUST_STYLES=("涼拌","辣","蒸","炸","烤","滷","燉","煎","炒")
 ASKS_IDEAS=re.compile(r"(?:做|煮|弄|變)(?:出|成)?(?:些|點)?(?:什麼|甚麼|哪些|啥)|(?:怎麼|如何)(?:做|煮|料理|處理|弄|吃)")   # 「番茄可以做什麼」：沒有指定哪一道
 PAST=re.compile(r"昨|前天|上次|剛|喝過|吃過|喝了|吃了|膩")   # 「昨天喝湯，今天想吃雞」的湯不是現在想要的
 
+PEOPLE=re.compile("印尼|馬來西亞|印度|中東|看護|移工|朋友|客人|同事|家人")   # 「和印尼看護一起吃，她不碰豬肉」：不要的是豬肉，不是印尼
+
 def repair(wish:Wish,message:str,history=()):
     """小模型常犯的錯由程式改回來：寫簡體（番茄汤）、把菜和形式黏在一起（番茄湯）、自己加食材或「不要湯」、漏掉「湯」、番茄寫成番茄醬。
     改掉食材時，英文關鍵字也一併處理：加工品的 sauce／paste 拿掉；分不出哪個字是多加的食材，就整組不用。"""
@@ -117,9 +124,12 @@ def repair(wish:Wish,message:str,history=()):
     if history and not ADDS.search(message) and any(w in sure and w not in DISH_FORMS and w not in STYLE_WORDS for w in words):
         words=[w for w in words if not is_food(w) or said_food(w,message)]
     if mains and not any(is_food(w) for w in words) and any(w not in foods for w in added): words=[*mains,*words]
-    if not (words or wish.styles or wish.avoid or wish.max_minutes): words=[w for w in sure if w!="飯"]   # 飯不補：「今天想煮飯」多半是指做菜
+    # 程式自己認出「不能吃牛肉」時：模型漏寫的補進 avoid，寫成想吃的拿掉。
+    refused=[w for w in (now.avoid if now else ()) if is_food(w) and w not in sure]
+    words=[w for w in words if not any(same_food(w,r) for r in refused)]
+    if not (words or wish.styles or wish.avoid or wish.max_minutes or refused): words=[w for w in sure if w!="飯"]   # 飯不補：「今天想煮飯」多半是指做菜
     # 只說「想吃辣的」：口味就是條件，不能只拿來排序，不然會混進不辣的菜。
-    if not words: words=[w for w in sure if w in MUST_STYLES or is_food(w)]   # 模型漏掉使用者說的食材也補回來
+    if not words: words=[w for w in sure if w in MUST_STYLES or w in SHORT_FOODS or is_food(w)]   # 模型漏掉使用者說的食材也補回來
     missing=[w for w in sure if w in DISH_FORMS and w!="飯" and not any(k.endswith(w) for k in words)]
     words=[*words[:5-len(missing)],*missing]
     styles=[w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
@@ -127,6 +137,7 @@ def repair(wish:Wish,message:str,history=()):
     # 實測換菜（佛跳牆 → 番茄湯）時，模型會把先前想吃的菜寫成「不要佛跳牆」：整段對話都沒說「不要」時拿掉。
     wanted="" if REFUSE.search(said) else traditional("\n".join(history))
     avoid=[w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure and w not in wanted]
+    avoid=list(dict.fromkeys([*(w for w in avoid if not PEOPLE.search(w)),*refused]))[:5]
     return wish.model_copy(update={"keywords_zh":words,"styles":styles,"keywords_en":english,"avoid":avoid})
 
 @lru_cache(maxsize=1)
@@ -157,7 +168,7 @@ def food_names():
 
 # 「有沒有湯」「要不要喝湯」是在問，不是不要；「不要蝦、蟹跟花枝」三樣都不要；「不要辣的湯」只有辣是不要的。
 _UNWANTED=r"(?:(?!的|想|但|可以|料理|食譜)[^，,。；;、\s和跟與或及]){1,6}"
-NEGATIVE=re.compile(r"(?:(?<!要)不要|不想?[吃喝]|不想要|別[放給煮做]|除了|不是|不加|不含|(?<!有)沒有|不太?(?=辣))(?:放|加|有|太)?("
+NEGATIVE=re.compile(r"(?:(?<!要)不要|(?<![能可以敢要])不(?:能|可以?|敢|太敢)(?:再)?(?:吃|喝|碰|有|加|放)+|不能太?(?=[辣鹹油甜])|不想?[吃喝]|不碰|不(?:喜歡|愛)[吃喝]?|討厭|不想要|別[放給煮做]|除了|不是|不加|不含|(?<![有能])沒有|不太?(?=辣))(?:放|加|有|太)?("
                     +_UNWANTED+r"(?:[、和跟與或及]"+_UNWANTED+")*)")
 MINUTES=re.compile(r"(\d{1,3})\s*分鐘")
 FILLER=re.compile(r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"

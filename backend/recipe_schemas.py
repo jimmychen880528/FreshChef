@@ -4,6 +4,7 @@ from decimal import Decimal,InvalidOperation
 from uuid import UUID
 from pydantic import Field,StringConstraints,field_validator,model_validator
 from .inventory_schemas import StrictBody,ID,FoodName,Stock
+from . import diets as diets_rules
 
 Difficulty=Literal["easy","medium","hard"]
 IDs=Annotated[list[ID],Field(max_length=1000)]
@@ -35,6 +36,14 @@ class ChatRequest(RecipeRequest):
     """POST /recipes/chat：今日推薦的全部欄位，加上這次的描述與先前的描述（只有使用者說的話，由舊到新）。"""
     message: ChatText
     history: Annotated[list[ChatText],Field(max_length=5)]=[]
+    # 這段對話先前說過的飲食限制（上一次回應的 diets 原樣帶回）：history 只有 5 則，不帶會忘記。
+    diets: Annotated[list[Annotated[str,StringConstraints(max_length=30)]],Field(max_length=20)]=[]
+
+    @field_validator("diets")
+    @classmethod
+    def known_diets(cls,v):
+        if not all(map(diets_rules.valid,v)): raise ValueError("不認得的飲食限制")
+        return v
 
 class Consumption(StrictBody):
     ingredient_id: ID

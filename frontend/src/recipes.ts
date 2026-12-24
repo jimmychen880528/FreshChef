@@ -104,14 +104,15 @@ export function recipePayload(f:FormData){
 }
 /** 對話推薦：沿用推薦設定（含同意勾選），加上這次的話與先前最多 5 則使用者訊息（舊→新）。 */
 export const CHAT_MAX=200,CHAT_HISTORY=5;
-export function chatPayload(f:FormData,message:string,history:string[]){
+/** diets：這段對話說過的飲食限制（後端回傳的代號原樣帶回），history 只有 5 則，不帶會忘記。只放記憶體。 */
+export function chatPayload(f:FormData,message:string,history:string[],diets:string[]=[]):ReturnType<typeof recipePayload>&{message:string;history:string[];diets?:string[]}{
   const m=message.trim();
   if(!m)throw Error('請輸入想怎麼煮，例如「想吃清淡的湯，不要太辣」');
   if([...m].length>CHAT_MAX)throw Error('一次最多 '+CHAT_MAX+' 個字');
-  return {...recipePayload(f),message:m,history:history.slice(-CHAT_HISTORY)};
+  return {...recipePayload(f),message:m,history:history.slice(-CHAT_HISTORY),...(diets.length?{diets}:{})};
 }
 /** 對話的「換一批」：沿用上一句話與先前的描述，設定改用目前表單的。 */
-export function morePayload(f:FormData,last:ChatRequest):ChatRequest{return chatPayload(f,last.message,last.history);}
+export function morePayload(f:FormData,last:ChatRequest):ChatRequest{return chatPayload(f,last.message,last.history,last.diets);}
 /** 只保留最近 5 則使用者訊息。 */
 export function pushHistory(history:string[],message:string):string[]{return [...history,message].slice(-CHAT_HISTORY);}
 /** 換一批：記住這幾輪看過的菜名（最多 200 個）送給後端；整批都是看過的（換完一輪了）就從這一批重新算。 */
@@ -139,7 +140,7 @@ export function restoreForm(form:HTMLFormElement,data:ReturnType<typeof recipePa
 }
 type Asked={path:'/recipes/recommendations';data:ReturnType<typeof recipePayload>}|{path:'/recipes/chat';data:ChatRequest};
 const MORE='<button type="button" data-more>🔄 換一批</button>';
-export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule';preferences?:'off'|'applied'|'no_data';applied?:{servings?:number;count?:number}}
+export interface ChatReply {recipes:Recipe[];understood:string;note:string;ranked_by:'ai'|'rule';preferences?:'off'|'applied'|'no_data';applied?:{servings?:number;count?:number};diets?:string[]}
 /** 對話裡說了「4人份」「5道」：後端已照著改，把表單也改成一樣，之後的對話與「換一批」才會延續。 */
 export function applyAmounts(form:HTMLFormElement,data:ChatRequest,applied:ChatReply['applied']):ChatRequest{
   const next={...data};
@@ -152,31 +153,16 @@ export function applyAmounts(form:HTMLFormElement,data:ChatRequest,applied:ChatR
   }
   return next;
 }
-export type ChatEntry={role:'user';text:string}|{role:'bot';understood:string;note:string;count:number;recipes?:Recipe[]};
-/** 推薦理由太長時縮短（完整內容放在 title）。 */
-export const REASON_MAX=40;
-/** 對話框裡的精簡食譜清單：名稱、人份與時間、齊全／缺 N 項、理由與「查看料理」；不放圖片與評分（已跳脫）。 */
-export function chatRecipeList(items:Recipe[]):string{
-  if(!items.length)return '';
-  return '<ul class="chat-recipes">'+items.map(r=>{
-    const names=missingNames(r),reason=typeof r.reason==='string'?r.reason.trim():'',chars=[...reason];
-    const tag=names===null?'':names.length?'<span class="tag warn">缺 '+names.length+' 項</span>':'<span class="tag">✅ 齊全</span>';
-    return '<li class="chat-recipe"><div class="chat-recipe-head"><strong>'+E(r.title)+'</strong>'+tag+'</div>'+
-      '<p class="muted">'+E(r.servings)+' 人份 · '+E(r.minutes??'—')+' 分鐘'+(names?.length?' · 缺：'+E(names.join('、')):'')+'</p>'+
-      (reason?'<p class="chat-recipe-reason"'+(chars.length>REASON_MAX?' title="'+E(reason)+'"':'')+'>💡 '+E(chars.length>REASON_MAX?chars.slice(0,REASON_MAX).join('')+'…':reason)+'</p>':'')+
-      '<a class="action" href="#10/'+E(r.id)+'">查看料理</a></li>';
-  }).join('')+'</ul>';
-}
+export type ChatEntry={role:'user';text:string}|{role:'bot';understood:string;note:string;count:number};
 /** 後端回答「我現在勾了什麼」時的 understood；這種回覆沒有食譜，不算「沒有找到」。 */
 export const SETTINGS_SAID='你想知道目前的設定';
 /** 對話泡泡：使用者在右、系統在左；所有文字都跳脫。 */
 export function chatBubble(m:ChatEntry):string{
   if(m.role==='user')return '<div class="bubble user">'+E(m.text)+'</div>';
   const understood=typeof m.understood==='string'?m.understood.trim():'',note=typeof m.note==='string'?m.note.trim():'';
-  const list=Array.isArray(m.recipes)?m.recipes:[];
   const lines=[understood?'我理解為：'+E(understood):'',E(note),
-    m.count?'找到 '+m.count+' 道'+(list.length?'：':''):understood===SETTINGS_SAID?'':'沒有找到符合的食譜，可以換個說法，或調整推薦設定'].filter(Boolean);
-  return '<div class="bubble bot'+(list.length?' has-recipes':'')+'">'+lines.map(x=>'<p>'+x+'</p>').join('')+chatRecipeList(list)+'</div>';
+    m.count?'找到 '+m.count+' 道，結果在下方':understood===SETTINGS_SAID?'':'沒有找到符合的食譜，可以換個說法，或調整推薦設定'].filter(Boolean);
+  return '<div class="bubble bot">'+lines.map(x=>'<p>'+x+'</p>').join('')+'</div>';
 }
 export function completionPayload(f:FormData,eligible:Ingredient[],request_id:string):Complete{
   const consumptions:Consumption[]=[];
@@ -201,18 +187,19 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
   let results:Recipe[]|null=null;
   let catalogQuery='',catalogCuisine:string='';
   root.addEventListener('recipe-rating-saved',e=>{const out=(e as CustomEvent<RatingResult>).detail;for(const r of results??[])updateRating(r,out);});
-  // 「產生料理推薦」的結果、條件與看過的菜（換一批用）；對話推薦另外記，結果留在對話框。都只放記憶體。
+  // 下方結果區：「產生料理推薦」與對話推薦共用，後送出的取代前一次；asked 記住是哪一種（換一批用）。都只放記憶體。
   let asked:Asked|null=null,shown:string[]=[];
   const remember=(next:Asked,list:Recipe[],again=false)=>{asked=next;shown=nextShown(again?shown:[],list.map(r=>r.title));results=list;};
-  let chatAsked:ChatRequest|null=null,chatShown:string[]=[];
-  // 最後一次送出的設定（推薦或對話），回到設定頁時填回表單；lastKind 決定從詳細頁回來時要捲到哪一區。
-  let lastForm:Asked['data']|null=null,lastKind:'recommend'|'chat'|null=null;
+  // 對話最後一次的條件與看過的菜：中間按過「產生料理推薦」，對話的「換一批」仍延續對話。
+  let chatAsked:ChatRequest|null=null,chatShown:string[]=[],chatDiets:string[]=[];
+  // 最後一次送出的設定（推薦或對話），回到設定頁時填回表單。
+  let lastForm:Asked['data']|null=null;
   let completed:Completed|null=null,completedRecipe='';
   let pendingMemory=new Map<string,Complete>();
   // 對話推薦：只存在記憶體，重新整理或登出就清空。
   let chatLog:ChatEntry[]=[],chatHistory:string[]=[],chatRound=0;
-  const clearChat=()=>{chatLog=[];chatHistory=[];chatRound++;chatAsked=null;chatShown=[];if(lastKind==='chat')lastKind=null;};
-  const reset=()=>{catalogQuery='';catalogCuisine='';results=null;asked=null;shown=[];lastForm=null;lastKind=null;completed=null;completedRecipe='';pendingMemory.clear();clearChat();};
+  const clearChat=()=>{chatLog=[];chatHistory=[];chatRound++;chatAsked=null;chatShown=[];chatDiets=[];if(asked?.path==='/recipes/chat'){results=null;asked=null;shown=[];}};
+  const reset=()=>{catalogQuery='';catalogCuisine='';results=null;asked=null;shown=[];lastForm=null;completed=null;completedRecipe='';pendingMemory.clear();clearChat();};
   const key=(id:string)=>'freshchef-modern.recipe-pending.'+userId()+'.'+id;
   function readPending(id:string):Complete|null{
     const k=key(id);if(pendingMemory.has(k))return pendingMemory.get(k)!;
@@ -256,7 +243,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
         '<label class="check-row"><input type="checkbox" name="consent" required>我確認可傳送上述資料給設定的 AI</label>'+errorBlock+
         '<div class="bar"><button class="primary" type="submit">產生料理推薦</button>'+link('8/catalog','查看食譜資料庫')+link(21,'料理日記')+'</div><p id="recipe-progress" class="muted"></p></form>'+chatPanel()+'</div><div id="recipe-results"></div>';
       if(lastForm)restoreForm(el<HTMLFormElement>('recipe-form'),lastForm);
-      renderChat();renderResults();if(toResults)(lastKind==='chat'?showChat:showResults)();
+      renderChat();renderResults();if(toResults)showResults();
       bindForm('chat-form',async(_,alive)=>{
         const box=el<HTMLTextAreaElement>('chat-message');
         if(asksMore(box.value)){
@@ -264,7 +251,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
           // 同一句話，但套用畫面上「現在」的勾選與道數；問完才改設定也有效。
           return send(morePayload(new FormData(el<HTMLFormElement>('recipe-form')),chatAsked),'換一批',alive,true);
         }
-        const data=chatPayload(new FormData(el<HTMLFormElement>('recipe-form')),box.value,chatHistory);
+        const data=chatPayload(new FormData(el<HTMLFormElement>('recipe-form')),box.value,chatHistory,chatDiets);
         await send(data,data.message,alive);
       });
       async function send(data:ChatRequest,said:string,alive:()=>boolean,more=false){
@@ -276,12 +263,15 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
           const out=await api<ChatReply>('member','/recipes/chat',{method:'POST',data:more?{...data,exclude_titles:chatShown}:data});
           if(round!==chatRound)return;
           data=applyAmounts(el<HTMLFormElement>('recipe-form'),data,out.applied);
+          chatDiets=Array.isArray(out.diets)?out.diets:[];data={...data,diets:chatDiets};
           const list=(Array.isArray(out.recipes)?out.recipes:[]).map(r=>({ranked_by:out.ranked_by,...r}));
-          chatLog=[...chatLog,{role:'user',text:said},{role:'bot',understood:out.understood,note:out.note,count:list.length,recipes:list}];
+          chatLog=[...chatLog,{role:'user',text:said},{role:'bot',understood:out.understood,note:out.note,count:list.length}];
           // 問設定的回覆沒有食譜：不把這句話當成想吃什麼的描述，「換一批」也延續上一次的。
           if(out.understood!==SETTINGS_SAID){
             if(!more)chatHistory=pushHistory(chatHistory,data.message);
-            chatAsked=data;chatShown=nextShown(more?chatShown:[],list.map(r=>r.title));lastForm=data;lastKind='chat';
+            chatAsked=data;chatShown=nextShown(more?chatShown:[],list.map(r=>r.title));lastForm=data;
+            remember({path:'/recipes/chat',data},list);
+            if(alive()){renderResults();showResults();}
           }
           if(alive())box.value='';
         }finally{
@@ -292,21 +282,23 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       // 結果區會重畫，所以監聽外層；送出中表單按鈕是停用的，連按不會重複送。
       el('recipe-results').onclick=e=>{
         const button=(e.target as HTMLElement).closest<HTMLButtonElement>('[data-more]');
-        if(button)void more(button);
+        if(!button)return;
+        // 對話的結果：走對話的「換一批」，先捲到對話框，看得到「思考中」與錯誤訊息；找到後再捲回結果。
+        if(asked?.path==='/recipes/chat'){showChat();el('chat-more').click();}else void more(button);
       };
-      // 對話的「換一批」：和在對話框打「換一批」一樣，新的清單也留在對話框。
+      // 對話的「換一批」：和在對話框打「換一批」一樣，新的結果取代下方那一批。
       el('chat-more').onclick=()=>{el<HTMLTextAreaElement>('chat-message').value='換一批';el<HTMLFormElement>('chat-form').requestSubmit();};
-      el('chat-reset').onclick=()=>{clearChat();renderChat();};
+      el('chat-reset').onclick=()=>{clearChat();renderChat();renderResults();};
       bindForm('recipe-form',async(f,alive)=>{
         const data=recipePayload(f);
         el('recipe-progress').textContent='挑選料理中，請稍候…（食譜庫不夠時會上網找，可能要 1 分鐘）';
-        try{const list=await api<Recipe[]>('member','/recipes/recommendations',{method:'POST',data});if(alive()){remember({path:'/recipes/recommendations',data},list);lastForm=data;lastKind='recommend';renderResults();showResults();}}
+        try{const list=await api<Recipe[]>('member','/recipes/recommendations',{method:'POST',data});if(alive()){remember({path:'/recipes/recommendations',data},list);lastForm=data;renderResults();showResults();}}
         finally{if(alive())el('recipe-progress').textContent='';}
       });
     }catch(e){failure(8,n,e);}
   }
   function chatPanel():string{
-    return '<section class="card chat-panel" aria-label="用說的找食譜"><h3>💬 用說的找食譜</h3><p class="muted">例如「番茄可以做什麼」「想吃清淡的湯，不要太辣」，也可以問「我現在勾了什麼」。會一起套用推薦設定的人數、食材與成員，送出前也要先勾選同意。</p>'+
+    return '<section class="card chat-panel" aria-label="用說的找食譜"><h3>💬 用說的找食譜</h3><p class="muted">例如「番茄可以做什麼」「想吃清淡的湯，不要太辣」，也可以問「我現在勾了什麼」。飲食限制直接說就好，例如「我吃素」「清真」「懷孕」「對蝦過敏」「不能吃牛」，會記到你按「重新開始對話」。會一起套用推薦設定的人數、食材與成員，送出前也要先勾選同意。</p>'+
       '<div id="chat-log" class="chat-log" aria-live="polite"></div>'+
       '<form id="chat-form" class="form"><label>想怎麼煮？<textarea id="chat-message" name="message" maxlength="'+CHAT_MAX+'" rows="3" required></textarea></label>'+errorBlock+
       '<div class="bar"><button class="primary" type="submit">送出</button><button id="chat-more" type="button">🔄 換一批</button><button id="chat-reset" type="button">重新開始對話</button></div></form></section>';
@@ -314,16 +306,16 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
   function renderChat(){
     const log=el('chat-log');
     log.innerHTML=chatLog.length?chatLog.map(chatBubble).join(''):'<p class="muted">還沒有對話。</p>';
-    // 捲到最新一則回覆的開頭（清單可能很長，捲到最底會看不到「我理解為」）；對話框自己捲，頁面不跳動。
+    // 捲到最新一則回覆的開頭；對話框自己捲，頁面不跳動。
     const replies=log.querySelectorAll<HTMLElement>('.bubble.bot'),newest=replies[replies.length-1];
     log.scrollTop=newest?log.scrollTop+newest.getBoundingClientRect().top-log.getBoundingClientRect().top-4:log.scrollHeight;
   }
-  /** 設定頁下方的結果區：只放「產生料理推薦」的結果（對話推薦的食譜留在對話框）。 */
+  /** 設定頁下方的結果區：「產生料理推薦」與對話推薦的最新結果。 */
   function renderResults(){
     const box=el('recipe-results');
     if(!results){box.innerHTML='';return;}
     box.innerHTML='<h3>料理推薦結果</h3>'+(results.length
-      ?rankedBanner(results)+preferenceBanner(results[0]?.preferences)+fewerNote(results.length,asked?.data)+cards(results)+errorBlock+'<div class="bar">'+MORE+'</div>'
+      ?rankedBanner(results)+preferenceBanner(results[0]?.preferences)+fewerNote(results.length,asked?.path==='/recipes/recommendations'?asked.data:undefined)+cards(results)+errorBlock+'<div class="bar">'+MORE+'</div>'
       :'<p class="card">沒有符合條件的食譜。可調整難度或允許缺料；不要放寬過敏限制。</p>');
   }
   const showResults=()=>{if(results)el('recipe-results').scrollIntoView({behavior:'smooth',block:'start'});};
@@ -372,7 +364,7 @@ export function createRecipes({root,heading,go,toast,active,bindForm}:ViewContex
       const data=recipePayload(new FormData(el<HTMLFormElement>('recipe-form')));
       const list=await api<Recipe[]>('member',last.path,{method:'POST',data:{...data,exclude_titles:shown}});
       if(asked!==last)return;   // 等待時登出或重新推薦過
-      remember({path:last.path,data},list,true);lastForm=data;lastKind='recommend';
+      remember({path:last.path,data},list,true);lastForm=data;
       if(button.isConnected){renderResults();showResults();}
     }catch(e){
       if(button.isConnected){button.disabled=false;button.textContent='🔄 換一批';el('recipe-results').querySelector<HTMLElement>('[data-error]')!.textContent=errorText(e);}

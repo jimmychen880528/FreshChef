@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from .recipe_schemas import Candidate,CompleteRecipe
 from .synonyms import norm,same_food,group,canonical,substitute,substitute_names
 from .food_match import mentions
-from . import allergen_supplement
+from . import allergen_supplement,diets
 from .health_rules import is_low_oil_low_salt
 from .master_lists import ALLERGEN_CATEGORIES
 DIFFICULTIES=('easy','medium','hard')
@@ -301,9 +301,15 @@ def catalog_recipes(rows,data,foods,tools,restrictions,require_stock=True):
     勾選 low_oil_low_salt 時只保留 health_rules 判定為少油少鹽的食譜（AI 路徑不受影響）。
     """
     from .preferences import catalog_key, identity, features
+    said=data.get("diets") or ()
+    allergic,cannot=diets.limits(said)
+    restrictions=[*restrictions,*allergic]
     out=[]
     for row in rows:
         if data.get("low_oil_low_salt") and not is_low_oil_low_salt(row): continue
+        # 對話裡說的飲食限制（清真、吃素、不能吃X…）：一般推薦與補滿道數的菜也要符合，和「排除忌口」開關無關。
+        if said and not diets.suits(row,said): continue
+        if cannot and conflict([row["title"],*(i["name"] for i in row["ingredients"]),*row["steps"]],cannot): continue
         try: recipe=validate_candidate(catalog_candidate(row,tools),data,foods,tools,restrictions)
         except (ValidationError,ValueError,OverflowError,KeyError,TypeError,AttributeError): continue
         if recipe is None: continue

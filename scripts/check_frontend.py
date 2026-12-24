@@ -35,7 +35,7 @@ const {recognitionForm,suggestedCategoryNames}=await import(pathToFileURL(join(o
 const {photoPayload,reviewItem}=await import(pathToFileURL(join(out,'photo-intake.mjs')));
 const {recognizedStorage}=await import(pathToFileURL(join(out,'intake-storage.mjs')));
 const {ingredientArtSources}=await import(pathToFileURL(join(out,'ingredient-art.mjs')));
-const {recipePayload,completionPayload,usable,completenessBadge,chatRecipeList,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
+const {recipePayload,completionPayload,usable,completenessBadge,kitchenwareLine,recipeShoppingPayload,sourceLink,rankedBanner,reasonLine,externalTag,preferenceBanner,chatPayload,morePayload,fewerNote,pushHistory,chatBubble,nextShown,asksMore,recipeAmount,ingredientLine,servingsText}=await import(pathToFileURL(join(out,'recipes.mjs')));
 const {weekDates}=await import(pathToFileURL(join(out,'dashboard.mjs')));
 const {api,setToken,token,onUnauthorized}=await import(pathToFileURL(join(out,'api.mjs')));
 const {escape,errorText}=await import(pathToFileURL(join(out,'common.mjs')));
@@ -134,6 +134,7 @@ assert.equal(reasonLine({reason:'用掉今天到期的<豆腐>'}),'<p class="rea
 console.log('PASS 推薦理由：有值才顯示且跳脫');
 const chat=chatPayload(rec,'  想吃清淡的湯  ',['a','b','c','d','e','f']);
 assert.equal(chat.message,'想吃清淡的湯');assert.deepEqual(chat.history,['b','c','d','e','f']);assert.equal(chat.servings,4);assert.equal(chat.exclude_dislikes,true);
+assert.ok(!('diets' in chat));assert.deepEqual(chatPayload(rec,'湯',[],['halal','allergy:蝦']).diets,['halal','allergy:蝦']);assert.deepEqual(morePayload(rec,chatPayload(rec,'湯',[],['halal'])).diets,['halal']);
 // 換一批：問完才改的勾選與道數要生效，那句話與先前描述不變
 const changed=new FormData();for(const [k,v] of rec)if(k!=='allow_missing'&&k!=='count')changed.append(k,v);changed.append('count','9');
 const again=morePayload(changed,chat);assert.equal(again.count,9);assert.equal(again.allow_missing,false);assert.equal(again.message,chat.message);assert.deepEqual(again.history,chat.history);
@@ -142,21 +143,10 @@ assert.throws(()=>chatPayload(rec,'   ',[]),/請輸入/);assert.throws(()=>chatP
 const noConsent=new FormData();for(const [k,v] of rec)noConsent.append(k,v);noConsent.delete('consent');assert.throws(()=>chatPayload(noConsent,'湯',[]),/同意|AI 資料處理/);
 assert.deepEqual(pushHistory(['1','2','3','4','5'],'6'),['2','3','4','5','6']);assert.deepEqual(pushHistory([],'x'),['x']);
 assert.equal(chatBubble({role:'user',text:'<b>辣</b>'}),'<div class="bubble user">&lt;b&gt;辣&lt;/b&gt;</div>');
-assert.equal(chatBubble({role:'bot',understood:'清淡<湯>',note:'沒有 & 辣',count:2}),'<div class="bubble bot"><p>我理解為：清淡&lt;湯&gt;</p><p>沒有 &amp; 辣</p><p>找到 2 道</p></div>');
+assert.equal(chatBubble({role:'bot',understood:'清淡<湯>',note:'沒有 & 辣',count:2}),'<div class="bubble bot"><p>我理解為：清淡&lt;湯&gt;</p><p>沒有 &amp; 辣</p><p>找到 2 道，結果在下方</p></div>');
 assert.equal(chatBubble({role:'bot',understood:'',note:'',count:0}),'<div class="bubble bot"><p>沒有找到符合的食譜，可以換個說法，或調整推薦設定</p></div>');
 assert.equal(chatBubble({role:'bot',understood:'你想知道目前的設定',note:'你目前勾了：排除忌口。',count:0}),'<div class="bubble bot"><p>我理解為：你想知道目前的設定</p><p>你目前勾了：排除忌口。</p></div>');
 assert.ok(!chatBubble({role:'bot',understood:null,note:undefined,count:1}).includes('null'));
-const rcp=(o)=>({id:7,title:'鮭魚<湯>',servings:5,minutes:15,difficulty:'easy',ingredients:[],steps:[],image_url:null,...o});
-const cl=chatRecipeList([rcp({missing_ingredients:[],reason:'用掉明天到期的鮭魚'}),rcp({id:8,missing_ingredients:['青蔥',' 茴香 ','青蔥'],minutes:undefined,reason:'理'.repeat(45)}),rcp({id:9})]);
-assert.equal(chatRecipeList([]),'');
-assert.ok(cl.startsWith('<ul class="chat-recipes">'));assert.ok(cl.includes('<strong>鮭魚&lt;湯&gt;</strong>'));assert.ok(!cl.includes('<湯>'));
-assert.ok(cl.includes('<span class="tag">✅ 齊全</span>'));assert.ok(cl.includes('<span class="tag warn">缺 2 項</span>'));assert.ok(cl.includes('5 人份 · — 分鐘 · 缺：青蔥、茴香'));
-assert.ok(cl.includes('💡 用掉明天到期的鮭魚</p>'));assert.ok(cl.includes('💡 '+'理'.repeat(40)+'…</p>'));assert.ok(cl.includes('title="'+'理'.repeat(45)+'"'));
-assert.ok(cl.includes('href="#10/7"')&&cl.includes('href="#10/8"')&&cl.includes('href="#10/9"'));assert.equal((cl.match(/查看料理/g)||[]).length,3);
-assert.ok(!cl.includes('recipe-art')&&!cl.includes('rating'));assert.equal((cl.match(/class="tag/g)||[]).length,2);
-const withList=chatBubble({role:'bot',understood:'鮭魚',note:'',count:1,recipes:[rcp({missing_ingredients:[]})]});
-assert.ok(withList.startsWith('<div class="bubble bot has-recipes"><p>我理解為：鮭魚</p><p>找到 1 道：</p><ul class="chat-recipes">'));
-console.log('PASS 對話推薦的食譜清單留在對話框（精簡、跳脫、理由縮短、查看料理連結）');
 assert.deepEqual(nextShown([],['a','b']),['a','b']);assert.deepEqual(nextShown(['a','b'],['b','c']),['a','b','c']);
 assert.deepEqual(nextShown(['a','b','c'],['b','a']),['b','a']);assert.equal(nextShown(Array.from({length:200},(_,i)=>'n'+i),['x']).length,200);
 for(const m of ['換一批','再換一批！','幫我換別的','換一些菜吧'])assert.ok(asksMore(m),m);
