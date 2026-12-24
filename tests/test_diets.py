@@ -77,6 +77,12 @@ def test_short_food_word_survives_with_a_diet():
     assert repair(Wish(avoid=["印尼","辣"]),"和印尼看護一起吃，不要辣").avoid==["辣"]
     assert d.shown(["halal","no_pork"])==["halal"]
 
+def test_sauces_and_broths_in_official_recipes():
+    for k,names in (("halal",("XO醬","滷肉湯汁","滷汁","高湯塊","紅糟醬")),("no_pork",("XO醬","滷肉湯汁","高湯塊")),("plain",("滷汁","高湯塊","XO醬")),
+                    ("no_alcohol",("紅糟醬",)),("pregnant",("紅糟醬",)),("gluten_free",("烤肉醬","蒜蓉醬","壺底蔭油","粉蒸粉")),("gout",("雞湯塊",))):
+        for n in names: assert not d.suits(row("家常菜",n),[k]),(k,n)
+    assert d.suits(row("家常菜","素XO醬"),["halal"])
+
 def test_every_diet_has_label_and_note():
     for k in d.KEYS: assert d.label(k) and d.note([k])
     assert "不等於清真認證" in d.note(["halal"]) and "沒有替你篩選" in d.note(["kidney"])

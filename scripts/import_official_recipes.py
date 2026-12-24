@@ -11,7 +11,7 @@
 - 食材名稱去掉「（可省略）」這類說明；切法與別名（蒜末、薑片）由 backend/synonyms.py 認得，不改名。
 - 過敏原標記改用團隊規則重算（固定清單 v2 §3.2：醬油等調味料不標）。
 - 份量明顯偏多的（原書註記，或每人份鹽超過 3 克）加上「份量待確認」標記，推薦時會提醒先少放。
-- 和現有食譜同名、主要食材也相同的不匯入（蔥薑蒜等提味食材不列入比較）。
+- 和現有食譜同名、主要食材也相同的不匯入（蔥薑蒜等提味食材不列入比較）；人工認定同一道的（SAME_DISH）也不匯入。
 """
 from __future__ import annotations
 import argparse, json, re, sys
@@ -35,6 +35,14 @@ SALT_NAMES = ("鹽", "食鹽", "海鹽", "粗鹽")
 SALT_GRAMS = {"公克": 1, "克": 1, "g": 1, "茶匙": 5, "小匙": 5, "湯匙": 15, "大匙": 15}
 MAX_SALT_PER_PERSON = 3
 TOO_MUCH = re.compile("偏多|誤植|印錯")
+# 菜名或食材寫法不同，程式比不出來，人工看過做法後認定是同一道的（2026-12-24）：編號 → 保留的那道。
+SAME_DISH = {
+    "gov-ntpchealth-013": "涼拌四季豆",        # 蒜鹽四季豆
+    "gov-ntpccal-003": "燙綠花椰菜",           # 燙花椰菜
+    "gov-ntpcfiber-172": "什錦時蔬燒豆腐",     # 時蔬燒豆腐
+    "gov-ntpcbp-003": "香菇燴絲瓜",            # 香菇絲瓜
+    "tw-bamboo-shoot-04": "桂竹筍炒肉絲",      # 同名；這筆食材寫「竹筍」，食譜庫那道寫「桂竹筍」
+}
 MASTER_KEYS = frozenset(canonical(n) for n in master_names())
 
 
@@ -100,7 +108,7 @@ def split_duplicates(recipes, existing):
     keep, skipped = [], []
     for r in recipes:
         key = dish(r)
-        (skipped if key in seen else keep).append(r)
+        (skipped if key in seen or r.get("external_id") in SAME_DISH else keep).append(r)
         seen.add(key)
     return keep, skipped
 
