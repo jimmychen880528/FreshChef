@@ -5,7 +5,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from backend.db import transaction
+from backend.kernel.db import transaction
 from backend.models import RecipeCatalog
 from scripts.import_wikibooks_recipes import parse
 from sqlalchemy import select

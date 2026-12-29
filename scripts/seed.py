@@ -6,8 +6,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import text
-from backend.db import engine
-from backend.master_lists import KITCHENWARE
+from backend.kernel.db import engine
+from backend.food_knowledge.domain.reference_lists import KITCHENWARE
 
 
 def main():

@@ -26,7 +26,7 @@ def main():
         raise RuntimeError("拒絕非獨立測試設定")
     for key in list(os.environ):
         if key.startswith("PG"): os.environ.pop(key)
-    from backend.db import database_url,engine
+    from backend.kernel.db import database_url, engine
     from sqlalchemy import text
     guard_config(database_url())
     try:

@@ -1,0 +1,698 @@
+{
+ "routes": [
+  {
+   "path": "/openapi.json",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "openapi",
+   "operation_id": null
+  },
+  {
+   "path": "/docs",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "swagger_ui_html",
+   "operation_id": null
+  },
+  {
+   "path": "/docs/oauth2-redirect",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "swagger_ui_redirect",
+   "operation_id": null
+  },
+  {
+   "path": "/redoc",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "redoc_html",
+   "operation_id": null
+  },
+  {
+   "path": "/api/v1/health",
+   "methods": [
+    "GET"
+   ],
+   "name": "health",
+   "operation_id": null
+  },
+  {
+   "path": "/api/v1/health/live",
+   "methods": [
+    "GET"
+   ],
+   "name": "live",
+   "operation_id": null
+  },
+  {
+   "path": "/api/v1/health/ready",
+   "methods": [
+    "GET"
+   ],
+   "name": "ready",
+   "operation_id": null
+  },
+  {
+   "path": "/api/v1/admin/system-status",
+   "methods": [
+    "GET"
+   ],
+   "name": "system_status",
+   "operation_id": null
+  },
+  {
+   "path": "/api/v1/auth/register",
+   "methods": [
+    "POST"
+   ],
+   "name": "register",
+   "operation_id": "post_auth_register"
+  },
+  {
+   "path": "/api/v1/auth/login",
+   "methods": [
+    "POST"
+   ],
+   "name": "login",
+   "operation_id": "post_auth_login"
+  },
+  {
+   "path": "/api/v1/auth/logout",
+   "methods": [
+    "POST"
+   ],
+   "name": "logout",
+   "operation_id": "post_auth_logout"
+  },
+  {
+   "path": "/api/v1/auth/forgot-password",
+   "methods": [
+    "POST"
+   ],
+   "name": "forgot_password",
+   "operation_id": "post_auth_forgot_password"
+  },
+  {
+   "path": "/api/v1/auth/reset-password",
+   "methods": [
+    "POST"
+   ],
+   "name": "reset_password",
+   "operation_id": "post_auth_reset_password"
+  },
+  {
+   "path": "/api/v1/users/me",
+   "methods": [
+    "GET"
+   ],
+   "name": "me",
+   "operation_id": "get_users_me"
+  },
+  {
+   "path": "/api/v1/users/me",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "update_me",
+   "operation_id": "patch_users_me"
+  },
+  {
+   "path": "/api/v1/users/me/password",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "change_password",
+   "operation_id": "patch_users_me_password"
+  },
+  {
+   "path": "/api/v1/admin/login",
+   "methods": [
+    "POST"
+   ],
+   "name": "admin_login",
+   "operation_id": "post_admin_login"
+  },
+  {
+   "path": "/api/v1/admin/logout",
+   "methods": [
+    "POST"
+   ],
+   "name": "admin_logout",
+   "operation_id": "post_admin_logout"
+  },
+  {
+   "path": "/api/v1/admin/members",
+   "methods": [
+    "GET"
+   ],
+   "name": "admin_members",
+   "operation_id": "get_admin_members"
+  },
+  {
+   "path": "/api/v1/admin/logs",
+   "methods": [
+    "GET"
+   ],
+   "name": "admin_logs",
+   "operation_id": "get_admin_logs"
+  },
+  {
+   "path": "/api/v1/users/me/avatar",
+   "methods": [
+    "POST"
+   ],
+   "name": "upload",
+   "operation_id": "post_users_me_avatar"
+  },
+  {
+   "path": "/media/avatars/{filename}",
+   "methods": [
+    "GET"
+   ],
+   "name": "media",
+   "operation_id": null
+  },
+  {
+   "path": "/api/v1/ingredients/recognize",
+   "methods": [
+    "POST"
+   ],
+   "name": "recognize",
+   "operation_id": "post_ingredients_recognize"
+  },
+  {
+   "path": "/api/v1/ingredients/photo-intake",
+   "methods": [
+    "POST"
+   ],
+   "name": "photo_intake",
+   "operation_id": "post_ingredients_photo_intake"
+  },
+  {
+   "path": "/api/v1/dashboard",
+   "methods": [
+    "GET"
+   ],
+   "name": "dashboard",
+   "operation_id": "get_dashboard"
+  },
+  {
+   "path": "/api/v1/ingredients",
+   "methods": [
+    "GET"
+   ],
+   "name": "ingredients",
+   "operation_id": "get_ingredients"
+  },
+  {
+   "path": "/api/v1/ingredients",
+   "methods": [
+    "POST"
+   ],
+   "name": "create",
+   "operation_id": "post_ingredients"
+  },
+  {
+   "path": "/api/v1/ingredients/expiring",
+   "methods": [
+    "GET"
+   ],
+   "name": "expiring",
+   "operation_id": "get_ingredients_expiring"
+  },
+  {
+   "path": "/api/v1/ingredients/categories",
+   "methods": [
+    "GET"
+   ],
+   "name": "categories",
+   "operation_id": "get_ingredients_categories"
+  },
+  {
+   "path": "/api/v1/ingredients/catalog",
+   "methods": [
+    "GET"
+   ],
+   "name": "catalog",
+   "operation_id": "get_ingredients_catalog"
+  },
+  {
+   "path": "/api/v1/ingredients/estimate-expiry",
+   "methods": [
+    "POST"
+   ],
+   "name": "estimate",
+   "operation_id": "post_ingredients_estimate_expiry"
+  },
+  {
+   "path": "/api/v1/ingredients/{id}",
+   "methods": [
+    "GET"
+   ],
+   "name": "detail",
+   "operation_id": "get_ingredients_id"
+  },
+  {
+   "path": "/api/v1/ingredients/{id}",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "patch",
+   "operation_id": "patch_ingredients_id"
+  },
+  {
+   "path": "/api/v1/ingredients/{id}",
+   "methods": [
+    "DELETE"
+   ],
+   "name": "remove",
+   "operation_id": "delete_ingredients_id"
+  },
+  {
+   "path": "/api/v1/ingredients/{id}/consume",
+   "methods": [
+    "POST"
+   ],
+   "name": "consume",
+   "operation_id": "post_ingredients_id_consume"
+  },
+  {
+   "path": "/api/v1/kitchenware",
+   "methods": [
+    "GET"
+   ],
+   "name": "tools",
+   "operation_id": "operation_API_022"
+  },
+  {
+   "path": "/api/v1/kitchenware/{id}/ownership",
+   "methods": [
+    "PUT"
+   ],
+   "name": "ownership",
+   "operation_id": "operation_API_054"
+  },
+  {
+   "path": "/api/v1/admin/tools",
+   "methods": [
+    "GET"
+   ],
+   "name": "list_tools",
+   "operation_id": "operation_API_055"
+  },
+  {
+   "path": "/api/v1/admin/tools",
+   "methods": [
+    "POST"
+   ],
+   "name": "create_tool",
+   "operation_id": "operation_API_056"
+  },
+  {
+   "path": "/api/v1/admin/tools/{id}",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "patch_tool",
+   "operation_id": "operation_API_057"
+  },
+  {
+   "path": "/api/v1/admin/tools/{id}",
+   "methods": [
+    "DELETE"
+   ],
+   "name": "disable_tool",
+   "operation_id": "operation_API_058"
+  },
+  {
+   "path": "/api/v1/admin/categories",
+   "methods": [
+    "GET"
+   ],
+   "name": "list_categories",
+   "operation_id": "get_admin_categories"
+  },
+  {
+   "path": "/api/v1/admin/categories",
+   "methods": [
+    "POST"
+   ],
+   "name": "create_category",
+   "operation_id": "post_admin_categories"
+  },
+  {
+   "path": "/api/v1/admin/categories/{id}",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "patch_category",
+   "operation_id": "patch_admin_categories_id"
+  },
+  {
+   "path": "/api/v1/admin/categories/{id}",
+   "methods": [
+    "DELETE"
+   ],
+   "name": "disable_category",
+   "operation_id": "delete_admin_categories_id"
+  },
+  {
+   "path": "/api/v1/family/members",
+   "methods": [
+    "GET"
+   ],
+   "name": "list_members",
+   "operation_id": "get_family_members"
+  },
+  {
+   "path": "/api/v1/family/members",
+   "methods": [
+    "POST"
+   ],
+   "name": "create_member",
+   "operation_id": "post_family_members"
+  },
+  {
+   "path": "/api/v1/family/members/{id}",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "patch_member",
+   "operation_id": "patch_family_members_id"
+  },
+  {
+   "path": "/api/v1/family/members/{id}",
+   "methods": [
+    "DELETE"
+   ],
+   "name": "delete_member",
+   "operation_id": "delete_family_members_id"
+  },
+  {
+   "path": "/api/v1/family/settings",
+   "methods": [
+    "GET"
+   ],
+   "name": "get_settings",
+   "operation_id": "get_family_settings"
+  },
+  {
+   "path": "/api/v1/family/settings",
+   "methods": [
+    "PUT"
+   ],
+   "name": "put_settings",
+   "operation_id": "put_family_settings"
+  },
+  {
+   "path": "/api/v1/notifications",
+   "methods": [
+    "GET"
+   ],
+   "name": "list_notifications",
+   "operation_id": "get_notifications"
+  },
+  {
+   "path": "/api/v1/notifications/{id}",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "mark_read",
+   "operation_id": "patch_notifications_id"
+  },
+  {
+   "path": "/api/v1/notifications/read-all",
+   "methods": [
+    "POST"
+   ],
+   "name": "read_all",
+   "operation_id": "post_notifications_read_all"
+  },
+  {
+   "path": "/api/v1/recipes/recommendations",
+   "methods": [
+    "POST"
+   ],
+   "name": "recommend",
+   "operation_id": "post_recipes_recommendations"
+  },
+  {
+   "path": "/api/v1/recipes/chat",
+   "methods": [
+    "POST"
+   ],
+   "name": "chat",
+   "operation_id": "post_recipes_chat"
+  },
+  {
+   "path": "/api/v1/recipe-catalog",
+   "methods": [
+    "GET"
+   ],
+   "name": "catalog",
+   "operation_id": "get_recipe_catalog"
+  },
+  {
+   "path": "/api/v1/recipe-catalog/{id}/rating",
+   "methods": [
+    "PUT"
+   ],
+   "name": "rate_catalog",
+   "operation_id": "put_recipe_catalog_rating"
+  },
+  {
+   "path": "/api/v1/recipes/history",
+   "methods": [
+    "GET"
+   ],
+   "name": "history",
+   "operation_id": "get_recipes_history"
+  },
+  {
+   "path": "/api/v1/recipes/{id}/rating",
+   "methods": [
+    "PUT"
+   ],
+   "name": "rate_recipe",
+   "operation_id": "put_recipe_rating"
+  },
+  {
+   "path": "/api/v1/recipes/{id}",
+   "methods": [
+    "GET"
+   ],
+   "name": "detail",
+   "operation_id": "get_recipes_id"
+  },
+  {
+   "path": "/api/v1/recipes/{id}/complete",
+   "methods": [
+    "POST"
+   ],
+   "name": "complete",
+   "operation_id": "post_recipes_id_complete"
+  },
+  {
+   "path": "/api/v1/shopping/items",
+   "methods": [
+    "GET"
+   ],
+   "name": "list_items",
+   "operation_id": "get_shopping_items"
+  },
+  {
+   "path": "/api/v1/shopping/items",
+   "methods": [
+    "POST"
+   ],
+   "name": "create_item",
+   "operation_id": "post_shopping_items"
+  },
+  {
+   "path": "/api/v1/shopping/items/{id}",
+   "methods": [
+    "PATCH"
+   ],
+   "name": "patch_item",
+   "operation_id": "patch_shopping_items_id"
+  },
+  {
+   "path": "/api/v1/shopping/items/{id}",
+   "methods": [
+    "DELETE"
+   ],
+   "name": "delete_item",
+   "operation_id": "delete_shopping_items_id"
+  },
+  {
+   "path": "/api/v1/shopping/from-recipe",
+   "methods": [
+    "POST"
+   ],
+   "name": "from_recipe",
+   "operation_id": "post_shopping_from_recipe"
+  },
+  {
+   "path": "/api/v1/shopping/repurchase",
+   "methods": [
+    "POST"
+   ],
+   "name": "repurchase",
+   "operation_id": "m7_repurchase"
+  },
+  {
+   "path": "/api/v1/shopping/live-prices",
+   "methods": [
+    "GET"
+   ],
+   "name": "search_prices",
+   "operation_id": "m7_price_search"
+  },
+  {
+   "path": "/api/v1/shopping/items/{id}/live-prices",
+   "methods": [
+    "GET"
+   ],
+   "name": "live_prices",
+   "operation_id": "m7_live_prices"
+  },
+  {
+   "path": "/api/v1/shopping/restock",
+   "methods": [
+    "POST"
+   ],
+   "name": "restock",
+   "operation_id": "m7_restock"
+  },
+  {
+   "path": "/api/v1/shopping/prices",
+   "methods": [
+    "GET"
+   ],
+   "name": "public_prices",
+   "operation_id": "get_shopping_prices"
+  },
+  {
+   "path": "/api/v1/admin/price-offers",
+   "methods": [
+    "GET"
+   ],
+   "name": "admin_list",
+   "operation_id": "get_admin_price_offers"
+  },
+  {
+   "path": "/api/v1/admin/price-offers",
+   "methods": [
+    "PUT"
+   ],
+   "name": "admin_replace",
+   "operation_id": "put_admin_price_offers"
+  },
+  {
+   "path": "/api/v1/nutrition",
+   "methods": [
+    "GET"
+   ],
+   "name": "lookup",
+   "operation_id": "operation_API_053"
+  },
+  {
+   "path": "/api/v1/meal-plans",
+   "methods": [
+    "POST"
+   ],
+   "name": "create",
+   "operation_id": "post_meal_plans"
+  },
+  {
+   "path": "/api/v1/meal-plans/preference-preview",
+   "methods": [
+    "POST"
+   ],
+   "name": "preference_preview",
+   "operation_id": "post_meal_plan_preference_preview"
+  },
+  {
+   "path": "/api/v1/meal-plans/{id}",
+   "methods": [
+    "GET"
+   ],
+   "name": "get",
+   "operation_id": "get_meal_plans_id_"
+  },
+  {
+   "path": "/api/v1/meal-plans/{id}/shopping",
+   "methods": [
+    "POST"
+   ],
+   "name": "to_shopping",
+   "operation_id": "post_meal_plans_id_shopping"
+  },
+  {
+   "path": "/api/v1/meal-plans/{id}/days/{day}/rating",
+   "methods": [
+    "PUT"
+   ],
+   "name": "rate_day",
+   "operation_id": "put_meal_plan_day_rating"
+  },
+  {
+   "path": "/meal-plans/draft",
+   "methods": [
+    "POST"
+   ],
+   "name": "draft",
+   "operation_id": "post_meal_plans_draft"
+  },
+  {
+   "path": "/meal-plans/swap",
+   "methods": [
+    "POST"
+   ],
+   "name": "swap",
+   "operation_id": "post_meal_plans_swap"
+  },
+  {
+   "path": "/meal-plans/confirm",
+   "methods": [
+    "POST"
+   ],
+   "name": "confirm",
+   "operation_id": "post_meal_plans_confirm"
+  },
+  {
+   "path": "/meal-plans/week/{start}",
+   "methods": [
+    "GET"
+   ],
+   "name": "by_week",
+   "operation_id": "get_meal_plans_week_start"
+  },
+  {
+   "path": "/meal-plans",
+   "methods": [
+    "GET"
+   ],
+   "name": "history",
+   "operation_id": "get_meal_plans"
+  },
+  {
+   "path": "/openapi.yaml",
+   "methods": [
+    "GET"
+   ],
+   "name": "original_contract",
+   "operation_id": null
+  }
+ ],
+ "route_count": 86,
+ "openapi_sha256": "a7429a1c8d704d064262e5d524460df20d14608e48438678a6e2650490fc14b9"
+}

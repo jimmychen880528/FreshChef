@@ -2,8 +2,8 @@
 import base64,json,os,threading,unittest
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from unittest.mock import patch
-from backend import ai_provider
-from backend.errors import APIError
+from backend.integrations.llm import openai_compat as ai_provider
+from backend.kernel.errors import APIError
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass

@@ -1,7 +1,52 @@
 import pytest
 from pydantic import ValidationError
-from backend import shopping_live as live
-from backend.shopping_schemas import RestockInput
+from backend.pricing.infrastructure import live_markets as live
+from backend.shopping.schemas import RestockInput
+
+
+@pytest.mark.parametrize("keyword,title", [
+    ("雞肉", "雞胸肉（去皮） 290g"), ("雞肉", "雞二節翅 250g"),
+    ("雞肉", "雲林土雞切塊 600g"), ("雞肉", "黃金雞腿排肉切片 250g"),
+    ("雞肉", "雞里肌肉 250g"), ("雞肉", "雞小腿 330g"),
+    ("豬肉", "台糖梅花肉片 300g"), ("牛肉", "美國單骨牛小排 300g"),
+    ("魚肉", "特選鮭魚厚切 280g"), ("番茄", "小蕃茄 300g"), ("豆腐", "嫩豆腐 300g"),
+])
+def test_fresh_category(keyword, title):
+    assert live.matches_product(keyword, title)
+
+
+@pytest.mark.parametrize("title", [
+    "西莎狗食-雞肉 100gx6", "CIAO啾嚕肉泥-雞胸肉 14g*4入", "咖哩雞肉 200g",
+    "雞肉鬆 200g", "雞肉德國香腸", "雞肉飯料", "鹽麴去骨雞腿排 200g",
+    "醉雞腿 300g", "十三香雞胸 130g", "舒肥雞胸肉 200g", "雞蛋10顆",
+])
+def test_chicken_exclusions(title):
+    assert not live.matches_product("雞肉", title)
+
+
+def test_px_category_and_search(monkeypatch):
+    paths = []
+    def request(target, name):
+        paths.append(target.path)
+        items = [live.parse(name, ("雞小腿 330g", "70", True))]
+        if target.query:
+            items.append(live.parse(name, ("雞胸肉（去皮） 290g", "82", True)))
+        return 200, items
+
+    monkeypatch.setattr(live, "request_page", request)
+    assert len(live.fetch("全聯福利中心", "雞肉")) == 2
+    assert paths == ["/hourArrive/category/86968-270", "/hourArrive/search/result"]
+
+
+def test_weekly_chicken_cut_prices():
+    from backend.pricing.infrastructure.price_cache import package
+    assert package("雞胸肉", "雞胸肉（去皮） 290g") == (290, "克")
+    assert package("雞腿肉", "黃金雞腿排肉切片 250g") == (250, "克")
+    assert package("雞胸肉", "去骨雞腿排 540g") is None
+    assert package("去骨雞腿肉", "雞腿排 540g") is None
+    assert package("雞腿", "去骨醉雞腿 300g") is None
+    assert package("雞腿肉", "青花椒雞腿排(190g/包)") is None
+    assert package("雞腿肉", "冷凍脆皮金嫩雞腿排200g") is None
 
 
 def test_online_cards():
@@ -68,7 +113,7 @@ def test_store_products(monkeypatch):
     assert [p["price"] for p in rows[1]["products"]] == [80, 90, None]
     assert len(rows[3]["products"]) == 5 and rows[3]["offer"] is None
     assert all(p["url"].startswith(live.WAREHOUSE) for p in rows[3]["products"])
-    assert rows[4]["website"] == "https://ai4.ysdt.com.tw/BW067863"
+    assert rows[4]["website"] == "https://tw.buy.yahoo.com/search/product?p=%E6%84%9B%E8%B2%B7%20%E9%9B%9E%E8%9B%8B"
     assert not live.compare("牛奶")["rows"][3]["products"]
 
 
@@ -81,9 +126,48 @@ def test_shop_formats():
     assert live.parse("雞蛋", ("雞蛋", "", True))["price"] is None
 
 
+def test_amart_alternate_fish_search(monkeypatch):
+    urls = []
+    def page(target, name):
+        urls.append(target.geturl())
+        if len(urls) == 1:
+            raise TimeoutError()
+        return 200, [live.parse(name, ("台灣鯛魚片 300g", "129", True))]
+
+    monkeypatch.setattr(live, "request_page", page)
+    assert live.fetch("愛買", "魚肉")[0]["price"] == 129
+    assert urls == [live.listing_url("愛買", q) for q in ("鮭魚", "鯛魚")]
+
+
+def test_amart_seller_and_price():
+    url = "https://tw.buy.yahoo.com/gdsale/gdsale.asp?gdid=p123"
+    reader = live.Cards()
+    reader.feed('''<script type="application/ld+json">[{"@type":"Product",
+        "name":"大成冷凍台灣土雞翅小腿1.2KG/盒【愛買冷凍】",
+        "offers":{"url":"https://tw.buy.yahoo.com/gdsale/gdsale.asp?gdid=p123",
+        "priceCurrency":"TWD","price":"209","availability":"https://schema.org/InStock"}}]</script>''')
+    reader.cards.extend([
+        ("雞胸肉300g", "80", True, url),
+        ("雞胸肉300g【愛買】", "80", True, "https://example.com/gdsale/1"),
+        ("雞胸肉300g【愛買】", "80", False, url),
+    ])
+    item, unavailable = live.amart_products("雞肉", reader.cards)
+    assert item["price"] == 209 and item["url"] == url
+    assert item["per_100g"] == round(209/12, 4)
+    assert unavailable["price"] is None
+
+
+def test_meat_price_filters():
+    item = live.parse("雞肉", ("大成 台灣冷凍雞清胸肉 2.5公斤 X 2入", "$1,179", True))
+    assert item["per_100g"] == 23.58
+    for keyword, title in [("豬肉","滿漢大餐蔥燒豬肉(袋)193g"), ("牛肉","來一客川辣牛肉67g"),
+                           ("魚肉","桂冠炒飯-鮭魚275/盒"), ("豬肉","冷凍牛豬絞肉4.8公斤")]:
+        assert not live.matches_product(keyword, title)
+
+
 def test_amart_empty_and_unpriced(monkeypatch):
     def page(target, name):
-        assert target.geturl() == "https://ai4.ysdt.com.tw/BW067863"
+        assert target.geturl() == live.listing_url("愛買", name)
         return 200, []
     monkeypatch.setattr(live, "request_page", page)
     assert live.fetch("愛買", "雞蛋") == []

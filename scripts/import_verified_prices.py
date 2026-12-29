@@ -2,11 +2,11 @@
 import argparse,csv,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from backend.verified_price_rules import read_verified_file,decision
+from backend.pricing.domain.verified_import import read_verified_file, decision
 
 def apply_rows(rows):
     from sqlalchemy import select,text
-    from backend.db import transaction
+    from backend.kernel.db import transaction
     from backend.models import PriceComparison
     counters={'insert':0,'update':0,'unchanged':0}
     # 與 API-063 相同表鎖；維運資料來源不經會員或管理者公開 API。

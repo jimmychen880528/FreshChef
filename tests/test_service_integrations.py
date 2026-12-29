@@ -2,8 +2,9 @@
 import os,json,io,base64,unittest
 from contextlib import contextmanager
 from unittest.mock import patch,MagicMock
-from backend import ai_provider as ai,mail_provider as mail
-from backend.errors import APIError
+from backend.integrations.llm import openai_compat as ai
+from backend.integrations.mail import smtp as mail
+from backend.kernel.errors import APIError
 
 ENV={'AI_ENABLED':'1','AI_BASE_URL':'https://example.invalid/v1','AI_TEXT_MODEL':'text-test','AI_VISION_MODEL':'vision-test','AI_API_KEY':'dummy-test',
      'SMTP_HOST':'smtp.example.invalid','SMTP_FROM':'from@example.invalid','SMTP_USER':'test-user','SMTP_PASSWORD':'test-password'}

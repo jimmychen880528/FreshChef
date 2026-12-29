@@ -2,7 +2,7 @@
 import csv,io,unittest
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
-from backend.verified_price_rules import COLUMNS,parse_verified_csv,decision,source_url
+from backend.pricing.domain.verified_import import COLUMNS, parse_verified_csv, decision, source_url
 NOW=datetime(2026,12,12,tzinfo=timezone.utc)
 BASE=['全聯','測試用品（非真實資料）','1.23','TWD','2.125','包','https://example.com/synthetic-test','2026-12-11T12:00:00+08:00','unknown']
 def fixture(rows,columns=COLUMNS):

@@ -19,11 +19,11 @@ from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend.allergen_tags import allergen_tags
-from backend.ingredient_master import names as master_names
-from backend.master_lists import ALLERGEN_TAG_PREFIX, recipe_problems
-from backend.recipe_rules import AROMATIC_KEYS, CHECK_AMOUNT_TAG, OFFICIAL_SOURCE, is_staple
-from backend.synonyms import canonical, norm
+from backend.food_knowledge.domain.allergens import allergen_tags
+from backend.food_knowledge.domain.food_names import names as master_names
+from backend.food_knowledge.domain.reference_lists import ALLERGEN_TAG_PREFIX, recipe_problems
+from backend.recipes.domain.rules import AROMATIC_KEYS, CHECK_AMOUNT_TAG, OFFICIAL_SOURCE, is_staple
+from backend.food_knowledge.domain.synonyms import canonical, norm
 
 FOLDER = ROOT / "data" / "recipes"
 DEFAULT = FOLDER / "official_recipes.json"
@@ -128,7 +128,7 @@ def validate(recipes) -> list[str]:
 def write(recipes) -> str:
     """和資料庫裡其他來源的食譜比對後寫入；包含上網找到、自動存進來的食譜。"""
     from sqlalchemy import select
-    from backend.db import transaction
+    from backend.kernel.db import transaction
     from backend.models import RecipeCatalog
     with transaction() as s:
         rows = list(s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id)))

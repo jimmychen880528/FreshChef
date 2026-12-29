@@ -2,12 +2,12 @@
 import json,threading,unittest
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from datetime import date,timedelta
-from backend.health_rules import is_low_oil_low_salt
-from backend.recipe_rules import catalog_recipes
-from backend.recipe_sources import meal_to_row,MealDbRecipeSource,MAX_RESPONSE
-from backend.recipe_translate import FAILED_NOTE
-from backend.recipes import refresh,finish
-from backend.llm_rerank import choose,RULE_MODEL
+from backend.food_knowledge.domain.health import is_low_oil_low_salt
+from backend.recipes.application.validation import catalog_recipes
+from backend.recipes.infrastructure.mealdb_source import meal_to_row, MealDbRecipeSource, MAX_RESPONSE
+from backend.recipes.application.translate import FAILED_NOTE
+from backend.recipes.application.candidates import refresh, finish
+from backend.recipes.application.rerank import choose, RULE_MODEL
 from tests.test_llm_recommend import FakeLLM
 
 DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"prioritize_expiring":True,

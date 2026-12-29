@@ -2,13 +2,13 @@
 import argparse,sys,csv,json,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from backend.nutrition_rules import SOURCE,NUTRIENTS,read_data,parse
+from backend.nutrition.rules import SOURCE, NUTRIENTS, read_data, parse
 
 
 def import_rows(rows, version):
     from sqlalchemy import func
     from sqlalchemy.dialects.postgresql import insert
-    from backend.db import transaction
+    from backend.kernel.db import transaction
     from backend.models import FoodNutrition
 
     # 同來源同 ID 更新；不同來源 ID 衝突時整批回滾

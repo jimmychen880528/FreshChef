@@ -55,14 +55,16 @@ def serve_postgres(dist, username, password, tag):
                 os.environ.pop(key)
         os.environ.update(settings)
         # 先覆蓋所有敏感 env 再匯入 backend，避免讀取原本 .env 的連線資料。
-        from backend.db import database_url,engine,transaction
+        from backend.kernel.db import database_url, engine, transaction
         from sqlalchemy import text
         from backend.models import Admin,FoodNutrition,RecipeCatalog
-        from backend.llm_client import get_llm_client
-        from backend.recipe_sources import get_recipe_source
+        from backend.integrations.llm.client import get_llm_client
+        from backend.recipes.infrastructure.mealdb_source import get_recipe_source
         from werkzeug.security import generate_password_hash
-        from backend import ai_provider,nutrition,shopping_live
-        from backend.m2_host import build_service
+        from backend.integrations.llm import openai_compat as ai_provider
+        from backend.pricing.infrastructure import live_markets as shopping_live
+        from backend.nutrition import router as nutrition
+        from backend.intake.infrastructure.m2_acl import build_service
         from backend.main import create_app
         from fastapi.staticfiles import StaticFiles
         import uvicorn

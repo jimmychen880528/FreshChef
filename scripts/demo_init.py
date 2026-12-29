@@ -35,7 +35,7 @@ def assert_target(url, identity=None):
 def main():
     guard_env()
     sys.path.insert(0,str(ROOT))
-    from backend.db import database_url, engine
+    from backend.kernel.db import database_url, engine
     from sqlalchemy import text
     assert_target(database_url())
     try:

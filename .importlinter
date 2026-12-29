@@ -1,0 +1,302 @@
+# Architecture contracts for the bounded-context backend. Run: uv run lint-imports
+# They duplicate tests/test_layering.py on purpose: two independent tools, same rules.
+[importlinter]
+root_package = backend
+include_external_packages = True
+
+[importlinter:contract:kernel-is-the-bottom]
+name = kernel imports no context and no integration
+type = forbidden
+source_modules =
+    backend.kernel
+forbidden_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+    backend.integrations
+
+[importlinter:contract:integrations-below-contexts]
+name = integrations never import a business context
+type = forbidden
+source_modules =
+    backend.integrations
+forbidden_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+
+# Direct imports only: a domain may use food_knowledge.api (shared vocabulary), which itself also hosts a few
+# database helpers. What matters is that no domain module imports the libraries itself.
+[importlinter:contract:domain-layers-are-pure]
+name = domain packages use no web, ORM or HTTP library
+type = forbidden
+source_modules =
+    backend.*.domain
+forbidden_modules =
+    fastapi
+    sqlalchemy
+    pydantic
+    starlette
+    httpx
+    psycopg
+allow_indirect_imports = True
+
+[importlinter:contract:only-api-identity]
+name = identity is used by other contexts only through identity.api
+type = forbidden
+source_modules =
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.identity
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.identity.api
+
+[importlinter:contract:only-api-household]
+name = household is used by other contexts only through household.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.household
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.household.api
+
+[importlinter:contract:only-api-food_knowledge]
+name = food_knowledge is used by other contexts only through food_knowledge.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.food_knowledge
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.food_knowledge.api
+
+[importlinter:contract:only-api-inventory]
+name = inventory is used by other contexts only through inventory.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.inventory
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.inventory.api
+
+[importlinter:contract:only-api-intake]
+name = intake is used by other contexts only through intake.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.intake
+allow_indirect_imports = True
+
+[importlinter:contract:only-api-recipes]
+name = recipes is used by other contexts only through recipes.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.recipes
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.recipes.api
+
+[importlinter:contract:only-api-meal_planning]
+name = meal_planning is used by other contexts only through meal_planning.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.meal_planning
+allow_indirect_imports = True
+
+[importlinter:contract:only-api-shopping]
+name = shopping is used by other contexts only through shopping.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.shopping
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.shopping.api
+
+[importlinter:contract:only-api-pricing]
+name = pricing is used by other contexts only through pricing.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.nutrition
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.pricing
+allow_indirect_imports = True
+ignored_imports =
+    backend.** -> backend.pricing.api
+
+[importlinter:contract:only-api-nutrition]
+name = nutrition is used by other contexts only through nutrition.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.notifications
+    backend.ops
+forbidden_modules =
+    backend.nutrition
+allow_indirect_imports = True
+
+[importlinter:contract:only-api-notifications]
+name = notifications is used by other contexts only through notifications.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.ops
+forbidden_modules =
+    backend.notifications
+allow_indirect_imports = True
+
+[importlinter:contract:only-api-ops]
+name = ops is used by other contexts only through ops.api
+type = forbidden
+source_modules =
+    backend.identity
+    backend.household
+    backend.food_knowledge
+    backend.inventory
+    backend.intake
+    backend.recipes
+    backend.meal_planning
+    backend.shopping
+    backend.pricing
+    backend.nutrition
+    backend.notifications
+forbidden_modules =
+    backend.ops
+allow_indirect_imports = True

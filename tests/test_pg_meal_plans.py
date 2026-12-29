@@ -3,7 +3,7 @@ import os,secrets
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from backend.db import database_url,transaction
+from backend.kernel.db import database_url, transaction
 from backend.main import create_app
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
@@ -86,7 +86,8 @@ def test_weekly_plan_workflow(monkeypatch):
 
 def verify_egg_allergy(call, token, request, monkeypatch):
     from datetime import date, timedelta
-    from backend import meal_plan_rules, weekly
+    from backend.meal_planning.domain import planner as meal_plan_rules
+    from backend.meal_planning.interface import draft_router as weekly
 
     start = date.today() + timedelta(days=7-date.today().weekday())
     data = dict(request, week_start=start.isoformat())
@@ -117,7 +118,7 @@ def verify_w2(client, call, u, v, request, monkeypatch, email):
     monkeypatch.setenv("OLLAMA_MODEL", "")
     monkeypatch.setenv("M6_LOCAL_DEMO", "1")
     # A clean integration DB has no M4 catalog. Load the actual bundled rows for this test.
-    from backend import weekly
+    from backend.meal_planning.interface import draft_router as weekly
     from scripts.import_curated_recipes import DEFAULT
     import json
     load = weekly.load_catalog

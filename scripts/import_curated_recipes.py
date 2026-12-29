@@ -1,6 +1,6 @@
 """匯入人工挑選並標記的維基教科書食譜（data/recipes/wikibooks_curated.json）。
 
-匯入前會依團隊固定清單 v2（backend/master_lists.py）檢查菜系、廚具、過敏原類別與食材寫法，不符合就不匯入。
+匯入前會依團隊固定清單 v2（backend/food_knowledge/domain/reference_lists.py）檢查菜系、廚具、過敏原類別與食材寫法，不符合就不匯入。
 每筆都來自真實頁面，source_url 指向抓取當下的固定版本（oldid），授權 CC BY-SA 4.0。
 預設只檢查不寫入；確認後加 --apply 才會寫進 recipe_catalog。
   uv run python scripts/import_curated_recipes.py            # 檢查
@@ -21,7 +21,7 @@ FIELDS = ("source", "external_id", "source_url", "source_license", "source_text"
 
 
 def validate(data):
-    from backend.master_lists import KITCHENWARE, recipe_problems
+    from backend.food_knowledge.domain.reference_lists import KITCHENWARE, recipe_problems
     vocab = set(data["kitchenware_vocabulary"])
     errors = []
     if not vocab <= set(KITCHENWARE): errors.append(f"kitchenware_vocabulary 有固定 8 項以外的廚具：{sorted(vocab - set(KITCHENWARE))}")
@@ -60,7 +60,7 @@ def main():
         print("檢查通過（未寫入）。加 --apply 匯入。"); return
 
     from sqlalchemy import select
-    from backend.db import transaction
+    from backend.kernel.db import transaction
     from backend.models import RecipeCatalog
     with transaction() as s:
         if args.replace:

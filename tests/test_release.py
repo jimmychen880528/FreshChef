@@ -7,7 +7,7 @@ import os
 from zipfile import ZipFile
 import pytest
 import yaml
-from scripts import check_release_manifest as m, demo_environment as de, demo_init as di
+from scripts import demo_environment as de, demo_init as di
 from scripts import release_acceptance as ra, release_pg_preflight as pg
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -60,47 +60,6 @@ def test_junit_exact_skip_policy(tmp_path):
     assert not ra.parse_junit(p)[0]
     p.write_text("<testsuite/>")
     assert not ra.parse_junit(p)[0] and not ra.parse_junit(p,pg=True)[0]
-
-
-@pytest.mark.parametrize("bad",["../private","/abc","X:/secret","a\\b",".env","x/.env.local",
-                                "test-results/report.json","instance/avatars/a.jpg","docs/../secret"])
-def test_manifest_rejects_path(bad):
-    assert not m.legal_path(bad)
-
-
-def make_manifest(root):
-    entries={p:b"synthetic fixture" for p in m.REQUIRED}
-    entries.update({f"docs/test_{i}.md":b"test" for i in range(100)})
-    for rel,data in entries.items():
-        path=root/rel; path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(data)
-    data=''.join(f"{hashlib.sha256(v).hexdigest()}  {p}\n" for p,v in sorted(entries.items())).encode()
-    (root/m.NAME).write_bytes(data)
-    return entries,data
-
-
-def test_manifest_folder_and_tamper(tmp_path):
-    entries,_=make_manifest(tmp_path)
-    assert m.verify_folder(tmp_path)==len(entries)
-    (tmp_path/"README.md").write_text("changed")
-    with pytest.raises(ValueError): m.verify_folder(tmp_path)
-
-
-def test_manifest_zip_exact_files(tmp_path):
-    entries,data=make_manifest(tmp_path)
-    dest=tmp_path/"test.zip"
-    with ZipFile(dest,"w") as z:
-        z.writestr(m.ARCHIVE_ROOT+m.NAME,data)
-        for rel,value in entries.items(): z.writestr(m.ARCHIVE_ROOT+rel,value)
-    assert m.verify_zip(dest)==len(entries)
-    with ZipFile(dest,"a") as z: z.writestr(m.ARCHIVE_ROOT+"unexpected.txt",b"extra")
-    with pytest.raises(ValueError): m.verify_zip(dest)
-
-
-def test_manifest_duplicates_and_case_collision(tmp_path):
-    _,data=make_manifest(tmp_path)
-    with pytest.raises(ValueError): m.parse(data+data.splitlines()[0]+b"\n")
-    first=f"{'0'*64}  readme.md\n".encode()
-    with pytest.raises(ValueError): m.parse(data+first)
 
 
 def test_demo_env_is_different_and_not_overwritten(tmp_path):

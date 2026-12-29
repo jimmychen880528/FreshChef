@@ -6,7 +6,7 @@ import secrets
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from backend.db import transaction, database_url
+from backend.kernel.db import transaction, database_url
 from backend.main import create_app
 from backend.models import RecipeCatalog
 
@@ -54,8 +54,8 @@ def test_rating_round_trip(monkeypatch):
         assert row["rating"]==4 and row["id"]==catalog_id
         assert call("GET","/recipe-catalog?q="+tag,token=v)[0]["rating"] is None
         # M4 正式依賴已連接 M5 的真實會員偏好，不再使用空資料替身。
-        from backend.preferences import get_preference_reader
-        from backend.recipes import preferences_for
+        from backend.recipes.application.preferences import get_preference_reader
+        from backend.recipes.application.candidates import preferences_for
         with transaction() as s:
             uid=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":emails[0]})
             other=s.scalar(text("SELECT id FROM users WHERE email=:e"),{"e":emails[1]})

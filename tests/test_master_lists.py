@@ -3,9 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
-from backend.master_lists import (ALLERGEN_CATEGORIES, CUISINES, KITCHENWARE, NAME_FIXES, W1_ITEMS,
-                                  recipe_problems)
-from backend.synonyms import SYNONYMS, canonical, same_food
+from backend.food_knowledge.domain.reference_lists import ALLERGEN_CATEGORIES, CUISINES, KITCHENWARE, NAME_FIXES, W1_ITEMS, recipe_problems
+from backend.food_knowledge.domain.synonyms import SYNONYMS, canonical, same_food
 from scripts.import_curated_recipes import validate
 
 CURATED = Path(__file__).resolve().parents[1] / "data" / "recipes" / "wikibooks_curated.json"

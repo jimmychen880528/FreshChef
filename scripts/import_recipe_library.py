@@ -13,10 +13,10 @@ from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend.ingredient_master import names as master_names
-from backend.master_lists import recipe_problems
-from backend.recipe_library import dish, main_ingredients, outside_master
-from backend.recipe_rules import LIBRARY_SOURCE
+from backend.food_knowledge.domain.food_names import names as master_names
+from backend.food_knowledge.domain.reference_lists import recipe_problems
+from backend.recipes.infrastructure.library import dish, main_ingredients, outside_master
+from backend.recipes.domain.rules import LIBRARY_SOURCE
 
 DEFAULT = ROOT / "data" / "recipes" / "recipe_library_w2.json"
 FIELDS = ("source", "external_id", "source_url", "source_license", "source_text", "title", "cuisine_tag", "tags",
@@ -56,7 +56,7 @@ def validate(recipes) -> list[str]:
 
 def write(recipes, replace: bool) -> str:
     from sqlalchemy import select
-    from backend.db import transaction
+    from backend.kernel.db import transaction
     from backend.models import RecipeCatalog
     with transaction() as s:
         rows = list(s.scalars(select(RecipeCatalog).order_by(RecipeCatalog.id)))

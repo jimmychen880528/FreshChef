@@ -1,5 +1,5 @@
 import unittest
-from backend.nutrition_rules import parse
+from backend.nutrition.rules import parse
 HEADER='整合編號,樣品名稱,分析項,含量單位,每100克含量\n'
 class NutritionSourceReport(unittest.TestCase):
     def test_report(self):

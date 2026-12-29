@@ -1,10 +1,10 @@
 """官方食譜庫匯入：格式、去重、過敏原、份量提醒，以及調味料與切法的辨認。"""
 import os
 import pytest
-from backend.master_lists import KITCHENWARE
-from backend.recipe_rules import (CATALOG_NOTE,CHECK_AMOUNT_NOTE,CHECK_AMOUNT_TAG,LIBRARY_NOTE,LIBRARY_SOURCE,OFFICIAL_SOURCE,
-    catalog_note,catalog_recipes,is_staple)
-from backend.synonyms import same_food
+from backend.food_knowledge.domain.reference_lists import KITCHENWARE
+from backend.recipes.domain.rules import CATALOG_NOTE, CHECK_AMOUNT_NOTE, CHECK_AMOUNT_TAG, LIBRARY_NOTE, LIBRARY_SOURCE, OFFICIAL_SOURCE, catalog_note, is_staple
+from backend.recipes.application.validation import catalog_recipes
+from backend.food_knowledge.domain.synonyms import same_food
 from scripts.import_official_recipes import SAME_DISH,convert,dish,existing_files,in_master_only,load,outside_master,split_duplicates,too_much,validate
 
 RECIPES=load()
@@ -80,7 +80,7 @@ def test_seasonings_and_cut_names_are_recognised():
 @pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
 def test_import_updates_and_keeps_other_sources():
     from sqlalchemy import delete,func,select
-    from backend.db import database_url,transaction
+    from backend.kernel.db import database_url, transaction
     from backend.models import RecipeCatalog
     from scripts.import_official_recipes import FIELDS,write
     url=database_url()

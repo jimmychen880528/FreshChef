@@ -12,6 +12,17 @@
 - 查詢參數：`cuisine`（選填，依料理分類篩選）、`limit`（選填，1～1000，預設 100；W2 起食譜庫超過 800 道，上限由 200 調高）、`offset`（選填，預設 0，分批讀取用），依 `id` 排序。
 - 回應：`data` 為陣列，每筆含 `id`、`title`、`cuisine_tag`、`tags`、`ingredients`、`steps`、`source_text`、`required_kitchenware`、`servings`、`minutes`、`difficulty`、`source`、`source_url`、`source_license`。
 
+### M7 採買與比價（operationId `m7_*`）
+
+| 方法與路徑 | operationId | 說明 |
+| --- | --- | --- |
+| POST /api/v1/shopping/repurchase | `m7_repurchase` | 以 `ShoppingInput`（`checked` 必須為 false）把品項併回待買清單，回傳合併後的採買清單 |
+| GET /api/v1/shopping/live-prices | `m7_price_search` | 查詢參數 `keyword`；即時查詢五家賣場，回應帶 `Cache-Control: no-store`（指瀏覽器端；伺服器端對同關鍵字快取 15 分鐘）。每位會員每分鐘最多 20 次真正抓取，超過回 429 `RATE_LIMITED`；快取命中不計次 |
+| GET /api/v1/shopping/items/{id}/live-prices | `m7_live_prices` | 以本人採買項目名稱即時查價，回傳 `rows`、`selected`、`basis`、`observed_at`、`keyword` |
+| POST /api/v1/shopping/restock | `m7_restock` | `RestockInput`；把已買項目寫入庫存並移出採買清單，成功回 201 與 `created`、`ingredient_ids`，任一項失敗整批回滾 |
+
+細節見 `docs/features/m7-shopping-pricing/integration.md`。這四支在 2026-12-24 前已上線，但舊版 `check_structure.py` 只掃描固定的 12 個 router 檔，漏掉了 `backend/shopping/actions.py`，因此直到本次才補登記。
+
 ## POST /api/v1/recipes/recommendations：AI 未設定時改由食譜資料庫推薦
 
 - AI 停用（`AI_ENABLED` 不是 `1`）或缺少設定時，不再回 503，而是從 `recipe_catalog` 產生推薦。回應格式與 AI 推薦完全相同（與 GET /recipes/{id} 一致），仍可接著完成料理、寫入日記。
@@ -23,7 +34,7 @@
 
 ### 常備調味料
 
-後端只有一份清單（`backend/recipe_rules.py` 的 `STAPLES`）：水、冷開水、清水、鹽、食鹽、醬油、生抽、老抽、食用油、油、沙拉油、橄欖油、香油、麻油、白醋、醋、米酒、料酒、砂糖、白糖、糖、胡椒粉、黑胡椒、白胡椒、黑胡椒粉、白胡椒粉（NFKC＋casefold 比對）。W2 起再加入食譜庫用到的醬料、香料、麵粉、枸杞等（完整清單以程式為準），蛋類（`EGGS`）也比照：不算齊全、不列缺料。常備調味料視為家中都有：`available` 一律為 true，不算缺料，也不計入已有食材比例。
+後端只有一份清單（`backend/recipes/domain/rules.py` 的 `STAPLES`）：水、冷開水、清水、鹽、食鹽、醬油、生抽、老抽、食用油、油、沙拉油、橄欖油、香油、麻油、白醋、醋、米酒、料酒、砂糖、白糖、糖、胡椒粉、黑胡椒、白胡椒、黑胡椒粉、白胡椒粉（NFKC＋casefold 比對）。W2 起再加入食譜庫用到的醬料、香料、麵粉、枸杞等（完整清單以程式為準），蛋類（`EGGS`）也比照：不算齊全、不列缺料。常備調味料視為家中都有：`available` 一律為 true，不算缺料，也不計入已有食材比例。
 
 ### 不再有「主要食材」
 
@@ -106,7 +117,7 @@
 |------|------|------|
 | `message` | string，必填 | 這次的描述，去頭尾空白後 1～200 字 |
 | `history` | string[]，選填 | 先前的描述（只有使用者說的話），由舊到新，最多 5 則，每則 1～200 字 |
-| `diets` | string[]，選填 | 這段對話說過的飲食限制：把上一次回應的 `diets` 原樣帶回（`history` 只有 5 則，不帶會忘記）。最多 20 個；不認得的代號回 400。代號與規則見 `docs/DIETS.md` |
+| `diets` | string[]，選填 | 這段對話說過的飲食限制：把上一次回應的 `diets` 原樣帶回（`history` 只有 5 則，不帶會忘記）。最多 20 個；不認得的代號回 400。代號與規則見 `docs/features/m4-recommendation/diets.md` |
 
 超過長度、空字串或多出欄位回 400 `VALIDATION_ERROR`（與其他端點相同，不是 422）。
 
@@ -125,14 +136,14 @@
 2. 食譜庫比對：關鍵字（只展開 `synonyms` 同義詞，不用過敏用的衍生品別名，否則豆腐會展開成大豆）出現在菜名、標籤（不含「過敏原:X」）、食材或步驟就算命中；單字關鍵字（例「湯」）不比對步驟，避免「一湯匙」誤中。關鍵字之間是「任一命中」；完全找不到食譜的關鍵字當軟條件，不擋其他關鍵字。`styles` 不決定是否命中，只讓同組內命中較多關鍵字與口味的菜排前面。指名的菜**不要求有庫存食材**（例：豆腐過期了，想吃豆腐仍會列出豆腐料理並標「還缺」）。`max_minutes`：超過上限的排除；沒標時間的算符合（食譜庫只有約 1/3 標了時間），同組內排在有標時間的後面，note 後面加「；部分食譜未標示時間」。`avoid` 只看菜名、標籤、食材，只會縮小範圍；過敏、忌口照常由程式檢查，不會放寬。命中的菜照四組排序與 Qwen 排序（同今日推薦），note「從你的食譜庫找到 N 道」。
 3. 命中少於 `count` 且有 `keywords_en` 時，依英文菜名查 TheMealDB（`search.php?s=`，網址編碼），補上的菜照樣翻譯，note「食譜庫不夠，另從外部食譜補 N 道」。
 4. **有任何飲食限制時不查外部**（主管決定 1A）：適用成員只要有任何過敏、忌口或不喜歡就不查，note「家中有過敏／忌口設定，為了安全沒有搜尋外部食譜」。原因同「TheMealDB 來源」：限制是自由輸入，中文詞比不到英文食材名稱。
-5. 開了 `WEB_RECIPES_ENABLED`，且道數仍不夠或沒有一道符合全部關鍵字與口味時，上網找（見 `docs/W2_M4_今日推薦.md`），照樣檢查忌口、廚具與菜系；比食譜庫更符合描述的排最前面。note「食譜庫不夠，另由 AI 上網找到 N 道（已檢查忌口、廚具與菜系）」，有新收錄時加「；已把上網找到的 N 道存進食譜庫」。
+5. 開了 `WEB_RECIPES_ENABLED`，且道數仍不夠或沒有一道符合全部關鍵字與口味時，上網找（見 `docs/features/m4-recommendation/w2-today-recommendation.md`），照樣檢查忌口、廚具與菜系；比食譜庫更符合描述的排最前面。note「食譜庫不夠，另由 AI 上網找到 N 道（已檢查忌口、廚具與菜系）」，有新收錄時加「；已把上網找到的 N 道存進食譜庫」。
 6. 食譜庫和外部都沒有 → 一般推薦（今日推薦的流程），note「找不到符合「…」的食譜，以下是一般推薦」；若同時被第 4 點擋下，兩句以「；」相接。
 
 **安全與隱私**：描述只送設定的 LLM（先 Gemini、失敗再本機 Qwen；上網搜尋只送關鍵字、口味與食材名稱；不含使用者 ID、姓名），不寫進 log，也不存進 `recipe_recommendations.request_json`。比對在 Python 中進行，沒有組字串的 SQL。理由仍由程式產生（見「LLM 重排」）。有 LLM 時 `prompt_version` 記 `chat-v3`，依規則時記 `catalog-v1`。
 
 ## 食材同義詞（不改任何欄位，只改比對方式）
 
-唯一一份表：`backend/synonyms.py` 的 `SYNONYMS`（標準名 ← 別名）。名稱先做 NFKC＋casefold，再以「整個名稱」對照，不做部分字串比對。
+唯一一份表：`backend/food_knowledge/domain/synonyms.py` 的 `SYNONYMS`（標準名 ← 別名）。名稱先做 NFKC＋casefold，再以「整個名稱」對照，不做部分字串比對。
 
 | 用途 | 行為 |
 |------|------|
@@ -143,7 +154,7 @@
 
 ### 可以代替的食材（不是同一種，主管 2026-12 核可）
 
-`backend/synonyms.py` 的 `SUBSTITUTES`：**鮪魚罐頭 ↔ 鮪魚**、**甜椒 ↔ 青椒**（以同義詞組比對，所以紅甜椒也算甜椒）。珠蔥則是青蔥的一般同義詞。芹菜／西洋芹、檸檬／檸檬汁維持不同。
+`backend/food_knowledge/domain/synonyms.py` 的 `SUBSTITUTES`：**鮪魚罐頭 ↔ 鮪魚**、**甜椒 ↔ 青椒**（以同義詞組比對，所以紅甜椒也算甜椒）。珠蔥則是青蔥的一般同義詞。芹菜／西洋芹、檸檬／檸檬汁維持不同。
 
 - **推薦（AI、資料庫、對話）**：食譜要的食材庫存裡沒有同一種、但有可以代替的，就算有：`available: true`、`ingredient_id` 是庫存那一批（完成料理扣得到），分組與排序同一般命中。`ingredients[].name` **保留食譜寫的名稱**（鮪魚），步驟才讀得通。同一種的有庫存時優先用同一種。
 - **告訴使用者**（不改任何欄位）：`warnings` 加「可用鮪魚罐頭代替鮪魚，份量與味道請自行調整。」（存資料庫，詳細頁也看得到）；`reason` 加「鮪魚用鮪魚罐頭代替」。
@@ -155,7 +166,7 @@
 ## 少油少鹽（`low_oil_low_salt`）在食譜資料庫模式生效
 
 - 勾選 `low_oil_low_salt: true` 時（資料庫與 TheMealDB 食譜都適用）只保留判定為少油少鹽的食譜；篩完沒有符合的就回空陣列（200）。回應欄位不變。
-- 判定在讀取時計算，不改資料庫：`backend/health_rules.py` 的 `assess()`。這是經驗規則，不是醫學或營養標準。
+- 判定在讀取時計算，不改資料庫：`backend/food_knowledge/domain/health.py` 的 `assess()`。這是經驗規則，不是醫學或營養標準。
   - 每人份油 ≤ 10 毫升、鹽（含醬料換算）≤ 2 克，而且沒有油炸或大量用油的步驟（catalog 標籤「料理方式:炸」，或步驟提到「炸」，「炸醬」除外）。
   - 份量寫「適量」時，估整道菜的油 1 大匙、鹽半茶匙（約 3 克；家常菜通常少於 1 茶匙）、醬料 1 大匙。
   - 醬油類以約 15% 鹽換算，甜辣醬類約 5%；奶油、鮮奶油、奶油乳酪依約略脂肪比例換算成油。
@@ -177,7 +188,7 @@
 - 換算在存檔前完成，所以推薦結果、GET /recipes/{id} 與料理日記的數量一致。
 - 加入採買清單（POST /shopping/from-recipe）時 `quantity` 仍必須是大於 0 的數字（不可送 null）；遇到「適量」請由使用者輸入，預設 1。
 
-## W2 M4：今日推薦第二週（細節與決定見 `docs/W2_M4_今日推薦.md`）
+## W2 M4：今日推薦第二週（細節與決定見 `docs/features/m4-recommendation/w2-today-recommendation.md`）
 
 `POST /recipes/recommendations` 與 `POST /recipes/chat` 的請求：
 
@@ -247,7 +258,7 @@ M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排
   - 部分被擋，而且用到主食材的菜不到 `count` 道：原本「另有 N 道因為家人的忌口或過敏（…）沒有列出」改成「用到板豆腐的另有 N 道因為家人不喜歡香菇（忌口／過敏設定）沒有列出」。
   - 沒勾「排除忌口」時，不喜歡與忌口不會擋菜，也就不會說明。
   - 只列出擋掉這些菜**需要**的限制（最少幾項就能說明每一道，照設定的先後）：家人對花生過敏、忌口牛肉、不喜歡豆腐，有的豆腐菜也含花生或牛肉，但「不喜歡豆腐」已經擋掉全部，就只說它。較早的「另有 N 道因為家人的忌口或過敏（…）」也照這個規則。
-- 規則（`backend/recipe_chat.py` 的 `asked_stock`）：
+- 規則（`backend/recipes/application/chat.py` 的 `asked_stock`）：
   - 只看最新一則 `message`，不看 `history`（話題會換）；AI 解析出的 `keywords_zh` 只有在這則訊息裡說到時才用。AI 停用（關鍵字比對）時一樣有效。
   - 否定的（「不要豬肉」「不想吃鮭魚」「不要鮭魚跟蝦仁」）、說過去的子句（「昨天吃了鮭魚」）、AI 解析的 `avoid` 都不算。
   - 同義詞雙向（`synonyms`）：想煮豬肉 → 豬絞肉、蔥 → 青蔥、蛋 → 雞蛋、三文魚 → 鮭魚；兩個字以上的食材名稱也算它的品種（番茄 → 牛番茄、小番茄；白菜 → 大白菜）。只有使用者自己說出大類名稱時才展開：說「牛番茄」只算牛番茄（即使 AI 把它解析成「番茄」），說「小番茄」只算小番茄。長的名稱先認：「雞肉絲」不會被認成豬肉的「肉絲」，「番茄醬」不算番茄，「洋蔥」不算青蔥，「蝦米」不算蝦仁。
@@ -265,5 +276,15 @@ M4 的 apply_preferences 已接上 M5 評價資料：關閉時不影響推薦排
 - **不擋**原料與同原料的別的東西：不喜歡豆腐不擋豆漿、黃豆、豆干；不喜歡起司不擋牛奶；不喜歡辣椒醬不擋辣椒。
 - 以前的包含比對是雙向的，「肉絲」「絞肉」這類詞讓不同的肉互擋（不喜歡牛肉會擋掉豬絞肉、豬肉絲的菜）；新範圍不會。
 - 說明（`note` 的「因為家人不喜歡…」、`needed_restrictions`）用同一套比對，所以也照新範圍。花生／芝麻油的提醒只看過敏，不變。
-- 實作：`backend/recipe_rules.py` 的 `disliked()`（要擋的詞與要先遮掉的別種食材）與 `conflict()`；週菜單、採買推薦也用 `conflict()`，一樣適用。
-- **過敏的肉（2026-12-24 核可）**：過敏某一種肉（豬肉、雞肉、牛肉、羊肉、鴨肉、鵝肉）時，照舊擋整組、品種與加工品（過敏豬肉擋排骨、培根、香腸、豬油；過敏牛肉擋牛絞肉、牛肉片、牛腱），但不再因為豬肉同義詞裡的「肉絲」「里肌肉」這類詞擋到別種肉：過敏牛肉不擋豬絞肉、豬肉片；過敏豬肉不擋雞腿、牛肉片、雞里肌肉。明確是別種肉的食材不比對，句子裡別種肉的名稱先遮掉。看不出是哪種肉的（「絞肉」「肉絲」「瘦肉片」）照舊擋；過敏只寫「絞肉」時全部照擋。蛋、蝦、大豆、乳品等其他過敏原不變，花生／芝麻油的提醒也不變。實作：`recipe_rules.py` 的 `animal()`、`_allergen_texts()`。
+- 實作：`backend/recipes/domain/rules.py` 的 `disliked()`（要擋的詞與要先遮掉的別種食材）與 `conflict()`；週菜單、採買推薦也用 `conflict()`，一樣適用。
+- **過敏的肉（2026-12-24 核可）**：過敏某一種肉（豬肉、雞肉、牛肉、羊肉、鴨肉、鵝肉）時，照舊擋整組、品種與加工品（過敏豬肉擋排骨、培根、香腸、豬油；過敏牛肉擋牛絞肉、牛肉片、牛腱），但不再因為豬肉同義詞裡的「肉絲」「里肌肉」這類詞擋到別種肉：過敏牛肉不擋豬絞肉、豬肉片；過敏豬肉不擋雞腿、牛肉片、雞里肌肉。明確是別種肉的食材不比對，句子裡別種肉的名稱先遮掉。看不出是哪種肉的（「絞肉」「肉絲」「瘦肉片」）照舊擋；過敏只寫「絞肉」時全部照擋。蛋、蝦、大豆、乳品等其他過敏原不變，花生／芝麻油的提醒也不變。實作：`backend/recipes/domain/rules.py` 的 `animal()`、`_allergen_texts()`。
+
+## 一週菜單草稿端點（補登記）
+
+這 5 支端點早已存在，原先沒有 `operationId`，也沒有登記在這裡；現在補上，行為不變。草稿不寫入資料庫，回傳 `snapshot`（30 分鐘有效）與 HMAC 簽章 `signature`，只有確認才會保存。
+
+- `POST /api/v1/meal-plans/draft`（`post_meal_plans_draft`）：依預算、人數、廚具、忌口與庫存排出一週草稿。
+- `POST /api/v1/meal-plans/swap`（`post_meal_plans_swap`）：換掉草稿中的某一天，回傳新的 snapshot 與簽章。
+- `POST /api/v1/meal-plans/confirm`（`post_meal_plans_confirm`）：驗證簽章並保存；相同草稿重送回原結果（冪等）。
+- `GET /api/v1/meal-plans/week/{start}`（`get_meal_plans_week_start`）：取得指定週一開始的已保存計畫。
+- `GET /api/v1/meal-plans`（`get_meal_plans`）：列出會員已保存的計畫。

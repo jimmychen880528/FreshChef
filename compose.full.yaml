@@ -45,7 +45,23 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       M2_GEMINI_MODEL: ${M2_GEMINI_MODEL:-}
+      M2_DAILY_USER_LIMIT: ${M2_DAILY_USER_LIMIT:-20}
+      M2_DAILY_GLOBAL_LIMIT: ${M2_DAILY_GLOBAL_LIMIT:-500}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
+      # Recommendation LLM and web recipes (all off unless enabled in .env). Without these the
+      # container never saw the .env values, so enabling them there silently did nothing.
+      GEMINI_LLM_ENABLED: ${GEMINI_LLM_ENABLED:-0}
+      GEMINI_LLM_MODEL: ${GEMINI_LLM_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_LLM_TIMEOUT_SECONDS: ${GEMINI_LLM_TIMEOUT_SECONDS:-15}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-20}
+      MEALDB_ENABLED: ${MEALDB_ENABLED:-0}
+      MEALDB_API_KEY: ${MEALDB_API_KEY:-1}
+      MEALDB_TIMEOUT_SECONDS: ${MEALDB_TIMEOUT_SECONDS:-4}
+      WEB_RECIPES_ENABLED: ${WEB_RECIPES_ENABLED:-0}
+      WEB_RECIPES_TIMEOUT_SECONDS: ${WEB_RECIPES_TIMEOUT_SECONDS:-25}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
       AI_ENABLED: ${AI_ENABLED:-0}
       AI_BASE_URL: ${AI_BASE_URL:-}
       AI_API_KEY: ${AI_API_KEY:-}
@@ -56,8 +72,12 @@ services:
       AI_TOKEN_LIMIT_FIELD: ${AI_TOKEN_LIMIT_FIELD:-max_tokens}
       AI_JSON_MODE: ${AI_JSON_MODE:-0}
       AVATAR_DIRECTORY: /app/instance/avatars
+      M6_MARKET_CACHE: ${M6_MARKET_CACHE-/app/instance/markets/cache}
+      M6_SKIP_BROWSER_REFRESH: ${M6_SKIP_BROWSER_REFRESH:-0}
+      M6_WARM_CACHE: "1"
       AVATAR_PUBLIC_BASE_URL: ${AVATAR_PUBLIC_BASE_URL:-http://127.0.0.1:8000}
     volumes:
+      - m6_markets:/app/instance/markets
       - type: bind
         source: ${DOCKER_AVATAR_HOST_DIRECTORY:-./instance/avatars}
         target: /app/instance/avatars

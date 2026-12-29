@@ -17,10 +17,14 @@ dependencies = [
   "python-multipart>=0.0.18,<1",
   "pyyaml>=6,<7",
   "opencc-python-reimplemented>=0.1.7,<1",
+  "playwright==1.62.0",
 ]
 [dependency-groups]
-dev = ["pytest>=8,<10"]
+dev = [
+    "import-linter>=2.0,<3",
+    "pytest>=8,<10",
+]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "backend/m2/tests"]
 pythonpath = ["."]

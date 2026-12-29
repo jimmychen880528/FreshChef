@@ -5,13 +5,15 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text,insert,delete,select
 from backend.main import create_app
-from backend.db import database_url,transaction
-from backend.inventory_rules import today_tw
+from backend.kernel.db import database_url, transaction
+from backend.kernel.clock import today_tw
 from backend.models import RecipeCatalog,Recommendation
-from backend.clock import FixedClock,get_clock
-from backend.llm_client import get_llm_client,LLMError
-from backend.recipe_sources import get_recipe_source,meal_to_row
-from backend import recipe_chat,recipe_translate,llm_rerank
+from backend.kernel.clock import FixedClock, get_clock
+from backend.integrations.llm.client import get_llm_client, LLMError
+from backend.recipes.infrastructure.mealdb_source import get_recipe_source, meal_to_row
+from backend.recipes.application import chat as recipe_chat
+from backend.recipes.application import translate as recipe_translate
+from backend.recipes.application import rerank as llm_rerank
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
 

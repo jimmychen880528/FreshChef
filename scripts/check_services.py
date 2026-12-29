@@ -4,8 +4,9 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[1]/'.env')
-from backend import ai_provider,mail_provider
-from backend.errors import APIError
+from backend.integrations.llm import openai_compat as ai_provider
+from backend.integrations.mail import smtp as mail_provider
+from backend.kernel.errors import APIError
 from PIL import Image
 import os
 

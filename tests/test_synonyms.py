@@ -1,8 +1,9 @@
 """同義詞表的兩種用途：推薦比對、過敏與忌口。純函式離線測試。"""
 import unittest
 from datetime import date,timedelta
-from backend.synonyms import SYNONYMS,canonical,same_food,group
-from backend.recipe_rules import validate_candidate,conflict,catalog_recipes,missing_ingredients,oil_allergy_note
+from backend.food_knowledge.domain.synonyms import SYNONYMS, canonical, same_food, group
+from backend.recipes.domain.rules import conflict, missing_ingredients, oil_allergy_note
+from backend.recipes.application.validation import validate_candidate, catalog_recipes
 
 TODAY=date(2026,12,15)
 DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"prioritize_expiring":True,

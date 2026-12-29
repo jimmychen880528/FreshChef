@@ -68,7 +68,7 @@ def ensure_ollama():
 def sync_catalog():
     """Reuse main's converters while keeping rated rows and existing IDs intact."""
     from sqlalchemy.dialects.postgresql import insert
-    from backend.db import transaction
+    from backend.kernel.db import transaction
     from backend.models import RecipeCatalog
     from scripts import import_official_recipes as official, import_recipe_library as library
 
@@ -117,9 +117,9 @@ def main():
             if not db.execute("SELECT 1 FROM pg_database WHERE datname='freshchef_m6'").fetchone():
                 db.execute("CREATE DATABASE freshchef_m6")
         run(sys.executable, "-m", "alembic", "upgrade", "head")
-        from backend.db import transaction
+        from backend.kernel.db import transaction
         from backend.main import app
-        from backend.weekly_prices import live_prices
+        from backend.pricing.infrastructure.price_cache import live_prices
         live_prices()
         if not (LOCAL/"seeded").exists():
             with transaction() as s:

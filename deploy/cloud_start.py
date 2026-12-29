@@ -3,9 +3,9 @@ import os, sys, subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend.cloud import pages_origin
-from backend.security import key
-from backend.avatar import directory, image_url
+from backend.kernel.settings import pages_origin
+from backend.kernel.security import key
+from backend.identity.avatar import directory, image_url
 
 if __name__ == '__main__':
     if not pages_origin():

@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from backend.db import transaction
+from backend.kernel.db import transaction
 from backend.models import RecipeCatalog
 from sqlalchemy import select
 

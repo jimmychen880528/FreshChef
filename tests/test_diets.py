@@ -1,7 +1,7 @@
 """對話裡的飲食限制：聽懂、否定、疊加、延續，以及篩選不能漏掉不能吃的。"""
 import pytest
-from backend import diets as d
-from backend.recipe_chat import Wish,repair,rule_wish,asked_stock
+from backend.food_knowledge.domain import diets as d
+from backend.recipes.application.chat import Wish, repair, rule_wish, asked_stock
 
 def row(title,*names,steps=(),**more): return {"title":title,"ingredients":[{"name":n} for n in names],"steps":list(steps),"tags":[],"servings":2,**more}
 def said(text,history=(),known=()): return d.resolve(text,history,known)[0]

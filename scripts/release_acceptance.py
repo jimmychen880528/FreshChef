@@ -21,12 +21,12 @@ from xml.etree import ElementTree
 ROOT=Path(__file__).resolve().parents[1]
 TEST_TARGET=("127.0.0.1",5434,"freshchef_test","freshchef_test")
 STEPS=(
-    "manifest", "repository", "contract", "pytest_offline", "uvicorn_http",
+    "repository", "contract", "pytest_offline", "uvicorn_http",
     "frontend_logic", "frontend_build", "postgres_integration",
     "docker_http_readonly", "docker_demo_stack", "browser_fixture", "browser_postgres",
     "backup_restore", "external_services", "team_signoff"
 )
-OFFLINE_STEPS=STEPS[:7]
+OFFLINE_STEPS=STEPS[:6]
 
 
 def safe_env(profile="offline", password=None):
@@ -118,7 +118,6 @@ def blank_report(profile):
 
 def offline(report, env):
     r=report["checks"]
-    r["manifest"]=python_step("manifest","scripts/check_release_manifest.py",env=env)
     r["repository"]=python_step("repository","scripts/check_repository.py","--require-locks",env=env)
     r["contract"]=python_step("contract","scripts/check_structure.py",env=env)
     r["pytest_offline"]=pytest_step("pytest_offline",env,False)
@@ -177,10 +176,6 @@ def main():
                 "scripts/check_docker.py","--base",local_base(args.base),"--wait","60",env=safe_env(),timeout=100)
             ok=report["checks"]["docker_http_readonly"]["status"]=="PASS"
         report["profile_passed"]=ok
-        # 清單摘要指向本次來源版本；報告不包含清單內容或本機路徑。
-        import hashlib
-        if (ROOT/"RELEASE_MANIFEST.sha256").is_file():
-            report["manifest_sha256"]=hashlib.sha256((ROOT/"RELEASE_MANIFEST.sha256").read_bytes()).hexdigest()
         save_report(report)
         print("本次 profile 通過；正式發布仍需其餘門檻。" if ok else "本次 profile 未通過。請分項排查。")
         return 0 if ok else 1

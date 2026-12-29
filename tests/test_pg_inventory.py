@@ -6,9 +6,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select,text
 from werkzeug.security import generate_password_hash
 from backend.main import create_app
-from backend.db import transaction,database_url
+from backend.kernel.db import transaction, database_url
 from backend.models import Admin
-from backend.inventory_rules import today_tw
+from backend.kernel.clock import today_tw
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用 PostgreSQL 獨立驗收")
 

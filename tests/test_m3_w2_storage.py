@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 import tempfile
 
-from backend import inventory_rules
-from backend.synonyms import canonical, same_food
+from backend.inventory import api as inventory_rules
+from backend.food_knowledge.domain import storage_rules
+from backend.food_knowledge.domain.synonyms import canonical, same_food
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,13 +60,13 @@ def test_generic_egg_name_does_not_receive_chicken_egg_rule():
 
 
 def test_json_change_is_picked_up_after_reload(monkeypatch):
-    data = json.loads(inventory_rules.STORAGE_RULES_PATH.read_text(encoding="utf-8"))
+    data = json.loads(storage_rules.STORAGE_RULES_PATH.read_text(encoding="utf-8"))
     data["foods"]["菠菜"]["storage"]["refrigerated"]["days"] = 4
     with tempfile.TemporaryDirectory(prefix=".m3-test-", dir=ROOT) as folder:
         path = Path(folder) / "storage_rules.json"
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        monkeypatch.setattr(inventory_rules, "STORAGE_RULES_PATH", path)
-        monkeypatch.setattr(inventory_rules, "_STORAGE_DATA", None)
+        monkeypatch.setattr(storage_rules, "STORAGE_RULES_PATH", path)
+        monkeypatch.setattr(storage_rules, "_STORAGE_DATA", None)
         result = inventory_rules.estimate_expiry("菠菜", "refrigerated", date(2026, 12, 23))
         assert result["days"] == 4
         assert result["estimated_date"] == date(2026, 12, 27)

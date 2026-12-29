@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from backend.cloud import pages_origin
+from backend.kernel.settings import pages_origin
 
 class CloudTest(unittest.TestCase):
     def test_local(self):

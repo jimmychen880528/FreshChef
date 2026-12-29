@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 from PIL import Image
 
 from backend.main import create_app
-from backend.m2_host import build_service
+from backend.intake.infrastructure.m2_acl import build_service
 
 
 

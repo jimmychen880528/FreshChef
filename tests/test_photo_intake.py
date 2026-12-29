@@ -5,8 +5,28 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import pytest
 from pydantic import ValidationError
-from backend.inventory_schemas import PhotoIntakeBatch, IngredientPatch, IngredientCreate
-from backend import ingredients
+from backend.intake.interface.schemas import PhotoIntakeBatch
+from backend.inventory.interface.schemas import IngredientPatch, IngredientCreate
+from backend.inventory import api as inventory_api
+from backend.inventory.domain.expiry import estimate_expiry
+from backend.inventory.domain.factory import register
+from backend.inventory.infrastructure.food_knowledge_adapter import FoodKnowledgeAdapter
+from backend.intake.interface import router as intake_router
+
+KNOWLEDGE=FoodKnowledgeAdapter()
+
+def estimate_values(name,storage,purchase_date):
+    return estimate_expiry(KNOWLEDGE,name,storage,purchase_date)
+
+class NoReferences:
+    """Reference catalog stand-in: every catalog entry and category exists and is active."""
+    def catalog_exists(self,catalog_id): return True
+    def category_state(self,category_id): return (True,True)
+
+def create_batch(owner,values,*,estimate_missing=None):
+    batch,_=register(owner,values,"confirmed_intake",knowledge=KNOWLEDGE,refs=NoReferences(),
+                     today=date(2026,12,22),remaining=lambda:[],estimate_missing=estimate_missing)
+    return batch
 
 def candidate(name="高麗菜", **fields):
     return {"name":name,"purchase_date":"2026-12-22",**fields}
@@ -46,72 +66,63 @@ def test_atomic_batch_uses_one_member_transaction_and_preserves_unknown():
             raise
         else:
             calls.append("commit")
-    def create_batch(s,uid,values,*,estimate_missing=None):
+    def add_batch(s,uid,values,source="confirmed_intake",*,estimate_missing=None):
         assert s is session and uid==42
         assert values["review_pending"] is True
         calls.append(values)
         return values
-    with patch.object(ingredients,"authorized",authorized),patch.object(ingredients,"create_batch",create_batch),patch.object(ingredients,"single",lambda s,u,row:row):
-        result=ingredients.photo_intake(batch,None)
+    with patch.object(intake_router,"authorized",authorized),patch.object(inventory_api,"add_batch",add_batch),patch.object(inventory_api,"present",lambda s,u,rows,today:list(rows)):
+        result=intake_router.photo_intake(batch,None)
         assert len(result["data"])==2
     assert calls[0]=="begin" and calls[-1]=="commit"
     assert calls[1]["storage"] is None and calls[1]["expiry_date"] is None
     assert calls[2]["shelf_life"]=="5 天"
     calls.clear()
-    def fails(s,uid,values,*,estimate_missing=None):
+    def fails(s,uid,values,source="confirmed_intake",*,estimate_missing=None):
         if values["name"]=="雞蛋":
             raise ValueError("second item failed")
         return values
-    with patch.object(ingredients,"authorized",authorized),patch.object(ingredients,"create_batch",fails),patch.object(ingredients,"single",lambda s,u,row:row):
+    with patch.object(intake_router,"authorized",authorized),patch.object(inventory_api,"add_batch",fails),patch.object(inventory_api,"present",lambda s,u,rows,today:list(rows)):
         with pytest.raises(ValueError):
-            ingredients.photo_intake(batch,None)
+            intake_router.photo_intake(batch,None)
     assert calls==["begin","rollback"]
 
 
 def test_m3_estimates_without_storage_and_respects_alternative_method():
     purchase=date(2026,12,22)
-    estimated=ingredients.estimate_values("高麗菜",None,purchase)
+    estimated=estimate_values("高麗菜",None,purchase)
     assert estimated["recommended_storage"]=="refrigerated"
     assert estimated["estimated_date"]==date(2026,12,27)
-    assert ingredients.estimate_values("高麗菜","frozen",purchase)["estimated_date"]==date(2027,2,20)
-    assert ingredients.estimate_values("未知測試食材",None,purchase)["recommended_storage"] is None
+    assert estimate_values("高麗菜","frozen",purchase)["estimated_date"]==date(2027,2,20)
+    assert estimate_values("未知測試食材",None,purchase)["recommended_storage"] is None
 
 
 def test_pork_belly_slices_share_only_the_storage_rule():
     purchase=date(2026,12,22)
     for name in ("豬肉片","豬五花肉片"):
-        estimate=ingredients.estimate_values(name,None,purchase)
+        estimate=estimate_values(name,None,purchase)
         assert estimate["recommended_storage"]=="refrigerated"
         assert estimate["estimated_date"]==date(2026,12,24)
-    assert ingredients.estimate_values("豬五花肉片","frozen",purchase)["estimated_date"]==date(2027,3,22)
-    assert ingredients.estimate_values("豬肉",None,purchase)["estimated_date"] is None
+    assert estimate_values("豬五花肉片","frozen",purchase)["estimated_date"]==date(2027,3,22)
+    assert estimate_values("豬肉",None,purchase)["estimated_date"] is None
 
 
 def test_batch_recalculates_estimates_and_keeps_label_or_manually_cleared_date():
-    class Session:
-        @staticmethod
-        def add(row): pass
-        @staticmethod
-        def flush(): pass
-        @staticmethod
-        def refresh(row): pass
-
     def batch(**fields):
-        return ingredients.create_batch(Session(),42,{"name":"高麗菜","storage":"refrigerated",
+        return create_batch(42,{"name":"高麗菜","storage":"refrigerated",
             "purchase_date":date(2026,12,22),**fields},estimate_missing=True)
 
-    with patch.object(ingredients,"checked_refs"), patch.object(ingredients,"replace_cats"):
-        row=batch()
-        assert (row.expiry_date,row.expiry_source)==(date(2026,12,27),"estimated")
-        label=batch(expiry_date=date(2026,12,24),expiry_source="label")
-        assert (label.expiry_date,label.expiry_source)==(date(2026,12,24),"label")
-        cleared=ingredients.create_batch(Session(),42,{"name":"高麗菜","storage":"refrigerated",
-            "purchase_date":date(2026,12,22),"shelf_life":"3天"},estimate_missing=False)
-        assert cleared.expiry_date is None
-        manual=ingredients.create_batch(Session(),42,{"name":"高麗菜","storage":"refrigerated",
-            "purchase_date":date(2026,12,22),"expiry_date":date(2026,12,23),"expiry_source":"unknown"},
-            estimate_missing=False)
-        assert (manual.expiry_date,manual.expiry_source)==(date(2026,12,23),"unknown")
-        sliced=batch(name="豬五花肉片")
-        assert (sliced.name,sliced.expiry_date,sliced.expiry_source)==(
-            "豬五花肉片",date(2026,12,24),"estimated")
+    row=batch()
+    assert (row.expiry_date,row.expiry_source)==(date(2026,12,27),"estimated")
+    label=batch(expiry_date=date(2026,12,24),expiry_source="label")
+    assert (label.expiry_date,label.expiry_source)==(date(2026,12,24),"label")
+    cleared=create_batch(42,{"name":"高麗菜","storage":"refrigerated",
+        "purchase_date":date(2026,12,22),"shelf_life":"3天"},estimate_missing=False)
+    assert cleared.expiry_date is None
+    manual=create_batch(42,{"name":"高麗菜","storage":"refrigerated",
+        "purchase_date":date(2026,12,22),"expiry_date":date(2026,12,23),"expiry_source":"unknown"},
+        estimate_missing=False)
+    assert (manual.expiry_date,manual.expiry_source)==(date(2026,12,23),"unknown")
+    sliced=batch(name="豬五花肉片")
+    assert (sliced.name,sliced.expiry_date,sliced.expiry_source)==(
+        "豬五花肉片",date(2026,12,24),"estimated")

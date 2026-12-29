@@ -1,7 +1,7 @@
 """只使用人工測試 CSV 字串；這些數值不是官方資料且不匯入開發 DB。"""
 import csv,io,tempfile,unittest,zipfile,hashlib
 from pathlib import Path
-from backend.nutrition_rules import parse,read_data,query_text,result_rows,NUTRIENTS
+from backend.nutrition.rules import parse, read_data, query_text, result_rows, NUTRIENTS
 
 COLS=["整合編號","樣品名稱","俗名","內容物描述","分析項","含量單位","每100克含量"]
 def fixture(rows):

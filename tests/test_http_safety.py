@@ -1,5 +1,5 @@
 import asyncio
-from backend.http_safety import ResponseSafetyMiddleware, security_headers
+from backend.kernel.http_safety import ResponseSafetyMiddleware, security_headers
 
 def test_private_responses():
     for path in ['/api/v1/users/me', '/media/avatars/a.jpg']:
@@ -49,7 +49,7 @@ def _request(chunks, headers=()):
 
 
 def test_chunked_body_replayed(monkeypatch):
-    monkeypatch.setattr('backend.http_safety.MAX_REQUEST_BYTES',4)
+    monkeypatch.setattr('backend.kernel.http_safety.MAX_REQUEST_BYTES',4)
     status, _, called = _request([
         {'type':'http.request','body':b'ab','more_body':True},
         {'type':'http.request','body':b'cd'}])
@@ -57,13 +57,13 @@ def test_chunked_body_replayed(monkeypatch):
 
 
 def test_declared_oversize_rejected_before_read(monkeypatch):
-    monkeypatch.setattr('backend.http_safety.MAX_REQUEST_BYTES',4)
+    monkeypatch.setattr('backend.kernel.http_safety.MAX_REQUEST_BYTES',4)
     status, body, called = _request([],[(b'content-length',b'5')])
     assert status == 413 and not called and body['error']['code'] == 'FILE_TOO_LARGE'
 
 
 def test_chunked_oversize_rejected(monkeypatch):
-    monkeypatch.setattr('backend.http_safety.MAX_REQUEST_BYTES',4)
+    monkeypatch.setattr('backend.kernel.http_safety.MAX_REQUEST_BYTES',4)
     status, body, called = _request([
         {'type':'http.request','body':b'abc','more_body':True},
         {'type':'http.request','body':b'de'}])

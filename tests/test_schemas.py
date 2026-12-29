@@ -1,6 +1,6 @@
 import unittest
 from pydantic import ValidationError
-from backend.schemas import Register, UserUpdate, Login, AdminLogin
+from backend.identity.schemas import Register, UserUpdate, Login, AdminLogin
 
 class Schemas(unittest.TestCase):
     def test_normalization(self):

@@ -1,8 +1,8 @@
 """對話裡說要用的庫存（asked_stock）與優先食材的排序（不連資料庫）。"""
 import pytest
-from backend.recipe_chat import asked_stock
-from backend.recipes import priority_ids,priority_foods
-from backend.llm_rerank import rule_reason
+from backend.recipes.application.chat import asked_stock
+from backend.recipes.application.candidates import priority_ids, priority_foods
+from backend.recipes.application.rerank import rule_reason
 
 # chef 示範帳號的庫存品名（scripts 種子清單）
 CHEF_STOCK=("雞蛋 板豆腐 豆漿 豬絞肉 雞腿 培根 牛肉片 鮭魚 蝦仁 牛番茄 小番茄 高麗菜 大白菜 茄子 紅蘿蔔 白蘿蔔 甜椒 西洋芹 青蔥 九層塔 "

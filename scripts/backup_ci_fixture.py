@@ -20,7 +20,7 @@ def main():
         raise SystemExit("拒絕：非 CI 頭像目錄")
     from fastapi.testclient import TestClient
     from backend.main import create_app
-    from backend.db import engine
+    from backend.kernel.db import engine
     from scripts.check_docker import synthetic_png
     creds={"email":"backup-ci@example.test","password":"Synthetic-Backup-Only-123!"}
     try:

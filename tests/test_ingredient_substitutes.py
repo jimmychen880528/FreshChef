@@ -1,10 +1,11 @@
 """珠蔥＝青蔥（同義詞）；鮪魚罐頭↔鮪魚、甜椒↔青椒可以代替（不是同一種）：庫存能滿足食譜但要告訴使用者，忌口兩邊都擋，不連鎖。"""
 import pytest
-from backend.synonyms import same_food,substitute,substitute_map
-from backend.recipe_rules import catalog_recipes,conflict
-from backend.recipe_chat import asked_stock
-from backend.recipes import priority_ids
-from backend.llm_rerank import rule_reason
+from backend.food_knowledge.domain.synonyms import same_food, substitute, substitute_map
+from backend.recipes.domain.rules import conflict
+from backend.recipes.application.validation import catalog_recipes
+from backend.recipes.application.chat import asked_stock
+from backend.recipes.application.candidates import priority_ids
+from backend.recipes.application.rerank import rule_reason
 
 DATA={"servings":2,"exclude_dislikes":True,"allow_missing":True,"difficulty":"all"}
 

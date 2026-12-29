@@ -24,6 +24,7 @@
 !deploy/api.Dockerfile
 !deploy/web.Dockerfile
 !deploy/docker_runtime.py
+!deploy/cloud_start.py
 !deploy/logging.json
 !deploy/nginx.conf
 !frontend/

@@ -1,39 +1,60 @@
 """FastAPI 入口；全部 60 支原契約 API 已有實作，原 YAML 保留。"""
-from pathlib import Path
+from contextlib import asynccontextmanager
+import os
 from starlette.middleware.cors import CORSMiddleware
-from .cloud import pages_origin
-from fastapi import FastAPI, Request
+from .kernel.settings import pages_origin
+from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException
 import yaml
-from .auth import router as auth_router, Limiter
-from .avatar import router as avatar_router
-from .ingredients import router as ingredients_router
-from .masters import router as masters_router
-from .family import router as family_router
-from .notifications import router as notifications_router
-from .recognition import router as recognition_router
-from .m2_host import build_service
-from .recipes import router as recipes_router
-from .shopping import router as shopping_router
-from .shopping_actions import router as shopping_actions_router
-from .prices import router as prices_router
-from .nutrition import router as nutrition_router
-from .meal_plans import router as meal_plan_router
-from .security import APIError
-from .http_safety import ResponseSafetyMiddleware, security_headers
-from .observability import Monitor, ObservabilityMiddleware
-from .ops import router as ops_router, DatabaseProbe
+from .identity import api as identity_api
+from .household import api as household_api
+from .inventory import api as inventory_api
+from .shopping import api as shopping_api
+from .identity.router import router as auth_router
+from .kernel.ratelimit import Limiter
+from .identity.avatar import router as avatar_router
+from .inventory.interface.router import router as ingredients_router
+from .household.kitchenware import router as kitchenware_router
+from .food_knowledge.interface.admin_router import router as food_categories_router
+from .household.router import router as family_router
+from .notifications.router import router as notifications_router
+from .intake.interface.router import router as recognition_router
+from .intake.infrastructure.m2_acl import build_service
+from .recipes.interface.router import router as recipes_router
+from .shopping.router import router as shopping_router
+from .shopping.actions import router as shopping_actions_router
+from .pricing.interface.router import router as prices_router
+from .nutrition.router import router as nutrition_router
+from .meal_planning.interface.router import router as meal_plan_router
+from .kernel.errors import APIError, DomainError
+from .kernel.paths import REPO_ROOT
+from .kernel.http_safety import ResponseSafetyMiddleware, security_headers
+from .kernel.observability import Monitor, ObservabilityMiddleware
+from .ops.router import router as ops_router, DatabaseProbe
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=REPO_ROOT
 CONTRACT=ROOT/"docs"/"FreshChef_API_V1.3.5.yaml"
 
 def failure(status,code,message):
     return JSONResponse({"success":False,"error":{"code":code,"message":message}},status_code=status)
 
+@asynccontextmanager
+async def lifespan(app):
+    if os.getenv("M6_WARM_CACHE") == "1" and os.getenv("M6_MARKET_CACHE"):
+        from .pricing.infrastructure.price_cache import live_prices
+        live_prices()
+    yield
+
+
+# Wiring between contexts lives here, the composition root: a new member gets empty family settings.
+identity_api.on_member_registered(household_api.create_default_settings)
+inventory_api.set_pending_shopping_counter(shopping_api.pending_count)
+
+
 def create_app(*, m2_service=None):
-    app=FastAPI(title="FreshChef AI｜Modern V1.3.5 RC1",version="1.3.5",
+    app=FastAPI(title="FreshChef AI｜Modern V1.3.5 RC1",version="1.3.5",lifespan=lifespan,
                 description="60 項原契約操作程式碼已遷移；含管理者報價維護，實機驗收尚待執行。")
     app.add_middleware(ResponseSafetyMiddleware)
     app.state.monitor=Monitor()
@@ -47,7 +68,8 @@ def create_app(*, m2_service=None):
     app.include_router(avatar_router)
     app.include_router(recognition_router)
     app.include_router(ingredients_router)
-    app.include_router(masters_router)
+    app.include_router(kitchenware_router)
+    app.include_router(food_categories_router)
     app.include_router(family_router)
     app.include_router(notifications_router)
     app.include_router(recipes_router)
@@ -59,6 +81,10 @@ def create_app(*, m2_service=None):
 
     @app.exception_handler(APIError)
     async def api_error(request,exc):
+        return failure(exc.status,exc.code,exc.message)
+
+    @app.exception_handler(DomainError)
+    async def domain_error(request,exc):
         return failure(exc.status,exc.code,exc.message)
 
     @app.exception_handler(RequestValidationError)

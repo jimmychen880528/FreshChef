@@ -120,7 +120,7 @@ class FixtureState:
             if path == "/ingredients/categories":
                 return ok(self.categories)
             if path == "/ingredients/estimate-expiry" and method == "POST":
-                from backend.inventory_rules import estimate_expiry
+                from backend.inventory.api import estimate_expiry
 
                 result = estimate_expiry(
                     body["name"],
@@ -139,7 +139,7 @@ class FixtureState:
                     return ok(row, 201)
                 return ok([r for r in items.values() if r["stock_status"] == "remaining" or query.get("include_depleted") == ["true"]])
             if path == "/ingredients/recognize":
-                from backend.inventory_rules import today_tw
+                from backend.kernel.clock import today_tw
 
                 return ok({
                     "items": [{"name": "雞蛋", "alternatives": ["鴨蛋"], "category": "蛋",

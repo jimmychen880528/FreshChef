@@ -3,9 +3,9 @@ import json,threading,unittest
 from datetime import date,timedelta
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from pathlib import Path
-from backend.llm_client import LLMError,OllamaLLMClient
-from backend.llm_rerank import choose,rule_reason,validate_picks,SYSTEM,RULE_MODEL
-from backend.recipes import finish
+from backend.integrations.llm.client import LLMError, OllamaLLMClient
+from backend.recipes.application.rerank import choose, rule_reason, validate_picks, SYSTEM, RULE_MODEL
+from backend.recipes.application.candidates import finish
 from tests.test_llm_recommend import FakeLLM
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -51,13 +51,13 @@ class TooFewPicks(unittest.TestCase):
         self.assertEqual(model,"fake");self.assertEqual([x["title"] for x in out],[cands[1]["title"],cands[0]["title"]])
 
     def test_fallback_is_logged_without_candidate_data(self):
-        with self.assertLogs("backend.llm_rerank","WARNING") as logs:
+        with self.assertLogs("backend.recipes.application.rerank","WARNING") as logs:
             out,model=choose(FakeLLM({"picks":[{"index":99,"reason":"x"}]}),self.cands,FOODS,TODAY,DATA,5)
         self.assertEqual(model,RULE_MODEL);self.assertEqual(len(out),5)
         self.assertEqual(len(logs.output),1)
         self.assertIn("LLM 退回規則推薦：ValueError 挑了不存在的候選",logs.output[0])
         self.assertNotIn("雞蛋",logs.output[0])
-        with self.assertLogs("backend.llm_rerank","WARNING") as logs:
+        with self.assertLogs("backend.recipes.application.rerank","WARNING") as logs:
             choose(FakeLLM(LLMError("Ollama 呼叫失敗：TimeoutError")),self.cands,FOODS,TODAY,DATA,5)
         self.assertIn("LLMError",logs.output[0])
 

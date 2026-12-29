@@ -2,8 +2,9 @@
 import unittest
 from datetime import date,timedelta
 from pydantic import ValidationError
-from backend.household_schemas import FamilySettingsInput,MemberCreate,MemberPatch,NotificationUpdate
-from backend.notification_rules import notification_type,notification_message
+from backend.household.schemas import FamilySettingsInput, MemberCreate, MemberPatch
+from backend.notifications.schemas import NotificationUpdate
+from backend.notifications.rules import notification_type, notification_message
 
 class HouseholdSchemas(unittest.TestCase):
     def test_servings_limits(self):

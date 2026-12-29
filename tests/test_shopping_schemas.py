@@ -2,8 +2,9 @@
 import unittest
 from decimal import Decimal
 from pydantic import ValidationError
-from backend.shopping_schemas import ShoppingInput,ShoppingPatch,ShoppingFromRecipe
-from backend.shopping_rules import confirmed_quantities,filter_values,select_quotes
+from backend.shopping.schemas import ShoppingInput, ShoppingPatch, ShoppingFromRecipe
+from backend.shopping.rules import confirmed_quantities
+from backend.pricing.api import filter_values, select_quotes
 
 BASE=dict(name="雞蛋",quantity=3,unit="顆")
 def item(**kwargs):return ShoppingInput(**{**BASE,**kwargs})

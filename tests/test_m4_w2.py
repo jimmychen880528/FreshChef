@@ -2,16 +2,19 @@
 import unittest
 from datetime import date,timedelta
 from pydantic import ValidationError
-from backend import allergen_supplement,ingredient_master
-from backend.chat_settings import asks_settings,describe,settings
-from backend.food_match import mentions,plain_food
-from backend.llm_rerank import LLMPicks,choose,rule_reason
-from backend.master_lists import ALLERGEN_CATEGORIES
-from backend.preferences import StoredPreferences,RatingPreferences,PreferenceProfile,Preferences,dish_key,get_preference_reader
-from backend.recipe_chat import Wish,chooser,hit,parse,prefer,rule_wish,SYSTEM
-from backend.recipe_rules import conflict,catalog_recipes,missing_ingredients,rank_group,rank_recipes
-from backend.recipe_schemas import RecipeRequest
-from backend.recipes import candidate_limit,finish,preference_state,refresh
+from backend.food_knowledge.domain import allergens as allergen_supplement
+from backend.food_knowledge.domain import food_names as ingredient_master
+from backend.recipes.domain.chat_settings import asks_settings, describe, settings
+from backend.food_knowledge.domain.matching import mentions, plain_food
+from backend.recipes.application.rerank import LLMPicks, choose, rule_reason
+from backend.food_knowledge.domain.reference_lists import ALLERGEN_CATEGORIES
+from backend.recipes.domain.taste import RatingPreferences, PreferenceProfile, Preferences, dish_key
+from backend.recipes.application.preferences import StoredPreferences, get_preference_reader
+from backend.recipes.application.chat import Wish, chooser, hit, parse, prefer, rule_wish, SYSTEM
+from backend.recipes.domain.rules import conflict, missing_ingredients, rank_group, rank_recipes
+from backend.recipes.application.validation import catalog_recipes
+from backend.recipes.interface.schemas import RecipeRequest
+from backend.recipes.application.candidates import candidate_limit, finish, preference_state, refresh
 from tests.test_llm_recommend import FakeLLM
 
 TODAY=date(2026,12,22)

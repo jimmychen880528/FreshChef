@@ -3,9 +3,10 @@ import copy,io,itertools,unittest
 from datetime import date,timedelta
 from PIL import Image,PngImagePlugin
 from pydantic import ValidationError
-from backend.recipe_schemas import RecipeRequest,CompleteRecipe
-from backend.recipe_rules import validate_candidate,rank_recipes,completion_hash,conflict,missing_ingredients,usable_tools,kitchenware_note
-from backend.recognition_rules import clean_image,validate_result,ImageInputError,MAX_FILE
+from backend.recipes.interface.schemas import RecipeRequest, CompleteRecipe
+from backend.recipes.domain.rules import rank_recipes, completion_hash, conflict, missing_ingredients, usable_tools, kitchenware_note
+from backend.recipes.application.validation import validate_candidate
+from backend.intake.infrastructure.image_rules import clean_image, validate_result, ImageInputError, MAX_FILE
 
 TODAY=date(2026,12,12)
 UUID="123e4567-e89b-42d3-a456-426614174000"

@@ -1,7 +1,7 @@
 """隔離 PostgreSQL（只允許 5434/freshchef_test）：對話說的飲食限制，指名、一般推薦與補滿道數的菜都要符合，而且不存進資料庫。"""
 import json
 from sqlalchemy import text
-from backend.db import transaction
+from backend.kernel.db import transaction
 from test_pg_chat_blocked_main import env,chat,pytestmark   # 同一套隔離環境（AI 關閉）
 
 def add(env):

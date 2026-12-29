@@ -125,3 +125,14 @@ def test_ci_synthetic_guard_and_test_image(monkeypatch):
     with Image.open(io.BytesIO(smoke.synthetic_png())) as img:
         img.load()
         assert img.size == (2, 2)
+
+
+def test_api_receives_feature_switch_env():
+    """.env values for LLM / web recipes must reach the container (they were silently dropped before)."""
+    env = overlay()["api"]["environment"]
+    for name in ("GEMINI_LLM_ENABLED", "OLLAMA_BASE_URL", "OLLAMA_MODEL", "MEALDB_ENABLED",
+                 "WEB_RECIPES_ENABLED", "TAVILY_API_KEY", "M2_DAILY_USER_LIMIT", "M2_DAILY_GLOBAL_LIMIT"):
+        assert name in env, name
+    # Defaults stay off so an unconfigured .env keeps the previous behaviour.
+    assert env["GEMINI_LLM_ENABLED"].endswith(":-0}") and env["WEB_RECIPES_ENABLED"].endswith(":-0}")
+    assert env["MEALDB_ENABLED"].endswith(":-0}")

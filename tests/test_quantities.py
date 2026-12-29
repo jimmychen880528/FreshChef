@@ -1,7 +1,8 @@
 """依人數換算食譜份量（不連資料庫）。"""
 from fractions import Fraction
 import pytest
-from backend.recipe_rules import scale_quantity,catalog_recipes
+from backend.recipes.domain.rules import scale_quantity
+from backend.recipes.application.validation import catalog_recipes
 
 @pytest.mark.parametrize("q,unit,factor,want",[
     (3,"顆",Fraction(2),6),(150,"克",Fraction(2),300),(1,"塊",Fraction(2),2),

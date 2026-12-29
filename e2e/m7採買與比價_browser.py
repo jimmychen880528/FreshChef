@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from backend.db import database_url,transaction
+from backend.kernel.db import database_url, transaction
 from backend.main import create_app
 from backend.models import User,Recipe,RecipeIngredient,Ingredient,ShoppingItem
 from sqlalchemy import select, text
@@ -108,7 +108,7 @@ def run():
                 assert before==s.scalar(text("SELECT count(*) FROM price_comparisons"))
             print("Multiple searches, price rows unchanged:",before)
             expect(page.locator("a[data-store]")).to_have_text(["全聯福利中心 ↗","聖德科斯 ↗","萬家福 ↗","好市多 ↗","愛買 ↗"])
-            expect(page.locator("a[data-store]").last).to_have_attribute("href","https://ai4.ysdt.com.tw/BW067863")
+            expect(page.locator("a[data-store]").last).to_have_attribute("href","https://tw.buy.yahoo.com/search/product?p=%E6%84%9B%E8%B2%B7%20%E9%9B%9E%E8%9B%8B")
             expect(page.locator(".listrow").filter(has_text="全佑牧場").first).to_contain_text("暫無報價")
             amart = page.locator("h4:has(a[data-store])").last.locator("xpath=following-sibling::*[1]")
             if amart.get_attribute("data-no-product") is not None:

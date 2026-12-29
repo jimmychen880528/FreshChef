@@ -18,6 +18,15 @@ EXTENSION_ROUTES={
     ("/recipe-catalog/{id}/rating","put"):"put_recipe_catalog_rating",
     ("/meal-plans/{id}/days/{day}/rating","put"):"put_meal_plan_day_rating",
     ("/meal-plans/preference-preview","post"):"post_meal_plan_preference_preview",
+    ("/shopping/repurchase","post"):"m7_repurchase",
+    ("/shopping/live-prices","get"):"m7_price_search",
+    ("/shopping/items/{id}/live-prices","get"):"m7_live_prices",
+    ("/shopping/restock","post"):"m7_restock",
+    ("/meal-plans/draft","post"):"post_meal_plans_draft",
+    ("/meal-plans/swap","post"):"post_meal_plans_swap",
+    ("/meal-plans/confirm","post"):"post_meal_plans_confirm",
+    ("/meal-plans/week/{start}","get"):"get_meal_plans_week_start",
+    ("/meal-plans","get"):"get_meal_plans",
 }
 # 原 60 項中只新增「選填欄位」的端點：路由與 operationId 不變（仍算原 60 項），擴充內容須記載於 docs/api_extensions.md。
 FIELD_EXTENSIONS={
@@ -63,8 +72,10 @@ def main():
     print("PASS 29 表名稱、欄位、外鍵、複合唯一鍵與索引/觸發器數量（靜態）")
     spec=operations(yaml.safe_load(source("docs/FreshChef_API_V1.3.5.yaml")))
     routes={}
-    for filename in ("backend/auth.py","backend/avatar.py","backend/ingredients.py","backend/masters.py","backend/family.py","backend/notifications.py","backend/recognition.py","backend/recipes.py","backend/shopping.py","backend/prices.py","backend/nutrition.py","backend/meal_plans.py"):
-        node=ast.parse(source(filename))
+    # Scan every backend module (vendored m2 excluded) so routers can move into sub-packages.
+    for file in sorted((ROOT/"backend").rglob("*.py")):
+        if "m2" in file.relative_to(ROOT/"backend").parts[:1]: continue
+        node=ast.parse(file.read_text(encoding="utf-8"))
         for f in ast.walk(node):
             if isinstance(f,(ast.FunctionDef,ast.AsyncFunctionDef)):
                 for d in f.decorator_list:
@@ -97,7 +108,15 @@ def main():
               for m,o in ops.items() if (p,m) in routes}
     assert len(names)==60 and names==expected
     print("PASS 60 項 Postman 請求編號、方法及路徑對應（靜態）")
-    print("5/5 PASS；PostgreSQL、ORM、Vite 實際執行另行驗證。")
+    # Architecture contracts (.importlinter): kernel at the bottom, pure domain layers, contexts only via api.
+    import shutil,subprocess
+    linter=shutil.which("lint-imports",path=str(Path(sys.executable).parent))
+    assert linter,"import-linter 未安裝；請執行 uv sync（dev 依賴）"
+    result=subprocess.run([linter],cwd=ROOT,capture_output=True,text=True,encoding="utf-8")
+    assert result.returncode==0,"import-linter 契約失敗："+chr(10)+result.stdout[-2500:]
+    kept=[l for l in result.stdout.splitlines() if l.startswith("Contracts:")]
+    print("PASS 架構契約（import-linter）："+(kept[0] if kept else "ok"))
+    print("6/6 PASS；PostgreSQL、ORM、Vite 實際執行另行驗證。")
 
 if __name__=="__main__":
     main()

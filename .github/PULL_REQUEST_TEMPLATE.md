@@ -4,7 +4,7 @@
 - 影響範圍：
 
 ## 驗收證據
-- [ ] 鎖檔與 manifest 一致；沒有私自更新另一位組員的依賴
+- [ ] 鎖檔與 pyproject／package.json 一致；沒有私自更新另一位組員的依賴
 - [ ] python scripts/check_repository.py --require-locks --require-git
 - [ ] uv run --locked pytest -q（標註預期 skip；隔離 PG 完整測試由 CI 驗）
 - [ ] uv run --locked python scripts/check_structure.py

@@ -1,6 +1,6 @@
 """不喜歡／忌口只擋那樣食材本身、同義詞與它自己的品種；過敏照舊整類擋（主管 2026-12-24 決定，不連資料庫）。"""
 import pytest
-from backend.recipe_rules import conflict
+from backend.recipes.domain.rules import conflict
 
 def hit(text,kind,name):
     return conflict([text],[{"kind":kind,"name":name}])

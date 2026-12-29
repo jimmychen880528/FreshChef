@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from backend.weekly import arrange, LLMError
+from backend.meal_planning.interface.draft_router import arrange, LLMError
 
 
 def meals():
@@ -11,7 +11,7 @@ def meals():
 
 
 def test_egg_restriction_only_ignores_appended_notice():
-    from backend.meal_plan_rules import COOKING_NOTICE, saved_day_conflicts
+    from backend.meal_planning.application.planner import COOKING_NOTICE, saved_day_conflicts
 
     restrictions = [{"kind": "allergen", "name": "雞蛋"}]
     day = dict(title="白飯", steps=["煮熟。", COOKING_NOTICE], ingredients=[{"name": "白米"}])
@@ -41,7 +41,7 @@ def test_invalid_ai_falls_back(reply):
 
 
 def test_weekly_market_packs_and_false_matches():
-    from backend.weekly_prices import package
+    from backend.pricing.infrastructure.price_cache import package
     assert package("高麗菜", "冷凍高麗菜水餃 910g") is None
     assert package("地瓜", "有機地瓜葉 250g") is None
     assert package("鹽", "無鹽奶油 100g") is None
@@ -51,7 +51,7 @@ def test_weekly_market_packs_and_false_matches():
 
 
 def test_weekly_units():
-    from backend.weekly_catalog import measure
+    from backend.meal_planning.domain.measures import measure
     def convert(name, unit):
         return measure(dict(name=name, quantity=2, unit=unit), {})[:3]
     assert convert("胡蘿蔔","公克") == ("紅蘿蔔",2,"克")
@@ -62,7 +62,7 @@ def test_weekly_units():
 
 
 def test_weekly_batches_by_meal_date():
-    from backend.weekly_stock import allocate
+    from backend.meal_planning.domain.allocation import allocate
     stock = {("豆腐","克"): [(1,200), (5,100)]}
     meals = [[("豆腐",150,"克")], [("豆腐",180,"克")], [("豆腐",100,"盒")]]
     assert allocate(meals, stock) == {("豆腐","克"):250}
@@ -72,8 +72,8 @@ def test_weekly_batches_by_meal_date():
 
 def test_amis_report_and_net_cost():
     from datetime import date
-    from backend.weekly_amis import parse_report
-    from backend.meal_plan_rules import build_plan
+    from backend.pricing.infrastructure.amis import parse_report
+    from backend.meal_planning.application.planner import build_plan
     from decimal import Decimal
     cells = ["104 台北二","FF1 絲瓜","50","40","20","30.8","+ 2","500","- 2"]
     page = '<span id="x_lblTransDate">115/12/22</span><tr>'+''.join(
@@ -95,13 +95,13 @@ def test_amis_report_and_net_cost():
     assert plan(250)[0] == 35
     offers.clear()
     assert plan(500)[0] == 0
-    from backend.meal_plan_rules import NoFeasiblePlan
+    from backend.meal_planning.application.planner import NoFeasiblePlan
     with pytest.raises(NoFeasiblePlan):
         plan(499)
 
 
 def test_reprice_after_ai_moves_dinner_past_expiry():
-    from backend.meal_plan_rules import reprice
+    from backend.meal_planning.application.planner import reprice
     meal = dict(ingredients=[dict(name="絲瓜",quantity=200,unit="克")])
     blank = dict(ingredients=[])
     stock = {("絲瓜","克"):[(1,200)]}
@@ -113,8 +113,8 @@ def test_reprice_after_ai_moves_dinner_past_expiry():
 
 
 def test_m5_rating_changes_weekly_selection_within_budget():
-    from backend.preferences import PreferenceProfile, catalog_key
-    from backend.meal_plan_rules import build_plan
+    from backend.recipes.domain.taste import PreferenceProfile, catalog_key
+    from backend.meal_planning.application.planner import build_plan
     from decimal import Decimal
     rows = [dict(source="test", external_id=str(i), title=f"菜{i}", tools=[], servings=1,
                  ingredients=[dict(name="絲瓜", unit="克", quantity=100)], steps=["煮熟"],
@@ -132,7 +132,8 @@ def test_m5_rating_changes_weekly_selection_within_budget():
 
 
 def test_main_catalog_units_and_unverified_amounts():
-    from backend.weekly_catalog import catalog_options, measure
+    from backend.meal_planning.application.catalog import catalog_options
+    from backend.meal_planning.domain.measures import measure
     quotes = {("辣椒","克"), ("薑","克")}
     assert measure(dict(name="老薑", quantity=2, unit="片"), quotes) == ("薑",6,"克",True)
     assert measure(dict(name="辣椒", quantity=1, unit="根"), quotes) == ("辣椒",10,"克",True)
@@ -143,8 +144,8 @@ def test_main_catalog_units_and_unverified_amounts():
 
 
 def test_seasonings_are_not_flavoured_products():
-    from backend.weekly_prices import package
-    from backend.weekly_catalog import measure
+    from backend.pricing.infrastructure.price_cache import package
+    from backend.meal_planning.domain.measures import measure
     assert package("米酒", "台酒米酒麻油雞麵 200g") is None
     assert package("味醂", "萬家香味醂 450ml") == (450,"毫升")
     assert package("沙茶醬", "牛頭牌沙茶醬 250g") == (250,"克")
@@ -153,7 +154,7 @@ def test_seasonings_are_not_flavoured_products():
 
 
 def test_full_pool_budget_and_variety():
-    from backend.meal_plan_rules import build_plan
+    from backend.meal_planning.application.planner import build_plan
     from decimal import Decimal
     names = ["雞胸肉","雞腿肉"]*12 + ["豆腐","牛肉片","蝦仁","菠菜","高麗菜","南瓜","洋蔥"]
     rows = [dict(title="料理"+str(i), tools=[], steps=["煮"], servings=1, tags=[], id=i,
@@ -184,7 +185,7 @@ def test_ai_avoids_adjacent_chicken_when_possible():
 
 
 def test_substantial_mushrooms_count_even_under_different_main_groups():
-    from backend.weekly_search import components, overlap
+    from backend.meal_planning.domain.search import components, overlap
     meals = [components([(n,200,"克"),(m,15,"克"),("青蔥",5,"克")])
              for n,m in zip(["雞胸肉","板豆腐","菠菜"],["蘑菇","香菇","鴻喜菇"])]
     assert len({main for main,_ in meals}) == 3
@@ -193,7 +194,7 @@ def test_substantial_mushrooms_count_even_under_different_main_groups():
 
 @pytest.mark.parametrize("enabled", [True, False])
 def test_weekly_negative_ratings_are_mandatory(enabled):
-    from backend.weekly_preferences import WeeklyProfile, blocked
+    from backend.meal_planning.application.preferences import WeeklyProfile, blocked
 
     profile = WeeklyProfile([("a", 1, [], "A"), ("b", 2, [], "B"),
                              ("c", 5, [], "C")], enabled)

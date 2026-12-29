@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from getpass import getpass
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import generate_password_hash
-from backend.db import transaction
+from backend.kernel.db import transaction
 from backend.models import Admin
 
 def main():

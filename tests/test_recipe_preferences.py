@@ -3,12 +3,12 @@ from datetime import date, timedelta
 from decimal import Decimal
 import pytest
 from pydantic import ValidationError
-from backend.preferences import PreferenceProfile, catalog_key, legacy_key, features, annotate
-from backend.recipe_schemas import RecipeRatingInput
-from backend.recipe_rules import catalog_recipes
-from backend.recipes import finish
-from backend.llm_rerank import choose
-from backend.meal_plan_rules import build_plan, NoFeasiblePlan, POOL
+from backend.recipes.domain.taste import PreferenceProfile, catalog_key, legacy_key, features, annotate
+from backend.recipes.interface.schemas import RecipeRatingInput
+from backend.recipes.application.validation import catalog_recipes
+from backend.recipes.application.candidates import finish
+from backend.recipes.application.rerank import choose
+from backend.meal_planning.application.planner import build_plan, NoFeasiblePlan, POOL
 from scripts.import_freshchef_catalog import read_catalog
 from tests.test_meal_plan_schemas import seed_offers
 
@@ -76,7 +76,7 @@ def test_weekly_catalog_candidate_uses_ratings_budget_and_tools():
     with pytest.raises(NoFeasiblePlan):build_plan(Decimal(1),2,{"炒鍋"},[],offers,[row],high)
 
 def test_unpriced_preview_uses_actual_catalog_and_profile():
-    from backend.meal_plans import build_preference_preview
+    from backend.meal_planning.interface.router import build_preference_preview
     rows=read_catalog()
     actual=[{**r,"catalog_source":r["source"],"source":None,"catalog_id":i}
             for i,r in enumerate(rows,1)]
@@ -94,9 +94,9 @@ def test_unpriced_preview_uses_actual_catalog_and_profile():
 
 
 def test_m4_real_preference_reader_respects_switch_and_identity(monkeypatch):
-    from backend.preferences import get_preference_reader
-    from backend.recipes import preferences_for
-    from backend import rating_store
+    from backend.recipes.application.preferences import get_preference_reader
+    from backend.recipes.application.candidates import preferences_for
+    from backend.recipes.infrastructure import rating_store
     profile=PreferenceProfile([("high",5,["food:番茄","cuisine:義式"]),
                                ("low",1,["food:牛肉"])])
     calls=[]

@@ -44,3 +44,12 @@
   opacity: 0;
   cursor: pointer;
 }
+
+.m6-stock { overflow-x: auto; }
+.m6-stock table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.m6-stock caption { text-align: left; font-weight: bold; }
+.m6-stock th, .m6-stock td { padding: .6rem; text-align: right; border-bottom: 1px solid #88735040; }
+.m6-stock th:first-child { text-align: left; }
+.m6-stock td:nth-child(3) { color: #326146; font-weight: bold; }
+.m6-quotes summary { cursor: pointer; font-weight: bold; }
+.m6-quotes li { padding-block: .6rem; border-bottom: 1px solid #88735040; }

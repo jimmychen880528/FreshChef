@@ -4,11 +4,11 @@ from pathlib import Path
 from decimal import Decimal
 from collections import Counter
 from pydantic import ValidationError
-from backend.meal_plan_schemas import MealPlanInput
-from backend.meal_plan_rules import POOL,build_plan,NoFeasiblePlan
-from backend.recipe_rules import conflict
-from backend.shopping_rules import select_quotes
-from backend.shopping_schemas import ConfirmedItems
+from backend.meal_planning.interface.schemas import MealPlanInput
+from backend.meal_planning.application.planner import POOL, build_plan, NoFeasiblePlan
+from backend.recipes.domain.rules import conflict
+from backend.pricing.api import select_quotes
+from backend.shopping.schemas import ConfirmedItems
 
 def seed_offers():
     # 讀原本合成 seed，沒有新增真實或假正式報價。
@@ -49,7 +49,7 @@ class PlanRules(unittest.TestCase):
                        fixed=[meal[0] for meal in POOL[:6]], skip=POOL[6][0], catalog=[])
 
     def test_swap_over_budget(self):
-        from backend.meal_plan_rules import BudgetShortfall
+        from backend.meal_planning.application.planner import BudgetShortfall
         with self.assertRaises(BudgetShortfall) as caught:
             build_plan(Decimal(1), 2, self.tools, (), self.offers,
                        fixed=[POOL[0][0]]*6, skip=POOL[6][0])

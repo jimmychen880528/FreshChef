@@ -2,8 +2,8 @@
 import json,unittest
 from decimal import Decimal
 from pydantic import ValidationError
-from backend.price_schemas import DemoOffer,PriceOffersInput
-from backend.price_admin_rules import fingerprint,replacement_detail
+from backend.pricing.interface.schemas import DemoOffer, PriceOffersInput
+from backend.pricing.domain.admin_rules import fingerprint, replacement_detail
 
 BASE=dict(store="全聯",product_name="測試蛋",price=12.34,currency="TWD",package_quantity=2.125,
     unit="顆",source_type="demo",source_url=None,observed_at=None,availability="unknown")

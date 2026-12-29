@@ -6,14 +6,15 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text,insert,delete,select
 from backend.main import create_app
-from backend.db import database_url,transaction
-from backend.inventory_rules import today_tw
+from backend.kernel.db import database_url, transaction
+from backend.kernel.clock import today_tw
 from backend.models import RecipeCatalog
-from backend.clock import FixedClock,get_clock
-from backend.llm_client import get_llm_client,LLMError
-from backend.preferences import Preferences,dish_key,get_preference_reader
-from backend.recipe_sources import get_recipe_source
-from backend.web_recipes import get_web_recipe_source,to_row
+from backend.kernel.clock import FixedClock, get_clock
+from backend.integrations.llm.client import get_llm_client, LLMError
+from backend.recipes.domain.taste import Preferences, dish_key
+from backend.recipes.application.preferences import get_preference_reader
+from backend.recipes.infrastructure.mealdb_source import get_recipe_source
+from backend.recipes.infrastructure.web_recipes import get_web_recipe_source, to_row
 from tests.test_pg_recipe_chat import CLEANUP,FakeQwen
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
@@ -83,7 +84,7 @@ def test_pick_eight_returns_eight(world):   # W2-M4-01、W2-C-02
     w.call("POST","/recipes/recommendations",{"servings":2,"count":11},400)
 
 def test_seed_has_all_eight_kitchenware(world):
-    from backend.master_lists import KITCHENWARE
+    from backend.food_knowledge.domain.reference_lists import KITCHENWARE
     from scripts.seed import main
     main();main()   # 重跑不會重複
     have=[t["name"] for t in world.call("GET","/kitchenware")]

@@ -1,9 +1,9 @@
 """名稱相似的食材不能搞混（A-M4-2）：對話比對、程式認字、庫存比對、忌口（該擋的一定擋）。"""
 import unittest
-from backend.food_match import mentions
-from backend.recipe_chat import Wish,contains,repair,rule_wish
-from backend.recipe_rules import conflict
-from backend.synonyms import same_food
+from backend.food_knowledge.domain.matching import mentions
+from backend.recipes.application.chat import Wish, contains, repair, rule_wish
+from backend.recipes.domain.rules import conflict
+from backend.food_knowledge.domain.synonyms import same_food
 
 # (A, B)：問 A 時，只有 B 的菜不算；庫存有 B 也不能當成有 A。
 DIFFERENT=(("番茄","番茄醬"),("番茄","番茄糊"),("番茄","番茄汁"),("辣椒","辣椒醬"),("辣椒","辣椒粉"),("辣椒","辣椒油"),("花生","花生醬"),("花生","花生粉"),

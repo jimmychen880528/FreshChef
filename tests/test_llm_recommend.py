@@ -3,13 +3,13 @@ import json,os,threading,unittest
 from datetime import date,timedelta
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from unittest.mock import patch
-from backend.clock import FixedClock
-from backend.llm_client import LLMError,OllamaLLMClient,get_llm_client
-from backend.llm_rerank import choose,rule_reason,validate_picks,build_context,RULE_MODEL
-from backend.recipe_sources import (MealDbRecipeSource,meal_to_row,parse_measure,guess_tools,allergens,
-                                    get_recipe_source,NOTE)
-from backend.recipe_translate import translate,FAILED_NOTE
-from backend.recipe_rules import catalog_recipes,rank_group
+from backend.kernel.clock import FixedClock
+from backend.integrations.llm.client import LLMError, OllamaLLMClient, get_llm_client
+from backend.recipes.application.rerank import choose, rule_reason, validate_picks, build_context, RULE_MODEL
+from backend.recipes.infrastructure.mealdb_source import MealDbRecipeSource, meal_to_row, parse_measure, guess_tools, allergens, get_recipe_source, NOTE
+from backend.recipes.application.translate import translate, FAILED_NOTE
+from backend.recipes.domain.rules import rank_group
+from backend.recipes.application.validation import catalog_recipes
 
 TODAY=date(2026,12,16)
 FOODS=[{"id":1,"name":"板豆腐","expiry_date":TODAY+timedelta(days=1)},

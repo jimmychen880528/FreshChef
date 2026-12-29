@@ -10,9 +10,12 @@ import jwt
 import pytest
 from fastapi.testclient import TestClient
 from backend.main import create_app
-from backend import observability as ob, ops, ai_provider, mail_provider
-from backend.errors import APIError
-from backend.security import now
+from backend.kernel import observability as ob
+from backend.integrations.llm import openai_compat as ai_provider
+from backend.integrations.mail import smtp as mail_provider
+from backend.ops import router as ops
+from backend.kernel.errors import APIError
+from backend.kernel.security import now
 
 SECRET = "SYNTHETIC_PRIVATE_ONLY"
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,7 +78,7 @@ def test_unhandled_failure_safe(testapp, caplog):
 
 def test_size_rejection_observed(testapp, caplog, monkeypatch):
     caplog.set_level(logging.INFO, logger=ob.EVENTS.name)
-    monkeypatch.setattr("backend.http_safety.MAX_REQUEST_BYTES",4)
+    monkeypatch.setattr("backend.kernel.http_safety.MAX_REQUEST_BYTES",4)
     r=TestClient(testapp).post("/api/v1/auth/register",content=SECRET)
     assert r.status_code==413
     assert r.headers["x-request-id"]==events(caplog)[0]["request_id"]
@@ -270,7 +273,7 @@ def test_deployment_logging_config_and_rotation():
     import yaml
     conf=json.loads((ROOT/"deploy/logging.json").read_text())
     assert conf["loggers"]["uvicorn.access"]["handlers"]==["discard"]
-    assert conf["formatters"]["runtime_safe"]["()"]=="backend.observability.SafeRuntimeFormatter"
+    assert conf["formatters"]["runtime_safe"]["()"]=="backend.kernel.observability.SafeRuntimeFormatter"
     s=yaml.safe_load((ROOT/"compose.full.yaml").read_text())["services"]
     for name in ("api","web","migrate"):
         assert s[name]["logging"]=={"driver":"json-file","options":{"max-size":"10m","max-file":"3"}}

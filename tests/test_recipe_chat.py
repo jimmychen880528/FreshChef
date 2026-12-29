@@ -1,10 +1,10 @@
 """POST /recipes/chat 的純邏輯：Qwen 需求解析、食譜庫比對、TheMealDB 菜名搜尋、請求長度限制。全部離線。"""
 import unittest
 from pydantic import ValidationError
-from backend.llm_client import LLMError
-from backend.recipe_chat import Wish,parse,chooser,understood,matched,score,prefer,stock_only,without_stock_words,SYSTEM,CHAT_PROMPT_VERSION
-from backend.recipe_schemas import ChatRequest
-from backend.recipe_sources import MealDbRecipeSource,SOURCE
+from backend.integrations.llm.client import LLMError
+from backend.recipes.application.chat import Wish, parse, chooser, understood, matched, score, prefer, stock_only, without_stock_words, SYSTEM, CHAT_PROMPT_VERSION
+from backend.recipes.interface.schemas import ChatRequest
+from backend.recipes.infrastructure.mealdb_source import MealDbRecipeSource, SOURCE
 from tests.test_llm_recommend import FakeLLM
 
 def row(title,minutes=10,tags=(),ingredients=("雞蛋",),steps=("煮熟",),source=None):
@@ -34,7 +34,7 @@ class Parse(unittest.TestCase):
             with self.subTest(reply=reply): self.assertEqual(parse(FakeLLM(reply),"豆腐",[]),Wish(keywords_zh=["豆腐"],**expected))
 
     def test_failure_log_has_no_message_text(self):
-        with self.assertLogs("backend.recipe_chat","WARNING") as logs:
+        with self.assertLogs("backend.recipes.application.chat","WARNING") as logs:
             parse(FakeLLM({"oops":1}),"秘密的願望",[])
         self.assertNotIn("秘密",logs.output[0])
 
@@ -79,7 +79,7 @@ class Match(unittest.TestCase):
 
     def test_known_time_first_within_group(self):
         from datetime import date
-        from backend.recipes import finish
+        from backend.recipes.application.candidates import finish
         def cand(title,minutes):
             return {"title":title,"minutes":minutes,"difficulty":"easy","steps":["煮"],"warnings":[],"tool_ids":[],
                     "required_kitchenware":[],"ingredients":[{"ingredient_id":1,"name":"雞蛋","available":True}]}
@@ -200,14 +200,14 @@ class StockOnly(unittest.TestCase):
 
 class OldTopicIsNotAvoided(unittest.TestCase):
     def test_avoid_needs_a_refusal(self):
-        from backend.recipe_chat import repair
+        from backend.recipes.application.chat import repair
         wish=lambda:Wish(keywords_zh=["番茄","湯"],avoid=["佛跳牆"])
         self.assertEqual(repair(wish(),"想喝番茄湯",["想吃佛跳牆"]).avoid,[])
         self.assertEqual(repair(wish(),"想喝番茄湯，不要佛跳牆").avoid,["佛跳牆"])
 
 class NewTopicAndTaste(unittest.TestCase):
     def words(self,message,keywords,styles=(),history=()):
-        from backend.recipe_chat import repair
+        from backend.recipes.application.chat import repair
         w=repair(Wish(keywords_zh=list(keywords),styles=list(styles)),message,list(history));return w.keywords_zh,w.styles
     def test_new_dish_drops_the_old_food(self):   # 實測 Qwen 把「豆腐可以做什麼」的豆腐留到「想吃咖哩」
         old=["豆腐可以做什麼"]
@@ -224,13 +224,13 @@ class NewTopicAndTaste(unittest.TestCase):
 
 class SwitchWords(unittest.TestCase):
     def test_switch_is_not_a_dish(self):
-        from backend.recipe_chat import rule_wish
+        from backend.recipes.application.chat import rule_wish
         self.assertEqual(rule_wish("換成湯").keywords_zh,["湯"]);self.assertEqual(rule_wish("改成咖哩").keywords_zh,["咖哩"])
 
 class AskingForIdeas(unittest.TestCase):
     """實測問「番茄可以做什麼菜」，Qwen 自己舉了三道菜，結果只找那三道。"""
     def test_examples_are_replaced_by_the_food(self):
-        from backend.recipe_chat import repair
+        from backend.recipes.application.chat import repair
         words=lambda m,*k:repair(Wish(keywords_zh=list(k)),m).keywords_zh
         self.assertEqual(words("番茄可以做什麼菜","番茄炒蛋","番茄牛腩","番茄炖豆腐"),["番茄"])
         self.assertEqual(words("豆腐可以做什麼","麻婆豆腐","豆腐湯"),["豆腐"])
@@ -241,20 +241,20 @@ class AskingForIdeas(unittest.TestCase):
 class Amounts(unittest.TestCase):
     """對話說的人數與道數由程式讀，不交給模型（2026-12-23 實測：4人份、5道都沒套用）。"""
     def test_servings_and_count_are_read(self):
-        from backend.recipe_chat import amounts
+        from backend.recipes.application.chat import amounts
         for m,expected in (("我想煮4人份，幫我想5道料理",{"servings":4,"count":5}),("四人份，兩道菜",{"servings":4,"count":2}),
                            ("三個人吃，想喝湯",{"servings":3}),("１０道",{"count":10}),("十二人份的咖哩",{"servings":12}),
                            ("30人份",{"servings":12}),("想吃一道番茄炒蛋",{}),("番茄可以做什麼",{})):
             with self.subTest(m=m): self.assertEqual(amounts(m),expected)
 
     def test_amounts_are_not_sent_as_keywords(self):
-        from backend.recipe_chat import without_amounts,repair
+        from backend.recipes.application.chat import without_amounts, repair
         self.assertEqual(without_amounts("我想煮4人份，幫我想5道料理"),"")
         self.assertEqual(without_amounts("番茄可以做什麼"),"番茄可以做什麼")
         self.assertEqual(repair(Wish(keywords_zh=["4人份","咖哩"]),"4人份的咖哩").keywords_zh,["咖哩"])
 
     def test_generic_words_are_not_keywords(self):
-        from backend.recipe_chat import repair
+        from backend.recipes.application.chat import repair
         self.assertTrue(stock_only("用我現有的所有食材生成食譜"))
         self.assertEqual(without_stock_words("用我現有的所有食材生成食譜"),"")
         self.assertEqual(repair(Wish(keywords_zh=["食材生成"]),"生成食譜").keywords_zh,[])

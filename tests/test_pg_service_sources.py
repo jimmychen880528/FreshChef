@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select,delete
-from backend.db import database_url,engine,transaction
+from backend.kernel.db import database_url, engine, transaction
 from backend.main import create_app
 from backend.models import PriceComparison,User,UserSession,PasswordReset,FamilySettings
 from scripts.import_verified_prices import apply_rows
@@ -54,7 +54,7 @@ def test_password_reset_mock_delivery(monkeypatch):
     monkeypatch.setenv('SMTP_PASSWORD','')
     monkeypatch.setenv('SMTP_SECURITY','starttls')
     monkeypatch.setenv('SMTP_PORT','587')
-    sent=[];monkeypatch.setattr('backend.auth.send_reset',lambda email,token:sent.append((email,token)))
+    sent=[];monkeypatch.setattr('backend.identity.router.send_reset',lambda email,token:sent.append((email,token)))
     email='reset-'+secrets.token_hex(10)+'@example.invalid';password=secrets.token_urlsafe(22);new=password+'X'
     c=TestClient(create_app())
     def call(path,data,status=200):

@@ -1,8 +1,8 @@
 """少油少鹽判定（health_rules）與 catalog 推薦篩選：純函式離線測試。"""
 import unittest
 from datetime import date,timedelta
-from backend.health_rules import assess,is_low_oil_low_salt,OIL_ML_PER_SERVING,SALT_G_PER_SERVING
-from backend.recipe_rules import catalog_recipes
+from backend.food_knowledge.domain.health import assess, is_low_oil_low_salt, OIL_ML_PER_SERVING, SALT_G_PER_SERVING
+from backend.recipes.application.validation import catalog_recipes
 
 def row(*items,servings=2,steps=("煮熟",),tags=(),title="測試"):
     return {"title":title,"difficulty":"easy","minutes":None,"servings":servings,"steps":list(steps),"tags":list(tags),

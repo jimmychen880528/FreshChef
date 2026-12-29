@@ -2,8 +2,8 @@
 import json,os,threading,time,unittest
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from unittest.mock import patch
-from backend import llm_client
-from backend.llm_client import (LLMError,GeminiLLMClient,FallbackLLMClient,OllamaLLMClient,get_llm_client)
+from backend.integrations.llm import client as llm_client
+from backend.integrations.llm.client import LLMError, GeminiLLMClient, FallbackLLMClient, OllamaLLMClient, get_llm_client
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*a):pass

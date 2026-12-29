@@ -5,8 +5,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from backend.main import create_app
-from backend.db import database_url,transaction
-from backend.inventory_rules import today_tw
+from backend.kernel.db import database_url, transaction
+from backend.kernel.clock import today_tw
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用 PostgreSQL 獨立驗收")
 
@@ -19,7 +19,7 @@ def test_family_and_notifications(monkeypatch):
     client=TestClient(create_app())
     today=today_tw()
     # 固定本次測試日，避免剛好跨台灣午夜造成結果不穩定。
-    monkeypatch.setattr("backend.notifications.today_tw",lambda:today)
+    monkeypatch.setattr("backend.notifications.router.today_tw",lambda:today)
     def call(method,path,status=200,data=None,token=None):
         r=client.request(method,"/api/v1"+path,json=data,headers={"Authorization":"Bearer "+token} if token else {})
         assert r.status_code==status,(method,path,r.status_code,r.text)

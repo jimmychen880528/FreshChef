@@ -2,8 +2,9 @@
 import os,unittest
 from datetime import date,timedelta
 from unittest.mock import patch
-from backend import ai_provider
-from backend.recipe_rules import catalog_candidate,catalog_recipes,rank_recipes,CATALOG_NOTE,WARNING
+from backend.integrations.llm import openai_compat as ai_provider
+from backend.recipes.domain.rules import catalog_candidate, rank_recipes, CATALOG_NOTE, WARNING
+from backend.recipes.application.validation import catalog_recipes
 
 TODAY=date(2026,12,14)
 TOOLS=[{"id":1,"name":"炒鍋"},{"id":2,"name":"電鍋"}]

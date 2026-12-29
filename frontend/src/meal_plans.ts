@@ -54,17 +54,20 @@ export const hasDemo=(p:MealPlan)=>p.purchases.some(x=>x.offer.source_type==='de
 const disclaimer='<p class="notice">七天七餐晚餐的採買預算估算，非全日飲食、健康或減重計畫。依預算、廚具與選用條件排列，不為湊預算縮減份量，只扣抵採買需求，不更動冰箱紀錄。請核對食材與調味料成分、交叉接觸，報價及供貨不代表現況。估價不含運費、促銷或其他餐次。</p>';
 const link=(p:string|number,label:string)=>'<a class="action" href="#'+E(p)+'">'+E(label)+'</a>';
 function stockSummary(p:MealPlan){
-  const net=new Map<string,{name:string,unit:string,q:number}>();
+  const net=new Map<string,{name:string,unit:string,q:number,buy:number}>();
   for(const x of p.days.flatMap(d=>d.ingredients)){
     const key=JSON.stringify([x.name,x.unit]);
-    net.set(key,{name:x.name,unit:x.unit,q:(net.get(key)?.q??0)+Math.round(x.quantity*1000)});
+    net.set(key,{name:x.name,unit:x.unit,q:(net.get(key)?.q??0)+Math.round(x.quantity*1000),buy:0});
   }
   for(const x of p.purchases){
     const line=net.get(JSON.stringify([x.name,x.unit]));
-    if(line)line.q-=Math.round(x.quantity*1000);
+    if(line)line.buy+=Math.round(x.quantity*1000);
   }
-  const used=[...net.values()].filter(x=>x.q>0).map(x=>E(x.name)+' '+x.q/1000+' '+E(x.unit));
-  return '<p class="notice">冰箱扣抵　'+(used.join('、')||'本計畫無扣抵')+'</p>';
+  const used=[...net.values()].filter(x=>x.q>x.buy);
+  if(!used.length)return '<p class="notice">冰箱扣抵　本計畫無扣抵。請確認食材效期及備註中的庫存數量，例如「庫存：300克」。</p>';
+  return '<div class="m6-stock"><table><caption>冰箱扣抵明細</caption><thead><tr><th>食材</th><th>七餐總需求</th><th>冰箱扣抵</th><th>仍需採買</th></tr></thead><tbody>'+
+    used.map(x=>'<tr><th scope="row">'+E(x.name)+'</th>'+[x.q,x.q-x.buy,x.buy].map(n=>'<td>'+n/1000+' '+E(x.unit)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div><p class="muted">僅列出有扣抵的食材。扣抵後按剩餘需求估價，不會更動冰箱紀錄。</p>';
 }
 function summary(p:MealPlan){
   return stockSummary(p)+'<div class="summary-grid plan-metrics">'+[['七餐預算',money(p.budget)],['採買估價',money(p.estimated_total)],['預估預算差額',money(difference(p))],['晚餐人數',p.people+' 人']].map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+E(v)+'</strong></div>').join('')+'</div><p class="notice">'+(hasDemo(p)?'此計畫包含合成展示報價，總額與差額僅為展示估算，不能視為實際省下的金額。':'賣場商品按整包計價。'+(p.purchases.some(x=>x.offer.source_type==='wholesale')?'本計畫含農糧署批發均價，依重量估算，零售價可能較高。':'')+'賣場與批發行情每小時嘗試更新，快取最長 24 小時。')+'</p>';
@@ -74,16 +77,16 @@ function priceDetails(p:MealPlan){
     const o=item.offer;
     if(o.source_type==='wholesale')return '<li><strong>'+E(item.name)+' · '+E(money(item.total))+'</strong> '+E(o.store)+' · '+E(o.product_title)+' · '+E(item.quantity)+' 克 × 每公斤約 '+E(money(o.price))+source(o)+'</li>';
     return '<li><strong>'+E(item.name)+' · '+E(money(item.total))+'</strong> '+E(o.store)+
-      '<p>'+E(o.product_title??item.name)+' · '+item.packs+' 包 × '+E(money(o.price))+'</p>'+source(o)+'</li>';
+      '<p>'+E(o.product_title??item.name)+' · 需買 '+E(item.quantity)+' '+E(item.unit)+' · 每包 '+E(o.package_quantity)+' '+E(item.unit)+' · '+item.packs+' 包 × '+E(money(o.price))+'</p>'+source(o)+'</li>';
   });
-  return '<details class="card"><summary>查看食材價格與來源（'+rows.length+' 項）</summary><ul>'+rows.join('')+'</ul></details>';
+  return rows.length?'<details class="card m6-quotes"><summary>賣場報價與更新時間（'+rows.length+' 項）</summary><p class="muted">顯示排程當時採用的報價。儲存後保留原價，不隨行情變動。</p><ul>'+rows.join('')+'</ul></details>':'';
 }
 function source(o:WeeklyOffer){
   if(o.source_type==='demo')return '<p class="muted">合成展示價・無實際來源</p>';
   const href=safeSource(o.source_url);
   if(o.source_type==='reference')return '<p>酒廠公告參考價，非即時售價。'+(href?'<a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">查看官方公告</a>':'')+'</p>';
   if(o.source_type==='wholesale')return '<p>交易日 '+E(o.observed_at?.slice(0,10))+(href?' · <a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">農糧署行情</a>':'')+'</p>';
-  return '<p class="muted">有來源觀測價 · '+E(o.observed_at?new Date(o.observed_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'時間缺漏')+' '+(href?'<a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">查看來源</a>':'')+'</p>';
+  return '<p class="muted">報價更新時間（台灣） '+E(o.observed_at?new Date(o.observed_at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'未提供')+' '+(href?'<a href="'+E(href)+'" target="_blank" rel="noopener noreferrer">查看來源</a>':'')+'</p>';
 }
 export interface PlanCalendar {
   getPlan:(week:string)=>MealPlan|null;

@@ -45,12 +45,12 @@ def test_check_actual_db_identity():
 
 
 def test_model_candidate_validates_under_production_rules():
-    from backend.recipe_schemas import Candidate
+    from backend.recipes.interface.schemas import Candidate
     raw=recipe_candidate(1)
     parsed=Candidate.model_validate(raw)
     assert parsed.ingredients[1].name=="番茄"
-    from backend.recipe_rules import validate_candidate
-    from backend.inventory_rules import today_tw
+    from backend.recipes.application.validation import validate_candidate
+    from backend.kernel.clock import today_tw
     date_value=today_tw()+timedelta(days=1)
     result=validate_candidate(raw,dict(servings=2,difficulty="all",allow_missing=True,exclude_dislikes=True),
                               [dict(id=1,name="雞蛋",expiry_date=date_value)],

@@ -3,9 +3,9 @@ import os,secrets
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from backend.db import database_url,transaction
+from backend.kernel.db import database_url, transaction
 from backend.main import create_app
-from backend.nutrition_rules import NUTRIENTS
+from backend.nutrition.rules import NUTRIENTS
 from scripts.import_nutrition import import_rows
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
@@ -17,7 +17,7 @@ def test_import_and_search(monkeypatch):
     tag=secrets.token_hex(8);pw=secrets.token_urlsafe(18);email=f"nutrition-{tag}@example.invalid"
     source="https://example.invalid/test-nutrition/"+tag
     other=source+"/other"
-    monkeypatch.setattr("backend.nutrition.SOURCE",source)
+    monkeypatch.setattr("backend.nutrition.router.SOURCE",source)
     monkeypatch.setattr("scripts.import_nutrition.SOURCE",source)
     client=TestClient(create_app())
     def row(id,name,aliases=""):

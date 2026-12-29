@@ -14,13 +14,13 @@ sys.path.insert(0, str(ROOT))
 
 
 def check_database_env() -> None:
-    from backend.db import database_url
+    from backend.kernel.db import database_url
     database_url()  # 不輸出含密碼的連線字串。
 
 
 def check_api_env() -> None:
-    from backend.security import key
-    from backend.avatar import directory, image_url
+    from backend.kernel.security import key
+    from backend.identity.avatar import directory, image_url
     try:
         key()
         image_url("probe.jpg")

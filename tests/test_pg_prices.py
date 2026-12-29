@@ -8,10 +8,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select,insert,delete,text
 from werkzeug.security import generate_password_hash
 from backend.main import create_app
-from backend.db import database_url,engine,transaction
+from backend.kernel.db import database_url, engine, transaction
 from backend.models import Admin,AdminLog,PriceComparison
-from backend.price_admin_rules import fingerprint
-from backend import prices
+from backend.pricing.domain.admin_rules import fingerprint
+from backend.pricing.interface import router as prices
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
 

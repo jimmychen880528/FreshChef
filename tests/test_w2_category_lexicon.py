@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest import TestCase
 
 from backend.m2.team_recognition import TeamRecognition
-from backend.recognition_categories import OFFICIAL_CATEGORIES, project_recognition
+from backend.intake.infrastructure.category_projection import OFFICIAL_CATEGORIES, project_recognition
 
 
 def adapted(*groups):

@@ -1,0 +1,2098 @@
+{
+ "table_count": 32,
+ "tables": {
+  "admin_logs": {
+   "checks": [],
+   "columns": {
+    "action": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "actor": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(254)"
+    },
+    "admin_id": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "detail": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "result": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    }
+   },
+   "foreign_keys": [
+    [
+     "admin_id",
+     "admins.id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "admin_sessions": {
+   "checks": [],
+   "columns": {
+    "admin_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "expires_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "revoked_at": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "token_hash": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(64)"
+    }
+   },
+   "foreign_keys": [
+    [
+     "admin_id",
+     "admins.id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "token_hash"
+    ]
+   ]
+  },
+  "admins": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "password_hash": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(255)"
+    },
+    "username": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "CITEXT"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "username"
+    ]
+   ]
+  },
+  "cooking_history": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "recipe_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "request_hash": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "CHAR(64)"
+    },
+    "request_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "CHAR(36)"
+    },
+    "result_json": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "recipe_id",
+     "recipes.id",
+     "None"
+    ],
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "family_members": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "notes": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "family_settings": {
+   "checks": [],
+   "columns": {
+    "servings": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "2",
+     "type": "SMALLINT"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "user_id"
+   ],
+   "unique": []
+  },
+  "food_catalog": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "default_unit": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "food_catalog_categories": {
+   "checks": [],
+   "columns": {
+    "catalog_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "category_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "catalog_id",
+     "food_catalog.id",
+     "None"
+    ],
+    [
+     "category_id",
+     "food_categories.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "catalog_id",
+    "category_id"
+   ],
+   "unique": []
+  },
+  "food_categories": {
+   "checks": [],
+   "columns": {
+    "active": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "true",
+     "type": "BOOLEAN"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "CITEXT"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "name"
+    ]
+   ]
+  },
+  "food_nutrition": {
+   "checks": [],
+   "columns": {
+    "aliases": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "carbs": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    },
+    "description": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "energy": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    },
+    "fat": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    },
+    "fiber": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    },
+    "id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "imported_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(200)"
+    },
+    "protein": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    },
+    "sodium": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    },
+    "source_url": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(1000)"
+    },
+    "source_version": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "sugar": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(14, 6)"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "gemini_usage": {
+   "checks": [],
+   "columns": {
+    "calls": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "INTEGER"
+    },
+    "usage_date": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "DATE"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "user_id",
+    "usage_date"
+   ],
+   "unique": []
+  },
+  "ingredient_categories": {
+   "checks": [],
+   "columns": {
+    "category_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "ingredient_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "category_id",
+     "food_categories.id",
+     "None"
+    ],
+    [
+     "ingredient_id",
+     "ingredients.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "ingredient_id",
+    "category_id"
+   ],
+   "unique": []
+  },
+  "ingredients": {
+   "checks": [],
+   "columns": {
+    "batch_source": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(32)"
+    },
+    "catalog_id": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "deleted_at": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "expiry_date": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "DATE"
+    },
+    "expiry_source": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "unknown",
+     "type": "VARCHAR(32)"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(80)"
+    },
+    "notes": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "opened_date": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "DATE"
+    },
+    "purchase_date": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "DATE"
+    },
+    "review_pending": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "false",
+     "type": "BOOLEAN"
+    },
+    "shelf_life": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(40)"
+    },
+    "stock_status": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "remaining",
+     "type": "VARCHAR(32)"
+    },
+    "storage": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(32)"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "catalog_id",
+     "food_catalog.id",
+     "None"
+    ],
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "kitchenware_catalog": {
+   "checks": [],
+   "columns": {
+    "active": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "true",
+     "type": "BOOLEAN"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "CITEXT"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "name"
+    ]
+   ]
+  },
+  "member_food_restrictions": {
+   "checks": [],
+   "columns": {
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "kind": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(32)"
+    },
+    "member_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    }
+   },
+   "foreign_keys": [
+    [
+     "member_id",
+     "family_members.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "notifications": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "expiry_date": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "DATE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "ingredient_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "message": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(500)"
+    },
+    "read": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "false",
+     "type": "BOOLEAN"
+    },
+    "type": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(32)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "ingredient_id",
+     "ingredients.id",
+     "None"
+    ],
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "ocr_records": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "result_json": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "status": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "password_resets": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "expires_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "revoked_at": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "token_hash": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(64)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "token_hash"
+    ]
+   ]
+  },
+  "price_comparisons": {
+   "checks": [],
+   "columns": {
+    "availability": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "unknown",
+     "type": "VARCHAR(32)"
+    },
+    "currency": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "TWD",
+     "type": "CHAR(3)"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "observed_at": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "package_quantity": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(12, 3)"
+    },
+    "price": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(12, 2)"
+    },
+    "product_name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(200)"
+    },
+    "source_type": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "demo",
+     "type": "VARCHAR(32)"
+    },
+    "source_url": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(1000)"
+    },
+    "store": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "unit": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "recipe_catalog": {
+   "checks": [],
+   "columns": {
+    "cuisine_tag": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(50)"
+    },
+    "difficulty": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "medium",
+     "type": "VARCHAR(32)"
+    },
+    "external_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(200)"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "imported_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "ingredients": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "minutes": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "INTEGER"
+    },
+    "required_kitchenware": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "servings": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "2",
+     "type": "INTEGER"
+    },
+    "source": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(50)"
+    },
+    "source_license": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(200)"
+    },
+    "source_text": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "source_url": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(1000)"
+    },
+    "steps": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "tags": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "title": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(200)"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [
+    [
+     "uq_recipe_catalog_source_external",
+     [
+      "source",
+      "external_id"
+     ],
+     true
+    ]
+   ],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "recipe_ingredients": {
+   "checks": [],
+   "columns": {
+    "available": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BOOLEAN"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "ingredient_id": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(80)"
+    },
+    "quantity": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(12, 3)"
+    },
+    "recipe_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "unit": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "ingredient_id",
+     "ingredients.id",
+     "None"
+    ],
+    [
+     "recipe_id",
+     "recipes.id",
+     "None"
+    ],
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "recipe_kitchenware": {
+   "checks": [],
+   "columns": {
+    "kitchenware_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "recipe_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "kitchenware_id",
+     "kitchenware_catalog.id",
+     "None"
+    ],
+    [
+     "recipe_id",
+     "recipes.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "recipe_id",
+    "kitchenware_id"
+   ],
+   "unique": []
+  },
+  "recipe_ratings": {
+   "checks": [
+    "stars BETWEEN 1 AND 5"
+   ],
+   "columns": {
+    "features": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "preference_key": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "VARCHAR(64)"
+    },
+    "recipe_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "stars": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "SMALLINT"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ],
+    [
+     "user_id,recipe_id",
+     "recipes.user_id,recipes.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "user_id",
+    "preference_key"
+   ],
+   "unique": []
+  },
+  "recipe_recommendations": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "model": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "prompt_version": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(50)"
+    },
+    "request_json": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "status": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "recipe_steps": {
+   "checks": [],
+   "columns": {
+    "instruction": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TEXT"
+    },
+    "recipe_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "step_no": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    [
+     "recipe_id",
+     "recipes.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "recipe_id",
+    "step_no"
+   ],
+   "unique": []
+  },
+  "recipes": {
+   "checks": [],
+   "columns": {
+    "base_servings": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "INTEGER"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "difficulty": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(32)"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "image_url": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(1000)"
+    },
+    "minutes": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "INTEGER"
+    },
+    "preference_features": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "preference_key": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(64)"
+    },
+    "recommendation_id": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "servings": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "INTEGER"
+    },
+    "title": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(200)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "warnings": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    }
+   },
+   "foreign_keys": [
+    [
+     "recommendation_id",
+     "recipe_recommendations.id",
+     "None"
+    ],
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "shopping_items": {
+   "checks": [],
+   "columns": {
+    "checked": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "false",
+     "type": "BOOLEAN"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "quantity": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(12, 3)"
+    },
+    "unit": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(30)"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "user_kitchenware": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "kitchenware_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "kitchenware_id",
+     "kitchenware_catalog.id",
+     "None"
+    ],
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "user_id",
+    "kitchenware_id"
+   ],
+   "unique": []
+  },
+  "user_sessions": {
+   "checks": [],
+   "columns": {
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "expires_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "revoked_at": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "token_hash": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(64)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "RESTRICT"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "token_hash"
+    ]
+   ]
+  },
+  "users": {
+   "checks": [],
+   "columns": {
+    "avatar_url": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(1000)"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "display_name": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(100)"
+    },
+    "email": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "CITEXT"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "last_login": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "password_hash": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(255)"
+    },
+    "updated_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "email"
+    ]
+   ]
+  },
+  "weekly_meal_plan_days": {
+   "checks": [],
+   "columns": {
+    "day": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "SMALLINT"
+    },
+    "meal": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "plan_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    }
+   },
+   "foreign_keys": [
+    [
+     "plan_id",
+     "weekly_meal_plans.id",
+     "CASCADE"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "plan_id",
+    "day"
+   ],
+   "unique": []
+  },
+  "weekly_meal_plans": {
+   "checks": [],
+   "columns": {
+    "budget": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(12, 2)"
+    },
+    "created_at": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "now()",
+     "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    "days": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "draft_signature": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "VARCHAR(64)"
+    },
+    "estimated_total": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "NUMERIC(12, 2)"
+    },
+    "id": {
+     "identity": true,
+     "nullable": false,
+     "primary_key": true,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "people": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "SMALLINT"
+    },
+    "purchases": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "JSONB"
+    },
+    "scope": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": "dinner",
+     "type": "VARCHAR(32)"
+    },
+    "user_id": {
+     "identity": false,
+     "nullable": false,
+     "primary_key": false,
+     "server_default": null,
+     "type": "BIGINT"
+    },
+    "week_start": {
+     "identity": false,
+     "nullable": true,
+     "primary_key": false,
+     "server_default": null,
+     "type": "DATE"
+    }
+   },
+   "foreign_keys": [
+    [
+     "user_id",
+     "users.id",
+     "None"
+    ]
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    [
+     "draft_signature"
+    ]
+   ]
+  }
+ }
+}

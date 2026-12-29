@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from sqlalchemy import inspect,text
-from backend.db import engine
+from backend.kernel.db import engine
 from scripts.schema_state import BASELINE_TABLES,MIGRATION_TABLE,added_tables,alembic_head,table_problem
 
 def main():

@@ -2,10 +2,11 @@
 import os
 from collections import Counter
 import pytest
-from backend.allergen_tags import allergen_tags
-from backend.ingredient_master import names as master_names
-from backend.master_lists import ALLERGEN_TAG_PREFIX,CUISINES,KITCHENWARE
-from backend.recipe_rules import LIBRARY_SOURCE,catalog_recipes,conflict,spread
+from backend.food_knowledge.domain.allergens import allergen_tags
+from backend.food_knowledge.domain.food_names import names as master_names
+from backend.food_knowledge.domain.reference_lists import ALLERGEN_TAG_PREFIX, CUISINES, KITCHENWARE
+from backend.recipes.domain.rules import LIBRARY_SOURCE, conflict, spread
+from backend.recipes.application.validation import catalog_recipes
 from scripts.import_recipe_library import coverage,dish,load,outside_master,validate
 
 LIBRARY=load()
@@ -50,7 +51,7 @@ def test_spread_mixes_cooking_styles_within_a_group():
 @pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
 def test_import_twice_updates_instead_of_duplicating():
     from sqlalchemy import delete,func,select
-    from backend.db import database_url,transaction
+    from backend.kernel.db import database_url, transaction
     from backend.models import RecipeCatalog
     from scripts.import_recipe_library import write
     url=database_url()

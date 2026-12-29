@@ -12,11 +12,11 @@ from unittest.mock import patch
 from fastapi import FastAPI
 from PIL import Image
 
-from backend import recognition
+from backend.intake.interface import router as recognition
 from backend.main import create_app
 from backend.m2.team_recognition import TeamRecognition
-from backend.m2_host import build_service
-from backend.recognition_categories import project_recognition
+from backend.intake.infrastructure.m2_acl import build_service
+from backend.intake.infrastructure.category_projection import project_recognition
 
 
 def result_for(*groups):

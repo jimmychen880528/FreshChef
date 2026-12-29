@@ -1,6 +1,6 @@
 """過敏：同一種肉照舊整組擋（含品種與加工品），不同的肉不再因為「肉絲」「絞肉」這類通用詞互擋（主管 2026-12-24 核可，不連資料庫）。"""
 import pytest
-from backend.recipe_rules import conflict,oil_allergy_note
+from backend.recipes.domain.rules import conflict, oil_allergy_note
 
 def allergic(text,name):
     return conflict([text],[{"kind":"allergen","name":name}])

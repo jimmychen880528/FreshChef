@@ -8,10 +8,10 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text,insert,delete
 from backend.main import create_app
-from backend.db import database_url,transaction
-from backend.inventory_rules import today_tw
+from backend.kernel.db import database_url, transaction
+from backend.kernel.clock import today_tw
 from backend.models import RecipeCatalog
-from backend.recipe_rules import CATALOG_MODEL,CATALOG_NOTE
+from backend.recipes.domain.rules import CATALOG_MODEL, CATALOG_NOTE
 
 pytestmark=pytest.mark.skipif(os.getenv("FRESHCHEF_PG_TEST")!="1",reason="須明確啟用獨立 PostgreSQL 驗收")
 

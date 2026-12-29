@@ -1,5 +1,5 @@
-# 瀏覽器驗收專用；不變動 uv.lock 或正式 runtime image。
+# 瀏覽器驗收與 M7 共用 Playwright，版本與 uv.lock 同步。
 playwright==1.62.0
 pyee==13.0.1
-greenlet==3.5.5
+greenlet==3.5.6
 typing-extensions==4.16.0
