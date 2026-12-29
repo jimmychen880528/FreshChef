@@ -1,4 +1,5 @@
 """Public surface of the recipes context for other contexts (shopping, meal planning)."""
+
 from ..food_knowledge.api import canonical
 from .infrastructure.repositories import SqlCatalogRepository, SqlRatingRepository, SqlRecipeRepository
 from .application.candidates import catalog_rows, owned_recipe, save_recipe, snapshot  # noqa: F401

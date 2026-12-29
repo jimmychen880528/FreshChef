@@ -1,4 +1,5 @@
 """Cook a recipe: replay-safe, all-or-nothing stock updates inside the caller's member-locked transaction."""
+
 from ...food_knowledge.api import canonical, substitute
 from ...household.api import restrictions_for
 from ...inventory import api as inventory
@@ -20,8 +21,11 @@ def complete_cooking(s, uid, recipe_id, request_id, request_hash, changes):
     names = {canonical(r["name"]) for r in recipe["ingredients"]}
     # a canned tuna may complete a recipe that asks for tuna
     in_recipe = lambda name: canonical(name) in names or any(substitute(name, n) for n in names)
-    ensure_recipe_is_safe(conflict([r["name"] for r in recipe["ingredients"]] + [recipe["title"], *recipe["steps"]],
-                                   restrictions, {"allergen"}))
+    ensure_recipe_is_safe(
+        conflict(
+            [r["name"] for r in recipe["ingredients"]] + [recipe["title"], *recipe["steps"]], restrictions, {"allergen"}
+        )
+    )
     today = today_tw()
     rows = []
     # Check everything before writing, locking by id; any failure rolls the transaction back.

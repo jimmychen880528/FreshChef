@@ -1,4 +1,5 @@
 """Cooking a recipe: an idempotent CookingRecord and the rules for which stock may be used."""
+
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -37,7 +38,7 @@ class CookingRecord:
 
 class CookingRepository(Protocol):
     def find(self, owner_id, request_id, *, lock=False) -> CookingRecord | None: ...
-    def add(self, record: CookingRecord) -> CookingRecord: ...   # assigns record.id
+    def add(self, record: CookingRecord) -> CookingRecord: ...  # assigns record.id
     def save(self, record: CookingRecord) -> None: ...
 
 
@@ -48,7 +49,12 @@ def ensure_recipe_is_safe(has_allergen_conflict):
 
 def ensure_stock_usable(food, today, belongs_to_recipe, has_allergen_conflict):
     """Stock used while cooking must be part of the recipe, still remaining, with a known and unexpired date."""
-    if not belongs_to_recipe or food.stock_status != "remaining" or food.expiry_date is None or food.expiry_date < today:
+    if (
+        not belongs_to_recipe
+        or food.stock_status != "remaining"
+        or food.expiry_date is None
+        or food.expiry_date < today
+    ):
         raise NotCompletable("食材不在食譜、已用完、已過期或效期未確認")
     if has_allergen_conflict:
         raise NotCompletable("含家庭過敏食材")
