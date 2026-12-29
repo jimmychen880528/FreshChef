@@ -3,9 +3,10 @@
 
 用法：  python build_sql.py
 會讀取：
-  ../freshchef_recipes_100.json          （客委會 32 道 + TheMealDB 68 道）
-  ../<子資料夾>/freshchef_tw_*.json        （原創台式食譜，每種食材一個子資料夾）
-輸出：  ./data.sql （不會改動來源 JSON/CSV）
+  ../opendata/freshchef_recipes_100.json （客委會 32 道 + TheMealDB 68 道）
+  ../original/<食材>/freshchef_tw_*.json  （原創台式食譜，每種食材一個子資料夾）
+  ../gov/<來源>/freshchef_gov_*.json      （政府機關教材，每個來源一個子資料夾）
+輸出：  ./data.sql （約 8 MB，不進 git；不會改動來源 JSON）
 之後：  psql -d freshchef -f schema.sql && psql -d freshchef -f data.sql
 """
 import glob, json, os, re, sqlite3, sys
@@ -145,10 +146,14 @@ def q(v):
 def ins(table, cols, vals):
     return f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join(q(v) for v in vals)});"
 
+def rel_path(path):
+    """相對路徑一律用 /，Windows 和 macOS 產生的 data.sql 才會相同。"""
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+
 def load_files():
-    files = [os.path.join(ROOT, "freshchef_recipes_100.json")]
-    files += sorted(glob.glob(os.path.join(ROOT, "*", "freshchef_tw_*.json")))
-    files += sorted(glob.glob(os.path.join(ROOT, "*", "freshchef_gov_*.json")))
+    files = [os.path.join(ROOT, "opendata", "freshchef_recipes_100.json")]
+    files += sorted(glob.glob(os.path.join(ROOT, "original", "*", "freshchef_tw_*.json")), key=rel_path)
+    files += sorted(glob.glob(os.path.join(ROOT, "gov", "*", "freshchef_gov_*.json")), key=rel_path)
     return files
 
 def main():
@@ -167,7 +172,7 @@ def main():
 
     recipe_sql, seen, count, files, w2rec = [], set(), 0, [], []
     for path in load_files():
-        rel = os.path.relpath(path, ROOT)
+        rel = rel_path(path)
         n_file = 0
         for r in json.load(open(path, encoding="utf-8")):
             if r["id"] in seen:
@@ -248,7 +253,7 @@ def main():
                        [r["id"], cu, "{" + ",".join(cw) + "}", st, "、".join(inn), "、".join(vague), "、".join(outl), dup.get(r["id"]), "；".join(note)]))
     out.append("SELECT setval('ingredients_id_seq', (SELECT MAX(id) FROM ingredients));")
     out.append("COMMIT;")
-    open(os.path.join(HERE, "data.sql"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    open(os.path.join(HERE, "data.sql"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
     print(f"完成：{count} 道食譜、{len(rows)} 種食材 → data.sql")
     for f in files:
         print("  ", f)

@@ -29,7 +29,7 @@ FreshChef/
 ├─ data/recipes/       [R]    4 份食譜 JSON（兩份被 Docker 映像 COPY）
 ├─ templates/          [DATA] verified_prices.csv（採買價格匯入範本）
 ├─ deploy/             [R]    api / cloud / web 三個 Dockerfile、nginx.conf、logging.json、啟動腳本
-├─ scripts/            [B]    35 支維運 / 匯入 / gate 腳本（含兩支快照腳本；api 映像會整包 COPY）
+├─ scripts/            [B]    31 支維運 / 匯入 / gate 腳本（含兩支快照腳本；api 映像會整包 COPY）
 ├─ tests/              [B]    102 檔：82 個 test_*.py（含 26 個 test_pg_*，需要 PostgreSQL）+ fixtures
 ├─ e2e/                [B]    Playwright 瀏覽器 E2E 的 fixture 與流程（4 檔）
 ├─ postman/            [B]    Postman collection（check_structure 寫死）
@@ -74,14 +74,13 @@ tests/
    護欄：test_api_snapshot（86 條路由 + OpenAPI 雜湊）、test_models_equivalence（32 張表）、
          test_layering（6 個架構測試）、test_inventory_domain（16 個不連 DB 的聚合測試）
 
-scripts/                              35 檔
+scripts/                              31 檔
 ├─ gate / CI   check_structure check_repository check_frontend check_junit check_docker check_db
 │              check_services check_observability_runtime release_acceptance release_pg_preflight
 ├─ 快照        api_snapshot models_snapshot（隨護欄測試新增）
 ├─ 資料匯入    import_official_recipes import_recipe_library import_freshchef_catalog
-│              import_curated_recipes import_wikibooks_recipes import_nutrition
-│              import_verified_prices enrich_recipe_catalog normalize_catalog_traditional
-│              restore_wikibooks_content build_w2_category_lexicon seed
+│              import_curated_recipes import_nutrition import_verified_prices
+│              build_w2_category_lexicon seed
 ├─ 維運        backup_restore backup_ci_fixture schema_state create_admin demo_init
 │              demo_environment setup_dependencies run_browser_e2e
 └─ 個人 / 本機  m6_local.py start_w2.ps1 acceptance.ps1
@@ -100,13 +99,13 @@ docs/
 
 database/
 ├─ 001_schema.sql seed.sql mysql_schema_reference.sql mysql_seed_reference.sql
-└─ recipes/ (163 檔)
-   ├─ gov_*/ 38 個來源資料夾（各 csv + json + 來源與授權說明.txt）
-   ├─ 手工整理的 7 個蔬菜資料夾與 common_ingredients/
-   ├─ catalog/freshchef_catalog.json   (3.8 MB，與 data/recipes/freshchef_catalog.json 逐位元相同)
-   ├─ db/        build_sql.py data.sql(8.5 MB) export_catalog.py import_catalog.py schema.sql w2_rules.py
-   │             master_200.txt gov_images_來源.py 說明.md
-   └─ w2_audit/  audit_163.csv ingredient-names-200.txt per_ingredient.json ri.tsv
+└─ recipes/ (105 檔，食譜原始資料，網站執行時不讀)
+   ├─ gov/gov_*/       38 個政府教材來源（各 json + 來源與授權說明.txt）
+   ├─ original/        8 個原創食譜資料夾（高麗菜、番茄等）
+   ├─ opendata/        freshchef_recipes_100.json（客委會、TheMealDB）與授權說明
+   ├─ common_ingredients/
+   └─ db/              build_sql.py（產生 data.sql，不進版控）export_catalog.py schema.sql w2_rules.py
+                       master_200.txt gov_images_來源.py 說明.md
 
 data/recipes/   freshchef_catalog.json official_recipes.json recipe_library_w2.json wikibooks_curated.json
 alembic/        env.py script.py.mako versions/0001_baseline ... 0013_gemini_usage
@@ -264,7 +263,7 @@ backend 15 個步驟（0-14）的逐步結果、commit、與規劃的差異、�
 |---|---|
 | `recipes`、`meal_planning` 戰術 DDD 深化 | 未做 |
 | repo 層級的檔名問題 | 未做，見 §5 |
-| 資料夾整理（D4：catalog 正本、`database/recipes` 去留） | 未做 |
+| 資料夾整理（D4：catalog 正本、`database/recipes` 去留） | `database/recipes` 已整理（2026-12-29）；`data/recipes` 兩份 catalog 未動 |
 | `frontend/` 重整（review F1-F5） | 未做 |
 | `scripts/` 分層（D8）、`tests/` 加 `pg` marker（D9） | 未做 |
 
@@ -349,21 +348,14 @@ backend 15 個步驟（0-14）的逐步結果、commit、與規劃的差異、�
 | 檔案 | 結論 |
 |---|---|
 | `data/recipes/freshchef_catalog.json` | 基準 |
-| `database/recipes/catalog/freshchef_catalog.json` | **與基準逐位元相同**（3,794,608 bytes） |
 | `data/recipes/official_recipes.json` | 與基準大小相同、24 個位元組不同，不是重複；兩份都被 Docker 映像 COPY |
-| `database/recipes/db/master_200.txt` | 與 `database/recipes/w2_audit/ingredient-names-200.txt` 逐位元相同 |
 | `backend/data/ingredient_names_200.json` | 同一份名單的 json dict 格式，不能互換 |
 
 | 目前名稱 | 問題 | 建議 | 風險 | 建議 |
 |---|---|---|---|---|
-| `database/recipes/catalog/freshchef_catalog.json` | 與 `data/recipes/` 的 3.8 MB 副本重複 | 刪除，並把 `db/export_catalog.py`、`db/import_catalog.py` 預設路徑指向 `data/recipes/` | Low-Med | now（D4） |
-| `database/recipes/w2_audit/ingredient-names-200.txt` | 與 `db/master_200.txt` 相同 | 刪除 | Low | now |
-| `database/recipes/w2_audit/` 其餘 | 審計暫存 | 移到 `docs/archive/` 或刪除 | Low | now（D4） |
-| `database/recipes/db/data.sql`（8.5 MB） | 由 `build_sql.py` 產生，不應追蹤 | 移出版控 | Low | now（D4） |
 | `data/recipes/` 兩份 catalog | 名字看不出誰是正本 | 決策 D4 | Med | leave 至 D4 |
 | `data/recipes/recipe_library_w2.json` | `w2` 代號 | `recipe_library_extended.json`（同步 `scripts/import_recipe_library.py`、`import_official_recipes.py`） | Low | now |
 | `backend/data/ingredients-200.csv` vs `ingredient_names_200.json` | 同資料兩種格式、hyphen / underscore 混用 | 統一為 `ingredients_200.csv`（`scripts/seed.py` 引用） | Low | now |
-| `database/recipes/gov_*`（38 個資料夾） | 縮寫命名、看不出來源機關 | 歸入 `raw/`，與 D4 一起 | Low | leave |
 | 資料夾 `data/`、`database/`、`backend/data/`、`templates/` | 四個「資料」位置，新人分不清 | 整理（D4） | Med | leave 至 D4 |
 
 ### 5.5 根目錄與 docs
@@ -377,7 +369,7 @@ backend 15 個步驟（0-14）的逐步結果、commit、與規劃的差異、�
 | `docs/W2_M2_API.yaml`、`docs/W2_PHOTO_INTAKE_API.yaml` | 衝刺代號；被 `backend/main.py`、兩個 Dockerfile、`.dockerignore` 引用 | `photo_intake_api.yaml`、`photo_intake_extra_api.yaml` | Med | 單獨一個 PR |
 | `docs/features/m3-inventory/w1-api-draft.md`、`m4-recommendation/w1-expiry-mvp.md`、`w2-today-recommendation.md` | 衝刺週次進檔名 | `api-draft.md`、`expiry-mvp.md`、`today-recommendation.md` | Low | now |
 | `docs/FreshChef_API_V1.3.5.yaml`、`docs/api_extensions.md`、`docs/archive/` 內中文檔名、`docs/product/original-spec-v1.3.5/` | 被 runtime / gate 讀取，或封存內容 | 不改 | - | leave |
-| `scripts/` 35 支平鋪 | `check_*`、`import_*`、維運、本機混在同層 | 不分層（D8），改補 `scripts/README.md` 表列用途 | High | leave |
+| `scripts/` 31 支平鋪 | `check_*`、`import_*`、維運、本機混在同層 | 不分層（D8），改補 `scripts/README.md` 表列用途 | High | leave |
 | `tests/test_pg_*.py`（26）與其他混在同層 | 靠檔名前綴區分 | 加 pytest marker `pg`（D9） | Med | leave |
 
 ### 5.6 建議順序

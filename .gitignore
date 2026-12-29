@@ -36,3 +36,6 @@ Thumbs.db
 
 # 匯入食譜前的資料庫備份（scripts/import_*recipe*.py）
 data/recipes/backup/
+# 由 database/recipes/db 的程式產生，不進版控
+database/recipes/db/data.sql
+database/recipes/db/export/

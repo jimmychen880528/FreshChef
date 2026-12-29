@@ -2,11 +2,14 @@
 
 App（組上 repo main 的 backend）推薦與「食譜資料庫」頁讀的是 recipe_catalog 這張表，
 不是這個資料夾的 recipes 表。這支程式把 W2 可用的食譜（v_w2_recipes）轉成
-recipe_catalog 每一欄要的樣子，寫成 JSON，再用 import_catalog.py 匯入 App 的資料庫。
+recipe_catalog 每一欄要的樣子，寫成 JSON。匯入 App 用專案根目錄的 scripts/import_official_recipes.py。
 
-用法（需要先照 README 匯入 schema.sql、data.sql 到本機 PostgreSQL）：
+注意：正式檔 data/recipes/official_recipes.json 有 8 道人工改過菜系（燉飯、披薩等改標義式），
+這裡重新匯出的不含那些修正，不要直接覆蓋，先比對差異。
+
+用法（需要先照 README 產生 data.sql，並匯入 schema.sql、data.sql 到本機 PostgreSQL）：
   python3 db/export_catalog.py                       # 預設讀 freshchef 資料庫
-  python3 db/export_catalog.py --db freshchef_recipes --out catalog/freshchef_catalog.json
+  python3 db/export_catalog.py --db freshchef_recipes --out db/export/freshchef_catalog.json
 
 轉換規則：
 - 食材名稱：標準化名稱就是主檔名稱時用主檔寫法（薑絲→薑）；其他保留原名，再套固定清單 v2 的 NAME_FIXES（番茄→牛番茄）。
@@ -189,7 +192,7 @@ def build(db):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="freshchef")
-    ap.add_argument("--out", default=os.path.join(HERE, "..", "catalog", "freshchef_catalog.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "export", "freshchef_catalog.json"))
     a = ap.parse_args()
     rows, skipped = build(a.db)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

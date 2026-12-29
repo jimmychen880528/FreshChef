@@ -1,6 +1,6 @@
 """匯入官方食譜庫（data/recipes/official_recipes.json，共 1,723 道，預設只匯入食材都在主檔 200 樣內的）。
 
-資料檔原封不動取自 recipes-db 分支的 database/recipes/catalog/freshchef_catalog.json；要更新時換掉那個檔、重跑即可。
+資料檔由 database/recipes/db/export_catalog.py 匯出，之後有 8 道人工改標義式；要更新時換掉那個檔（保留這些修正）、重跑即可。
 大多照政府機關（農業部、衛福部、新北市衛生局等）的教材整理，另有客委會開放資料、TheMealDB 與 AI 撰寫的，畫面會依來源標示。
 預設只檢查不寫入；確認後加 --apply 才會寫進 recipe_catalog。不會刪除或修改其他來源的食譜。
   uv run python scripts/import_official_recipes.py            # 檢查，列出和現有食譜重複的菜
