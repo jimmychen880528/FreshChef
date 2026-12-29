@@ -2,7 +2,7 @@
 
 分支：`feature/expiry-mvp`｜更新日期：2026-12-18｜基於 V1.3.5 Batch 16
 
-本次以 MVP 為目標，補齊 **M4 今日推薦** 的主要流程，讓系統**不需要設定 AI 也能完整展示**。原 60 項 API 契約（`docs/FreshChef_API_V1.3.5.yaml`）未修改，新增內容皆為向下相容的擴充，詳見 [API 擴充說明](../../api_extensions.md)。
+本次以 MVP 為目標，補齊 **M4 今日推薦** 的主要流程，讓系統**不需要設定 AI 也能完整展示**。原 60 項 API 契約（`docs/FreshChef_API_V1.3.5.yaml`）未修改，新增內容皆為向下相容的擴充，詳見 [API 擴充說明](../../../api_extensions.md)。
 
 > **2026-12-18 調整：移除效期與庫存（M3）的 W1 功能。** 依分工，庫存與效期由 M3 負責同學實作。本分支先前加入的效期估算（`shelf_life_rules` 規則表與匯入腳本）、保鮮提醒 tip、估算／標示標記、首頁「還有剩嗎？」、用完後詢問加入採買清單已移除；庫存、首頁、效期通知相關檔案還原為 Batch 16 的版本（`/ingredients/estimate-expiry` 恢復為一律回「無法估算」）。今日推薦仍讀取現有的庫存資料，待 M3 完成後改接 M3 提供的函式。
 
@@ -59,7 +59,7 @@ uv run --locked python scripts/check_db.py
 |---|---|---|---|
 | 營養資料 | 食藥署 食品營養成分資料庫 2025版UPDATE1 | 2,213 | 政府資料開放授權條款第 1 版，須顯名（營養頁已附聲明） |
 
-完整出處與「上線前待確認」事項見 [docs/database/nutrition-sources.md](../../database/nutrition-sources.md)。原始下載檔（營養資料 ZIP）不納入 Git。
+完整出處與「上線前待確認」事項見 [docs/database/nutrition-sources.md](../../../database/nutrition-sources.md)。原始下載檔（營養資料 ZIP）不納入 Git。
 
 ---
 

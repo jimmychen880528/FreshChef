@@ -318,7 +318,7 @@ backend 15 個步驟（0-14）的逐步結果、commit、與規劃的差異、�
 
 | 目前名稱 | 問題 | 建議名稱 | 風險 | 建議 |
 |---|---|---|---|---|
-| `tests/test_pg_m7採買與比價.py` | 中文檔名；`m7` 是代號；與 `test_pg_shopping.py`、`test_pg_prices.py` 並存，看不出差別 | `tests/test_pg_shopping_pricing_flow.py` | Low | now（同步改 `docs/features/m7-shopping-pricing/integration.md`、`docs/product/PRD.md`） |
+| `tests/test_pg_m7採買與比價.py` | 中文檔名；`m7` 是代號；與 `test_pg_shopping.py`、`test_pg_prices.py` 並存，看不出差別 | `tests/test_pg_shopping_pricing_flow.py` | Low | now（同步改 `docs/features/archive/shopping-pricing/store-integration.md`、`docs/product/PRD.md`） |
 | `e2e/m7採買與比價_browser.py` | 同上 | `e2e/shopping_pricing_browser.py` | Low | now |
 | `Start-M6.cmd`（根目錄） | 個人機器專用，硬編碼路徑，無人引用 | 刪除，或移到 `tools/local/` | Low | now（D6） |
 | `scripts/m6_local.py` | 代號 | `scripts/local_weekly_menu.py` | Low | now |
@@ -375,7 +375,7 @@ backend 15 個步驟（0-14）的逐步結果、commit、與規劃的差異、�
 | `postman/FreshChef_Modern_Batch07.postman_collection.json` | 名稱帶 `Batch07`；`check_structure.py` 寫死 | `FreshChef.postman_collection.json` | Low-Med（gate 鎖定） | leave |
 | `templates/` | 只有 1 個 csv | `data/templates/` | Low | leave |
 | `docs/W2_M2_API.yaml`、`docs/W2_PHOTO_INTAKE_API.yaml` | 衝刺代號；被 `backend/main.py`、兩個 Dockerfile、`.dockerignore` 引用 | `photo_intake_api.yaml`、`photo_intake_extra_api.yaml` | Med | 單獨一個 PR |
-| `docs/features/m3-inventory/w1-api-draft.md`、`m4-recommendation/w1-expiry-mvp.md`、`w2-today-recommendation.md` | 衝刺週次進檔名 | `api-draft.md`、`expiry-mvp.md`、`today-recommendation.md` | Low | now |
+| `docs/features/archive/inventory/api-draft.md`、`m4-recommendation/w1-expiry-mvp.md`、`w2-today-recommendation.md` | 衝刺週次進檔名 | `api-draft.md`、`expiry-mvp.md`、`today-recommendation.md` | Low | now |
 | `docs/FreshChef_API_V1.3.5.yaml`、`docs/api_extensions.md`、`docs/archive/` 內中文檔名、`docs/product/original-spec-v1.3.5/` | 被 runtime / gate 讀取，或封存內容 | 不改 | - | leave |
 | `scripts/` 35 支平鋪 | `check_*`、`import_*`、維運、本機混在同層 | 不分層（D8），改補 `scripts/README.md` 表列用途 | High | leave |
 | `tests/test_pg_*.py`（26）與其他混在同層 | 靠檔名前綴區分 | 加 pytest marker `pg`（D9） | Med | leave |

@@ -21,7 +21,7 @@
 | GET /api/v1/shopping/items/{id}/live-prices | `m7_live_prices` | 以本人採買項目名稱即時查價，回傳 `rows`、`selected`、`basis`、`observed_at`、`keyword` |
 | POST /api/v1/shopping/restock | `m7_restock` | `RestockInput`；把已買項目寫入庫存並移出採買清單，成功回 201 與 `created`、`ingredient_ids`，任一項失敗整批回滾 |
 
-細節見 `docs/features/m7-shopping-pricing/integration.md`。這四支在 2026-12-24 前已上線，但舊版 `check_structure.py` 只掃描固定的 12 個 router 檔，漏掉了 `backend/shopping/actions.py`，因此直到本次才補登記。
+細節見 `docs/features/archive/shopping-pricing/store-integration.md`。這四支在 2026-12-24 前已上線，但舊版 `check_structure.py` 只掃描固定的 12 個 router 檔，漏掉了 `backend/shopping/actions.py`，因此直到本次才補登記。
 
 ## POST /api/v1/recipes/recommendations：AI 未設定時改由食譜資料庫推薦
 
@@ -117,7 +117,7 @@
 |------|------|------|
 | `message` | string，必填 | 這次的描述，去頭尾空白後 1～200 字 |
 | `history` | string[]，選填 | 先前的描述（只有使用者說的話），由舊到新，最多 5 則，每則 1～200 字 |
-| `diets` | string[]，選填 | 這段對話說過的飲食限制：把上一次回應的 `diets` 原樣帶回（`history` 只有 5 則，不帶會忘記）。最多 20 個；不認得的代號回 400。代號與規則見 `docs/features/m4-recommendation/diets.md` |
+| `diets` | string[]，選填 | 這段對話說過的飲食限制：把上一次回應的 `diets` 原樣帶回（`history` 只有 5 則，不帶會忘記）。最多 20 個；不認得的代號回 400。代號與規則見 `docs/features/archive/recommendation/diets.md` |
 
 超過長度、空字串或多出欄位回 400 `VALIDATION_ERROR`（與其他端點相同，不是 422）。
 
@@ -136,7 +136,7 @@
 2. 食譜庫比對：關鍵字（只展開 `synonyms` 同義詞，不用過敏用的衍生品別名，否則豆腐會展開成大豆）出現在菜名、標籤（不含「過敏原:X」）、食材或步驟就算命中；單字關鍵字（例「湯」）不比對步驟，避免「一湯匙」誤中。關鍵字之間是「任一命中」；完全找不到食譜的關鍵字當軟條件，不擋其他關鍵字。`styles` 不決定是否命中，只讓同組內命中較多關鍵字與口味的菜排前面。指名的菜**不要求有庫存食材**（例：豆腐過期了，想吃豆腐仍會列出豆腐料理並標「還缺」）。`max_minutes`：超過上限的排除；沒標時間的算符合（食譜庫只有約 1/3 標了時間），同組內排在有標時間的後面，note 後面加「；部分食譜未標示時間」。`avoid` 只看菜名、標籤、食材，只會縮小範圍；過敏、忌口照常由程式檢查，不會放寬。命中的菜照四組排序與 Qwen 排序（同今日推薦），note「從你的食譜庫找到 N 道」。
 3. 命中少於 `count` 且有 `keywords_en` 時，依英文菜名查 TheMealDB（`search.php?s=`，網址編碼），補上的菜照樣翻譯，note「食譜庫不夠，另從外部食譜補 N 道」。
 4. **有任何飲食限制時不查外部**（主管決定 1A）：適用成員只要有任何過敏、忌口或不喜歡就不查，note「家中有過敏／忌口設定，為了安全沒有搜尋外部食譜」。原因同「TheMealDB 來源」：限制是自由輸入，中文詞比不到英文食材名稱。
-5. 開了 `WEB_RECIPES_ENABLED`，且道數仍不夠或沒有一道符合全部關鍵字與口味時，上網找（見 `docs/features/m4-recommendation/w2-today-recommendation.md`），照樣檢查忌口、廚具與菜系；比食譜庫更符合描述的排最前面。note「食譜庫不夠，另由 AI 上網找到 N 道（已檢查忌口、廚具與菜系）」，有新收錄時加「；已把上網找到的 N 道存進食譜庫」。
+5. 開了 `WEB_RECIPES_ENABLED`，且道數仍不夠或沒有一道符合全部關鍵字與口味時，上網找（見 `docs/features/archive/recommendation/today-recommendation.md`），照樣檢查忌口、廚具與菜系；比食譜庫更符合描述的排最前面。note「食譜庫不夠，另由 AI 上網找到 N 道（已檢查忌口、廚具與菜系）」，有新收錄時加「；已把上網找到的 N 道存進食譜庫」。
 6. 食譜庫和外部都沒有 → 一般推薦（今日推薦的流程），note「找不到符合「…」的食譜，以下是一般推薦」；若同時被第 4 點擋下，兩句以「；」相接。
 
 **安全與隱私**：描述只送設定的 LLM（先 Gemini、失敗再本機 Qwen；上網搜尋只送關鍵字、口味與食材名稱；不含使用者 ID、姓名），不寫進 log，也不存進 `recipe_recommendations.request_json`。比對在 Python 中進行，沒有組字串的 SQL。理由仍由程式產生（見「LLM 重排」）。有 LLM 時 `prompt_version` 記 `chat-v3`，依規則時記 `catalog-v1`。
@@ -188,7 +188,7 @@
 - 換算在存檔前完成，所以推薦結果、GET /recipes/{id} 與料理日記的數量一致。
 - 加入採買清單（POST /shopping/from-recipe）時 `quantity` 仍必須是大於 0 的數字（不可送 null）；遇到「適量」請由使用者輸入，預設 1。
 
-## W2 M4：今日推薦第二週（細節與決定見 `docs/features/m4-recommendation/w2-today-recommendation.md`）
+## W2 M4：今日推薦第二週（細節與決定見 `docs/features/archive/recommendation/today-recommendation.md`）
 
 `POST /recipes/recommendations` 與 `POST /recipes/chat` 的請求：
 

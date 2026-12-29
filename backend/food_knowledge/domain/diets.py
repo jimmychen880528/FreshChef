@@ -4,7 +4,7 @@
 - 只做文字比對，看不出商品的隱藏成分，所以每種限制都附提醒。寧可少列，不可列出不能吃的。
 - 狀態是一個字串清單：TABLE 的代號，或「allergy:花生」「no:香菜」。前端每次帶回來（history 只留 5 則，會忘記），
   不寫進資料庫與 log（信仰、懷孕、病史是敏感資料）。
-- 規則來源見 docs/features/m4-recommendation/diets.md。清真與潔食只是避開禁忌食材，不等於認證。
+- 規則來源見 docs/features/archive/recommendation/diets.md。清真與潔食只是避開禁忌食材，不等於認證。
 """
 import re
 from .synonyms import norm

@@ -26,7 +26,7 @@ M6 使用專案專屬的 m6_markets 資料卷，重建 API 會保留快取。啟
 
 > **最新更新（2026-12-18）｜W1：今日推薦、AI 排序、對話找食譜、依人數換算份量**
 > 從食譜資料庫推薦，並依食材齊全、廚具、即期食材排序；可選用本機 Qwen（Ollama）排序並附推薦理由，也可串接 TheMealDB；新增「用說的找食譜」對話框；食譜依人數換算份量。沒裝 AI 也能用（自動改用規則排序）。效期與庫存（M3）由負責同學實作，本分支不含。升級需先執行 `alembic upgrade head`。
-> 👉 [W1 更新說明](docs/features/m4-recommendation/w1-expiry-mvp.md)｜[AI 推薦與食譜更新說明](docs/features/m4-recommendation/ai-recipes-chat.md)
+> 👉 [W1 更新說明](docs/features/archive/recommendation/expiry-estimation.md)｜[AI 推薦與食譜更新說明](docs/features/archive/recommendation/ai-recipes-chat.md)
 
 ---
 
@@ -51,7 +51,7 @@ Linux 若缺系統函式庫，請在安裝指令的字尾使用 `install --with-
 
 登入後開啟「賣場比價」，輸入「雞肉」並選擇好市多。商品數量和價格取決於當下的公開頁面。若同時啟用 M6 大批量行情更新，可設定 `M6_SKIP_BROWSER_REFRESH=1`，讓 M7 即時查詢專用瀏覽器，M6 背景更新使用其餘來源。
 
-本機 W2 食材辨識測試請從 [W2 M2 啟動與驗收](docs/features/m2-photo-intake/local-setup.md) 開始。該流程會使用獨立的 Docker 專案及資料庫。
+本機 W2 食材辨識測試請從 [W2 M2 啟動與驗收](docs/features/archive/photo-intake/local-setup.md) 開始。該流程會使用獨立的 Docker 專案及資料庫。
 
 **V1.3.5 最終交付候選版**（不是已完成全部實機驗收的正式部署）。保留 Batch 01～14、原 60 項契約、29 張業務表、十二份原交接文件。新增候選驗收工具、隔離展示 Compose、使用及交付手冊與來源 SHA256 清單。V1.4.0 Agentic RAG 不在本批。
 
@@ -409,4 +409,4 @@ uv run python scripts/import_nutrition.py "C:\你的資料夾\nutrition.csv" --s
 ### M5 偏好記憶更新（2026-12-22；已整合 M4 開關）
 本版本以原 FreshChef-M1- 為主，附上使用者提供的 1,723 道食譜 JSON，新增會員五星評價、料理日記、智慧推薦及一週食譜的個人化偏好。
 升級：`uv run --locked alembic upgrade head` → `uv run --locked python scripts/import_freshchef_catalog.py --apply`。
-智慧推薦需勾選「套用偏好」才會以評價排序、排除 1–2 星；一週食譜仍使用偏好。詳見 [M5 偏好記憶安裝與驗收手冊](docs/features/m5-preference/preference-memory.md)。不需重新訓練 LLM、刪除資料庫或更換原 .env。
+智慧推薦需勾選「套用偏好」才會以評價排序、排除 1–2 星；一週食譜仍使用偏好。詳見 [M5 偏好記憶安裝與驗收手冊](docs/features/archive/preference/preference-memory.md)。不需重新訓練 LLM、刪除資料庫或更換原 .env。
