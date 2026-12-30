@@ -129,6 +129,7 @@ def catalog_recipes(rows, data, foods, tools, restrictions, require_stock=True):
         if conflict(allergens, restrictions, {"allergen"}):
             continue
         recipe["minutes"] = row["minutes"]
+        recipe["eaters"] = diets.eaters(row, said) if said else ""
         # 外部來源（TheMealDB）的標記，給後續翻譯與回應使用；資料庫食譜沒有這些欄位。
         recipe["source"] = row.get("source") or CATALOG_MODEL
         recipe["source_url"] = row.get("source_url")

@@ -116,6 +116,7 @@ def salvage(reply) -> Wish:
 
 
 REFUSE = re.compile(r"不|別|沒|無|除了|免|避|少|過敏|討厭|戒|怕")
+HARMS = re.compile(r"疹|癢|拉肚子|不舒服|吐|腫|喘")
 KETCHUP = re.compile(r"\b(?:ketchup|sauce|paste|puree|juice|powder)\b", re.I)
 ADDS = re.compile(r"加|也|還|再|一起|配|搭|跟|和|同時")
 MUST_STYLES = ("涼拌", "辣", "蒸", "炸", "烤", "滷", "燉", "煎", "炒")
@@ -129,6 +130,60 @@ PEOPLE = re.compile(
 )  # 「和印尼看護一起吃，她不碰豬肉」：不要的是豬肉，不是印尼
 
 
+def known_word(word: str) -> bool:
+    return is_food(word) or word in DISH_FORMS or word in STYLE_WORDS
+
+
+def ordered(word: str, message: str) -> bool:
+    """整句就是這個詞，或前面有「想吃、有沒有」這類說法。"""
+    return FILLER.sub("", message) == FILLER.sub("", word) or bool(
+        re.search(r"(?:想要?[吃喝煮做]?|要[吃喝]|有沒有|推薦|來)[點個一份碗道些]*" + re.escape(word), message)
+    )
+
+
+# 只是回應、沒有新的需求：照上一句再列。
+ACK = re.compile(
+    r"^(?:好|好的|好喔|好啊|好啦|嗯+|喔+|ok|okay|謝謝|謝謝你|感謝|再來|還有嗎|然後呢|可以|沒問題|了解)(?:[，,\s]*(?:找到了|就這樣|這樣就好))?[\s。.！!？?~～]*$",
+    re.I,
+)
+
+
+# 接著上一句補一個條件：「有沒有雞肉的」「用烤的」「牛肉的」。說「想吃、換、改」的是新的需求。
+PATCH = re.compile(
+    r"^(?:那|有沒有|有|用|最好|是)*(?!.*(?:想|換|改|不|別))[^，,。；;\s]{1,5}的(?:嗎|呢|吧)?[\s。！!？?]*$"
+)
+
+
+def carry(wish: Wish, message: str, history=()) -> Wish:
+    """這次只補了條件（不要辣、15 分鐘內）、沒說想吃什麼時，留著上一句說的食材與湯麵飯；說不要的不留。"""
+    if history and PATCH.match(message) and not GENERIC.match(message):
+        before = rule_wish(traditional(history[-1]))
+        has_food = any(is_food(w) for w in wish.keywords_zh)
+        words = [*wish.keywords_zh, *wish.styles]
+        kept = [
+            w
+            for w in (before.keywords_zh if before else ())
+            if w not in words
+            and (w in DISH_FORMS or (is_food(w) and not has_food))
+            and not any(k.endswith(w) for k in words)
+            and not any(w == a or same_food(w, a) or contains([a], w) for a in wish.avoid)
+        ]
+        if words and kept:
+            return wish.model_copy(update={"keywords_zh": [*wish.keywords_zh, *kept][:5]})
+    if not history or wish.keywords_zh or wish.styles or GENERIC.match(message) or wish.intent == "settings":
+        return wish
+    if not (wish.avoid or wish.max_minutes):
+        return wish
+    before = rule_wish(traditional(history[-1]))
+    kept = [
+        w
+        for w in (before.keywords_zh if before else ())
+        if (is_food(w) or w in DISH_FORMS)
+        and not any(w == a or same_food(w, a) or contains([a], w) for a in wish.avoid)
+    ]
+    return wish.model_copy(update={"keywords_zh": kept})
+
+
 def repair(wish: Wish, message: str, history=()):
     """小模型常犯的錯由程式改回來：寫簡體（番茄汤）、把菜和形式黏在一起（番茄湯）、自己加食材或「不要湯」、漏掉「湯」、番茄寫成番茄醬。
     改掉食材時，英文關鍵字也一併處理：加工品的 sauce／paste 拿掉；分不出哪個字是多加的食材，就整組不用。"""
@@ -140,6 +195,10 @@ def repair(wish: Wish, message: str, history=()):
         "，".join(c for c in re.split("[，,。；;\n]", message) if not PAST.search(c))
     )  # 程式自己從這次的話認出來的
     sure = now.keywords_zh if now else []
+    # 「太辣了，不要辣」「麵不要」「香菜看到就想吐」：句子裡真的有不要的意思、模型也只寫在 avoid 時，相信模型。
+    if REFUSE.search(message) or HARMS.search(message):
+        denied = {traditional(w) for w in wish.avoid} - {traditional(w) for w in wish.keywords_zh}
+        sure = [w for w in sure if w not in denied]
     named = [
         re.sub("(?<=..)(?:料理|菜色|食譜)$", "", traditional(w)) for w in wish.keywords_zh
     ]  # 「牛奶料理」→ 牛奶：食譜不會寫「料理」
@@ -186,7 +245,8 @@ def repair(wish: Wish, message: str, history=()):
     refused = [w for w in (now.avoid if now else ()) if is_food(w) and w not in sure]
     words = [w for w in words if not any(same_food(w, r) for r in refused)]
     if not (words or wish.styles or wish.avoid or wish.max_minutes or refused):
-        words = [w for w in sure if w != "飯"]  # 飯不補：「今天想煮飯」多半是指做菜
+        # 飯不補：「今天想煮飯」多半是指做菜。不認得的詞要是真的在點菜才補，不然會把句子碎片（爸媽也、們自己）當菜名。
+        words = [w for w in sure if w != "飯" and (known_word(w) or ordered(w, message))]
     # 只說「想吃辣的」：口味就是條件，不能只拿來排序，不然會混進不辣的菜。
     if not words:
         words = [
@@ -194,7 +254,14 @@ def repair(wish: Wish, message: str, history=()):
         ]  # 模型漏掉使用者說的食材也補回來
     missing = [w for w in sure if w in DISH_FORMS and w != "飯" and not any(k.endswith(w) for k in words)]
     words = [*words[: 5 - len(missing)], *missing]
-    styles = [w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words]
+    if NO_FIRE.search(message) and not any(w in ("涼拌", "沙拉") for w in words):
+        words = [*words[:4], "涼拌"]
+    styles = [
+        w for w in dict.fromkeys(traditional(w) for w in wish.styles) if w not in words and w not in ("隨便", "都可以")
+    ]
+    if any(w in HOT_SOUP for w in styles):
+        styles = [w for w in styles if w not in HOT_SOUP]
+        words = list(dict.fromkeys([*words, "湯"]))[:5]
     english = (
         [] if added else wish.keywords_en if plain == named else [w for w in wish.keywords_en if not KETCHUP.search(w)]
     )
@@ -202,7 +269,8 @@ def repair(wish: Wish, message: str, history=()):
     wanted = "" if REFUSE.search(said) else traditional("\n".join(history))
     avoid = [w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure and w not in wanted]
     avoid = list(dict.fromkeys([*(w for w in avoid if not PEOPLE.search(w)), *refused]))[:5]
-    return wish.model_copy(update={"keywords_zh": words, "styles": styles, "keywords_en": english, "avoid": avoid})
+    fixed = wish.model_copy(update={"keywords_zh": words, "styles": styles, "keywords_en": english, "avoid": avoid})
+    return carry(fixed, message, history)
 
 
 @lru_cache(maxsize=1)
@@ -221,8 +289,13 @@ def traditional(text: str) -> str:
     return re.sub("面$", "麵", text.replace("咖喱", "咖哩"))  # 「牛肉面」的面 Big5 也有，單獨處理
 
 
+HOT_SOUP = ("熱湯", "湯品", "湯類", "湯水")  # 食譜只會寫「湯」
+
+
 def split_form(word: str) -> list[str]:
     """「番茄湯」→ 番茄、湯：分開才會要求兩個都符合（chooser）。前半不是食材的菜名（蛋花湯、咖哩飯）不拆。"""
+    if word in HOT_SOUP:
+        return ["湯"]
     head, form = word[:-1], word[-1:]
     return [head, form] if form in DISH_FORMS and (head in SHORT_FOODS or is_food(head)) else [word]
 
@@ -235,7 +308,7 @@ def said_food(word: str, said: str) -> bool:
 # 「有沒有湯」「要不要喝湯」是在問，不是不要；「不要蝦、蟹跟花枝」三樣都不要；「不要辣的湯」只有辣是不要的。
 _UNWANTED = r"(?:(?!的|想|但|可以|料理|食譜)[^，,。；;、\s和跟與或及]){1,6}"
 NEGATIVE = re.compile(
-    r"(?:(?<!要)不要|(?<![能可以敢要])不(?:能|可以?|敢|太敢)(?:再)?(?:吃|喝|碰|有|加|放)+|不能太?(?=[辣鹹油甜])|不想?[吃喝]|不碰|不(?:喜歡|愛)[吃喝]?|討厭|不想要|別[放給煮做]|除了|不是|不加|不含|(?<![有能])沒有|不太?(?=辣))(?:放|加|有|太)?("
+    r"(?:(?<!要)不要|(?<![能可以敢要])不(?:能|可以?|敢|太敢)(?:再)?(?:吃|喝|碰|有|加|放)+|不能太?(?=[辣鹹油甜])|不想?[吃喝]|不碰|不(?:喜歡|愛)[吃喝]?|討厭|不想要|不想(?=[烤炸炒煎滷])|別[放給煮做]|除了|不是|不加|不含|(?<![有能])沒有|不太?(?=辣))(?:放|加|有|太)?("
     + _UNWANTED
     + r"(?:[、和跟與或及]"
     + _UNWANTED
@@ -243,7 +316,7 @@ NEGATIVE = re.compile(
 )
 MINUTES = re.compile(r"(\d{1,3})\s*分鐘")
 FILLER = re.compile(
-    r"請問|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
+    r"請問|不知道|不曉得|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
     r"怎麼|如何|料理|食譜|菜色|今天|今晚|晚餐|午餐|早餐|冰箱|剩下|還有|裡|的|了|嗎|呢|吧|啊|用|跟|和|與|或|家裡|簡單|以內|內|好|隨便|都|"
     r"生成|產生|列出|所有|全部|食材|材料|東西|[\s，,。.！!？?、；;：:]"
 )
@@ -277,8 +350,40 @@ def short_words(rest):
     return [*found, *beside]
 
 
+# 說法先整理成下面的規則看得懂的樣子。
+TIDY = (
+    (re.compile(r"蕃茄"), "番茄"),
+    (re.compile(r"粗(?=[牛豬雞羊魚蝦蛋辣]|海鮮)"), "吃"),  # 「不粗牛」
+    (re.compile(r"一個半小時"), "90 分鐘"),
+    (re.compile(r"半個?小時"), "30 分鐘"),
+    (re.compile(r"(?:一|1)\s*個?小時"), "60 分鐘"),
+    (re.compile(r"不是完全不能?吃?辣|(?:小|微|一點點?)辣(?:也|都|還)?(?:可以|能接受|沒關係|ok)", re.I), "，"),
+    (re.compile(r"(?<!不)但是?|可是|其他|以外|之外|喔|啦|耶"), "，"),
+)
+DRINK_HOT = re.compile(r"喝[^，,。；;\s]{0,4}[熱暖]的?(?=$|[，,。；;！!？?\s嗎呢吧])")  # 「想喝點熱的」就是想喝湯
+NO_FIRE = re.compile(r"(?:不想|不用|不要|不能|不必|免)開火")
+BACKWARD = re.compile(
+    r"(?:(?<=^)|(?<=[，,。；;、\s]))([^，,。；;、\s不]{1,6}?)的?(?:也|都|就)?不要(?=$|[了，,。；;、！!？?\s])"
+)
+TIRED = re.compile(r"(?:我|最近|已經)*([^，,。；;、\s]{1,8}?)(?:都|也|已經)?吃(?:到|得)?(?:很|好)?膩了?")
+DISGUST = re.compile(r"(?:看|聞)到.{0,3}想吐")
+
+
+def tidy(message: str) -> str:
+    for pattern, new in TIDY:
+        message = pattern.sub(new, message)
+    message = BACKWARD.sub(
+        lambda m: "不要" + m.group(1) if known_word(m.group(1)) or m.group(1) in SHORT_FOODS else m.group(0), message
+    )
+    has_food = lambda w: any(w.startswith(n) or w.endswith(n) for n in (*food_names(), *SHORT_FOODS))
+    return TIRED.sub(lambda m: f"不要{m.group(1)}" if has_food(m.group(1)) else m.group(0), message)
+
+
 def rule_wish(message: str):
     """AI 不能用時的替代：從句子裡認出食材（單字也可以）、口味做法、「不要…」與分鐘數；都認不出來回 None。"""
+    message = tidy(message)
+    cold, hot = NO_FIRE.search(message), DRINK_HOT.search(message)
+    message = DRINK_HOT.sub("喝", NO_FIRE.sub(" ", message))
     avoid = [w for m in NEGATIVE.finditer(message) for w in re.split("[、和跟與或及]", m.group(1))][:5]
     rest = NEGATIVE.sub(" ", message)
     minutes = MINUTES.search(rest)
@@ -303,6 +408,14 @@ def rule_wish(message: str):
         found, styles = styles, []  # 只說口味或做法（想吃辣的、蒸的）：就用它找
     if not found:  # 不是認得的食材：把語助詞拿掉，剩下像菜名的字（咖哩、麻婆…）
         found = [w for w in FILLER.sub(" ", rest).split() if 2 <= len(w) <= 8]
+    avoid = [re.sub("(?<=.)[了啦喔啊]+$", "", w) for w in avoid]
+    found = [w for w in found if w not in avoid]  # 「太辣了，不要辣」
+    if DISGUST.search(message):
+        avoid += [w for w in found if is_food(w)]
+        found = [w for w in found if w not in avoid]
+    if hot or cold:  # 句子裡其他的多半是心情天氣（今天好冷喔），只留認得的
+        found = [w for w in found if known_word(w)]
+        found += [w for w, yes in (("湯", hot), ("涼拌", cold)) if yes and w not in found]
     limit = int(minutes.group(1)) if minutes else None
     if not found and not (limit or avoid):
         return None
@@ -447,6 +560,12 @@ COUNT = re.compile(_NUM + r"\s*(?:道|樣|個|種)(?:菜|料理|食譜|菜色)")
 COUNT_BARE = re.compile(_NUM + r"\s*道")
 _ZH = {"一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 
+# 「有一位吃素」「其中兩個人不吃牛」說的是其中幾個人，不是用餐人數。
+SOME = re.compile(
+    rf"(?:其中|另外|其[他它])的?{_NUM}\s*(?:個人?|位|人)"
+    r"|(?:一|1)\s*(?:個人?|位|人)(?=(?:是|要|會|只)*(?:吃[^，,。\s]{0,3}素|不吃|不能|不敢|不喝|對[^，,。\s]+過敏|懷孕))"
+)
+
 
 def number(text: str) -> int:
     text = text.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
@@ -465,7 +584,7 @@ def amounts(message: str) -> dict:
     """這次的話裡說的人數與道數：{"servings":4,"count":5}，沒說的不放。「一道」通常只是「一道菜」的說法，不改道數。"""
     text = traditional(message)
     out = {}
-    if m := SERVINGS.search(text):
+    if m := SERVINGS.search(SOME.sub(" ", text)):
         out["servings"] = max(1, min(12, number(m.group(1))))
     m = COUNT.search(text) or COUNT_BARE.search(text)
     if m and m.group(1) != "一":
@@ -486,14 +605,21 @@ def without_amounts(text: str) -> str:
     return rest if FILLER.sub("", rest) else ""
 
 
-def understood(wish: Wish):
-    """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。"""
+def really_refused(word: str, said: str) -> bool:
+    """「不要X」是不是使用者的意思。實測「想喝點熱的，今天好冷」被模型寫成「不要熱」。
+    食材一律算；其他的要使用者真的說過不要，或說吃了不舒服。"""
+    return is_food(word) or bool((REFUSE.search(said) or HARMS.search(said)) and re.search(r"[\u4e00-\u9fff]", word))
+
+
+def understood(wish: Wish, said: str | None = None):
+    """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。
+    said（使用者的原話）有給時，不顯示模型誤加的「不要X」；只影響顯示，篩選照舊（只會更嚴，不會放寬）。"""
     return "、".join(
         [
             *wish.keywords_zh,
             *wish.styles,
             *([f"{wish.max_minutes} 分鐘內"] if wish.max_minutes else []),
-            *(f"不要{a}" for a in wish.avoid),
+            *(f"不要{a}" for a in wish.avoid if said is None or really_refused(a, said)),
         ]
     )
 

@@ -69,17 +69,22 @@ def run(
     reader=None,
     lead=(),
     avoid=(),
+    only=None,
 ):
     """候選 → LLM 排序 → 翻譯 → 重新檢查 → 存檔；回傳 (回應列, 模型名稱, 偏好套用狀態)。extra(r) 會接在理由後面（不存資料庫）。"""
     with authorized(claims) as (s, u, _):
         today = clock.today()
-        candidates, foods = candidates_for(s, u.id, data, today, external, wish, reader, lead=lead, avoid=avoid)
+        candidates, foods = candidates_for(
+            s, u.id, data, today, external, wish, reader, lead=lead, avoid=avoid, only=only
+        )
     picks, model = choose(llm, candidates, foods, today, data, data["count"])
     picks = [translate(llm, r) if r.get("needs_translation") else r for r in picks]
     # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。
     with authorized(claims) as (s, u, _):
         today = clock.today()
-        fresh, fresh_foods = candidates_for(s, u.id, data, today, external, wish, reader, lead=lead, avoid=avoid)
+        fresh, fresh_foods = candidates_for(
+            s, u.id, data, today, external, wish, reader, lead=lead, avoid=avoid, only=only
+        )
         final = refresh(picks, fresh, days_left(fresh_foods, today), data["count"])
         state = preference_state(data, preferences_for(s, u.id, data, reader))
         saved = store_rows(s, u.id, data, model, version if model != RULE_MODEL else CATALOG_VERSION, final)

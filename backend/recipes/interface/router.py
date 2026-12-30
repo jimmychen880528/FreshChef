@@ -20,9 +20,13 @@ from ..infrastructure.web_recipes import WebSource, get_web_recipe_source, SOURC
 from ..infrastructure.library import save_web_recipes
 from ..domain.taste import PreferenceReader, dish_key
 from ..application.preferences import get_preference_reader
-from ..domain.chat_settings import asks_settings, settings, describe
+from ..application import ideas
+from ..infrastructure.dish_finder import get_dish_finder, get_idea_llm
+from ..domain.chat_settings import UNSET, UNSET_NOTE, asks_settings, settings, describe
 from ..application.chat import (
     CHAT_PROMPT_VERSION,
+    ACK,
+    carry,
     parse,
     rule_wish,
     understood,
@@ -44,6 +48,7 @@ from ..application.candidates import (
     SEEN,
     candidates_for,
     catalog_row,
+    catalog_rows,
     details,
     held_back,
     main_blocked,
@@ -99,6 +104,8 @@ def chat(
     source: RecipeSource | None = Depends(get_recipe_source),
     web: WebSource | None = Depends(get_web_recipe_source),
     reader: PreferenceReader = Depends(get_preference_reader),
+    finder: ideas.DishFinder | None = Depends(get_dish_finder),
+    thinker: LLMClient | None = Depends(get_idea_llm),
 ):
     """對話推薦：描述想煮什麼 → AI（先 Gemini、再本機 Qwen）解析成關鍵字 → 先找食譜庫，不夠且沒有任何飲食限制時再依菜名找 TheMealDB，
     還是不夠就 AI 上網找（檢查通過才列出）。問「我現在勾了什麼」時由程式回答目前設定，不推薦食譜。
@@ -163,6 +170,10 @@ def chat(
             if not items:
                 note = note.replace("以下是一般推薦", "也沒有其他符合飲食限制的菜")
             note += f"；{diets.note(limits)}"
+            if diets.SHARED in limits and items:
+                n_veg = sum(diets.veg_label(limits) in r["reason"] for r in items)
+                if n_veg in (0, len(items)):
+                    note += "；這次沒有找到" + ("葷的菜" if n_veg else "吃素的人能吃的菜")
         return ok(
             {
                 "recipes": items,
@@ -187,6 +198,67 @@ def chat(
         with authorized(claims) as (s, u, _):
             return candidates_for(s, u.id, {**data, **change}, clock.today(), rows, wish, reader)[0]
 
+    def ideas_for():
+        """食譜庫沒有寫使用者的說法時，請 AI 想菜再找相近的；不適用、失敗或找不到就回 None，照原本的流程走。"""
+        with authorized(claims) as (s, u, _):
+            if not ideas.wanted(wish, message, lambda words: unknown_words(s, [], Wish(keywords_zh=words[:5]))):
+                return None
+        thought = ideas.think(thinker, message, history)  # 等 AI 時不佔用資料庫交易
+        if thought is None:
+            return None
+        if not thought.food and not wish.avoid and not ideas.FOOD_TALK.search(message):
+            return ([], RULE_MODEL, "off"), "我只能幫你找食譜。可以說說想吃什麼，例如「想喝點熱的」「冰箱有雞蛋和番茄」"
+        rest = Wish(avoid=[*wish.avoid, *thought.avoid][:5], max_minutes=wish.max_minutes)
+        with authorized(claims) as (s, u, _):
+            # 先做完忌口、過敏、飲食限制等檢查，再從剩下的菜裡找相近的；看過的（換一批）不再列。
+            rows = catalog_rows(s)
+            allowed, _ = candidates_for(
+                s, u.id, {**data, "count": len(rows)}, clock.today(), [], rest, reader, pad=False
+            )
+            safe = {dish_key(r["title"]) for r in allowed if r["group"][0] != SEEN}
+            rows = [r for r in rows if dish_key(r["title"]) in safe]
+            if thought.named:
+                found = ideas.closest(wish.keywords_zh, rows, data["count"], finder)
+            elif diets.SHARED in limits:  # 葷素各挑一半
+                half = (data["count"] + 1) // 2
+                kinds = {k: [r for r in rows if diets.eaters(r, limits) == k] for k in ("veg", "meat")}
+                found = ideas.pick(thought, kinds["veg"], half, finder)
+                found += ideas.pick(thought, kinds["meat"], data["count"] - len(found), finder)
+                if len({diets.eaters(r, limits) for r in rows if r["title"] in {f.title for f in found}}) < 2:
+                    return None  # 只想得到葷的或素的：照原本的流程，兩種都會有
+            else:
+                found = ideas.pick(thought, rows, data["count"], finder)
+        if not found:
+            return None
+        by_dish = {dish_key(f.title): f.idea for f in found}
+        result = run(
+            claims,
+            data,
+            None,  # 菜已經依需求挑好，不用再請 AI 排序
+            clock,
+            [],
+            rest,
+            ideas.IDEAS_PROMPT_VERSION,
+            lambda r: (
+                ("；和你說的「" if thought.named else "；AI 想到「") + idea + ("」相近" if thought.named else "」")
+                if (idea := by_dish[dish_key(r["title"])])
+                else "；是你要的甜湯"
+            ),
+            reader,
+            only=set(by_dish),
+        )
+        if not result[0]:
+            return None
+        thoughts = "、".join(dict.fromkeys(f.idea for f in found if f.idea) or thought.dishes)
+        note = f"AI 依你說的情況，想到{thoughts}，從你的食譜庫找到 {len(result[0])} 道相近的菜"
+        if thought.named:
+            note = f"食譜庫沒有「{thoughts}」，找到名字相近的 {len(result[0])} 道"
+        if len(result[0]) < data["count"]:
+            note += f"，少於你選的 {data['count']} 道"
+        if wish.max_minutes is not None and any(r.get("minutes") is None for r in result[0]):
+            note += "；部分食譜未標示時間"
+        return result, note
+
     def count_asked(wish):
         """這句話說要用的庫存（asked_stock）就是這次的優先食材，取代表單的勾選；沒說到任何庫存時沿用表單的勾選。
         全部庫存本來就算有，這裡只影響排序，不改表單（不回傳 ingredient_ids）。"""
@@ -207,7 +279,12 @@ def chat(
     if asks_settings(body.message):
         return reply(answer, SETTINGS_SAID, describe(now))  # 不必等 AI
 
+    if UNSET.search(body.message):
+        return reply(answer, SETTINGS_SAID, UNSET_NOTE)
+
     def clean(t):
+        if ACK.match(t.strip()):
+            return ""
         t = without_stock_words(t)
         if t:
             t = without_amounts(t)
@@ -216,8 +293,9 @@ def chat(
 
     message = clean(body.message)
     history = [h for h in map(clean, body.history) if h]
-    # 先說「想吃豆腐」、再說「我吃素」：延續上一句想吃的，只加上限制；吃素時上一句是葷的就不延續。
-    if not message and history and limits and not (diets.meatless(limits) and diets.meaty(history[-1])):
+    # 這句只有道數、人數、飲食限制或「用冰箱有的」，沒說想吃什麼（「想喝熱湯」→「推薦 10 道，4 人份」）：
+    # 延續上一句想吃的，只改這些設定；吃素時上一句是葷的就不延續。
+    if not message and history and not (diets.meatless(limits) and diets.meaty(history[-1])):
         message = history.pop()
     wish = parse(llm, message, history, now) if message else Wish()
     if wish is not None:
@@ -233,9 +311,17 @@ def chat(
         wish is None
     ):  # AI 沒設定或失敗：認得出食材就用關鍵字比對，否則一般推薦；都不再等 LLM，橫幅與 note 一致顯示「依規則」
         keyword = rule_wish(message)
+        if keyword is not None:
+            keyword = carry(keyword, message, history)
+        elif (
+            history
+            and diets.without_words(body.message) != body.message
+            and not (diets.meatless(limits) and diets.meaty(history[-1]))
+        ):  # 「朋友對蝦過敏，他今天會來」：只多了飲食限制，照上一句想吃的找
+            keyword = rule_wish(history[-1])
         if keyword is None:
             count_asked(Wish())
-            return reply(general(), "", "AI 暫時無法使用，以下是一般推薦")
+            return reply(general(), "、".join(map(diets.label, diets.shown(limits))), "AI 暫時無法使用，以下是一般推薦")
         wish, llm, prefix = keyword, None, "AI 暫時無法使用，改用關鍵字比對；"
     count_asked(wish)
     said = "、".join(
@@ -243,13 +329,16 @@ def chat(
             None,
             [
                 *map(diets.label, diets.shown(limits)),
-                understood(wish),
+                understood(wish, "\n".join([*body.history, body.message])),
                 "只用現有食材" * only,
                 *([f"{applied['servings']} 人份"] if "servings" in applied else []),
                 *([f"{applied['count']} 道"] if "count" in applied else []),
             ],
         )
     )
+    if finder is not None and thinker is not None and llm is not None:
+        if (answered := ideas_for()) is not None:
+            return reply(answered[0], said, answered[1])
     blocked = False
     lead = set()
     lacking = 0
@@ -270,12 +359,11 @@ def chat(
         return max((meets(r) for r in rows if r["group"][0] != SEEN), default=0)
 
     best = top(hits)
-    if hits and best < len(wants):  # 更符合的菜可能因為缺料排在候選名單以外：先在整個食譜庫找，有就不必上網
+    if hits and len(wants) > 1:  # 更符合的菜可能因為缺料排在候選名單以外：先在整個食譜庫找，有就不必上網
         wide = hits_for(external, count=len(hits) + 500)
-        most = top(wide)
-        if most > best:
-            best = most
-            lead = {dish_key(r["title"]) for r in wide if meets(r) == most}
+        best = top(wide)
+        if best:  # 先看符合幾項、再看庫存：「雞腿、烤的」要先列烤雞腿，不是食材齊全的咖哩雞
+            lead = {dish_key(r["title"]) for r in wide if meets(r) == best}
     if wants and web is not None and (unseen(hits) < data["count"] or best < len(wants)):
         blocked = False  # 網路食譜是中文，忌口檢查得到，有飲食限制也能查
         none = [k for k in wants if not any(hit(r, k) for r in hits)]  # 食譜庫一道都沒有的條件

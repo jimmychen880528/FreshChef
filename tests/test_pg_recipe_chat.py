@@ -160,6 +160,13 @@ def test_recipe_chat(monkeypatch):
         assert full(out) and "豆腐煲" not in titles
 
 
+        # 7c. 實測「想喝熱湯」→「推薦10道，4人份」忘了湯：這句沒說想吃什麼時，延續上一句，只改道數與人數
+        for said in ("可以推薦2道嗎，我要煮4人份","用我冰箱有的食材煮"):
+            out,titles=ask(said,{"keywords_zh":["蛋花湯-"+tag]},history=["昨天吃麵","想喝熱湯","5道"])
+            assert titles==["蛋花湯"] and [(p["message"],p["history"]) for p in llm[0].parsed]==[("想喝熱湯",["昨天吃麵"])]
+        out,_=ask("可以推薦2道嗎，我要煮4人份",{"keywords_zh":["蛋花湯-"+tag]},history=["想喝熱湯"])
+        assert out["applied"]=={"servings":4,"count":2} and out["understood"]==f"蛋花湯-{tag}、湯、4 人份、2 道"
+
         # 8. 長度限制：沿用既有契約 400 VALIDATION_ERROR
         base={"servings":2,"message":"湯"}
         for bad in ({"message":"湯"*201},{"message":""},{"history":["湯"]*6},{"history":["湯"*201]},{"reply":"x"}):

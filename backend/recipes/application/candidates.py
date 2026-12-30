@@ -24,7 +24,7 @@ from ..infrastructure.web_recipes import fits, SOURCE as WEB_SOURCE, NOTE as WEB
 from ..domain.taste import dish_key
 from ..application.chat import chooser, prefer, hit, Wish
 from ..application.translate import FAILED_NOTE
-from ...food_knowledge.api import canonical
+from ...food_knowledge.api import canonical, diets
 from ..infrastructure.rating_store import rating_for
 
 
@@ -136,19 +136,22 @@ def catalog_rows(s):
     return [catalog_row(r) for r in SqlCatalogRepository(s).all()]
 
 
-def candidates_for(s, uid, data, today, external_rows, wish=None, reader=None, pad=True, lead=(), avoid=()):
+def candidates_for(s, uid, data, today, external_rows, wish=None, reader=None, pad=True, lead=(), avoid=(), only=None):
     """程式篩候選：資料庫＋外部食譜 →（對話推薦時先依 wish 篩）→ 忌口／過敏／難度檢查 → 套用偏好（開關有開才做）
     → 依「偏好 → 食材 → 廚具 → 即期」排序，取前 candidate_limit 道。
 
     對話推薦：指名的菜不要求有庫存食材；同組內命中較多關鍵字與口味的排前面。
     一般推薦：用得到庫存的菜不到 count 道、又允許缺料時，補「沒有庫存食材」的菜（pad），排在最後並在理由註明（B-M4-2）。
     換一批（exclude_titles）：看過的菜排到最後，沒看過的不夠時才會再出現。
-    lead：比其他候選更符合描述的菜（dish_key）；排在最前面，不然缺料時會被食材齊全、但不符合的菜擠掉。"""
+    lead：比其他候選更符合描述的菜（dish_key）；排在最前面，不然缺料時會被食材齊全、但不符合的菜擠掉。
+    only：只從這些菜（dish_key）裡挑；忌口、過敏等檢查照樣全部要過。"""
     seen = {dish_key(t) for t in data.get("exclude_titles") or ()}
     foods, tools, owned_tool_ids, restrictions = snapshot(s, uid, data, today)
     usable = {t["name"] for t in tools if t["id"] in usable_tools(owned_tool_ids, data.get("kitchenware_ids"))}
     # 網路食譜一定要做得出來：需要的廚具都在可用廚具裡（完全沒設定廚具時不篩）。
     rows = catalog_rows(s) + [r for r in external_rows if r.get("source") != WEB_SOURCE or fits(r, usable)]
+    if only is not None:
+        rows = [r for r in rows if dish_key(r["title"]) in only]
     if wish is not None:
         rows = chooser(wish)(rows)
     if avoid:
@@ -196,11 +199,37 @@ def candidates_for(s, uid, data, today, external_rows, wish=None, reader=None, p
             for r in pick(False)
             if dish_key(r["title"]) not in have
         ]
+    shared = diets.SHARED in (data.get("diets") or ())
+    if shared and out and only is None:
+        # 說了「其他人想吃雞肉」時，符合的可能全是葷的：另外補吃素的人能吃的（反過來也一樣）。
+        rows = catalog_rows(s)
+        if wish is not None and wish.avoid:
+            rows = chooser(Wish(avoid=wish.avoid))(rows)
+        lacking = {"veg", "meat"} - {r["eaters"] for r in out}
+        have = {dish_key(r["title"]) for r in out}
+        out += (
+            [r for r in pick(False) if r["eaters"] in lacking and dish_key(r["title"]) not in have] if lacking else []
+        )
     if seen:
         again = [r for r in out if dish_key(r["title"]) in seen]
         out = [r for r in out if dish_key(r["title"]) not in seen]
         out += [{**r, "group": (SEEN, *r["group"][1:]), "notes": [*r.get("notes", ()), SEEN_NOTE]} for r in again]
+    if shared:
+        out = both_kinds(out, data["count"], diets.veg_label(data["diets"]))
     return out[: candidate_limit(data["count"])], foods
+
+
+def both_kinds(rows, count, veg_label):
+    """有人吃素、其他人要吃葷：素的占一半（單數時多一道，因為大家都能吃），其餘是葷的；不夠時互相補。每道標示誰能吃。"""
+    veg = [r for r in rows if r["eaters"] == "veg"][: (count + 1) // 2]
+    meat = [r for r in rows if r["eaters"] == "meat"][: count - len(veg)]
+    chosen = {id(r) for r in (*veg, *meat)}
+    chosen |= {id(r) for r in [r for r in rows if id(r) not in chosen][: count - len(chosen)]}
+    return [
+        {**r, "notes": [veg_label if r["eaters"] == "veg" else "吃素的人不能吃", *r.get("notes", ())]}
+        for r in rows
+        if id(r) in chosen
+    ]
 
 
 def needed_restrictions(gone, lost, restrictions, titles):

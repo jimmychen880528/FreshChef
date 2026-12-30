@@ -223,6 +223,7 @@ TABLE = {
 }
 KEYS = tuple(TABLE)
 MEATLESS = ("plain", "vegan", "allium", "ovo_lacto", "ovo", "lacto", "pesc")  # 同時只有一種，後說的取代先說的
+SHARED = "shared"  # 有人吃素、其他人要吃葷：葷素都列並標示。只放寬吃素這一項，過敏與其他限制仍然整桌都排除
 _AS_ALLERGEN = {"gluten_free": "含麩質穀物", "dairy_free": "牛奶羊奶"}  # 另外用過敏的規則再擋一次（同義詞、衍生品）
 
 # ── 聽懂 ────────────────────────────────────────────────
@@ -266,6 +267,11 @@ _RESET = re.compile(
 )
 _CLAUSE = re.compile(r"[^，,。；;！!？?\n]+[，,。；;！!？?\n]?")
 _ASKING = re.compile("[嗎呢?？]|什麼|甚麼|哪|不可以|不能")
+_OTHERS = re.compile(
+    r"(?:其[他它]|其餘|剩下)的?(?:家人|朋友|客人|大家|人|[一二兩三四五六七八九\d]+[個位]人?)?(?:還是|都|也|就)*"
+    r"(?:(?:想|要|可以|能|會|得)*(?:有|吃)(?:點|些|一點)?([^，,。；;！!？?\s不]{0,6}?(?:肉|葷|海鮮|魚|蝦|雞|鴨|牛排|豬排)[^，,。；;！!？?\s的]{0,3})的?|(?:不是|不|沒有?)吃素的?)"
+)
+_ALL_VEG = re.compile(r"(?:大家|全家|所有人|全部的?人|我們)(?:都|全部|一起)+(?:是|要|想)*吃[全蛋奶]*素")
 _ALLERGY = re.compile(
     r"對([^，,。；;！!？?\s過]{1,16}?)(?:都|會|有|嚴重|很)*過敏|([^，,。；;！!？?\s過對]{1,12}?)(?:會|有)?過敏(?!原)"
 )
@@ -279,7 +285,7 @@ _CANNOT = re.compile(
 _CAN = re.compile(r"(?<!不)(?:可以|能|改|想|要)(?:開始|再)?吃([^，,。；;！!？?\s的了]{1,8})")
 _SPLIT = re.compile("[、和跟與或及]|還有|以及")
 _WHO = (
-    r"(?:(?:因為|適合|給|我們?|家人|家裡|家中|爸爸?|媽媽?|爸媽|先生|太太|老公|老婆|女友|男友|朋友|同事|客人|小孩|孩子|兒子|女兒|長輩|奶奶|爺爺|阿公|阿嬤|她|他|有人|有個|有位|一位|其中)+"
+    r"(?:(?:因為|適合|給|我們?|家人|大家|全家|家裡|家中|其中[一二兩三][個位]人?|爸爸?|媽媽?|爸媽|先生|太太|老公|老婆|女友|男友|朋友|同事|客人|小孩|孩子|兒子|女兒|長輩|奶奶|爺爺|阿公|阿嬤|她|他|有人|有個|有位|一位|其中)+"
     r"(?:目前|現在|也|都|不?是|有|沒有?|不|在|得了?|信|會|正在|體質)*|(?:有沒有|沒有?|不是?|是|有))?"
 )
 _TAIL = r"(?:的)?(?:患者|病人|朋友|同事|客人|人|友|族|飲食|餐|食物|食品|不耐症?|體質)?(?:也?可以吃的?|也?能吃的?|適合的?|要?(?:來|一起)(?:我?們?家)?(?:吃飯|作客|聚餐))?"
@@ -348,8 +354,26 @@ def _add(state, key):
         state.append(key)
 
 
+# 沒說「過敏」但描述了反應：「吃蝦會起疹子」「喝牛奶會拉肚子」。AI 忙碌時也要認得，所以由程式認；認得的食材才算。
+_REACTION = re.compile(
+    r"(?:只要|每次|一)?(?:吃|喝|碰|沾)(?:到|了)?([^，,。；;！!？?\s不會就都]{1,8}?)"
+    r"(?:就|都|會|很|嚴重|全身|皮膚|喉嚨|嘴巴|嘴唇|嘴|臉|眼睛|身體|肚子|發|起|長|變|呼吸|一直|開始|立刻|馬上)*"
+    r"(?:紅?疹子?|癢|腫|氣?喘|困難|拉肚子|不舒服)"
+)
+
+
+def _reactions(text):
+    return _REACTION.sub(lambda m: f"，對{m.group(1)}過敏，" if _foods(m.group(1)) else m.group(0), text)
+
+
 def _apply(state, off, text):
     """依一句話更新 state；off 記下明確說「不是／沒有」的代號，AI 也不能再加回來。"""
+    text = _reactions(text)
+    others = _OTHERS.search(text)
+    if others:
+        text = _OTHERS.sub(" ", text)  # 「其他人要吃肉」說的不是吃素的那位，不能取消吃素
+    if _ALL_VEG.search(text):
+        state[:] = [k for k in state if k != SHARED]
 
     def add(key):
         _add(state, key)
@@ -401,17 +425,25 @@ def _apply(state, off, text):
                         drop("no:" + _SAME.get(f, f), *filter(None, [_CANNOT_KEYS.get(f)]))  # 「想吃X」不取消限制
 
 
+def _share(state, text):
+    if _OTHERS.search(text) and any(k in MEATLESS for k in state) and SHARED not in state:
+        state.append(SHARED)
+    if SHARED in state and not any(k in MEATLESS for k in state):
+        state.remove(SHARED)
+
+
 def resolve(message: str, history=(), known=()) -> tuple[list[str], set[str]]:
     """(這次要套用的限制, 明確否定過的代號)。known 是前端帶回來的；history 由舊到新再走一遍，最後才是這次的話。"""
     state = [k for k in dict.fromkeys(known) if valid(k)]
     off = set()
     for text in (*history, message):
         _apply(state, off, text)
+        _share(state, text)
     return state, off
 
 
 def valid(key: str) -> bool:
-    return key in TABLE or bool(re.fullmatch(r"(?:allergy|no):[^\s:]{1,20}", key))
+    return key == SHARED or key in TABLE or bool(re.fullmatch(r"(?:allergy|no):[^\s:]{1,20}", key))
 
 
 # AI 說有限制時，這次的對話裡至少要有一個相關的字才採信（小模型會亂填）。
@@ -434,11 +466,14 @@ _PHRASES = [
     re.compile(_WHO + "(?:" + p.pattern + ")" + _TAIL, re.I)
     for p in (_RESET, _NOT_ALLERGIC, *(p for _, p in SAY), _ALLERGY, _CANNOT)
 ]
-_VEG_PHRASE = re.compile(_WHO + "(?:" + _VEG.pattern + ")", re.I)
+_VEG_PHRASE = re.compile(_WHO + "吃?(?:" + _VEG.pattern + ")", re.I)
 
 
 def without_words(text: str) -> str:
     """拿掉「我是穆斯林」「對花生過敏」「不能吃牛肉」這類說法再解析，免得被當成想吃的東西。"""
+    # 「其他人要有肉」整句拿掉；「其他人想吃雞腿」留下雞腿
+    text = _OTHERS.sub(lambda m: " " if not m.group(1) or m.group(1)[0] in "肉葷" else f" 想吃{m.group(1)} ", text)
+    text = _reactions(text)
     for m in _CANNOT.finditer(text):
         if not _foods(m.group(1)):
             return _VEG_PHRASE.sub(" ", _strip(text, skip=_CANNOT))  # 「不能吃太辣」：交給原本的「不要」處理
@@ -457,7 +492,8 @@ def meaty(text) -> bool:
 
 
 def meatless(state) -> bool:
-    return any(k in MEATLESS[:-1] or k == "jain" for k in state)
+    """整桌都不能有葷的。"""
+    return any((k in MEATLESS[:-1] and SHARED not in state) or k == "jain" for k in state)
 
 
 # 對話裡說的過敏，另外擋一般配方含它的醬料（過敏的共用規則依清單 §3.2 不比對調味料）：只會更嚴。
@@ -480,10 +516,24 @@ def _hidden(row, state):
 
 def suits(row: dict, state) -> bool:
     """食譜符不符合 TABLE 的限制（allergy:、no: 由 recipe_rules 用過敏與忌口的規則擋）。"""
-    keys = [k for k in state if k in TABLE]
+    keys = [k for k in state if k in TABLE and not (SHARED in state and k in MEATLESS)]
     if keys and row.get("needs_translation"):
         return False  # 英文食譜，中文比對不出來
     return not _hidden(row, state) and all(TABLE[k][1](row) for k in keys)
+
+
+def eaters(row: dict, state) -> str:
+    """葷素都列時，這道是誰吃的："veg" 吃素的人可以吃（和只吃素時同一套檢查）、"meat" 有葷的、"" 都不是；沒有要分時回空字串。"""
+    if SHARED not in state:
+        return ""
+    if suits(row, [k for k in state if k != SHARED]):
+        return "veg"
+    return "" if _no_meat(row) else "meat"
+
+
+def veg_label(state) -> str:
+    kind = next((TABLE[k][0] for k in state if k in MEATLESS), "素食")
+    return f"吃{kind.removesuffix('食')}的人可以吃"
 
 
 def food_ok(name: str, state) -> bool:
@@ -510,6 +560,8 @@ def shown(state) -> list[str]:
 
 
 def label(key: str) -> str:
+    if key == SHARED:
+        return "其他人吃葷"
     if key in TABLE:
         return TABLE[key][0]
     kind, name = key.split(":", 1)
@@ -518,7 +570,13 @@ def label(key: str) -> str:
 
 def note(state) -> str:
     state = shown(state)
-    said = [TABLE[k][2] for k in state if k in TABLE]
+    said = [
+        f"葷素都列，寫著「{veg_label(state)}」的才是素的（{TABLE[k][2]}）"
+        if SHARED in state and k in MEATLESS
+        else TABLE[k][2]
+        for k in state
+        if k in TABLE
+    ]
     tips = [TABLE[k][3] for k in state if k in TABLE]
     allergy = [k.split(":", 1)[1] for k in state if k.startswith("allergy:")]
     no = [k.split(":", 1)[1] for k in state if k.startswith("no:")]
