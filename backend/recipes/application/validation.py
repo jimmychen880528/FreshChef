@@ -9,7 +9,9 @@ from ..domain.rules import (
     WARNING,
     catalog_candidate,
     conflict,
+    is_pantry,
     is_staple,
+    PANTRY_NOTE,
     oil_allergy_note,
 )
 from ..interface.schemas import Candidate
@@ -24,6 +26,7 @@ def validate_candidate(raw, data, foods, tools, restrictions):
     if len(ids) != len(set(ids)) or not set(ids) <= tool_map.keys():
         return None
     rows = []
+    pantry = []
     names = set()
     for i in c.ingredients:
         if norm(i.name) in names:
@@ -34,7 +37,9 @@ def validate_candidate(raw, data, foods, tools, restrictions):
         # 沒有同一種的，才用可以代替的庫存（鮪魚罐頭代替鮪魚）：名稱保留食譜寫的（步驟才讀得通），
         # ingredient_id 是庫存那一批。
         sub = None if match else next((f for f in foods if substitute(f["name"], i.name)), None)
-        staple = is_staple(i.name)
+        staple = is_staple(i.name) or is_pantry(i.name)
+        if not match and not sub and is_pantry(i.name):
+            pantry.append(i.name)
         rows.append(
             dict(
                 ingredient_id=(match or sub)["id"] if match or sub else None,
@@ -53,6 +58,8 @@ def validate_candidate(raw, data, foods, tools, restrictions):
         *c.warnings,
         *(f"可用{r['substitute']}代替{r['name']}，份量與味道請自行調整。" for r in rows if r.get("substitute")),
     ]
+    if pantry:
+        warnings.append(PANTRY_NOTE.format("、".join(pantry)))
     note = oil_allergy_note([r["name"] for r in rows], restrictions)
     if note:
         warnings.append(note)

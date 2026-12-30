@@ -2,7 +2,7 @@
 import os
 import pytest
 from backend.food_knowledge.domain.reference_lists import KITCHENWARE
-from backend.recipes.domain.rules import CATALOG_NOTE, CHECK_AMOUNT_NOTE, CHECK_AMOUNT_TAG, LIBRARY_NOTE, LIBRARY_SOURCE, OFFICIAL_SOURCE, catalog_note, is_staple
+from backend.recipes.domain.rules import CATALOG_NOTE, CHECK_AMOUNT_NOTE, CHECK_AMOUNT_TAG, LIBRARY_NOTE, LIBRARY_SOURCE, OFFICIAL_SOURCE, catalog_note, is_pantry, is_staple
 from backend.recipes.application.validation import catalog_recipes
 from backend.food_knowledge.domain.synonyms import same_food
 from scripts.import_official_recipes import SAME_DISH,convert,dish,existing_files,in_master_only,load,outside_master,split_duplicates,too_much,validate
@@ -37,8 +37,28 @@ def test_same_dish_under_another_name_is_skipped_but_one_is_kept():
 
 def test_default_import_only_uses_master_ingredients():
     keep,_=split_duplicates(in_master_only(RECIPES),existing_files())
-    assert len(keep)==1006 and not [n for r in keep for n in outside_master(r)]
-    assert outside_master(recipe(ingredients=[item("白米"),item("蒜末"),item("植物油"),item("雞蛋")]))==["白米"]
+    assert len(keep)==1111 and not [n for r in keep for n in outside_master(r)]
+    assert outside_master(recipe(ingredients=[item("白米"),item("蒜末"),item("植物油"),item("雞蛋")]))==[]
+    assert outside_master(recipe(ingredients=[item("白米"),item("檸檬"),item("烏龍麵")]))==["檸檬","烏龍麵"]
+
+def test_pantry_grains_bring_back_rice_and_noodle_dishes_with_gluten_labels():
+    keep,_=split_duplicates(in_master_only(RECIPES),existing_files())
+    titles={r["title"] for r in keep}
+    assert {"蝦仁炒飯","青江菜炒飯","虱目魚粥","紅燒牛肉麵"}<=titles
+    wheat=("麵條","麵線","義大利麵","蕎麥麵","天使麵","雞蛋麵","燕麥","麥片")
+    rows=[r for r in keep if any(i["name"].startswith(wheat) for i in r["ingredients"])]
+    assert rows and all("過敏原:含麩質穀物" in r["tags"] for r in rows)
+
+def test_pantry_is_not_missing_but_is_mentioned_and_stays_a_main_ingredient():
+    row={**next(r for r in RECIPES if r["title"]=="蝦仁炒飯"),"source":None}
+    rice=next(i["name"] for i in row["ingredients"] if is_pantry(i["name"]))
+    r,=catalog_recipes([row],DATA,[],TOOLS,[],require_stock=False)
+    missing=[i["name"] for i in r["ingredients"] if not i["available"]]
+    assert "蝦仁" in missing and rice not in missing
+    assert any(rice in w and "常備" in w for w in r["warnings"])
+    assert is_pantry("白米（煮筍用，可省略）") and not is_staple("白米") and not is_pantry("蝦米")
+    # 視為常備不代表可以略過過敏檢查。
+    assert catalog_recipes([row],DATA,[],TOOLS,[{"kind":"allergen","name":rice}],require_stock=False)==[]
 
 def test_dish_ignores_aromatics_seasonings_and_cut_names():
     a=recipe(ingredients=[item("板豆腐"),item("蒜末"),item("植物油")]);b=recipe(ingredients=[item("豆腐"),item("青蔥")])

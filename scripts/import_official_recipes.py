@@ -5,7 +5,7 @@
 預設只檢查不寫入；確認後加 --apply 才會寫進 recipe_catalog。不會刪除或修改其他來源的食譜。
   uv run python scripts/import_official_recipes.py            # 檢查，列出和現有食譜重複的菜
   uv run python scripts/import_official_recipes.py --apply    # 寫入（重跑只更新，不會重複）
-  加上 --all：連用到主檔以外食材（白米、檸檬、起司…）的也匯入，那些食材會列在「還缺」
+  加上 --all：連用到主檔以外食材（檸檬、起司、吐司…）的也匯入，那些食材會列在「還缺」
 
 匯入時做的轉換（原文的食材與份量都保留在 source_text）：
 - 食材名稱去掉「（可省略）」這類說明；切法與別名（蒜末、薑片）由 backend/synonyms.py 認得，不改名。
@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from backend.food_knowledge.domain.allergens import allergen_tags
 from backend.food_knowledge.domain.food_names import names as master_names
 from backend.food_knowledge.domain.reference_lists import ALLERGEN_TAG_PREFIX, recipe_problems
-from backend.recipes.domain.rules import AROMATIC_KEYS, CHECK_AMOUNT_TAG, OFFICIAL_SOURCE, is_staple
+from backend.recipes.domain.rules import AROMATIC_KEYS, CHECK_AMOUNT_TAG, OFFICIAL_SOURCE, is_pantry, is_staple
 from backend.food_knowledge.domain.synonyms import canonical, norm
 
 FOLDER = ROOT / "data" / "recipes"
@@ -66,8 +66,12 @@ def in_master(name: str) -> bool:
 
 
 def outside_master(recipe) -> list[str]:
-    """不在主檔、也不是調味料或蛋：使用者的庫存通常沒有，會一直列在「還缺」，所以預設不匯入。"""
-    return [i["name"] for i in recipe["ingredients"] if not is_staple(i["name"]) and not in_master(i["name"])]
+    """不在主檔、也不是調味料、蛋或常備主食（米、乾麵）：使用者的庫存通常沒有，會一直列在「還缺」，所以預設不匯入。"""
+    return [
+        i["name"]
+        for i in recipe["ingredients"]
+        if not is_staple(i["name"]) and not is_pantry(i["name"]) and not in_master(i["name"])
+    ]
 
 
 def in_master_only(recipes) -> list[dict]:

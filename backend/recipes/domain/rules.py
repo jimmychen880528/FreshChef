@@ -104,6 +104,25 @@ def is_staple(name):
     return key in STAPLE_KEYS or key.split("(")[0].strip() in STAPLE_KEYS
 
 
+# 常備主食：不在主檔 200 樣，使用者無法入庫，所以不列缺料，改用 warnings 提醒（PANTRY_NOTE）。
+# 和 STAPLES 分開：主食仍是菜的主要內容，口味偏好、查重、網路食譜收錄與過敏比對都照原樣看待。
+# 只放耐放的米和乾麵；烏龍麵、河粉、吐司這類要當天買的不放。
+# fmt: off
+PANTRY = {
+    "白米", "在來米", "蓬萊米", "茉莉香米", "壽司米", "糯米", "紫米", "糙米", "小米", "燕麥", "麥片", "白飯", "米飯", "飯", "白粥",
+    "麵條", "乾麵條", "麵線", "義大利麵", "全麥螺旋麵", "天使麵", "雞蛋麵", "蕎麥麵", "蕎麥麵條", "米粉", "細米粉", "冬粉",
+}
+# fmt: on
+PANTRY_KEYS = frozenset(norm(x) for x in PANTRY)
+PANTRY_NOTE = "主食「{}」視為家中常備，開始煮之前請先確認。"
+
+
+def is_pantry(name):
+    """括號裡是用途或說明（例：「白米（煮筍用，可省略）」），看括號前的名稱。"""
+    key = norm(name)
+    return key in PANTRY_KEYS or key.split("(")[0].strip() in PANTRY_KEYS
+
+
 @lru_cache(maxsize=8192)  # 食譜庫上千道時同一批食材名稱會重複比對
 def terms(s):
     """過敏／忌口比對用：先展開同義詞整組（synonyms），再展開衍生品別名（ALIASES）。"""
@@ -486,7 +505,11 @@ def rank_recipes(recipes, data, foods, today, usable=None):
 
     def key(r):
         main = [
-            i for i in r["ingredients"] if not is_staple(i["name"]) and not is_aromatic(i["name"], r.get("title", ""))
+            i
+            for i in r["ingredients"]
+            if not is_staple(i["name"])
+            and not is_aromatic(i["name"], r.get("title", ""))
+            and (i["ingredient_id"] is not None or not is_pantry(i["name"]))  # 視為常備的主食不算「已有食材」
         ]
         have = sum(1 for i in main if i["available"])
         ratio = Fraction(have, len(main)) if main else Fraction(1)
