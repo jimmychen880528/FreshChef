@@ -12,7 +12,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const src=process.argv[1],out=process.argv[2];
-for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','photo-intake','ingredient-art','ingredient-art-map','intake-storage','recipes','ratings','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices']){
+for(const n of ['api','common','inventory','dashboard','household','notifications','recognition','photo-intake','ingredient-art','ingredient-art-map','intake-storage','recipes','ratings','market_rules','shopping_actions','shopping','market','nutrition','meal_plans','admin_prices','assistant']){
   const plain=stripTypeScriptTypes(readFileSync(join(src,n+'.ts'),'utf8'),{mode:'transform'})
     .replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm,'')
     .replace(/from ['"](\.\/[\w-]+)['"]/g,"from '$1.mjs'");
@@ -224,6 +224,17 @@ assert.deepEqual(planShoppingPayload(weekly,wf),{items:[{name:'雞蛋',unit:'顆
 assert.equal(difference(weekly),279.36);assert.equal(hasDemo(weekly),true);
 wf.append('purchase','1');assert.throws(()=>planShoppingPayload(weekly,wf));
 console.log('PASS 週採買確認、預算差額及展示來源');
+
+const {safePage,sendsOnEnter,recipeForm}=await import(pathToFileURL(join(out,'assistant.mjs')));
+for(const p of ['4','4/expiring','6/12','15/%E8%9B%8B'])assert.equal(safePage(p),p);
+for(const p of ['','4"onclick="x','javascript:alert(1)','<b>','4 5',null,4,undefined])assert.equal(safePage(p),null);
+const enter={key:'Enter',shiftKey:false,isComposing:false,keyCode:13};
+assert.ok(sendsOnEnter(enter));
+for(const x of [{shiftKey:true},{isComposing:true},{keyCode:229},{key:'a'}])assert.ok(!sendsOnEnter({...enter,...x}));
+const askedRecipe=chatPayload(recipeForm(2,3,[1,4]),'湯',[],['vegan']);
+assert.equal(askedRecipe.servings,2);assert.equal(askedRecipe.count,3);assert.equal(askedRecipe.exclude_dislikes,true);
+assert.deepEqual(askedRecipe.kitchenware_ids,[1,4]);assert.deepEqual(askedRecipe.member_ids,[]);assert.deepEqual(askedRecipe.diets,['vegan']);
+console.log('PASS 全站助手：安全頁面代號、輸入法 Enter、找食譜設定');
 
 const {toDraft,emptyDraft,demoPayload,demoSignature}=await import(pathToFileURL(join(out,'admin_prices.mjs')));
 const baseDemo={store:'全聯',product_name:'測試蛋',price:12.34,currency:'TWD',package_quantity:2.125,unit:'顆',source_type:'demo',source_url:null,observed_at:null,availability:'unknown'};

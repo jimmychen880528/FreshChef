@@ -45,3 +45,15 @@ def tool_names(session, tool_ids):
         return []
     return [(i, n) for i, n in session.execute(
         select(Kitchenware.id, Kitchenware.name).where(Kitchenware.id.in_(ids)).order_by(Kitchenware.id))]
+
+
+def members_with_restrictions(session, owner_id):
+    """[{"name","allergens","avoid_foods","dislikes"}] for the member's family, by id (notes stay private)."""
+    from .router import member_rows
+    return [{k: m[k] for k in ("name", "allergens", "avoid_foods", "dislikes")} for m in member_rows(session, owner_id)]
+
+
+def servings(session, owner_id):
+    """The member's default number of diners (2 until they set one)."""
+    settings = session.get(FamilySettings, owner_id)
+    return settings.servings if settings else 2

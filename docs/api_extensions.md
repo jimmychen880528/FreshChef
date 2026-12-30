@@ -23,6 +23,32 @@
 
 細節見 `docs/features/m7-shopping-pricing/integration.md`。這四支在 2026-12-24 前已上線，但舊版 `check_structure.py` 只掃描固定的 12 個 router 檔，漏掉了 `backend/shopping/actions.py`，因此直到本次才補登記。
 
+### POST /api/v1/assistant/ask（全站助手，operationId `post_assistant_ask`）
+
+會員在右下角聊天框問網站的事。只查詢和帶路，不新增、修改、刪除任何資料；查資料的交易設為唯讀（`SET TRANSACTION READ ONLY`）。
+
+- **請求**：`message`（必填，去頭尾空白後 1～300 字）、`history`（選填，先前使用者說的話，由舊到新，最多 5 則，每則 1～300 字）、`allow_ai`（選填，布林，預設 `false`：使用者是否同意把 `message` 與 `history` 送給 AI 判斷）。多出欄位（例如 `user_id`）或超過長度回 400；會員只由登入憑證決定。
+- **回應** `data`：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `tool` | `inventory`、`expiring`、`shopping`、`meal_plan`、`nutrition`、`prices`、`notifications`、`household`、`kitchenware`、`recipe_history`、`help`、`recipes`、`unknown` 之一 |
+| `text` | 程式寫的回答，純文字，可含換行 |
+| `items` | `title`、`detail`，有對應頁面時加 `page`；最多 20 筆，超過時在 `text` 說總數 |
+| `links` | `label`、`page`；`page` 是前端網址 `#` 後面的字串 |
+| `handoff` | 平常為 `null`；想吃什麼、要推薦菜時為 `"recipes"`，由前端把原句送 `POST /recipes/chat` |
+| `answered_by` | `rule`（程式規則）或 `ai`（規則認不出來，由 LLM 選工具） |
+| `needs_consent` | 平常為 `false`；規則認不出來、有設定 LLM、而 `allow_ai` 不是 `true` 時為 `true`，此時 `tool` 為 `unknown`、沒有呼叫 LLM，前端可徵求同意後帶 `allow_ai: true` 重送 |
+
+- **判斷**：先用程式規則（`backend/assistant/domain/routing.py`）；認不出來、而且 `allow_ai` 為 `true` 才請 LLM（先 Gemini、再本機 Qwen）從上面的清單選工具。LLM 沒設定、逾時、格式錯誤或選了清單外的工具，一律回 `unknown` 並列出可以問什麼。
+- **隱私**：沒有同意（`allow_ai`）就不呼叫 LLM；同意後也只送 `message` 與 `history`，庫存、家人、過敏等查到的資料不送。不記錄原句。
+- **內容**：報價標示「示範價」或「有來源」，兩種不混在一起比；過期食材一律提醒不要食用；營養只列資料，不提供醫療建議；要求新增、修改、刪除時，說明不能代為操作並附頁面連結。
+- **接著聊**：由 `history` 推得最近明確提到的食材（不存狀態）；下一句沒有主詞、而且是問單一食材的說法（「什麼時候到期」「熱量多少」）才沿用，問整體的說法不沿用。招呼（你好、謝謝、好）用規則回答，`tool` 為 `help`。
+- **一句問兩件事**：有標點或「還有／另外／順便」分開、兩段都各自認得出來，而且不含找食譜或要求修改時，兩段都答；`tool` 用第一段的，`items` 合計最多 20 筆。
+- **家人能不能吃**：使用者說的稱呼只在查資料時和登記的名字比對；只回答登記了什麼，不回答可不可以吃。
+- **營養**：第一句回答問的那種營養素；同一食材有多筆時說明筆數、範圍和舉例；沒有數值就說沒有，不當成 0；肉類不同部位不混用。
+- **說明內容**：`backend/assistant/data/help.json`，每次問到時才讀；檔案不存在或格式錯誤不影響網站。
+
 ## POST /api/v1/recipes/recommendations：AI 未設定時改由食譜資料庫推薦
 
 - AI 停用（`AI_ENABLED` 不是 `1`）或缺少設定時，不再回 503，而是從 `recipe_catalog` 產生推薦。回應格式與 AI 推薦完全相同（與 GET /recipes/{id} 一致），仍可接著完成料理、寫入日記。

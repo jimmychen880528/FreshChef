@@ -30,15 +30,16 @@ class Stop(Exception):
     """額度用完或到達 --max-calls。"""
 
 
-def start_database():
+def start_database(port="5434", recipes=True):
+    """check_assistant.py 也用這個；recipes=False 時不匯入食譜，比較快。"""
     password = secrets.token_hex(16)
     env = {"POSTGRES_USER": "freshchef_test", "POSTGRES_PASSWORD": password, "POSTGRES_DB": "freshchef_test"}
-    os.environ.update(env, POSTGRES_HOST="127.0.0.1", POSTGRES_PORT="5434", FRESHCHEF_PG_TEST="1", SMTP_HOST="")
+    os.environ.update(env, POSTGRES_HOST="127.0.0.1", POSTGRES_PORT=port, FRESHCHEF_PG_TEST="1", SMTP_HOST="")
     os.environ.update(JWT_SECRET_KEY=secrets.token_hex(32), WEB_RECIPES_ENABLED="0", RECIPE_IDEAS="name")
     passed = [x for k in (*env, "TZ") for x in ("-e", k)]
     subprocess.run(
         ["docker", "run", "-d", "--rm", "--name", CONTAINER, "--tmpfs", "/var/lib/postgresql/data", *passed]
-        + ["-p", "127.0.0.1:5434:5432", "postgres:16"],
+        + ["-p", f"127.0.0.1:{port}:5432", "postgres:16"],
         check=True,
         stdout=subprocess.DEVNULL,
         env={**os.environ, "TZ": "UTC"},
@@ -48,12 +49,10 @@ def start_database():
         if subprocess.run(ready, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
             break
         time.sleep(1)
-    for command in (
-        ["-m", "alembic", "upgrade", "head"],
-        ["scripts/seed.py"],
-        ["scripts/import_recipe_library.py", "--apply"],
-        ["scripts/import_official_recipes.py", "--apply"],
-    ):
+    commands = [["-m", "alembic", "upgrade", "head"], ["scripts/seed.py"]]
+    if recipes:
+        commands += [[f"scripts/import_{x}.py", "--apply"] for x in ("recipe_library", "official_recipes")]
+    for command in commands:
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True, capture_output=True)
 
 

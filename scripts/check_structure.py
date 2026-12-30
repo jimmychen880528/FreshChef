@@ -27,6 +27,7 @@ EXTENSION_ROUTES={
     ("/meal-plans/confirm","post"):"post_meal_plans_confirm",
     ("/meal-plans/week/{start}","get"):"get_meal_plans_week_start",
     ("/meal-plans","get"):"get_meal_plans",
+    ("/assistant/ask","post"):"post_assistant_ask",
 }
 # 原 60 項中只新增「選填欄位」的端點：路由與 operationId 不變（仍算原 60 項），擴充內容須記載於 docs/api_extensions.md。
 FIELD_EXTENSIONS={

@@ -28,6 +28,7 @@ from .shopping.actions import router as shopping_actions_router
 from .pricing.interface.router import router as prices_router
 from .nutrition.router import router as nutrition_router
 from .meal_planning.interface.router import router as meal_plan_router
+from .assistant.interface.router import router as assistant_router
 from .kernel.errors import APIError, DomainError
 from .kernel.paths import REPO_ROOT
 from .kernel.http_safety import ResponseSafetyMiddleware, security_headers
@@ -78,6 +79,7 @@ def create_app(*, m2_service=None):
     app.include_router(prices_router)
     app.include_router(nutrition_router)
     app.include_router(meal_plan_router)
+    app.include_router(assistant_router)
 
     @app.exception_handler(APIError)
     async def api_error(request,exc):

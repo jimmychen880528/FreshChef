@@ -685,6 +685,14 @@
    "operation_id": "get_meal_plans"
   },
   {
+   "path": "/api/v1/assistant/ask",
+   "methods": [
+    "POST"
+   ],
+   "name": "ask",
+   "operation_id": "post_assistant_ask"
+  },
+  {
    "path": "/openapi.yaml",
    "methods": [
     "GET"
@@ -693,6 +701,6 @@
    "operation_id": null
   }
  ],
- "route_count": 86,
+ "route_count": 87,
  "openapi_sha256": "a7429a1c8d704d064262e5d524460df20d14608e48438678a6e2650490fc14b9"
 }

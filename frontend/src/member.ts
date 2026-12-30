@@ -13,6 +13,7 @@ import {createShopping} from './shopping';
 import {createMarket} from './market';
 import {createNutrition} from './nutrition';
 import {createMealPlans} from './meal_plans';
+import {createAssistant} from './assistant';
 const role='member' as const;
 const titles:Record<string,string>={1:'登入',2:'會員註冊',3:'首頁總覽',4:'我的冰箱',5:'食材登記',6:'食材詳細資料',7:'我的廚具',8:'智慧料理推薦',9:'料理推薦結果',10:'料理詳細頁',11:'料理完成確認',12:'採買清單',13:'賣場比價',14:'商品詳細資訊',15:'健康專區',16:'一週食譜規劃',17:'一週食材採買',18:'效期通知中心',19:'家庭成員管理',20:'個人資料設定',21:'料理日記',22:'AI 料理 Q 版生成',23:'管理者後台',forgot:'忘記密碼',reset:'重設密碼'};
 const navs:[number,string][]=[[3,'⌂'],[16,'📅'],[4,'🥬'],[8,'🍳'],[12,'🛒'],[13,'🏷️'],[15,'♡'],[18,'🔔'],[19,'👥'],[7,'🍲'],[21,'📔'],[20,'⚙']];
@@ -31,7 +32,7 @@ const ctx:ViewContext={root,heading,go,toast,active:n=>n===epoch,bindForm:(id,fn
 const plans=createMealPlans(ctx),nutrition=createNutrition(ctx);
 const inventory=createInventory(ctx),home=createDashboard(ctx,plans),household=createHousehold(ctx),notifications=createNotifications(ctx);
 const recognition=createRecognition(ctx,name=>inventory.prefill(name)),recipes=createRecipes(ctx,()=>user?.id??null);
-const market=createMarket(ctx),shopping=createShopping(ctx);
+const market=createMarket(ctx),shopping=createShopping(ctx),assistant=createAssistant();
 function shell(page:string){
   el('who').textContent='👤 '+(user?.display_name||'訪客');
   for(const id of ['alerts','family-link','search'])el<HTMLButtonElement>(id).disabled=!user;
@@ -39,7 +40,7 @@ function shell(page:string){
   el('nav').innerHTML=links.map(([n,icon])=>'<a href="#'+n+'" '+(String(n)===(['5','6'].includes(page)?'4':['9','10','11'].includes(page)?'8':page==='14'?'13':page==='17'?'16':page)?'class="active" aria-current="page"':'')+'>'+icon+' '+titles[n]+(user&&!migrated.includes(n)?'<span class="pending">尚未串接</span>':'')+'</a>').join('')+'<a href="./admin.html">🔧 管理者後台（獨立登入）</a>';
 }
 function clearSession(msg:string){
-  setToken(role,null);user=null;inventory.reset();home.reset();household.reset();notifications.reset();recognition.reset();recipes.reset();shopping.reset();market.reset();plans.reset();toolQuery='';toolOwned='';epoch++;
+  setToken(role,null);user=null;inventory.reset();home.reset();household.reset();notifications.reset();recognition.reset();recipes.reset();shopping.reset();market.reset();plans.reset();assistant.reset();toolQuery='';toolOwned='';epoch++;
   const dialog=el<HTMLDialogElement>('search-dialog');if(dialog.open)dialog.close();if(msg)toast(msg);ready=true;go(1);
 }
 onUnauthorized(role,()=>clearSession('登入已失效，請重新登入。'));
@@ -64,7 +65,7 @@ function render(){
   if(!Object.hasOwn(titles,page))page='3';
   if(!user&&!publicPages.includes(page)){go(1);return;}
   if(user&&publicPages.includes(page)){go(3);return;}
-  shell(page);
+  shell(page);assistant.show(!!user);
   if(publicPages.includes(page))authPage(page);
   else if(page==='3'&&user)void home.show(current,user);
   else if(page==='4')void inventory.list(current,sub);

@@ -1,0 +1,21 @@
+/* 全站助手：z-index 低於 #toast（100），並往上放，讓右下角的提示訊息不會蓋到輸入框。 */
+.assistant-launcher{position:fixed;right:16px;bottom:92px;z-index:90;width:56px;height:56px;padding:0;border-radius:50%;font-size:24px;line-height:1;box-shadow:0 3px 12px #0003}
+.assistant-panel{position:fixed;right:16px;bottom:92px;z-index:90;display:flex;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 108px));height:min(560px,calc(100dvh - 108px));background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0003;overflow:hidden}
+.assistant-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;background:var(--secondary);border-bottom:1px solid var(--line)}
+.assistant-head h2{margin:0;font-size:16px}
+.assistant-head button{min-width:40px;min-height:40px;padding:0;border:0;background:transparent}
+.assistant-log{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding:12px}
+.assistant-log:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
+.assistant-log .bubble{flex-shrink:0;max-width:92%;white-space:pre-wrap}
+.assistant-log .bar{margin:8px 0 4px;gap:6px}
+.assistant-log .bar button,.assistant-log .action{padding:7px 10px;font-size:13px;text-align:left}
+.assistant-items{list-style:none;margin:6px 0 0;padding:0}
+.assistant-items li{padding:6px 0;border-top:1px solid var(--line)}
+.assistant-items li>span{display:block}
+.assistant-items a{font-weight:600}
+.assistant-note{font-weight:600}
+.assistant-form{display:flex;gap:8px;align-items:flex-end;padding:10px;border-top:1px solid var(--line)}
+.assistant-form textarea{flex:1;min-width:0;resize:none;font-size:16px}
+/* 頁面最下面多留空間，捲到底時按鈕不會壓住內容。 */
+body:has(.assistant-launcher:not([hidden])) .layout{padding-bottom:150px}
+@media(max-width:560px){.assistant-panel{right:12px}}

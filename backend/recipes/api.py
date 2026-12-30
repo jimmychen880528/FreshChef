@@ -34,3 +34,19 @@ from .domain.rules import CHECK_AMOUNT_TAG, TO_TASTE, conflict, rank_recipes  # 
 from .application.validation import catalog_recipes  # noqa: F401,E402
 from .infrastructure.rating_store import profile_for, rating_for, save_rating  # noqa: F401,E402
 from .interface.schemas import RecipeRatingInput  # noqa: F401,E402
+
+
+def cooking_log(session, owner_id, limit=20):
+    """(total, [(recipe id, title, cooked at)]) of the meals the member finished, newest first."""
+    from sqlalchemy import func, select
+    from .infrastructure.models import CookingHistory, Recipe
+
+    total = session.scalar(select(func.count()).select_from(CookingHistory).where(CookingHistory.user_id == owner_id))
+    rows = session.execute(
+        select(Recipe.id, Recipe.title, CookingHistory.created_at)
+        .join(CookingHistory, (CookingHistory.recipe_id == Recipe.id) & (CookingHistory.user_id == Recipe.user_id))
+        .where(CookingHistory.user_id == owner_id)
+        .order_by(CookingHistory.created_at.desc(), CookingHistory.id.desc())
+        .limit(limit)
+    )
+    return total, [tuple(r) for r in rows]
