@@ -100,6 +100,15 @@ M4 是 FreshChef 的今日推薦與食譜庫後端。使用者會在兩台電腦
 6. 用白話和例子向使用者統整：修好什麼、還有什麼問題、需要決定什麼。然後啟動網站讓使用者試。
 7. 照「給 agent：結束時」更新這份文件，問過使用者再推送。
 
+#### PM：精簡 M4 程式（使用者 2026-12-30 要求，只檢查過，程式還沒改）
+原則：**網站行為不能變**，commit 和推送前先問使用者。vic 和 nic 也可能改 `router.py`，所以要排在他們開工前做完，或等他們收尾後再做。
+1. 把 `backend/recipes/interface/router.py` 的 `chat()`（300 多行，複雜度 73）搬到 `application/` 的新檔，拆成：聽懂 → 想菜 → 找菜 → 查原因 → 寫說明。`router.py` 只留 `Depends`、呼叫和 `ok()`；函式的說明文字留在 `router.py`，因為它會進 OpenAPI。`recommend.py` 裡只有對話用到的 `GATE_NOTE`、`SETTINGS_SAID`、`VAGUE_STYLES`、`unowned_tools`、`search_words` 一起搬。
+   - 改之前先用假 AI、假網路存下舊版的完整回應，改完逐字比對，要 0 差異。不能只靠 `check_chat.py`：它不用 AI 時跑不到想菜和上網找食譜的流程，也只記部分文字。
+   - 容易搬錯的地方：`limits` 和 `data["diets"]` 是同一個物件；改用關鍵字比對後，後面的步驟也不能再用 AI；等 AI 或上網時不能佔用資料庫交易。
+2. 查每句對話為什麼要算 1.5 秒以上（粗估，不含等 AI），再決定怎麼加快。原因還沒查出來；可以先看 `candidates_for`，它在一次對話裡會執行好幾次，每次都重讀整個食譜庫。
+3. 刪掉沒用到的 `INGREDIENT_COLUMNS`（`candidates.py`）、`DIFFICULTIES`（`rules.py`），以及 `router.py`、`recommend.py` 沒用到的 `restrictions_for` import。刪之前再搜尋一次整個專案。
+4. 不要合併檔案：小檔案大多各管一件事；`freshchef_catalog.json` 和 `official_recipes.json` 內容有些微不同，前者是 M5 的；舊說明文件有其他文件引用。
+
 #### vic：對話品質（第 1 步收尾）
 負責檔案：`backend/recipes/application/chat.py`、`backend/food_knowledge/domain/diets.py`、`backend/recipes/interface/router.py`、`tests/test_chat_followups.py`、`tests/test_shared_table.py`、`scripts/chat_cases.txt`。
 1. 下午 4 點前：修「還沒處理」清單，每個都先寫會失敗的測試再修。過敏和飲食限制只能更嚴。
@@ -303,6 +312,7 @@ vic 重測完後，兩人各看一半結果，判斷「真的會推薦這道菜�
 ## 待辦
 - [ ] 方向 2 第 1 步：用 Gemini 完整重測；第 2 步：向量模式（分工見「明天的工作與分工」）。
 - [ ] 小幫手：Gemini 恢復後測 AI 判斷。
+- [ ] 精簡 M4 程式：拆開 `chat()`、查對話計算時間、刪沒用到的程式（見「PM：精簡 M4 程式」）。
 - [ ] 修正 `ai-recipes-chat.md` 的隱私說明（寫「資料不外流、AI 在自己的電腦上跑」，和現況不符）。推薦頁的告知文字已補好。
 - [ ] 送 PR 前告知組員：小幫手動到共用的 `frontend/src/member.ts`、`backend/main.py`，也替 `meal_planning`、`nutrition`、`notifications` 新增了唯讀的 `api.py`。
 - [ ] 合併團隊 main（含 PR #23）。會有一個檔案位置衝突：對方把 `docs/features/m4-recommendation/` 移到 `docs/features/archive/recommendation/`。這份 README 和 `dedupe/` 留在原路徑，再更新本文件裡 M4 說明文件的位置，並重跑測試。
@@ -333,6 +343,7 @@ vic 重測完後，兩人各看一半結果，判斷「真的會推薦這道菜�
 - 測試：含 PostgreSQL 共 1444 個通過、2 個略過（Windows 不能建 symlink、沒裝 import-linter）；架構規則用 uvx 另外跑，16 項全過；真前後端的瀏覽器流程通過（AI 用替身）。
 - 沒測：真的 Gemini／Qwen 判斷功能。
 - 學校電腦的資料庫已匯入食藥署營養資料 2,213 筆（獨立的 `food_nutrition` 表，原始檔在 `instance/nutrition/`，不進 git）。**家裡的電腦還沒匯入**，步驟見「換一台電腦」。
+- 檢查了 M4 可以精簡的地方，只有規劃，沒有改程式（見「PM：精簡 M4 程式」）。
 - 做到一半的事：無。
 
 ### 2026-12-30 晚上 學校電腦
