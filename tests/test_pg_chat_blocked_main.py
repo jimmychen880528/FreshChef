@@ -94,7 +94,7 @@ def test_some_main_dishes_blocked(env):
     out=chat(env,"我想煮豆腐")
     assert set(titles(env,out)[:2])=={"皮蛋豆腐","豆腐蒸蛋"} and "香菇豆腐" not in titles(env,out)
     note=out["note"]
-    assert note.endswith("；用到板豆腐的另有 1 道因為家人不喜歡香菇（忌口／過敏設定）沒有列出；以你說的板豆腐為主"),note
+    assert note.endswith("；用到板豆腐的另有 1 道因為家人不喜歡香菇（忌口／過敏設定）沒有列出；以你說的豆腐為主（用冰箱的板豆腐）"),note
     assert "另有 1 道因為家人的忌口或過敏" not in note and note.count("沒有列出")==1 and "小明" not in note
 
 def test_dislike_ignored_when_exclude_dislikes_off(env):
@@ -105,7 +105,7 @@ def test_dislike_ignored_when_exclude_dislikes_off(env):
 def test_no_restriction_unchanged(env):
     out=chat(env,"我想煮豆腐")
     assert set(titles(env,out)[:2])=={"皮蛋豆腐","豆腐蒸蛋"}
-    assert out["note"]=="AI 暫時無法使用，改用關鍵字比對；從你的食譜庫找到 3 道；符合的只有 3 道，少於你選的 4 道；以你說的板豆腐為主"
+    assert out["note"]=="AI 暫時無法使用，改用關鍵字比對；從你的食譜庫找到 3 道；符合的只有 3 道，少於你選的 4 道；以你說的豆腐為主（用冰箱的板豆腐）"
 
 def test_recommendations_note_free(env):
     """推薦（/recipes/recommendations）不變：沒有 note，被擋的菜不列出，其他菜補在後面。"""

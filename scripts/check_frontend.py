@@ -2,7 +2,6 @@
 from pathlib import Path
 import subprocess
 import tempfile
-import json
 
 ROOT=Path(__file__).resolve().parents[1]
 script=r'''
@@ -149,8 +148,8 @@ assert.equal(chatBubble({role:'bot',understood:'你想知道目前的設定',not
 assert.ok(!chatBubble({role:'bot',understood:null,note:undefined,count:1}).includes('null'));
 assert.deepEqual(nextShown([],['a','b']),['a','b']);assert.deepEqual(nextShown(['a','b'],['b','c']),['a','b','c']);
 assert.deepEqual(nextShown(['a','b','c'],['b','a']),['b','a']);assert.equal(nextShown(Array.from({length:200},(_,i)=>'n'+i),['x']).length,200);
-for(const m of ['換一批','再換一批！','幫我換別的','換一些菜吧'])assert.ok(asksMore(m),m);
-for(const m of ['','想喝湯','雞肉換成豆腐','換成豆腐可以嗎'])assert.ok(!asksMore(m),m);
+for(const m of ['換一批','再換一批！','幫我換別的','換一些菜吧','換一個','再推薦別的','還有別的嗎','其他的呢','有沒有其他的','換'])assert.ok(asksMore(m),m);
+for(const m of ['','想喝湯','雞肉換成豆腐','換成豆腐可以嗎','推薦','一個','換雞肉','再推薦雞肉的','其他人要有肉'])assert.ok(!asksMore(m),m);
 console.log('PASS 換一批：記住看過的菜、認得說法');
 console.log('PASS 對話推薦：訊息長度、同意、最近 5 則、泡泡跳脫');
 assert.equal(externalTag({}),'');

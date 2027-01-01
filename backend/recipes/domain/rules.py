@@ -10,7 +10,6 @@ from ...food_knowledge.api import mentions
 from ...food_knowledge.api import allergens as allergen_supplement
 from ...food_knowledge.api import ALLERGEN_CATEGORIES
 
-DIFFICULTIES = ("easy", "medium", "hard")
 PROMPT_VERSION = "recipe-v2"
 WARNING = "食材存在不代表份量足夠或可安全食用；過敏原比對有限，請人工核對成分、調味料與交叉接觸。"
 # 常備調味料：唯一的清單。視為家中都有，不算缺料，也不計入「已有食材比例」。

@@ -21,7 +21,7 @@ class Recommendation:
     def of(cls, owner_id, request, model, prompt_version, recipes):
         return cls(
             owner_id,
-            {k: v for k, v in request.items() if k not in ("exclude_titles", "diets")},
+            {k: v for k, v in request.items() if k not in ("exclude_titles", "diets", "only_tools", "one_pot")},
             model,
             prompt_version,
             "success" if recipes else "empty",

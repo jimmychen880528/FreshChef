@@ -55,7 +55,7 @@ def test_substitutes(monkeypatch):
         # 對話：勾雞蛋、說「我想煮鮪魚」→ 鮪魚罐頭是這次的主食材（不改表單），note 說明是代替
         out=call("POST","/recipes/chat",data={"servings":2,"count":10,"message":"我想煮鮪魚","ingredient_ids":[ids["雞蛋"]]})
         assert "ingredient_ids" not in out["applied"]
-        assert out["note"].endswith("以你說的鮪魚罐頭（代替鮪魚）為主")
+        assert out["note"].endswith("以你說的鮪魚為主（用冰箱的鮪魚罐頭）")
         r=dish(out["recipes"],"鮪魚")
         food=r["ingredients"][0]
         assert (food["name"],food["ingredient_id"],food["available"])==("鮪魚",ids["鮪魚罐頭"],True) and "in_stock_unselected" not in food

@@ -1,5 +1,7 @@
 """Which recipes can be offered right now: stock, catalog rows, restrictions, taste, and the picks that survive."""
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from ...kernel.errors import fail
 from ...kernel.security import invalid
 from ...inventory import api as inventory
@@ -58,9 +60,6 @@ def snapshot(s, uid, data, today):
             invalid(key + " 包含不可使用項目")
     # 可用庫存全部都算有；ingredient_ids 只是「這次想優先用的」（priority_ids），不再限制只能用勾選的。
     return (foods, tools, owned_tool_ids, restrictions_for(s, uid, data.get("member_ids")))
-
-
-INGREDIENT_COLUMNS = ("ingredient_id", "name", "quantity", "unit", "available")  # 其他鍵（substitute）只在理由用
 
 
 def save_recipe(s, uid, rec_id, recipe):
@@ -132,8 +131,38 @@ def catalog_row(r):
     }
 
 
+_SHARED_CATALOG = ContextVar("shared_catalog", default=None)
+
+
+@contextmanager
+def one_catalog():
+    """範圍內（一句對話）只讀一次食譜庫，之後的 catalog_rows 都用同一份。
+
+    每次回傳新的 list，呼叫端照舊另外接上這次的 external，不會混進共用的那份。
+    中途把網路食譜存進食譜庫後要呼叫 forget_catalog()，下一次才會重讀，結果和每次都讀一樣。"""
+    token = _SHARED_CATALOG.set([])
+    try:
+        yield
+    finally:
+        _SHARED_CATALOG.reset(token)
+
+
+def forget_catalog():
+    box = _SHARED_CATALOG.get()
+    if box is not None:
+        box.clear()
+
+
 def catalog_rows(s):
-    return [catalog_row(r) for r in SqlCatalogRepository(s).all()]
+    """食譜庫的每道菜（catalog_row 的格式）。外層 list 每次都是新的，可以接上 external；
+    但在 one_catalog() 範圍內，裡面每道菜的 dict（和 ingredients、steps 這些 list）是同一句對話共用的，不可就地修改，要改請複製一份。"""
+    box = _SHARED_CATALOG.get()
+    if box:
+        return list(box[0])
+    rows = [catalog_row(r) for r in SqlCatalogRepository(s).all()]
+    if box is not None:
+        box.append(rows)
+    return list(rows)
 
 
 def candidates_for(s, uid, data, today, external_rows, wish=None, reader=None, pad=True, lead=(), avoid=(), only=None):
@@ -144,20 +173,27 @@ def candidates_for(s, uid, data, today, external_rows, wish=None, reader=None, p
     一般推薦：用得到庫存的菜不到 count 道、又允許缺料時，補「沒有庫存食材」的菜（pad），排在最後並在理由註明（B-M4-2）。
     換一批（exclude_titles）：看過的菜排到最後，沒看過的不夠時才會再出現。
     lead：比其他候選更符合描述的菜（dish_key）；排在最前面，不然缺料時會被食材齊全、但不符合的菜擠掉。
-    only：只從這些菜（dish_key）裡挑；忌口、過敏等檢查照樣全部要過。"""
+    only：只從這些菜（dish_key）裡挑；忌口、過敏等檢查照樣全部要過。
+    avoid：不要的字；或一個 Wish（對話改用一般推薦時：不要的字、時間上限、只找涼拌），只拿來篩，不影響排序。"""
     seen = {dish_key(t) for t in data.get("exclude_titles") or ()}
     foods, tools, owned_tool_ids, restrictions = snapshot(s, uid, data, today)
     usable = {t["name"] for t in tools if t["id"] in usable_tools(owned_tool_ids, data.get("kitchenware_ids"))}
     # 網路食譜一定要做得出來：需要的廚具都在可用廚具裡（完全沒設定廚具時不篩）。
     rows = catalog_rows(s) + [r for r in external_rows if r.get("source") != WEB_SOURCE or fits(r, usable)]
+    if data.get("only_tools") is not None:  # 對話說「只有電鍋」：需要的廚具都要在裡面（沒標廚具的菜照舊）
+        rows = [r for r in rows if set(r.get("required_kitchenware") or ()) <= set(data["only_tools"])]
     if only is not None:
         rows = [r for r in rows if dish_key(r["title"]) in only]
     if wish is not None:
         rows = chooser(wish)(rows)
     if avoid:
-        rows = chooser(Wish(avoid=list(avoid)))(rows)  # 找不到想吃的、改用一般推薦時，「不要牛肉」仍然有效
+        # 找不到想吃的、改用一般推薦時，「不要牛肉」仍然有效；avoid 是 Wish 時，時間上限與只找涼拌也一樣有效
+        rows = chooser(avoid if isinstance(avoid, Wish) else Wish.model_construct(avoid=list(avoid)))(rows)
     prefs = preferences_for(s, uid, data, reader)
-    order = None if wish is None else lambda r: prefer(r, wish)
+    by = wish if wish is not None else avoid if isinstance(avoid, Wish) else None  # 有時間上限時，有標時間的排前面
+    order = None if by is None else lambda r: prefer(r, by)
+    if data.get("one_pot"):  # 「不想洗太多鍋子」：只用一樣廚具的菜排前面（同一組內）
+        order = lambda r, then=order: (len(r.get("required_kitchenware") or ()) > 1, *(then(r) if then else ()))
     prio = priority_foods(foods, data)
 
     def pick(require_stock):
@@ -204,7 +240,7 @@ def candidates_for(s, uid, data, today, external_rows, wish=None, reader=None, p
         # 說了「其他人想吃雞肉」時，符合的可能全是葷的：另外補吃素的人能吃的（反過來也一樣）。
         rows = catalog_rows(s)
         if wish is not None and wish.avoid:
-            rows = chooser(Wish(avoid=wish.avoid))(rows)
+            rows = chooser(Wish.model_construct(avoid=list(wish.avoid)))(rows)  # 不重新檢查：程式加的不要（小孩 → 辣）可能超過 5 個
         lacking = {"veg", "meat"} - {r["eaters"] for r in out}
         have = {dish_key(r["title"]) for r in out}
         out += (

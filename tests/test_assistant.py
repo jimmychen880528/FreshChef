@@ -208,7 +208,7 @@ TALKS = [  # (先前說的, 現在說的, 工具, 食材)
 
 
 @pytest.mark.parametrize("before, said, tool, foods", TALKS)
-def test_follow_up_questions(before, said, tool, foods):
+def test_follow_up_keeps_the_food(before, said, tool, foods):
     route = resolve(said, before, HELP)
     assert (route.tool, route.subjects) == (tool, foods)
 
@@ -307,3 +307,132 @@ def test_marking_is_not_done_for_the_member(before, said, page):
 def test_where_to_press_follows_the_topic():
     entries = (*HELP, HelpEntry("tools", "設定家裡有的廚具", ("廚具", "標記擁有"), ("按標記擁有。",), "7"))
     assert resolve("剛買了一台 要去哪裡點", ["我有氣炸鍋嗎"], entries).help_id == "tools"
+
+
+# AI 可以把錯字還原（雞旦 → 雞蛋），但要通過四道程式檢查；家人與過敏只認原文。
+def test_llm_fixes_a_typo_the_user_really_typed():
+    llm = FakeLLM({"tool": "inventory", "query": "雞蛋", "said_as": "雞旦"})
+    assert picker.pick(llm, "雞旦還有嗎", []) == Route("inventory", ("雞蛋",), guessed=("雞旦",))
+    llm = FakeLLM({"tool": "expiring", "query": "雞腿", "said_as": "雞退"})
+    assert picker.pick(llm, "冰相裡的雞退還有幾天", []) == Route("expiring", ("雞腿",), guessed=("雞退",))
+
+
+def test_llm_exact_name_needs_no_guess():
+    llm = FakeLLM({"tool": "inventory", "query": "雞蛋", "said_as": "雞蛋"})
+    assert picker.pick(llm, "雞蛋還有嗎", []) == Route("inventory", ("雞蛋",))
+
+
+@pytest.mark.parametrize("reply,said,tool", [
+    ({"tool": "inventory", "query": "雞蛋", "said_as": "雞但"}, "雞旦還有嗎", "inventory"),  # ① 原話裡沒有「雞但」
+    ({"tool": "inventory", "query": "牛奶", "said_as": "雞旦"}, "雞旦還有嗎", "inventory"),  # ② 差了兩個字
+    ({"tool": "inventory", "query": "蛋", "said_as": "旦"}, "旦還有嗎", "inventory"),  # ② 只有一個字
+    ({"tool": "inventory", "query": "雞丹", "said_as": "雞旦"}, "雞旦還有嗎", "inventory"),  # ③ 不是認得的名稱
+    ({"tool": "inventory", "query": "雞蛋", "said_as": "雞肉"}, "雞肉還有嗎", "inventory"),  # ④ 原話本來就是別的食材
+    ({"tool": "inventory", "query": "龍蝦"}, "那個還在嗎", "inventory"),  # 沒寫原話：照舊不採用
+    ({"tool": "household", "query": "花生", "said_as": "花聲"}, "小美對花聲過敏嗎", "household"),  # 過敏只認原文
+])
+def test_llm_guesses_that_fail_a_check_are_dropped(reply, said, tool):
+    assert picker.pick(FakeLLM(reply), said, []) == Route(tool)
+
+
+def test_guessed_name_is_said_out_loud(monkeypatch):
+    monkeypatch.setattr(answers.recipes, "catalog_rows", lambda *a: [])
+    monkeypatch.setitem(answers.HANDLERS, "inventory", lambda *a: answers.reply("inventory", "有雞蛋，6 顆。"))
+    out = answers.answer(None, 1, Route("inventory", ("雞蛋",), guessed=("雞旦",)), "雞旦還有嗎", date(2026, 12, 31), [])
+    assert out["text"] == "你是說「雞蛋」嗎？\n有雞蛋，6 顆。"
+    out = answers.answer(None, 1, Route("inventory", ("雞蛋",)), "雞蛋還有嗎", date(2026, 12, 31), [])
+    assert out["text"] == "有雞蛋，6 顆。"
+
+
+# 規則已選對工具、名稱卻是錯字（高力菜）：不用 AI，用和 AI 路徑同一套檢查在本機還原。
+# 只在「三個字以上、全部認得的名稱裡只差一個字的剛好 1 個」才改；冰箱或勾過的廚具不拿來決勝，寧可少改，不要改錯。
+TYPO_DAY = date(2026, 12, 31)
+
+
+@pytest.fixture
+def fridge(monkeypatch):
+    def use(stock=("牛奶", "雞蛋", "洋蔥", "豆腐"), tools=("平底鍋",), library=("蠔油", "高麗菜")):
+        from types import SimpleNamespace
+        monkeypatch.setattr(answers.recipes, "catalog_rows", lambda *a: [{"ingredients": [{"name": n} for n in library]}])
+        monkeypatch.setattr(answers.inventory, "remaining_batches", lambda *a, **k: [SimpleNamespace(name=n) for n in stock])
+        monkeypatch.setattr(answers.household, "owned_tool_names", lambda *a: set(tools))
+        for tool in ("inventory", "expiring", "shopping", "kitchenware", "nutrition", "prices", "household"):
+            monkeypatch.setitem(answers.HANDLERS, tool, lambda s, o, route, m, t: answers.reply(route.tool, "查" + "、".join(route.subjects)))
+    return use
+
+
+@pytest.mark.parametrize("said, tool, typed, fixed", [
+    ("高力菜買了沒", "shopping", "高力菜", "高麗菜"),
+    ("高麗采現在多少錢", "prices", "高麗采", "高麗菜"),
+    ("我有氣乍鍋嗎", "kitchenware", "氣乍鍋", "氣炸鍋"),
+])
+def test_rule_route_fixes_a_typo_without_ai(fridge, said, tool, typed, fixed):
+    fridge()
+    out = answers.answer(None, 1, Route(tool, (typed,)), said, TYPO_DAY, [])
+    assert out["text"] == f"你是說「{fixed}」嗎？\n查{fixed}"
+
+
+@pytest.mark.parametrize("said, tool, typed", [
+    ("雞肉還有嗎", "inventory", "雞肉"),  # 本來就是認得的名稱
+    ("蛋還有嗎", "inventory", "蛋"),  # 一個字
+    ("豆花還有嗎", "inventory", "豆花"),  # 真的食物，不是豆腐打錯
+    ("我有吵鍋嗎", "kitchenware", "吵鍋"),  # 炒鍋、湯鍋、電鍋都只差一個字：不猜
+    ("蠔油買了沒", "shopping", "蠔油"),  # 兩個字只對上一個字太弱：蠔油不在字表，卻只和「奶油」差一字
+    ("烤相可以用嗎", "kitchenware", "烤相"),  # 兩個字的交給 AI 路徑
+    ("牛乃什麼時候到期", "expiring", "牛乃"),  # 牛奶、牛肉…都只差一個字：交給 AI 路徑
+    ("雞單哪裡買最便宜", "prices", "雞單"),
+    ("小美對花聲過敏嗎", "household", "花聲"),  # 家人與過敏只認原文
+])
+def test_rule_route_keeps_names_that_fail_a_check(fridge, said, tool, typed):
+    fridge()
+    out = answers.answer(None, 1, Route(tool, (typed,)), said, TYPO_DAY, [])
+    assert out["text"] == f"查{typed}"
+
+
+@pytest.mark.parametrize("typed", ["吵鍋", "店鍋"])
+def test_owned_tool_is_not_used_to_break_a_tie(fridge, typed):
+    fridge(tools=("炒鍋",))  # 兩個字的鍋只差一個字的太多：「店鍋」不能因為有勾炒鍋就變成炒鍋
+    out = answers.answer(None, 1, Route("kitchenware", (typed,)), f"我有{typed}嗎", TYPO_DAY, [])
+    assert out["text"] == f"查{typed}"
+
+
+@pytest.mark.parametrize("stock", [("牛肉",), ("牛奶",)])
+def test_fridge_does_not_break_a_tie(fridge, stock):
+    fridge(stock=stock)  # 冰箱只有牛肉時「牛乃」不能變成牛肉；只有牛奶也一樣不猜
+    out = answers.answer(None, 1, Route("expiring", ("牛乃",)), "牛乃什麼時候到期", TYPO_DAY, [])
+    assert out["text"] == "查牛乃"
+
+
+def test_registered_odd_name_is_not_changed(fridge):
+    fridge(stock=("高力菜",))  # 使用者自己登記成「高力菜」，就照登記的查
+    out = answers.answer(None, 1, Route("inventory", ("高力菜",)), "高力菜還有嗎", TYPO_DAY, [])
+    assert out["text"] == "查高力菜"
+
+
+# 稱呼裡有「她、他、它、那」：不是登記的名字，不能回「找不到『她可以吃個嗎』」；也不猜是哪位家人或哪樣食物。
+@pytest.mark.parametrize("before, said", [(["小美對什麼過敏"], "那她可以吃那個嗎"), ([], "他可以吃那個嗎"), ([], "那個人不能吃什麼")])
+def test_pronoun_is_not_taken_as_a_member_name(monkeypatch, before, said):
+    members = [{"name": "小美", "allergens": ["花生"], "avoid_foods": [], "dislikes": []}]
+    monkeypatch.setattr(answers.household, "members_with_restrictions", lambda *a: members)
+    route = resolve(said, before, HELP)
+    out = answers.answer(None, 1, route, said, TYPO_DAY, HELP) if route else {"text": ""}
+    assert "找不到「" not in out["text"]
+    if route and route.tool == "household":
+        assert out["text"].startswith("不確定你問的是哪一位家人，請說出登記的名字。")
+        assert out["items"] == []
+
+
+# 交叉檢查 1：AI 把字表沒收、但真的有的東西「改正」（蠔油→奶油、烤盤→烤箱）：食譜庫出現過的食材與常見廚具都算認得，不改。
+def test_llm_does_not_fix_real_things_outside_the_word_list(fridge):
+    fridge()
+    out = answers.answer(None, 1, Route("inventory", ("奶油",), guessed=("蠔油",)), "蠔油還有嗎", TYPO_DAY, [])
+    assert out["text"] == "查蠔油"
+    out = answers.answer(None, 1, Route("inventory", ("豆腐",), guessed=("豆付",)), "豆付還有嗎", TYPO_DAY, [])
+    assert out["text"] == "你是說「豆腐」嗎？\n查豆腐"
+
+
+def test_llm_does_not_turn_a_baking_tray_into_an_oven():
+    llm = FakeLLM({"tool": "kitchenware", "query": "烤箱", "said_as": "烤盤"})
+    assert picker.pick(llm, "我有烤盤嗎", []) == Route("kitchenware")
+    llm = FakeLLM({"tool": "kitchenware", "query": "烤箱", "said_as": "烤相"})
+    assert picker.pick(llm, "烤相可以用嗎", []) == Route("kitchenware", ("烤箱",), guessed=("烤相",))

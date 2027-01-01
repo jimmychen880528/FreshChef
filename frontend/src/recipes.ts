@@ -122,7 +122,8 @@ export function nextShown(shown:string[],titles:string[]):string[]{
   return fresh.length?[...shown,...fresh].slice(-SHOWN_MAX):[...new Set(titles)];
 }
 /** 在對話框打「換一批」「換別的」和按按鈕一樣。 */
-export function asksMore(message:string):boolean{return /^(?:請|幫我|我想|再|可以)*換(?:一批|一些|一下|一輪|別的|其他的?|幾道)?菜?(?:吧|嗎|好嗎|看看)?[。！!？?]*$/.test(message.trim());}
+/** 「換一批」「換一個」「再推薦別的」「還有別的嗎」「其他的呢」：同一句話再找、不列看過的菜（後端 chat.MORE 是同一套說法）。 */
+export function asksMore(message:string):boolean{return /^(?:請|幫我|我想|可以|那)*(?:再?換|(?:再|換|還有|有沒有)(?:推薦|給我|來|找|換)?(?:一批|一些|一下|一輪|一個|一道|別的|別道|其他的?|幾道|不一樣的)|其他的?)(?:菜|料理)?(?:吧|嗎|呢|好嗎|看看)?[。！!？?]*$/.test(message.trim());}
 type ChatRequest=ReturnType<typeof chatPayload>;
 /** 少於選的道數時說明原因（對話推薦由後端的 note 說明）。 */
 export function fewerNote(found:number,data?:{count:number;allow_missing:boolean}):string{

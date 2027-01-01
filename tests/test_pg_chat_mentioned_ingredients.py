@@ -95,8 +95,12 @@ def short(env,recipes):
 def dish(env,recipes,title):
     return next(r for r in recipes if r["title"]==f"{title}-{env['tag']}")
 
-def focus(names):
-    return f"以你說的{'、'.join(names)}為主"
+# 說明寫使用者說的字；和冰箱的品名不同時括號補上（2026-12-31）
+SAID={"想煮豬肉":["豬肉"],"我想煮番茄":["番茄"],"想吃蔥爆牛肉":["牛肉","蔥"]}
+
+def focus(names,said=None):
+    text=f"以你說的{'、'.join(said or names)}為主"
+    return text if not said or said==names else f"{text}（用冰箱的{'、'.join(names)}）"
 
 @pytest.mark.parametrize("name",[n for n in CHEF_STOCK if n not in SKIPPED])
 def test_every_stock_item_named_in_chat_is_priority(env,name):
@@ -144,7 +148,7 @@ def test_all_stock_counts_and_ticked_rank_first(env):
     ("我想煮牛番茄",None,["牛番茄"]),                      # 沒勾也一樣以說的為主
 ])
 def test_named_foods_become_priority(env,message,ticked,want):
-    assert chat(env,message,ticked)["note"].endswith(focus(want))
+    assert chat(env,message,ticked)["note"].endswith(focus(want,SAID.get(message)))
 
 def test_history_not_used(env):
     out=chat(env,"想煮板豆腐",["雞蛋"],history=["我想煮鮭魚"])
@@ -155,7 +159,7 @@ def test_ai_keywords_from_history_not_used(env):
     env["llm"][0]=FakeLLM({"keywords_zh":["鮭魚","豆腐"]})
     try: out=chat(env,"換成豆腐",["雞蛋"],history=["我想煮鮭魚"])
     finally: env["llm"][0]=None
-    assert out["note"].endswith(focus(["板豆腐"])) and out["ranked_by"]=="ai"
+    assert out["note"].endswith(focus(["板豆腐"],["豆腐"])) and out["ranked_by"]=="ai"
 
 def test_no_food_named_uses_form_ticks(env):
     """沒說到任何庫存：沿用表單勾選當優先食材（note 不說「以你說的」）；都沒有＝照舊。"""
@@ -170,9 +174,9 @@ def test_tomato_variety_ai_on(env,message,keywords,want):
     env["llm"][0]=FakeLLM({"keywords_zh":keywords})
     try: out=chat(env,message,["雞蛋"])
     finally: env["llm"][0]=None
-    assert out["note"].endswith(focus(want)) and out["ranked_by"]=="ai"
+    assert out["note"].endswith(focus(want,SAID.get(message))) and out["ranked_by"]=="ai"
 
 @pytest.mark.parametrize("message,want",[("我想煮牛番茄",["牛番茄"]),("我想煮小番茄",["小番茄"]),("我想煮番茄",["牛番茄","小番茄"])])
 def test_tomato_variety_ai_off(env,message,want):
     out=chat(env,message,["雞蛋"])
-    assert out["note"].endswith(focus(want)) and short(env,out["recipes"])[0]==f"{want[0]}料理"
+    assert out["note"].endswith(focus(want,SAID.get(message))) and short(env,out["recipes"])[0]==f"{want[0]}料理"

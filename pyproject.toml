@@ -19,6 +19,9 @@ dependencies = [
   "opencc-python-reimplemented>=0.1.7,<1",
   "playwright==1.62.0",
 ]
+[project.optional-dependencies]
+# RECIPE_IDEAS=vector 才需要（約 1 GB，另要下載 BAAI/bge-m3 約 2.2 GB）：uv sync --extra vector
+vector = ["sentence-transformers>=3,<6"]
 [dependency-groups]
 dev = [
     "import-linter>=2.0,<3",

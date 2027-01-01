@@ -1,12 +1,8 @@
 """One recommendation run (LLM or rules), request parsing, and the checks that finish a pick."""
 
 from ...identity.api import authorized
-from ...kernel.clock import today_tw
-from ...household.api import restrictions_for  # noqa: F401  (also imported from here by older callers)
-from ..domain.rules import is_staple, is_aromatic, usable_tools, CATALOG_VERSION
+from ..domain.rules import CATALOG_VERSION
 from ..application.rerank import choose, days_left, PROMPT_VERSION, RULE_MODEL
-from ..infrastructure.web_recipes import fits
-from ..application.chat import is_food, DISH_FORMS
 from ..application.translate import translate
 from ...food_knowledge.api import diets
 from .candidates import (
@@ -79,7 +75,7 @@ def run(
         )
     picks, model = choose(llm, candidates, foods, today, data, data["count"])
     picks = [translate(llm, r) if r.get("needs_translation") else r for r in picks]
-    # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。
+    # 重新取得憑證、庫存、限制，避免等待 LLM 期間資料已變更：只保留仍在候選裡的菜。庫存、限制重讀；食譜庫在一句對話內沿用同一份（one_catalog）。
     with authorized(claims) as (s, u, _):
         today = clock.today()
         fresh, fresh_foods = candidates_for(
@@ -104,30 +100,3 @@ def run(
             model,
             state,
         )
-
-
-GATE_NOTE = "家中有過敏／忌口設定，為了安全沒有搜尋外部食譜"
-SETTINGS_SAID = "你想知道目前的設定"
-VAGUE_STYLES = ("簡單", "快速", "好吃", "家常", "方便", "美味")  # 太籠統，食譜不會寫；不為了它們上網找
-
-
-def unowned_tools(claims, data, rows):
-    """網路食譜全因廚具不夠而沒列出時，說明缺哪些；有一道廚具夠（是別的原因沒列出）就回空清單。"""
-    with authorized(claims) as (s, u, _):
-        _, tools, owned_ids, _ = snapshot(s, u.id, data, today_tw())
-    usable = {t["name"] for t in tools if t["id"] in usable_tools(owned_ids, data.get("kitchenware_ids"))}
-    if any(fits(r, usable) for r in rows):
-        return []
-    return sorted({t for r in rows for t in r["required_kitchenware"]} - usable)
-
-
-def search_words(wants, foods, data):
-    """上網找的詞（最多 3 個）。不允許缺料、又只說了食材或「湯」這類形式時，加上最快到期的庫存，比較找得到做得出來的菜。"""
-    words = wants[:3]
-    if not data["allow_missing"] and all(w in DISH_FORMS or is_food(w) for w in words):
-        words += [
-            n
-            for n in dict.fromkeys(f["name"] for f in foods)
-            if not is_staple(n) and not is_aromatic(n, "") and n not in words
-        ][: 3 - len(words)]
-    return words

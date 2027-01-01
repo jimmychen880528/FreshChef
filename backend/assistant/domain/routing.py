@@ -6,7 +6,8 @@ from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from functools import lru_cache
 
-from ...food_knowledge.api import ALLERGEN_CATEGORIES, FOOD_CLASSES, KITCHENWARE, canonical, food_names, norm
+from ...food_knowledge.api import FOOD_CLASSES, KITCHENWARE, canonical, food_names, norm
+from ...food_knowledge.api import EXTRA_FOODS, OTHER_TOOLS, known_names, one_off, restore_typo  # noqa: F401
 
 TOOLS = ("inventory", "expiring", "shopping", "meal_plan", "nutrition", "prices", "notifications", "household",
          "kitchenware", "recipe_history", "help", "recipes", "unknown")
@@ -35,6 +36,7 @@ class Route:
     who: str = ""  # 問的是哪位家人（使用者說的稱呼）；查資料時才和登記的名字比對
     before: tuple[str, ...] = field(default=(), compare=False)  # who 是「他、她」時，先前說過的話；查資料時從裡面找登記的家人
     focus: tuple[str, ...] = field(default=(), compare=False)  # 最近明確提到的食材，給沒有主詞的下一句沿用
+    guessed: tuple[str, ...] = ()  # subjects 是 AI 從錯字還原的（雞旦 → 雞蛋）時，使用者原本打的字；回答前先問「你是說…嗎」
 
 
 PERSON = r"爸|媽|爺|奶奶|外公|外婆|阿公|阿嬤|哥哥|姊姊|姐姐|弟弟|妹妹|老公|老婆|先生|太太|兒子|女兒|小孩|寶寶|孩子|家人|成員"
@@ -149,15 +151,20 @@ def is_food(word: str) -> bool:
 
 
 @lru_cache(maxsize=1)
-def known_names() -> tuple[str, ...]:
-    """認得的食材與過敏原名稱（兩個字以上），長的在前。"""
-    allergens = (n for k, v in ALLERGEN_CATEGORIES.items() for n in (k, *v))
-    return tuple(sorted({n for n in (*food_names(), *allergens) if len(n) >= 2}, key=lambda n: (-len(n), n)))
-
-
-@lru_cache(maxsize=1)
 def _names():
     return frozenset(map(norm, known_names()))
+
+
+# --- 錯字還原（food_knowledge.typos：AI 路徑、規則路徑與對話推薦共用同一套檢查）---
+def known(word: str) -> bool:
+    """程式本機的字表：食材、同義詞、過敏原、廚具。"""
+    return word in KITCHENWARE or word in OTHER_TOOLS or word in EXTRA_FOODS or (len(word) >= 2 and is_food(word))
+
+
+def restore(typed: str, words) -> str | None:
+    """typed 是錯字時還原成哪個名稱：words 裡只差一個字的剛好一個才採用，兩個以上（吵鍋：炒鍋、湯鍋、電鍋）就不猜。
+    typed 本身認得就不改。"""
+    return restore_typo(typed, words, known)
 
 
 def subjects(text: str) -> tuple[str, ...]:
@@ -378,22 +385,30 @@ NO_OBJECT = re.compile(
 # --- 家人能不能吃 ---
 EVERYONE = re.compile(r"[他她]們|誰|什麼|哪|大家|全家|家人|家裡|家庭|成員|有人|每個人|所有人|我們")
 EATER = re.compile(
-    r"^(?:那|請問)?(?P<who>[^,，。?]{1,10}?)(?:現在|是不是|到底)?"
+    r"^(?:那(?![個位一])|請問)?(?P<who>[^,，。?]{1,10}?)(?:現在|是不是|到底)?"
     r"(?:可不可以|能不能|不可以|可以|不能|能|敢不敢|不敢|敢|會不會|不)(?:吃|喝)(?P<what>.+)"
-    r"|^(?:那|請問)?(?P<who2>[^,，。?]{1,10}?)(?:有沒有|會不會|是不是|有|會)?(?:對.+過敏|過敏|忌口|不喜歡|討厭|的(?:過敏|忌口|飲食限制))"
+    r"|^(?:那(?![個位一])|請問)?(?P<who2>[^,，。?]{1,10}?)(?:有沒有|會不會|是不是|有|會)?(?:對.+過敏|過敏|忌口|不喜歡|討厭|的(?:過敏|忌口|飲食限制))"
 )
 PRONOUN = frozenset("他她牠")
 LIMITS_OF = re.compile(
-    r"^(?:那|請問)?(?P<who>[^,，。?]{1,8}?)(?:現在|到底|有)?(?:不能|不可以|不敢|不可|不會|不)(?:吃|喝)(?:的)?(?:東西|食物|食材)?(?:是|有)?(?:什麼|哪些)"
-    r"|^(?:那|請問)?(?P<who2>[^,，。?]{1,8}?)(?:現在|到底)?(?:會|有|對)?(?:什麼|哪些)?(?:東西|食物|食材)?過敏(?:的)?(?:東西|食物|食材)?(?:是|有)?(?:什麼|哪些)"
+    r"^(?:那(?![個位一])|請問)?(?P<who>[^,，。?]{1,8}?)(?:現在|到底|有)?(?:不能|不可以|不敢|不可|不會|不)(?:吃|喝)(?:的)?(?:東西|食物|食材)?(?:是|有)?(?:什麼|哪些)"
+    r"|^(?:那(?![個位一])|請問)?(?P<who2>[^,，。?]{1,8}?)(?:現在|到底)?(?:會|有|對)?(?:什麼|哪些)?(?:東西|食物|食材)?過敏(?:的)?(?:東西|食物|食材)?(?:是|有)?(?:什麼|哪些)"
 )
 NOT_A_PERSON = re.compile(r"隔夜|藥|病|貓|狗|昨|[餐天時候晚早]|過期|到期|食物|冰箱|生病|懷孕|孕婦")
 
 
+VAGUE = re.compile(r"[他她它牠]|那(?:個|位|一位)")
+VAGUE_WHO = "?"  # 稱呼裡有「她可以吃那個」「那個人」這類指代：不是登記的名字，也不猜是哪一位
+
+
 def who_is(text: str) -> str:
-    """去掉「我家的」這類字，留下稱呼；說的是全家或沒有指名時回空字串。"""
-    who = re.sub(r"我們家|我家|我們|我|的|請問|那|如果|不知道|想問", "", text)
-    return "" if EVERYONE.search(text) else who
+    """去掉「我家的」這類字，留下稱呼；說的是全家或沒有指名時回空字串，稱呼裡夾著代名詞時回 VAGUE_WHO。"""
+    if EVERYONE.search(text):
+        return ""
+    rest = re.sub(r"^(?:請問)?那(?![個位一])", "", text)  # 開頭的「那」是接話（那小美呢），「那個人」才是指代
+    if rest not in PRONOUN and VAGUE.search(rest):
+        return VAGUE_WHO
+    return re.sub(r"我們家|我家|我們|我|的|請問|那|如果|不知道|想問", "", text)
 
 
 def whose_limits(t: str) -> str | None:

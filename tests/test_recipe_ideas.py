@@ -76,7 +76,7 @@ def test_easy_is_relaxed_before_what_the_user_said():
     mild=[row(f"清炒{n}","高麗菜") for n in range(20)]
     assert suitable(Ideas(dishes=["辣子雞丁"],easy=True,spicy=True),hard+mild,3)==(hard,False)
 
-@pytest.mark.parametrize("value,on",[("name",True),(" NAME ",True),("",False),("off",False),("vector",False)])
+@pytest.mark.parametrize("value,on",[("name",True),(" NAME ",True),("",False),("off",False),("vector",True)])
 def test_off_unless_switched_on(monkeypatch,value,on):
     monkeypatch.setenv("RECIPE_IDEAS",value)
     assert (get_dish_finder() is not None)==on
@@ -112,3 +112,147 @@ def test_repair_keeps_what_the_user_meant(message,reply,words,avoid):
     from backend.recipes.application.chat import parse
     wish=parse(Llm(reply),message,[])
     assert (wish.keywords_zh,wish.avoid)==(words,avoid)
+
+
+# ── 向量模式：假向量，不需要套件、模型或網路 ──
+import math
+from backend.recipes.infrastructure import dish_finder as df
+from backend.recipes.infrastructure.dish_finder import VectorFinder, VectorStore, recipe_text, text_hash
+
+def unit(*xs):
+    n=math.sqrt(sum(x*x for x in xs)); return [x/n for x in xs]
+
+LIGHT,HEAVY,SWEET=unit(1,0,0,0),unit(0,1,0,0),unit(0,0,1,0)
+
+def store_of(rows,vecs):
+    data=df.array("f")
+    for v in vecs: data.extend(v)
+    return VectorStore([text_hash(r) for r in rows],data,4)
+
+def fake_encode(table,calls=None):
+    def encode(text):
+        if calls is not None: calls.append(text)
+        return table[text]
+    return encode
+
+def test_recipe_text_is_the_school_format():
+    r=row("涼拌小黃瓜","小黃瓜","蒜頭",steps=("切段。","拌勻。"))
+    assert recipe_text(r)=="涼拌小黃瓜。食材：小黃瓜、蒜頭。做法：切段。拌勻。"
+    assert text_hash(r)==text_hash(dict(r)) and text_hash(r)!=text_hash(row("涼拌小黃瓜","小黃瓜"))
+
+def test_vector_store_round_trip_and_rejects_other_settings(tmp_path):
+    rows=[row("涼拌小黃瓜","小黃瓜"),row("紅燒肉","豬肉")]
+    store_of(rows,[LIGHT,HEAVY]).save(tmp_path)
+    back=VectorStore.load(tmp_path)
+    assert back.hashes==[text_hash(r) for r in rows] and back.dim==4
+    assert [round(x,4) for x in back.dots(LIGHT,[0,1])]==[1.0,0.0]
+    meta=df.json.loads((tmp_path/"meta.json").read_text(encoding="utf-8"))
+    (tmp_path/"meta.json").write_text(df.json.dumps({**meta,"max_seq_length":512}),encoding="utf-8")
+    with pytest.raises(ValueError,match="max_seq_length"): VectorStore.load(tmp_path)
+    with pytest.raises(ValueError): VectorStore(["a","b"],df.array("f",[0.0]*4),4)   # 筆數和向量數不合
+
+def test_vector_finder_ranks_by_meaning_and_drops_unlike():
+    rows=[row("涼拌小黃瓜","小黃瓜"),row("紅燒肉","豬肉"),row("拔絲地瓜","地瓜")]
+    finder=VectorFinder(store_of(rows,[LIGHT,HEAVY,SWEET]),fake_encode({"清爽小菜":unit(1,0.8,0,0)}))
+    s=finder.scores("清爽小菜",rows)
+    assert s[0]>s[1]>0 and s[2]==0          # 菜名完全不像也找得到；太不像的給 0
+    got=pick(Ideas(dishes=["清爽小菜"]),rows,3,finder)
+    assert [f.title for f in got]==["涼拌小黃瓜","紅燒肉"] and got[0].idea=="清爽小菜"
+
+def test_vector_finder_notices_new_or_changed_recipes():
+    rows=[row(f"涼拌菜{n}","小黃瓜") for n in range(20)]
+    finder=VectorFinder(store_of(rows,[LIGHT]*20),fake_encode({"清爽小菜":LIGHT}))
+    changed=[row("涼拌菜0","小黃瓜",steps=("改過的做法。",)),*rows[1:]]
+    s=finder.scores("清爽小菜",changed)
+    assert s[0]==0 and all(x>0 for x in s[1:])                         # 改過的那道這次當成不像
+    many=[row(f"涼拌菜{n}","小黃瓜",steps=("改過。",)) for n in range(3)]+rows[3:]   # 超過 1 成對不上
+    assert finder.scores("涼拌菜1",many)==NameFinder().scores("涼拌菜1",many)
+
+def test_vector_finder_falls_back_to_names_when_the_model_fails():
+    rows=[row("香煎鮭魚排","鮭魚"),row("紅燒肉","豬肉")]
+    def boom(text): raise RuntimeError("模型載入失敗")
+    finder=VectorFinder(store_of(rows,[LIGHT,HEAVY]),boom)
+    assert finder.scores("香煎鮭魚",rows)==NameFinder().scores("香煎鮭魚",rows) and finder.broken
+
+def test_closest_compares_names_even_in_vector_mode():
+    rows=[row("番茄肉醬義大利麵","番茄"),row("涼拌小黃瓜","小黃瓜")]
+    calls=[]
+    finder=VectorFinder(store_of(rows,[LIGHT,LIGHT]),fake_encode({},calls))
+    assert closest(["番茄義大利麵"],rows,3,finder)==closest(["番茄義大利麵"],rows,3,NameFinder())
+    assert [f.title for f in closest(["番茄義大利麵"],rows,3,finder)]==["番茄肉醬義大利麵"] and calls==[]
+
+def test_vector_mode_falls_back_to_names_until_everything_is_there(monkeypatch,tmp_path):
+    monkeypatch.setenv("RECIPE_IDEAS","vector"); monkeypatch.setenv("RECIPE_VECTOR_DIR",str(tmp_path))
+    monkeypatch.delenv("RECIPE_VECTOR_MODEL",raising=False)
+    df._finder.cache_clear(); df._unavailable.cache_clear()
+    have={"sentence_transformers":False}
+    monkeypatch.setattr(df,"has_package",lambda name:have.get(name,False))
+    assert type(get_dish_finder()) is NameFinder                      # 沒裝套件
+    have["sentence_transformers"]=True
+    assert type(get_dish_finder()) is NameFinder                      # 沒有模型
+    model=tmp_path/"model"; model.mkdir(); (model/"config.json").write_text("{}")
+    monkeypatch.setenv("RECIPE_VECTOR_MODEL",str(model))
+    assert type(get_dish_finder()) is NameFinder                      # 沒有向量檔
+    store_of([row("紅燒肉","豬肉")],[HEAVY]).save(tmp_path)
+    assert type(get_dish_finder()) is VectorFinder
+    meta=df.json.loads((tmp_path/"meta.json").read_text(encoding="utf-8"))
+    (tmp_path/"meta.json").write_text(df.json.dumps({**meta,"model":"other"}),encoding="utf-8")
+    assert type(get_dish_finder()) is NameFinder                      # 向量檔是別的模型算的
+    df._finder.cache_clear(); df._unavailable.cache_clear()
+
+def test_build_script_reuses_vectors_and_drops_unused(tmp_path):
+    from scripts.build_recipe_vectors import build, plan
+    a,b,c=row("涼拌小黃瓜","小黃瓜"),row("紅燒肉","豬肉"),row("拔絲地瓜","地瓜")
+    table={recipe_text(a):LIGHT,recipe_text(b):HEAVY,recipe_text(c):SWEET}
+    sent=[]
+    def encode_many(texts): sent.extend(texts); return [table[t] for t in texts]
+    first=build([a,b,b],None,encode_many,batch=1,say=lambda *_:None)
+    assert first.hashes==[text_hash(a),text_hash(b)] and len(sent)==2   # 文字相同只算一次
+    first.save(tmp_path); old=VectorStore.load(tmp_path)
+    assert plan([b,c],old)==([text_hash(b),text_hash(c)],[text_hash(c)],[text_hash(a)])
+    sent.clear()
+    second=build([b,c],old,encode_many,say=lambda *_:None)
+    assert sent==[recipe_text(c)] and second.hashes==[text_hash(b),text_hash(c)]
+    assert [round(x,4) for x in second.dots(HEAVY,[0,1])]==[1.0,0.0]
+
+def test_build_script_can_work_in_parts():
+    from scripts.build_recipe_vectors import build, plan
+    rows=[row(f"涼拌菜{n}","小黃瓜") for n in range(5)]
+    encode_many=lambda texts:[LIGHT for _ in texts]
+    part=build(rows,None,encode_many,batch=2,say=lambda *_:None,limit=3)
+    assert len(part.hashes)==3 and len(plan(rows,part)[1])==2      # 存了 3 道，還差 2 道
+    full=build(rows,part,encode_many,say=lambda *_:None)
+    assert full.hashes==[text_hash(r) for r in rows] and plan(rows,full)[1]==[]
+
+def test_model_is_loaded_once_even_when_two_requests_arrive_together():
+    import threading, time
+    from backend.recipes.infrastructure import dish_finder as df
+    opened=[]
+    def slow_open(source):
+        opened.append(source); time.sleep(0.2); return object()
+    got=[]
+    start=threading.Barrier(2)
+    def ask():
+        start.wait(); got.append(df.load_model("fake-model",slow_open))
+    threads=[threading.Thread(target=ask) for _ in range(2)]
+    try:
+        for t in threads: t.start()
+        for t in threads: t.join()
+        assert opened==["fake-model"] and got[0] is got[1]       # 只載入一次，兩邊拿到同一個
+        assert df.load_model("fake-model",slow_open) is got[0] and len(opened)==1
+    finally:
+        df._MODELS.pop("fake-model",None)
+
+def test_dots_multiply_the_whole_matrix_then_pick_rows():
+    pytest.importorskip("numpy")
+    from backend.recipes.infrastructure import dish_finder as df
+    import random
+    rng=random.Random(3); dim=8; n=40
+    data=df.array("f",[rng.uniform(-1,1) for _ in range(n*dim)])
+    store=df.VectorStore([str(i) for i in range(n)],data,dim)
+    assert store.matrix is not None
+    query=[rng.uniform(-1,1) for _ in range(dim)]
+    rows=[7,3,39,3,0]
+    plain=[sum(a*b for a,b in zip(store.row(i),query)) for i in rows]
+    assert store.dots(query,rows)==pytest.approx(plain,abs=1e-5)
+    assert store.dots(query,[])==[]

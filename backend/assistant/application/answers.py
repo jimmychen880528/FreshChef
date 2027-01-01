@@ -1,6 +1,7 @@
 """依工具查資料並寫成回答。每個函式只讀取；其他模組的資料一律經由對方的 api。"""
 
 import re
+from dataclasses import replace
 from datetime import timedelta
 from urllib.parse import quote
 
@@ -17,7 +18,8 @@ from ...pricing import api as pricing
 from ...recipes import api as recipes
 from ...shopping import api as shopping
 from ..domain.nutrients import MEATS, NUTRIENT, aliases, asked_nutrients, choose, close, equal_names
-from ..domain.routing import PORTION, Route, CATEGORIES, PRONOUN, best_help, clean, find_day, find_window
+from ..domain.routing import (PORTION, Route, CATEGORIES, PRONOUN, best_help, clean, find_day, find_window, known, known_names,
+                              restore, VAGUE_WHO)
 
 MAX_ITEMS = 20
 SOON = 3  # 「快到期」的天數，和網站預設相同
@@ -69,7 +71,53 @@ def day_label(day):
     return f"{day.month}/{day.day}（{'一二三四五六日'[day.weekday()]}）"
 
 
+FIXABLE = ("inventory", "expiring", "shopping", "kitchenware", "nutrition", "prices")  # 家人與過敏只認原文
+
+
 def answer(session, owner_id, route: Route, message, today, entries):
+    if route.guessed:
+        route = check_guess(session, route)
+    elif route.tool in FIXABLE and route.subjects:
+        route = fix_typos(session, owner_id, route, today)
+    out = _answer(session, owner_id, route, message, today, entries)
+    if route.guessed and route.subjects and route.tool != "household":  # 從錯字還原的名稱：先說出來，猜錯使用者看得到
+        out["text"] = f"你是說「{'、'.join(route.subjects)}」嗎？\n" + out["text"]
+    return out
+
+
+def library_names(session):
+    """食譜庫出現過的食材名稱：字表沒收、但真的有的東西（蠔油）不能當成錯字。"""
+    return {food.norm(i.get("name") or "") for r in recipes.catalog_rows(session) for i in r.get("ingredients") or ()}
+
+
+def check_guess(session, route):
+    """AI 說是錯字（蠔油→奶油）：使用者打的字其實是食譜庫裡的食材，就照原字查，不改。"""
+    library = library_names(session)
+    if any(food.norm(t) in library for t in route.guessed):
+        return replace(route, subjects=route.guessed, guessed=())
+    return route
+
+
+def fix_typos(session, owner_id, route, today):
+    """規則選對了工具、名稱卻是錯字（高力菜）：用和 AI 路徑同一套檢查在本機還原。只在三個字以上、全部認得的名稱裡只差一字的剛好一個才改；
+    冰箱或勾過的廚具不拿來決勝（店鍋不能因為勾了炒鍋就變成炒鍋），寧可少改。使用者自己登記成那個名字的，照登記的查。"""
+    # 兩個字的只靠一個相同的字太弱（蠔油只和字表裡的「奶油」差一字），交給 AI 路徑；三個字以上才在本機改
+    odd = [s for s in route.subjects if len(s) >= 3 and not known(s)]
+    if not odd:
+        return route
+    if route.tool == "kitchenware":
+        mine = household.owned_tool_names(session, owner_id)
+    else:
+        mine = [b.name for b in inventory.remaining_batches(session, owner_id, today=today)]
+    registered = {food.norm(n) for n in mine} | library_names(session)  # 自己登記的、食譜庫有的都照原字查
+    words = (*food.KITCHENWARE, *known_names())
+    fixed = {s: name for s in odd if food.norm(s) not in registered and (name := restore(s, words))}
+    if not fixed:
+        return route
+    return replace(route, subjects=tuple(fixed.get(s, s) for s in route.subjects), guessed=tuple(fixed))
+
+
+def _answer(session, owner_id, route: Route, message, today, entries):
     if route.about in GREET:
         if route.about == "okay" and route.day_text == "recipes":
             return reply("help", "好的。想換菜或加條件可以直接說，例如「換一批」「不要辣」。")
@@ -307,6 +355,9 @@ def family_answer(session, owner_id, route, message, today):
         return reply("household", text, links=[link("19")])
     if not members:
         return reply("household", "目前沒有登記家庭成員，所以也沒有過敏或忌口資料。", links=[link("19")])
+    if route.who == VAGUE_WHO:  # 「那她可以吃那個嗎」：不猜是哪一位，請使用者說名字
+        names = "、".join(m["name"] for m in members)
+        return reply("household", f"不確定你問的是哪一位家人，請說出登記的名字。登記的成員有：{names}。\n{NOT_SAFE}", links=[link("19")])
     named, unsure = [m for m in members if is_called(m["name"], route.who, message)], ""
     if route.who in PRONOUN:  # 「她」是前面最近提到的登記家人；沒提過就全部列出來
         named = next((found for said in reversed(route.before) if (found := [m for m in members if is_called(m["name"], "", said)])), [])

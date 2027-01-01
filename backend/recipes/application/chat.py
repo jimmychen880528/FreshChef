@@ -18,6 +18,8 @@ from ...food_knowledge.api import SPECIES_EXTRA
 from ...food_knowledge.api import ingredient_master
 from ...food_knowledge.api import food_names, FOOD_CLASSES
 from ...food_knowledge.api import KEYS as DIET_KEYS
+from ...food_knowledge.api import diets
+from ...food_knowledge.api import EXTRA_FOODS, KITCHENWARE, OTHER_TOOLS, known_names, restore_sound, restore_typo
 
 # v3：多了 diets（飲食限制），只幫忙聽懂，能不能吃由 diets.py 判斷；v2：食材不可寫成加工品（番茄≠番茄醬）；
 # 帶入目前勾選的設定；intent 分辨「問設定」
@@ -154,8 +156,82 @@ PATCH = re.compile(
 )
 
 
+NEVER_MIND = re.compile(r"算了")
+# 「換一個」「再推薦別的」「還有別的嗎」：同一個需求再找一批（前端 asksMore 是同一套說法，會帶看過的菜名）。
+MORE = re.compile(
+    r"^(?:請|幫我|我想|可以|那)*(?:再?換|(?:再|換|還有|有沒有)(?:推薦|給我|來|找|換)?(?:一批|一些|一下|一輪|一個|一道|別的|別道|其他的?|幾道|不一樣的)|其他的?)"
+    r"(?:菜|料理)?(?:吧|嗎|呢|好嗎|看看)?[。！!？?]*$"
+)
+
+
+def remember(wish: Wish, message: str, history=()) -> Wish:
+    """先前說不要的食材（「不要雞肉」→「牛的也不要」→「有什麼肉可以」）這次也不要，只會更嚴；這次又說想吃的就不留。
+    說「算了」之後要保留哪些條件還沒決定，所以只看最後一次「算了」之後的話，這次說「算了」就都不延續。"""
+    if wish.intent == "settings" or NEVER_MIND.search(message):
+        return wish
+    since = [traditional(h) for h in history]
+    for i, h in enumerate(since):
+        if NEVER_MIND.search(h):
+            since = since[i + 1 :]
+    wanted = wish.keywords_zh
+    old = [
+        a
+        for h in since
+        for a in (getattr(rule_wish(h), "avoid", None) or ())
+        if (is_food(a) or a in SHORT_FOODS)
+        and a not in wish.avoid
+        and not any(a == w or same_food(a, w) or contains([w], a) for w in wanted)
+    ]
+    if not old:
+        return wish
+    return wish.model_copy(update={"avoid": list(dict.fromkeys([*wish.avoid, *old]))})  # 不截斷：第 6 個不要也要留著
+
+
+def keep_cold(wish: Wish, message: str, history=()) -> Wish:
+    """說過不開火（瓦斯沒了、不想開火）後，接下來幾句也照樣只找涼拌，像 remember() 一樣只看最後一次「算了」之後的話；
+    這次說「算了」就不延續。AI 和關鍵字比對都套用。"""
+    if wish.intent == "settings" or NEVER_MIND.search(message):
+        return wish
+    since = [traditional(h) for h in history]
+    for i, h in enumerate(since):
+        if NEVER_MIND.search(h):
+            since = since[i + 1 :]
+    said = [t for t in (*since, traditional(message)) if NO_FIRE.search(t) or FIRE_BACK.search(t)]
+    if not said or FIRE_BACK.search(said[-1]) or any(w in ("涼拌", "沙拉") for w in (*wish.styles, *wish.keywords_zh)):
+        return wish  # 最後一次說的是「瓦斯修好了」「可以開火了」：不再只找涼拌
+    return wish.model_copy(update={"styles": [*wish.styles, "涼拌"]})
+
+
 def carry(wish: Wish, message: str, history=()) -> Wish:
-    """這次只補了條件（不要辣、15 分鐘內）、沒說想吃什麼時，留著上一句說的食材與湯麵飯；說不要的不留。"""
+    """這次只補了條件（不要辣、15 分鐘內）、沒說想吃什麼時，留著上一句說的食材與湯麵飯；說不要的不留。先前說不要的食材也留著（remember）。"""
+    return keep_time(remember(_carry(wish, message, history), message, history), message, history)
+
+
+# 「不趕了」「時間很多」：先前說的時間上限不再延續
+TIME_FREE = re.compile(r"不趕|不急|慢慢(?:煮|來|弄|做)|時間(?:很|還)?(?:多|夠|充裕|不限|沒關係)|多久都(?:可以|沒關係|行|好)")
+
+
+def keep_time(wish: Wish, message: str, history=()) -> Wish:
+    """「剩 15 分鐘」→「要熱的」：這次沒說時間時，沿用最近一次說出幾分鐘的時間上限（快一點、懶得煮不延續）；像 remember() 一樣只看最後一次「算了」之後的話，
+    這次說「算了」就不延續；說「不趕了」之後也不延續。"""
+    if wish.intent == "settings" or wish.max_minutes is not None or NEVER_MIND.search(message):
+        return wish
+    if TIME_FREE.search(traditional(message)):
+        return wish
+    since = [traditional(h) for h in history]
+    for i, h in enumerate(since):
+        if NEVER_MIND.search(h):
+            since = since[i + 1 :]
+    for h in reversed(since):
+        if TIME_FREE.search(h):
+            return wish
+        limit = getattr(rule_wish(QUICK.sub(" ", h)), "max_minutes", None)  # 只延續說了幾分鐘的；「懶得煮」只算那一句
+        if limit:
+            return wish.model_copy(update={"max_minutes": limit})
+    return wish
+
+
+def _carry(wish: Wish, message: str, history=()) -> Wish:
     if history and PATCH.match(message) and not GENERIC.match(message):
         before = rule_wish(traditional(history[-1]))
         has_food = any(is_food(w) for w in wish.keywords_zh)
@@ -166,7 +242,7 @@ def carry(wish: Wish, message: str, history=()) -> Wish:
             if w not in words
             and (w in DISH_FORMS or (is_food(w) and not has_food))
             and not any(k.endswith(w) for k in words)
-            and not any(w == a or same_food(w, a) or contains([a], w) for a in wish.avoid)
+            and not any(w == a or same_food(w, a) or (contains([a], w) and not a.endswith(w)) for a in wish.avoid)  # 不要鮭魚：魚還是要
         ]
         if words and kept:
             return wish.model_copy(update={"keywords_zh": [*wish.keywords_zh, *kept][:5]})
@@ -178,10 +254,96 @@ def carry(wish: Wish, message: str, history=()) -> Wish:
     kept = [
         w
         for w in (before.keywords_zh if before else ())
-        if (is_food(w) or w in DISH_FORMS)
-        and not any(w == a or same_food(w, a) or contains([a], w) for a in wish.avoid)
+        if (is_food(w) or w in SHORT_FOODS or w in DISH_FORMS)  # 單字的魚、肉也延續
+        and not any(w == a or same_food(w, a) or (contains([a], w) and not a.endswith(w)) for a in wish.avoid)  # 不要鮭魚：魚還是要
     ]
     return wish.model_copy(update={"keywords_zh": kept})
+
+
+# 說到幼兒、小孩：整桌加「不要辣」，直到話題換成大人（我自己、老公…）為止；「孩子的爸」不是小孩。
+# 這句裡有人不辣、有人要辣（我要辣，她要不辣）也保留不要辣。只會更嚴，不靠 AI（2026-12-31）。
+CHILD = re.compile(
+    r"(?:幼兒|嬰兒|寶寶|寶貝|小孩|小朋友|孩子|兒童|小寶)(?!的?(?:爸|媽|爹|娘|父|母))|(?<![十\d])(?:[一二兩三四五]|[1-5])\s*歲"
+)
+ADULT = re.compile(
+    r"我自己|大人(?:吃|的|要|想)|(?:給|幫|讓)(?:老公|老婆|先生|太太|爸爸|媽媽|大人)(?:吃|的)|宵夜"
+)  # 明確換成大人自己吃；「我要5道」「媽媽也要來」不算
+NOT_SPICY = re.compile(r"(?:要|吃|愛)?不辣|不(?:要|能|敢|吃)吃?辣")
+WANT_SPICY = re.compile(r"(?:要|愛|吃|很|超|重|夠)辣")
+
+
+def child_at_table(talk) -> bool:
+    """最近一次提到小孩之後，還沒有換成在講大人的事。"""
+    on = False
+    for t in map(traditional, talk):
+        if CHILD.search(t):
+            on = True
+        elif ADULT.search(t):
+            on = False
+    return on
+
+
+# 長輩、牙口不好：比照小孩，到換成大人自己吃為止；偏好燉、蒸、湯，不要炸（jim #24，只會更嚴）。
+ELDER = re.compile(r"長輩|老人家?|年長|銀髮|阿公|阿嬤|爺爺|奶奶|外公|外婆|牙口不好|牙齒不好|咬不動|假牙|吞嚥")
+ELDER_SAY = re.compile(
+    r"(?:給|幫|讓)?(?:家裡|家中)?的?(?:長輩|老人家?|阿公|阿嬤|爺爺|奶奶|外公|外婆)(?:吃|要來|來)?"
+    r"|牙口不好的?|吞嚥困難的?|(?:要|比較)?軟(?:一)?(?:點|些)(?:的)?|(?:要|比較)?軟的"
+)  # 「給長輩吃要軟一點」只剩語助詞：不是菜名；牙齒不好、咬不動留給 SICK
+SOFT_STYLES = ("燉", "蒸", "湯")
+
+
+def elder_at_table(talk) -> bool:
+    on = False
+    for t in map(traditional, talk):
+        if ELDER.search(t):
+            on = True
+        elif ADULT.search(t):
+            on = False
+    return on
+
+
+def mild(wish: Wish, talk) -> Wish:
+    """talk 是先前和這次說的話（由舊到新）：小孩還在桌上，或這句裡有人不辣、有人要辣時，加上不要辣並拿掉想要辣的條件；
+    長輩還在桌上時再加上不要炸、偏好燉蒸湯。"""
+    if elder_at_table(talk):
+        avoid = wish.avoid if "炸" in wish.avoid else [*wish.avoid, "炸"]
+        styles = [w for w in wish.styles if "炸" not in w and "酥" not in w]
+        wish = wish.model_copy(
+            update={
+                "avoid": avoid,
+                "styles": [
+                    w for w in dict.fromkeys([*SOFT_STYLES[:2], *styles, *SOFT_STYLES]) if w not in wish.keywords_zh
+                ][:3],
+            }
+        )
+    now = traditional(talk[-1]) if talk else ""
+    mixed = NOT_SPICY.search(now) and WANT_SPICY.search(NOT_SPICY.sub(" ", now))
+    if not (mixed or child_at_table(talk)):
+        return wish
+    spicy = lambda w: "辣" in w and not NOT_SPICY.fullmatch(w)
+    avoid = wish.avoid if "辣" in wish.avoid else [*wish.avoid, "辣"]  # 原本說的不要都留著（可能超過 5 個）
+    return wish.model_copy(
+        update={
+            "avoid": avoid,
+            "styles": [w for w in wish.styles if not spicy(w)],
+            "keywords_zh": [w for w in wish.keywords_zh if not spicy(w)],
+        }
+    )
+
+
+def only_said(wish: Wish, talk) -> Wish:
+    """只是道謝（「謝謝，找到了」）時 AI 會重新解析上一句：關鍵字和口味只留使用者真的說過的字，AI 新加的（兒童餐、軟嫩）不用；
+    不要、時間、飲食限制照留（只會更嚴）。中文關鍵字有拿掉時，英文的分不出對應哪個，整組不用。"""
+    said = norm("\n".join(f"{t}\n{traditional(t)}" for t in talk))
+    kept = lambda words: [w for w in words if norm(traditional(w)) in said]
+    zh = kept(wish.keywords_zh)
+    return wish.model_copy(
+        update={
+            "keywords_zh": zh,
+            "styles": kept(wish.styles),
+            "keywords_en": wish.keywords_en if zh == wish.keywords_zh else [],
+        }
+    )
 
 
 def repair(wish: Wish, message: str, history=()):
@@ -192,7 +354,7 @@ def repair(wish: Wish, message: str, history=()):
     message = traditional(message)
     said = "\n".join([*(f"{h}\n{traditional(h)}" for h in history), message])  # 使用者自己打簡體也對得上
     now = rule_wish(
-        "，".join(c for c in re.split("[，,。；;\n]", message) if not PAST.search(c))
+        "，".join(c for c in re.split("[，,。；;\n]", message) if not PAST.search(c)), hints=False
     )  # 程式自己從這次的話認出來的
     sure = now.keywords_zh if now else []
     # 「太辣了，不要辣」「麵不要」「香菜看到就想吐」：句子裡真的有不要的意思、模型也只寫在 avoid 時，相信模型。
@@ -252,6 +414,11 @@ def repair(wish: Wish, message: str, history=()):
         words = [
             w for w in sure if w in MUST_STYLES or w in SHORT_FOODS or is_food(w)
         ]  # 模型漏掉使用者說的食材也補回來
+    words = [w for w in words if not ELDER.search(w) and not re.fullmatch("軟[嫩爛]?(?:一點|的)?", w)]
+    if PROTEIN.search(message):
+        words = [w for w in words if "蛋白" not in w and w != "健身"]
+        if not any(is_food(w) or w in SHORT_FOODS for w in words):
+            words = [*sure, *(w for w in words if w in DISH_FORMS and w not in sure)]
     missing = [w for w in sure if w in DISH_FORMS and w != "飯" and not any(k.endswith(w) for k in words)]
     words = [*words[: 5 - len(missing)], *missing]
     if NO_FIRE.search(message) and not any(w in ("涼拌", "沙拉") for w in words):
@@ -268,8 +435,11 @@ def repair(wish: Wish, message: str, history=()):
     # 實測換菜（佛跳牆 → 番茄湯）時，模型會把先前想吃的菜寫成「不要佛跳牆」：整段對話都沒說「不要」時拿掉。
     wanted = "" if REFUSE.search(said) else traditional("\n".join(history))
     avoid = [w for w in dict.fromkeys(traditional(w) for w in wish.avoid) if w not in sure and w not in wanted]
-    avoid = list(dict.fromkeys([*(w for w in avoid if not PEOPLE.search(w)), *refused]))[:5]
-    fixed = wish.model_copy(update={"keywords_zh": words, "styles": styles, "keywords_en": english, "avoid": avoid})
+    avoid = list(dict.fromkeys([*(w for w in avoid if not PEOPLE.search(w)), *refused]))
+    limit = wish.max_minutes if wish.max_minutes is not None else getattr(now, "max_minutes", None)  # 「懶得煮」→ 20 分鐘，模型常漏
+    fixed = wish.model_copy(
+        update={"keywords_zh": words, "styles": styles, "keywords_en": english, "avoid": avoid, "max_minutes": limit}
+    )
     return carry(fixed, message, history)
 
 
@@ -316,7 +486,7 @@ NEGATIVE = re.compile(
 )
 MINUTES = re.compile(r"(\d{1,3})\s*分鐘")
 FILLER = re.compile(
-    r"請問|不知道|不曉得|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
+    r"請問|不知道|不曉得|但是|不過|可是|就好|我|想要|想吃|想喝|想煮|想做|想|要|吃|喝|煮|做|可以|能|幫|找|推薦|換成|改成|換|改|給|來|點|一下|一些|一道|幾道|道|有|沒有|什麼|甚麼|哪些|"
     r"怎麼|如何|料理|食譜|菜色|今天|今晚|晚餐|午餐|早餐|冰箱|剩下|還有|裡|的|了|嗎|呢|吧|啊|用|跟|和|與|或|家裡|簡單|以內|內|好|隨便|都|"
     r"生成|產生|列出|所有|全部|食材|材料|東西|[\s，,。.！!？?、；;：:]"
 )
@@ -350,20 +520,62 @@ def short_words(rest):
     return [*found, *beside]
 
 
+# 「快一點的」「懶得煮」「不想花時間」「簡單弄」：沒說幾分鐘，當成這一句 20 分鐘內（不延續到下一句，見 keep_time）。
+# 「簡單煮個湯」說的是湯，不是趕時間：簡單弄、簡單煮要在句尾。
+QUICK = re.compile(
+    r"(?:可以|能|要)?(?:快一點|快一些|快點|越快越好|快速|趕時間|來不及|沒(?:什麼|有)?時間|不想花(?:太多|很多)?時間"
+    r"|懶得(?:煮|弄|做|下廚|開伙)|簡單(?:弄|煮|做)(?:一下)?(?:的)?(?:就好)?(?=[了啦吧喔耶呀啊哦欸～~]*(?:$|[，,。！!？?]))"
+    r"|很快(?=的|就(?:能|可以|會)?(?:煮|做|弄|好|吃|上桌)|$|[，,。！!]))(?:的|就好|一點)?"  # 「很快就到家」不算
+)
 # 說法先整理成下面的規則看得懂的樣子。
 TIDY = (
     (re.compile(r"蕃茄"), "番茄"),
     (re.compile(r"粗(?=[牛豬雞羊魚蝦蛋辣]|海鮮)"), "吃"),  # 「不粗牛」
-    (re.compile(r"一個半小時"), "90 分鐘"),
-    (re.compile(r"半個?小時"), "30 分鐘"),
-    (re.compile(r"(?:一|1)\s*個?小時"), "60 分鐘"),
+    (re.compile(r"(\d|[一二兩三四五])\s*個?(半)?\s*(?:小時|鐘頭)"), lambda m: f"{_number(m.group(1)) * 60 + 30 * bool(m.group(2))} 分鐘"),
+    (re.compile(r"半個?(?:小時|鐘頭)"), "30 分鐘"),
+    (re.compile(r"([一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\s*分鐘"), lambda m: f"{_number(m.group(1))} 分鐘"),
+    (QUICK, "，20 分鐘內，"),
+    # 「下班很晚了」「今天好累」：說心情，不是菜名
+    (re.compile(r"(?:下班|加班|回家|回到家)(?:得|的時候)?(?:好|很|太|比較|有點)?晚了?|(?:今天|最近)?(?:好|很|太|有點|超|比較)(?:累|忙)了?"), " "),
     (re.compile(r"不是完全不能?吃?辣|(?:小|微|一點點?)辣(?:也|都|還)?(?:可以|能接受|沒關係|ok)", re.I), "，"),
+    (re.compile(r"(?:少|微)辣(?!椒)"), "，不要辣，"),  # 「少辣」「微辣」不是想吃辣：寧可不辣（只會更嚴）；「一點辣」「小辣椒」不改
+    (re.compile(r"太辣的?(?:我|也|都|就|真的|會)*(?:不行|不要|不敢|受不了|吃不了|不能吃?|不可以)"), "，不要辣，"),  # 「太辣不行」不是想吃辣
+    (re.compile(r"(?:不用|不要|不必|別)(?:煮|等|花|弄|燉)?(?:那麼|這麼|太)?久"), "30 分鐘內"),  # 「有沒有不用煮那麼久的」
+    # 「除了雞肉（以外）還想吃牛肉」「除了雞肉也要牛肉」：兩個都要，拿掉「除了」，免得雞肉被當成不要的
+    (re.compile(r"除了([^，,。；;、\s]{1,6}?)(?:以外|之外)?(?=[，,]?(?:還|也|要|再))"), r"\1，"),
+    # 「除了牛肉都可以」「牛肉以外都行」「鮭魚以外的」：X 是不要的，不是想吃的
+    (re.compile(r"(?:除了)?([^，,。；;、\s除不]{1,6}?)的?(?:以外|之外)(?![，,]?(?:還|也|要|再))|除了([^，,。；;、\s]{1,6}?)(?=都(?:可以|行|好|能|吃|ok|OK)|，?其他|，?什麼都|$|[。！!])"),
+     lambda m: f"不要{m.group(1) or m.group(2)}，" if _food_like(m.group(1) or m.group(2)) else m.group(0)),
     (re.compile(r"(?<!不)但是?|可是|其他|以外|之外|喔|啦|耶"), "，"),
+    # 「蛋可以不要嗎」「蛋能不加嗎」「蛋可以少一點嗎」：是要拿掉，不是想吃（只會更嚴）
+    (re.compile(r"([^，,。；;！!？?\s]{1,6}?)(?:可以|能)(?:不要|不加|不放|少放?一?點?|換掉|去掉|拿掉)(?:嗎|呢)?"),
+     lambda m: "不要" + m.group(1) if known_word(m.group(1)) or m.group(1) in SHORT_FOODS else m.group(0)),  # 「這道可以不要辣嗎」不動
 )
+
+
+def _food_like(word: str) -> bool:
+    return known_word(word) or word in SHORT_FOODS
+
+
+def _number(text: str) -> int:
+    """「15」「十五」「二十」「兩」→ 整數（只到九十九）。"""
+    if text.isdigit():
+        return int(text)
+    tens, ten, ones = text.partition("十")
+    if not ten:
+        return _ZH[text]
+    return (_ZH[tens] if tens else 1) * 10 + (_ZH[ones] if ones else 0)
+
+
 DRINK_HOT = re.compile(r"喝[^，,。；;\s]{0,4}[熱暖]的?(?=$|[，,。；;！!？?\s嗎呢吧])")  # 「想喝點熱的」就是想喝湯
-NO_FIRE = re.compile(r"(?:不想|不用|不要|不能|不必|免)開火")
+WARM = re.compile(r"(?:熱呼呼|熱騰騰|暖呼呼|暖暖|暖胃|暖身子?)的?")  # 「熱呼呼的」：沒說菜時找湯；「熱呼呼的炒飯」照炒飯
+SWEETS = re.compile(r"(?<![酸不太])甜(?:的|點|食)(?!湯)")  # 「想吃甜的」：食譜庫認得的甜的是甜湯（ideas.is_sweet_soup）
+NO_FIRE = re.compile(
+    r"(?:不想|不用|不要|不能|不必|免)開火|瓦斯(?:剛好|突然|又)?(?:沒了|用完|壞了?)|沒(?:有)?瓦斯|停瓦斯"
+)
+FIRE_BACK = re.compile(r"瓦斯(?:已經)?(?:修好|來了|有了|換好|好了)|(?<![不沒])(?:可以|能)開火|有瓦斯了")
 BACKWARD = re.compile(
-    r"(?:(?<=^)|(?<=[，,。；;、\s]))([^，,。；;、\s不]{1,6}?)的?(?:也|都|就)?不要(?=$|[了，,。；;、！!？?\s])"
+    r"(?:(?<=^)|(?<=[，,。；;、\s]))([^，,。；;、\s不]{1,6}?)的?(?:我|也|都|就|真的)*(?:不要|不行|不太行|沒辦法|免了|不用了|不必了)(?=$|[了，,。；;、！!？?\s])"
 )
 TIRED = re.compile(r"(?:我|最近|已經)*([^，,。；;、\s]{1,8}?)(?:都|也|已經)?吃(?:到|得)?(?:很|好)?膩了?")
 DISGUST = re.compile(r"(?:看|聞)到.{0,3}想吐")
@@ -379,13 +591,49 @@ def tidy(message: str) -> str:
     return TIRED.sub(lambda m: f"不要{m.group(1)}" if has_food(m.group(1)) else m.group(0), message)
 
 
-def rule_wish(message: str):
+# AI 不能用時才用的提示（hints）：身體不舒服的說法 → 找湯、粥，不用辣和炸的；「甜湯」→ 甜的湯（ideas.is_sweet_soup）。
+# AI 解析時不用（repair 傳 hints=False），免得把湯、粥硬塞進 AI 的答案。
+SICK = re.compile(
+    r"智齒|拔牙|牙(?:齒)?(?:好|很)?(?:痛|疼|不好)|咬不動|喉嚨(?:好|很)?(?:痛|發炎)|吞(?:東西|不下)|拉肚子|腹瀉|腸胃炎|胃(?:好|很)?(?:痛|不舒服)"
+    r"|感冒|發燒|沒胃口|生病|宿醉|頭(?:好|很)?痛|喝(?:太多|多了|醉)"
+)
+HANGOVER = re.compile(r"宿醉|喝(?:太多|多了|醉)")
+SICK_WORDS = ("粥", "湯")
+SICK_AVOID = ("辣", "炸")
+SWEET_SOUP = re.compile(r"甜的?湯")
+
+
+REFERENT = re.compile(r"剛剛|剛才|那個|這個|上面")  # 「剛剛那個不要辣」：指上一句的菜，不是菜名
+# 認不出食材時剩下的字裡，這些是吃飯的時候、對象或情況，不是菜名（「小孩要吃的」「宵夜吃啥」「坐月子」）
+NOT_DISH = re.compile(r"宵夜|消夜|坐月子|月子|啥|搞定|上桌|出餐|宿舍|我們|一起|自己|大家")
+# 「高蛋白」不是蛋白（同義詞是雞蛋、鹹蛋的蛋白）：改找肉、蛋、豆腐、魚的菜（jim #23）
+PROTEIN = re.compile(r"高蛋白質?|蛋白質")
+PROTEIN_FOODS = ("肉", "雞蛋", "豆腐", "魚")
+
+
+def allowed_protein(wish: Wish, message: str, limits) -> Wish:
+    """說「高蛋白」時補上的肉蛋豆魚：吃素、過敏不能吃的那幾樣不找（吃全素只找豆腐）。"""
+    if not PROTEIN.search(traditional(message)):
+        return wish
+    keep = [w for w in wish.keywords_zh if w not in PROTEIN_FOODS or diets.food_ok(w, limits)]
+    return wish.model_copy(update={"keywords_zh": keep})
+
+
+AGAIN_NO = re.compile(r"^(?:也|還|再)?(?:不要|不想要|不想吃|不吃|不能吃|不喝|別放|別加|不加)")  # 「不要雞肉、不要牛肉」切開後的「不要牛肉」
+
+
+def rule_wish(message: str, hints: bool = True):
     """AI 不能用時的替代：從句子裡認出食材（單字也可以）、口味做法、「不要…」與分鐘數；都認不出來回 None。"""
-    message = tidy(message)
-    cold, hot = NO_FIRE.search(message), DRINK_HOT.search(message)
-    message = DRINK_HOT.sub("喝", NO_FIRE.sub(" ", message))
-    avoid = [w for m in NEGATIVE.finditer(message) for w in re.split("[、和跟與或及]", m.group(1))][:5]
+    message = ELDER_SAY.sub(" ", tidy(traditional(message)))  # 「想吃鸡肉」：簡體先轉繁體才認得
+    if hints:
+        message = SWEETS.sub("甜湯", message)
+    protein = PROTEIN.search(message)
+    message = PROTEIN.sub(" ", message)
+    cold, hot, warm = NO_FIRE.search(message), DRINK_HOT.search(message), WARM.search(message)
+    message = WARM.sub(" ", DRINK_HOT.sub("喝", NO_FIRE.sub(" ", message)))
+    avoid = [AGAIN_NO.sub("", w) for m in NEGATIVE.finditer(message) for w in re.split("[、和跟與或及]", m.group(1))]
     rest = NEGATIVE.sub(" ", message)
+    sweet = hints and SWEET_SOUP.search(rest)
     minutes = MINUTES.search(rest)
     if minutes:
         rest = rest.replace(minutes.group(0), " ")
@@ -407,8 +655,9 @@ def rule_wish(message: str):
     if not found:
         found, styles = styles, []  # 只說口味或做法（想吃辣的、蒸的）：就用它找
     if not found:  # 不是認得的食材：把語助詞拿掉，剩下像菜名的字（咖哩、麻婆…）
+        rest = NOT_DISH.sub(" ", CHILD.sub(" ", REFERENT.sub(" ", rest)))
         found = [w for w in FILLER.sub(" ", rest).split() if 2 <= len(w) <= 8]
-    avoid = [re.sub("(?<=.)[了啦喔啊]+$", "", w) for w in avoid]
+    avoid = [re.sub("(?<=.)(?:[了啦喔哦啊呦唷欸]|好嗎|可以嗎|好不好|行嗎|嗎|呢|吧)+$", "", w) for w in avoid]  # 「可以不要辣嗎」
     found = [w for w in found if w not in avoid]  # 「太辣了，不要辣」
     if DISGUST.search(message):
         avoid += [w for w in found if is_food(w)]
@@ -416,12 +665,22 @@ def rule_wish(message: str):
     if hot or cold:  # 句子裡其他的多半是心情天氣（今天好冷喔），只留認得的
         found = [w for w in found if known_word(w)]
         found += [w for w, yes in (("湯", hot), ("涼拌", cold)) if yes and w not in found]
+    if warm and not found:
+        found = ["湯"]
+    if sweet and "湯" in found:
+        found = ["甜湯" if w == "湯" else w for w in found]
+    if protein and not any(is_food(w) or w in SHORT_FOODS for w in found):
+        found = [*PROTEIN_FOODS, *(w for w in found if w in DISH_FORMS)]  # 「健身要高蛋白」：健身不是菜名
+    if hints and SICK.search(message):
+        found = [w for w in found if known_word(w) or w in SHORT_FOODS] or list(SICK_WORDS)  # 「剛拔完智齒」不是菜名
+        sick = [*SICK_AVOID, *(["酒"] if HANGOVER.search(message) else [])]
+        avoid = list(dict.fromkeys([*avoid, *(w for w in sick if w not in found)]))
     limit = int(minutes.group(1)) if minutes else None
     if not found and not (limit or avoid):
         return None
-    return Wish(
-        keywords_zh=found[:5], styles=styles[:3], avoid=avoid, max_minutes=limit if limit and limit <= 600 else None
-    )
+    avoid = [w for w in dict.fromkeys(w.strip() for w in avoid) if 0 < len(w) <= 20]
+    wish = Wish(keywords_zh=found[:5], styles=styles[:3], avoid=avoid[:5], max_minutes=limit if limit and limit <= 600 else None)
+    return wish.model_copy(update={"avoid": avoid})  # 說了 6 個以上的不要：一個都不截斷（Wish 的 5 個只限 AI 的回答）
 
 
 @lru_cache(maxsize=512)
@@ -453,9 +712,14 @@ def short_texts(r):
     return [r.get("title", ""), *tags, *(i.get("name", "") for i in r.get("ingredients") or [])]
 
 
+@lru_cache(maxsize=1)
+def _food_set():
+    return frozenset(norm(n) for n in food_names())
+
+
 def is_food(word):
     """食材（不是「咖哩」「湯」這類菜名用字）才需要分辨加工品。"""
-    return norm(word) in {norm(n) for n in food_names()}
+    return norm(word) in _food_set()
 
 
 def ingredient_names(r):
@@ -463,12 +727,25 @@ def ingredient_names(r):
 
 
 def hit(r, word):
+    if word == "甜湯":  # 菜名很少寫「甜湯」：看是不是加糖、沒有鹹味和肉的湯
+        from .ideas import is_sweet_soup
+
+        return is_sweet_soup(r)
     names = ingredient_names(r)
     # 菜名寫番茄、食材卻只有番茄醬：不是用番茄做的菜。
     if is_food(word) and any(processed_of(n, k) for n in names for k in food_keys(word)) and not contains(names, word):
         return False
+    texts, steps = short_texts(r), r.get("steps") or []
+    if canonical(word) == "豬肉":  # 豬肉的同義詞有單獨的「肉絲」：想吃豬肉時，牛肉絲、雞肉絲不算（只影響想吃的配對）
+        texts, steps = ([OTHER_STRIPS.sub(" ", t) for t in x] for x in (texts, steps))
+    if word in ("魚", "魚類"):
+        texts, steps = ([NOT_FISH.sub(" ", t) for t in x] for x in (texts, steps))
     # 單字關鍵字不比對步驟：「湯」不能因為「一湯匙鹽」就命中。
-    return contains(short_texts(r), word) or (len(word) >= 2 and contains(r.get("steps") or [], word))
+    return contains(texts, word) or (len(word) >= 2 and contains(steps, word))
+
+
+NOT_FISH = re.compile(r"鮑魚菇?")  # 「想吃魚」：鮑魚菇是菇、鮑魚是貝類
+OTHER_STRIPS = re.compile(r"[雞牛羊鴨鵝]肉?絲")
 
 
 def chooser(wish: Wish):
@@ -482,7 +759,8 @@ def chooser(wish: Wish):
     def allowed(r):
         if wish.max_minutes is not None and r.get("minutes") is not None and r["minutes"] > wish.max_minutes:
             return False
-        return not any(contains(short_texts(r), a) for a in wish.avoid)
+        texts = short_texts(r)
+        return not any(contains(texts, a) or diets.refused(texts, a) for a in wish.avoid)
 
     def narrow(rows):
         rows = [r for r in rows if allowed(r)]
@@ -526,38 +804,231 @@ STOCK_ONLY = re.compile(
     + _THINGS
     + "?"
     r"|(?:我們?|目前|現在|現|已)有的?(?:所有|全部)?的?" + _THINGS + r"|(?:食材|材料)(?:都)?(?:要)?齊全的?"
-    r"|不(?:用|要|想|必)(?:再|另外|出門|出去)*買(?:東西|食材|材料|菜)?|不(?:要|能|可以)缺(?:料|食材|材料|東西)?的?)"
+    r"|(?:不(?:用|要|想|必|需要)|懶得|免)(?:再|另外|額外|特地|特別|多|跑一趟|出門|出去|去)*(?:採)?買"
+    r"(?:東西|食材|材料|菜|(?=$|[了啦耶喔吧，,。！!？?\s]))"  # 「不想買太貴的」「不要買到過期」不算
+    r"|(?:冰箱|家裡|家|手邊)(?:裡)?沒有的(?:就|都)?(?:不要|不用|算了)"
+    r"|不(?:要|能|可以)缺(?:料|食材|材料|東西)?的?)"
 )
-MAY_BUY = re.compile(
-    r"可以(?:再|另外|去)*買|(?:沒有的|缺(?:料|食材|一點|一兩樣|幾樣)?)(?:也)?(?:沒關係|可以|行|好|無所謂)|不一定要"
+# 「缺一點材料也可以」「少一兩樣沒關係」：這次可以缺少食材
+MISSING_OK = re.compile(
+    r"(?<!不)(?:沒有的|缺(?:一點|一些|一兩樣|一兩個|一兩種|幾樣|一樣|點)?(?:料|食材|材料|東西)?"
+    r"|少(?:一兩樣|一兩個|一兩種|幾樣|一樣)(?:料|食材|材料|東西)?|少(?:一點|一些)(?:料|食材|材料|東西))"
+    r"的?(?:也|都|就)?(?:沒關係|可以|行|好|無所謂|沒差|ok|OK)(?!不)"  # 「缺的可以不要」「缺一點可以不」「好不好」不算
 )
+MAY_BUY = re.compile(MISSING_OK.pattern + r"|可以(?:再|另外|去)*買|不一定要")
 
 
 def stock_only(message: str, history=()) -> bool:
     """這次是不是只要食材齊全的菜；以最後一次提到的為準，之後沒再提就延續（換一批會重送同一句話）。"""
     for said in (message, *reversed(history)):
         said = traditional(said)
-        if MAY_BUY.search(said):
-            return False
+        if any(not _asked(said, m) for m in MAY_BUY.finditer(said)):
+            return False  # 「缺一點也可以嗎？」是在問，先前說的只用冰箱有的照樣算
         if STOCK_ONLY.search(said):
             return True
     return False
 
 
+def _asked(text: str, m) -> bool:
+    """m 所在的那一段是問句（嗎、呢、？結尾）。"""
+    end = re.search(r"[，,。；;！!？?\n]|$", text[m.end() :])
+    tail = text[m.end() : m.end() + end.end()]
+    return bool(re.match(r"\s*(?:嗎|呢|吧\?|吧？)|[^，,。；;！!]*[？?]", tail))
+
+
+def missing_ok(message: str, history=()) -> bool:
+    """這次有沒有說可以缺少食材（「缺一點材料也可以」）；和 stock_only 一樣以最後一次提到的為準。"""
+    for said in (message, *reversed(history)):
+        said = traditional(said)
+        if any(not _asked(said, m) for m in MISSING_OK.finditer(said)):
+            return True  # 「缺一點也可以嗎？」是在問，不是說可以
+        if STOCK_ONLY.search(said):
+            return False
+    return False
+
+
+# 「只有電鍋」「家裡只有電鍋跟微波爐」「宿舍只有快煮鍋」：這次只推薦需要的廚具都在這些裡面的菜。值是網站的廚具名稱。
+SAID_TOOLS = {
+    "大同電鍋": "電鍋", "電子鍋": "電鍋", "電鍋": "電鍋", "微波爐": "微波爐", "微波": "微波爐", "快煮鍋": "湯鍋", "美食鍋": "湯鍋",
+    "湯鍋": "湯鍋", "炒鍋": "炒鍋", "平底鍋": "平底鍋", "小烤箱": "烤箱", "烤箱": "烤箱", "氣炸鍋": "氣炸鍋", "蒸籠": "蒸籠",
+    "快煮壺": None, "熱水壺": None,  # 只能燒水：不是網站的廚具，不多給哪一樣
+}  # fmt: skip
+_TOOL = "|".join(sorted(SAID_TOOLS, key=len, reverse=True))
+ONLY_TOOLS = re.compile(
+    r"(?:我們?)?(?:在|住在?)?(?:宿舍|租屋處?|套房|家裡|家)?(?:裡)?(?:只有|只剩|只能用|只用|就只有)(?:一[個台])?"
+    rf"((?:{_TOOL})(?:\s*[跟和、與及,，]\s*(?:一[個台])?(?:{_TOOL}))*)(?:而已|可以用|能用)?"
+)
+# 「不想洗太多鍋子」：偏好一鍋到底（只用一樣廚具）的菜
+ONE_POT = re.compile(r"(?:不想|懶得|不要|不用)洗(?:太多|很多|一堆|那麼多)?的?(?:鍋子?|碗盤|鍋碗瓢盆)|一鍋到底|一鍋(?:就好|搞定|煮完)")
+# 「快過期的先用掉」：本來就先用快到期的食材（prioritize_expiring），不是菜名
+EXPIRING = re.compile(r"(?:先用掉?)?(?:快|快要|即將|要)(?:過期|到期)的?(?:食材|東西|菜)?(?:先)?(?:用掉|用完|煮掉|吃掉|處理掉?)?")
+
+
+# 「我不是只有電鍋」「以前只有電鍋」：同一段裡前面有否定或過去，不算這次只有電鍋
+NOT_NOW = re.compile(r"不是|並不是|並非|以前|之前|原本|本來|過去|以往|曾經|那時")
+# 「借到炒鍋了」「現在有炒鍋了」「買了烤箱」：有別的廚具了，先前說的只有電鍋不再延續（不用等「算了」）
+TOOL_BACK = re.compile(
+    rf"(?:借到|借了|買了|買到|拿到|弄到|現在有|又有|多了|可以用)(?:一[個台])?(?:{_TOOL})"
+    rf"|(?:{_TOOL})(?:借到|買到|修好|拿到|有|可以用)了"
+)
+
+
+def _counts(text: str, m) -> bool:
+    """這個「只有電鍋」算數：同一段裡前面沒有否定、過去的說法。"""
+    start = max(text.rfind(c, 0, m.start()) for c in "，,。；;！!？?\n") + 1
+    return not NOT_NOW.search(text[start : m.start()]) and not NOT_NOW.search(m.group(0))
+
+
+# 「還沒買到烤箱」「如果買了烤箱」「要是借到炒鍋」：沒有真的有了別的廚具
+NOT_BACK = re.compile(r"沒|如果|要是|假如|假設|萬一|若|等")
+
+
+def _tool_back(text: str) -> bool:
+    """text 裡真的說有了別的廚具：同一段前面沒有否定、假設；「只有電鍋，可以用電鍋煮的」說的是同一樣，不算。"""
+    only = _only_tools(text)
+    have = {SAID_TOOLS[t] for t in re.findall(_TOOL, only.group(1))} if only else set()
+    for m in TOOL_BACK.finditer(text):
+        start = max(text.rfind(c, 0, m.start()) for c in "，,。；;！!？?\n") + 1
+        if NOT_BACK.search(text[start : m.start()]):
+            continue
+        if {SAID_TOOLS[t] for t in re.findall(_TOOL, m.group(0))} <= have:
+            continue
+        return True
+    return False
+
+
+def _only_tools(text: str):
+    """text 裡算數的「只有電鍋」；沒有回 None。"""
+    return next((m for m in ONLY_TOOLS.finditer(text) if _counts(text, m)), None)
+
+
+def tools_only(message: str, history=()) -> tuple[list[str], list[str]] | None:
+    """這次只能用的廚具：(使用者說的名稱, 網站的廚具名稱)；以最後一次說的為準，之後沒再提就延續。
+    說「算了」、或說有了別的廚具（借到炒鍋了）之後不延續；「我不是只有電鍋」「以前只有電鍋」不算。"""
+    for said in (message, *reversed(history)):
+        said = traditional(said)
+        if _tool_back(said):
+            return None
+        if m := _only_tools(said):
+            named = list(dict.fromkeys(re.findall(_TOOL, m.group(1))))
+            return named, list(dict.fromkeys(SAID_TOOLS[t] for t in named if SAID_TOOLS[t]))
+        if NEVER_MIND.search(said):
+            return None
+    return None
+
+
+def one_pot(message: str, history=()) -> bool:
+    """說過「不想洗太多鍋子」：偏好只用一樣廚具的菜；說「算了」之後不延續。"""
+    for said in (message, *reversed(history)):
+        said = traditional(said)
+        if ONE_POT.search(said):
+            return True
+        if NEVER_MIND.search(said):
+            return False
+    return False
+
+
+SETTING_WORDS = (STOCK_ONLY, MISSING_OK, ONLY_TOOLS, ONE_POT, EXPIRING, TOOL_BACK)
+
+
 def without_stock_words(text: str) -> str:
-    """把「用冰箱有的食材」拿掉再解析，免得模型把它當成菜名，或把庫存一樣樣列成關鍵字。只剩語助詞時回空字串。"""
-    if not STOCK_ONLY.search(traditional(text)):
+    """把「用冰箱有的食材」「缺一點材料也可以」「只有電鍋」「不想洗太多鍋子」「快過期的先用掉」拿掉再解析，
+    免得模型把它當成菜名，或把庫存一樣樣列成關鍵字（這些由程式自己套用）。只剩語助詞時回空字串。"""
+    rest = traditional(text)
+    if not any(p.search(rest) for p in SETTING_WORDS):
         return text
-    rest = STOCK_ONLY.sub(" ", traditional(text)).strip(" ，,。.！!？?、；;")
+    for p in SETTING_WORDS:
+        if p is ONLY_TOOLS:  # 「我不是只有電鍋」不拿掉：不是設定
+            rest = p.sub(lambda m, text=rest: " " if _counts(text, m) else m.group(0), rest)
+        else:
+            rest = p.sub(" ", rest)
+    rest = rest.strip(" ，,。.！!？?、；;")
     return rest if FILLER.sub("", rest) else ""
+
+
+def fix_typos(message: str) -> tuple[str, list[tuple[str, str]]]:
+    """「想吃雞旦」「高力菜怎麼煮」：和小幫手同一套檢查（food_knowledge.typos）還原錯字，回傳 (改好的句子, [(打的字, 改成的字)])。
+    三個字以上的詞要字表裡只差一字的剛好一個；兩個字的另外要差的那個字是常見同音錯字。
+    說不要、過敏、不舒服的那一段不改（寧可照原字比對，不能把忌口改成別的東西）。"""
+    words = (*KITCHENWARE, *known_names())
+    fixed = []
+    parts = re.split(r"([，,。；;！!？?\n])", message)
+    for i, part in enumerate(parts):
+        if REFUSE.search(part) or HARMS.search(part):
+            continue
+        for token in FILLER.sub(" ", part).split():
+            # 三個字以上整個詞比對；裡面有認得的名稱（雞肉飯、高麗菜捲）或頭尾是做法、形式（炒干絲、蘿蔔湯）的是菜名，不算錯字。
+            # 沒改到再看每兩個字（雞旦炒飯）
+            whole = (
+                len(token) >= 3
+                and token[0] not in COOK_CHARS
+                and token[-1] not in COOK_CHARS
+                and not any(n in token for n in _typo_names())
+            )
+            name = _chat_typo(token, restore_typo(token, words, _typo_known)) if whole else None
+            # 每兩個字：要在詞的頭尾（前後是詞邊或做法字：雞旦炒飯、番茄炒雞旦），夾在詞中間（最近雞旦吃…）不猜
+            swaps = [(token, name)] if name else [
+                (token[j : j + 2], _chat_typo(token[j : j + 2], restore_sound(token[j : j + 2], words, _typo_known)))
+                for j in range(len(token) - 1)
+                if (j == 0 or token[j - 1] in COOK_CHARS) and (j + 2 == len(token) or token[j + 2] in COOK_CHARS)
+            ]
+            for typed, name in swaps:
+                if name and typed in parts[i]:
+                    parts[i] = parts[i].replace(typed, name)
+                    fixed.append((typed, name))
+    return "".join(parts), list(dict.fromkeys(fixed))
+
+
+def typo_of(word: str) -> str | None:
+    """一個詞（例如過敏的「雞旦」）是錯字時應該是哪個名稱；不確定回 None。規則和 fix_typos 一樣。"""
+    words = (*KITCHENWARE, *known_names())
+    if len(word) == 2:
+        return _chat_typo(word, restore_sound(word, words, _typo_known))
+    return _chat_typo(word, restore_typo(word, words, _typo_known)) if len(word) >= 3 else None
+
+
+# 對話裡常當一般字用、不當錯字改的字（雞但要快、清淡白飯、鹹淡、長痘、海線、對於類似）。只用在對話推薦；
+# 過敏、忌口的猜字（diets.guesses）照用完整的 SOUND_ALIKE，不變鬆。
+CHAT_NOT_TYPOS = frozenset("但淡於線痘")
+
+
+def _chat_typo(typed: str, name: str | None) -> str | None:
+    """name 是 typed 的還原結果；差的那個字是 CHAT_NOT_TYPOS 時不採用。"""
+    if name and any(a != b and a in CHAT_NOT_TYPOS for a, b in zip(typed, name)):
+        return None
+    return name
+
+
+COOK_CHARS = frozenset("湯粥飯麵羹炒蒸煎炸烤滷燉拌捲封燒煮燴爆")
+
+
+@lru_cache(maxsize=1)
+def _typo_names():
+    return frozenset((*known_names(), *food_names(), *KITCHENWARE))
+
+
+def _typo_known(word: str) -> bool:
+    """本來就認得的字不當錯字：食材、過敏原、廚具、菜的形式與口味。"""
+    return (
+        known_word(word)
+        or word in KITCHENWARE
+        or word in OTHER_TOOLS
+        or word in EXTRA_FOODS
+        or norm(word) in {norm(n) for n in known_names()}
+        or canonical(word) != norm(word)
+    )
 
 
 # 「4人份」「兩個人吃」「幫我想5道」：人數與道數由程式讀，直接改這次的設定（小模型沒有這兩個欄位，
 # 也常把「4人份」當成菜名）。
 _NUM = r"(\d{1,2}|[０-９]{1,2}|十[一二三四五六七八九]?|[一二兩三四五六七八九]十?)"
 SERVINGS = re.compile(_NUM + r"\s*(?:人份|個人|位|口人|人)")
+# 「一家五口」「三口之家」「兩大一小」（jim #18）
+FAMILY = re.compile(r"(?:一家|全家|我們家|家裡|家中)(?:人)?(?:共|有)?" + _NUM + r"\s*口(?![味感酥])|" + _NUM + r"\s*口之家")
+GROWN_KIDS = re.compile(_NUM + r"\s*大\s*" + _NUM + r"\s*小(?![心時菜塊])")
 COUNT = re.compile(_NUM + r"\s*(?:道|樣|個|種)(?:菜|料理|食譜|菜色)")
 COUNT_BARE = re.compile(_NUM + r"\s*道")
+MEAL_SET = re.compile(_NUM + r"\s*道?菜\s*" + _NUM + r"\s*道?湯")  # 「三菜一湯」：道數＝菜＋湯
 _ZH = {"一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 
 # 「有一位吃素」「其中兩個人不吃牛」說的是其中幾個人，不是用餐人數。
@@ -586,6 +1057,13 @@ def amounts(message: str) -> dict:
     out = {}
     if m := SERVINGS.search(SOME.sub(" ", text)):
         out["servings"] = max(1, min(12, number(m.group(1))))
+    elif m := FAMILY.search(text):
+        out["servings"] = max(1, min(12, number(m.group(1) or m.group(2))))
+    elif m := GROWN_KIDS.search(text):
+        out["servings"] = max(1, min(12, number(m.group(1)) + number(m.group(2))))
+    if m := MEAL_SET.search(text):
+        out["count"] = max(1, min(10, number(m.group(1)) + number(m.group(2))))
+        return out
     m = COUNT.search(text) or COUNT_BARE.search(text)
     if m and m.group(1) != "一":
         out["count"] = max(1, min(10, number(m.group(1))))
@@ -594,12 +1072,15 @@ def amounts(message: str) -> dict:
 
 def is_amount(word: str) -> bool:
     """模型把「4人份」「5道」寫成關鍵字。"""
-    return bool(SERVINGS.search(word) or COUNT_BARE.search(word))
+    return bool(SERVINGS.search(word) or COUNT_BARE.search(word) or FAMILY.search(word) or GROWN_KIDS.search(word))
 
 
 def without_amounts(text: str) -> str:
     """把人數、道數拿掉再給模型解析；只剩語助詞時回空字串。"""
-    rest = COUNT_BARE.sub(" ", COUNT.sub(" ", SERVINGS.sub(" ", traditional(text)))).strip(" ，,。.！!？?、；;")
+    rest = traditional(text)
+    for p in (MEAL_SET, SERVINGS, FAMILY, GROWN_KIDS, COUNT, COUNT_BARE):
+        rest = p.sub(" ", rest)
+    rest = rest.strip(" ，,。.！!？?、；;")
     if rest == traditional(text).strip(" ，,。.！!？?、；;"):
         return text
     return rest if FILLER.sub("", rest) else ""
@@ -611,15 +1092,22 @@ def really_refused(word: str, said: str) -> bool:
     return is_food(word) or bool((REFUSE.search(said) or HARMS.search(said)) and re.search(r"[\u4e00-\u9fff]", word))
 
 
+def hinted(word: str, said: str) -> bool:
+    """「不要辣」是不是規則自己加的提示（身體不舒服 → 不要辣、炸、酒），不是使用者說的。"""
+    if word not in (*SICK_AVOID, "酒") or not SICK.search(said):
+        return False
+    return not any(word in getattr(rule_wish(line, hints=False), "avoid", ()) for line in said.splitlines() if line)
+
+
 def understood(wish: Wish, said: str | None = None):
     """畫面顯示「AI 理解為：…」；由關鍵字組成，不用 LLM 的自由文字。
-    said（使用者的原話）有給時，不顯示模型誤加的「不要X」；只影響顯示，篩選照舊（只會更嚴，不會放寬）。"""
+    said（使用者的原話）有給時，不顯示模型誤加的「不要X」和規則自己加的提示（hinted）；只影響顯示，篩選照舊（只會更嚴，不會放寬）。"""
     return "、".join(
         [
             *wish.keywords_zh,
             *wish.styles,
             *([f"{wish.max_minutes} 分鐘內"] if wish.max_minutes else []),
-            *(f"不要{a}" for a in wish.avoid if said is None or really_refused(a, said)),
+            *(f"不要{a}" for a in wish.avoid if said is None or (really_refused(a, said) and not hinted(a, said))),
         ]
     )
 
@@ -649,7 +1137,7 @@ def _spoken(text: str, extra=()) -> tuple[set, str]:
     return found, rest
 
 
-def asked_stock(message: str, stock, keywords=(), avoid=(), via=None):
+def asked_stock(message: str, stock, keywords=(), avoid=(), via=None, said=None):
     """這次的話（只看最新一句，不看 history）說要用來煮的庫存批次 id，依 stock 的順序。
 
     stock：可用的庫存批次（和推薦相同：有剩、沒過期、有到期日），每筆 {"id","name"}。規則：
@@ -658,10 +1146,11 @@ def asked_stock(message: str, stock, keywords=(), avoid=(), via=None):
     - 單獨的「肉」「菜」「魚」與「海鮮」「蔬菜」這類大類不算，免得把半個冰箱都勾進來。
     - 常備調味料（鹽、醬油…）要說出完整名稱、而且是兩個字以上才算（「糖醋」「鹽酥雞」的糖、鹽不算）。
     - keywords（AI 解析的關鍵字）只有在這句話裡說到時才用（AI 會把 history 的食材合併進來）。
-    - 說的食材庫存裡沒有同一種、但有可以代替的（synonyms.SUBSTITUTES：鮪魚 ↔ 鮪魚罐頭）也算；via 有給時記下 {id: 說的食材}。"""
+    - 說的食材庫存裡沒有同一種、但有可以代替的（synonyms.SUBSTITUTES：鮪魚 ↔ 鮪魚罐頭）也算；via 有給時記下 {id: 說的食材}。
+    - said 有給時記下每一筆是因為使用者說了哪個字（{id: 說的字}），說明文字用它，不用冰箱的品名。"""
     text = traditional(message)
     text = "，".join(c for c in _CLAUSE.split(text) if not PAST.search(c))
-    text = NEGATIVE.sub(" ", text)
+    text = PROTEIN.sub(" ", NEGATIVE.sub(" ", text))  # 「高蛋白」不是雞蛋
     extra = {g for f in stock for g in group(f["name"])}
     found, rest = _spoken(text, extra)
     # 品種只從句子裡「單獨說出」的大類名稱展開（番茄 → 牛番茄、小番茄）。說了「牛番茄」時，AI 常回大類「番茄」：
@@ -684,10 +1173,20 @@ def asked_stock(message: str, stock, keywords=(), avoid=(), via=None):
     )
     direct = [f for f in stock if kind(f["name"], wanted, words) and not no(f["name"])]
     have = lambda w: any(same_food(f["name"], w) for f in direct)
+
+    def spoken_as(name):
+        """使用者是說了哪個字才選到 name：同名優先，再來是同義詞或大類（長的優先）。"""
+        if norm(name) in wanted:
+            return norm(name)
+        hits = [w for w in wanted if w in group(name)] or [w for w in words if norm(name).endswith(w) and is_food(w)]
+        return min(hits, key=lambda w: (-len(w), w)) if hits else name
+
     out = []
     for f in stock:
         if f in direct:
             out.append(f["id"])
+            if said is not None:
+                said[f["id"]] = spoken_as(f["name"])
             continue
         if no(f["name"]) or norm(f["name"]) in SEASONINGS:
             continue
@@ -696,4 +1195,12 @@ def asked_stock(message: str, stock, keywords=(), avoid=(), via=None):
             out.append(f["id"])
             if via is not None:
                 via[f["id"]] = canonical(stand_in)
+            if said is not None:
+                said[f["id"]] = stand_in
     return out
+
+
+def focus_note(spoken, used) -> str:
+    """「以你說的雞肉為主（用冰箱的雞腿）」：寫使用者說的字；冰箱的品名不一樣時括號補上。"""
+    note = f"以你說的{'、'.join(spoken)}為主"
+    return note if list(spoken) == list(used) else f"{note}（用冰箱的{'、'.join(used)}）"

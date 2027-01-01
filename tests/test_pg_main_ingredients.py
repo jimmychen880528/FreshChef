@@ -61,7 +61,7 @@ def test_ticked_foods_are_main_ingredients(monkeypatch):
         d=by(out)
         assert all(i["available"] for i in d["皮蛋豆腐"]["ingredients"]) and d["皮蛋豆腐"]["missing_ingredients"]==[]   # 皮蛋沒勾也算有
         assert d["麻婆豆腐"]["missing_ingredients"]==[pepper]
-        filler=f"用到板豆腐的只有 2 道，其餘為其他推薦"
+        filler="用到板豆腐的只有 2 道，其餘為其他推薦"
         assert filler in d["皮蛋拌菜"]["reason"] and filler not in d["皮蛋豆腐"]["reason"]
         # 沒勾＝全部庫存、原本的四組：齊全的兩道在前，缺花椒的在後
         assert titles(call("POST","/recipes/recommendations",data={"servings":2,"count":5}))[-1]=="麻婆豆腐"
@@ -76,7 +76,7 @@ def test_ticked_foods_are_main_ingredients(monkeypatch):
 
         # 對話：說「我想煮豆腐」→ 板豆腐是主食材（不改表單），皮蛋豆腐齊全排前面
         chat=call("POST","/recipes/chat",data={"servings":2,"count":5,"message":"我想煮豆腐","ingredient_ids":[ids["皮蛋"]]})
-        assert "ingredient_ids" not in chat["applied"] and chat["note"].endswith("以你說的板豆腐為主")
+        assert "ingredient_ids" not in chat["applied"] and chat["note"].endswith("以你說的豆腐為主（用冰箱的板豆腐）")
         got=titles(chat["recipes"])   # 只說了豆腐：兩道齊全的豆腐菜都只用到一種主食材，先後照原本的組內排序
         assert set(got[:2])=={"豆腐蒸蛋","皮蛋豆腐"} and got[2:4]==["蛋豆腐羹","麻婆豆腐"]
     finally:

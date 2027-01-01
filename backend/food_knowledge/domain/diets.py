@@ -8,10 +8,12 @@
 """
 
 import re
+from functools import lru_cache
 from .synonyms import norm
 from .health import is_low_oil_low_salt
 from .reference_lists import ALLERGEN_CATEGORIES
-from .food_names import food_names
+from .food_names import FOOD_CLASSES, food_names
+from .typos import SOUND_ALIKE, one_off
 
 # ── 食材用字 ──────────────────────────────────────────────
 # 素雞、素蠔油：是食材名稱，不是「我吃素」
@@ -24,11 +26,11 @@ _FINE = re.compile(
     r"肉桂|肉[豆荳]蔻|[果茄瓜椰桃梨]肉|鮑魚菇|海鮮菇|蟹味菇|魚香|魚腥草|蝦夷蔥|雞尾酒|無蛋|蛋白質|蕎麥"
 )
 _LAND = r"[豬牛羊雞鴨鵝]|肉(?!魚)|排骨|大骨|火腿|培根|香腸|熱狗|貢丸|五花|里肌|蹄膀|腩|臘味|田雞|高湯|咖哩塊|油蔥酥|吉利丁|明膠|高鮮|滷汁"
-_SHELL = (
-    r"蝦|蟹|蟳|沙公|沙母|蚵|蛤|蜊|蜆|蚌|牡蠣|干貝|扇貝|瑤柱|淡菜|海瓜子|蟶子|九孔|鮑|花枝|透抽|軟絲|[小中]卷|烏賊|魷|章魚|海參|海膽|海鮮|"
-    r"蠔油|沙茶|xo醬|泡菜|泰式(?:紅|綠|黃)?咖哩醬|泰式酸辣醬"
-)  # 後面幾樣醬料的一般配方含蝦、蠔
-_FISH = r"魚|[鮭鮪鱈鯖鰻鯛鱸鰹鱒鯷鯧鱔]|甜不辣|黑輪|竹輪|伍斯特|烏斯特"
+# 看得出是海鮮的用字（「不想吃海鮮」擋這些）；_SHELL、_FISH 再加上一般配方含海鮮的醬料（吃素、過敏也擋這些）。
+_SHELL_SEEN = r"蝦|蟹|蟳|沙公|沙母|蚵|蛤|蜊|蜆|蚌|牡蠣|干貝|扇貝|瑤柱|淡菜|海瓜子|蟶子|九孔|鮑|花枝|透抽|軟絲|[小中]卷|鎖管|小管|烏賊|魷|章魚|海參|海膽|海鮮"
+_SHELL = _SHELL_SEEN + r"|蠔油|沙茶|xo醬|泡菜|泰式(?:紅|綠|黃)?咖哩醬|泰式酸辣醬"  # 後面幾樣醬料的一般配方含蝦、蠔
+_FISH_SEEN = r"魚|[鮭鮪鱈鯖鰻鯛鱸鰹鱒鯷鯧鱔]|甜不辣|黑輪|竹輪"
+_FISH = _FISH_SEEN + r"|伍斯特|烏斯特"
 # XO 醬的一般配方有火腿；滷汁看不出滷過什麼
 _PORK = r"豬|火腿|培根|香腸|臘肉|臘腸|臘味|午餐肉|貢丸|魚丸|肉鬆|肉燥|肉羹|排骨|大骨|五花|蹄膀|松阪|二層肉|梅花肉|胛心|叉燒|熱狗|油蔥酥|吉利丁|明膠|xo醬|滷肉|滷汁"
 # 只寫「絞肉」「肉絲」：看不出是哪種肉，多半是豬肉，照擋。只用在菜名與食材（步驟裡的「肉絲」多半指前面的牛肉絲）。
@@ -251,7 +253,14 @@ SAY = [
         ("pregnant", "懷孕|孕婦|孕期|有身孕|備孕|準媽媽"),
         ("gout", "痛風|尿酸(?:過?高)?|[高低]?普林"),
         ("low_sugar", r"糖尿病?|血糖(?:過?高)?|[控戒減]糖|[無少低]糖|不(?:要)?加糖"),
-        ("low_salt", "高血壓|血壓(?:過?高)|低鈉|少油少鹽|[少低減]鹽"),
+        (
+            "low_salt",
+            "高血壓|血壓(?:過?高)|低鈉|少油少鹽|[少低減]鹽|(?<![不太])清淡|減肥|減重|瘦身|低卡|低熱量"
+            "|低脂(?![鮮牛羊]?奶|優格|優酪|起司|乳酪)|少油(?![炸煎])"
+            "|不(?:要|想要?)?太(?:油|鹹)(?![炸煎條飯麵菜蔥豆雞酥])",  # 「清淡一點」「在減肥」「不要太油」（jim #21、#22）
+            # 菜名、食材裡的字不算：低脂牛奶、少油炸（＝少吃油炸）、鹹酥雞
+
+        ),
         ("gluten_free", _CANT + "?麩質(?:過敏|不耐)?|乳糜瀉|無麩|gluten[- ]?free"),
         ("dairy_free", _CANT + "?乳糖(?:不耐症?)?|[無不]含?(?:乳製品|奶製品)"),
         (
@@ -272,51 +281,143 @@ _OTHERS = re.compile(
     r"(?:(?:想|要|可以|能|會|得)*(?:有|吃)(?:點|些|一點)?([^，,。；;！!？?\s不]{0,6}?(?:肉|葷|海鮮|魚|蝦|雞|鴨|牛排|豬排)[^，,。；;！!？?\s的]{0,3})的?|(?:不是|不|沒有?)吃素的?)"
 )
 _ALL_VEG = re.compile(r"(?:大家|全家|所有人|全部的?人|我們)(?:都|全部|一起)+(?:是|要|想)*吃[全蛋奶]*素")
+# 「我媽過敏蝦」：稱呼要放進「過敏X」那段，否則「X過敏」那段會先把「我媽」當成 X 吃掉
+_KIN = "媽媽?|爸爸?|老媽|老爸|老公|老婆|先生|太太|小孩|孩子|兒子|女兒|女友|男友|朋友|家人|阿嬤|阿公|奶奶|爺爺|外婆|外公|弟弟?|妹妹?|哥哥?|姊姊?|姐姐?|寶寶|同事|室友"
 _ALLERGY = re.compile(
-    r"對([^，,。；;！!？?\s過]{1,16}?)(?:都|會|有|嚴重|很)*過敏|([^，,。；;！!？?\s過對]{1,12}?)(?:會|有)?過敏(?!原)"
+    r"對([^，,。；;！!？?\s過]{1,16}?)(?:都|會|有|嚴重|很)*過敏"
+    r"|(?<![不沒])(?:我|他|她|你|妳)?的?(?:" + _KIN + r")?(?:會|有)?過敏(?!原)([^，,。；;！!？?\s的想要吃喝]{1,12})"  # 「我過敏蝦子」「我媽過敏蝦」
+    r"|([^，,。；;！!？?\s過對]{1,12}?)(?:會|有)?過敏(?!原)"
 )
 _NOT_ALLERGIC = re.compile(
     r"(?:不|沒有?)(?:會|再)?對([^，,。；;！!？?\s過]{1,16}?)過敏|對([^，,。；;！!？?\s過]{1,16}?)(?:已經)?(?:不|沒有?)(?:會|再)?過敏"
 )
 # 「不能吃」是長期限制，要記住；「不要」「不想吃」只管這一次（recipe_chat.NEGATIVE → Wish.avoid）。
 _CANNOT = re.compile(
-    r"(?<![能可以敢要])(?:不(?:能|可以?|敢|太敢)(?:再)?(?:吃|喝|碰|有)+|不[吃碰]|從來?不[吃碰]|忌(?:吃|食)|討厭)([^，,。；;！!？?\s的吃想]{1,16})"
+    r"(?<![能可以敢要])(?<!不是)(?:不(?:能|可以?|敢|太敢|太能|太可以|大能)(?:再)?(?:吃|喝|碰|有)+|(?:很少能|沒辦法|無法)(?:吃|喝|碰)+(?!到)|不[吃碰]|從來?不[吃碰]|忌(?:吃|食)|討厭)"
+    r"((?:(?![也又]不[吃碰])[^，,。；;！!？?\s的吃想]){1,16})"  # 「不吃牛也不吃羊」：名稱停在「也不吃」前，後面的「不吃羊」另外算（「也不喝牛奶」由 _SPLIT 分開）
 )
+_NOT_OK = re.compile(
+    r"([^，,。；;！!？?\s的不]{1,12}?)(?:我|他|她|我們|他們)?(?:都|也|真的|實在)*(?:不行|不OK|不ok|碰不得|吃不得|不能碰)"
+    r"(?![了嗎呢吧?？]|啦?[?？])"  # 「蛋不行了」是壞掉、「蝦不行嗎」是在問
+)
+# 「今天沒辦法吃牛排」是這一次；「很少能吃到牛排」說的是機會（_CANNOT 的「吃」後面不能接「到」）。這些不是長期不能吃；
+# 「很少能吃蛋」「沒辦法吃蛋」照樣是限制。
+_THIS_TIME = re.compile("今天|今晚|今日|這次|這餐|這頓|這週|這禮拜|這星期|現在|最近|等一下|晚點|明天|待會")
+
+
+def _cannot_counts(text, m) -> bool:
+    """這個「不能吃X」算長期限制：「沒辦法吃、無法吃」前面同一段有今天、這次這類說法時不算。"""
+    if not re.match("很少能|沒辦法|無法", m.group(0)):
+        return True
+    start = max(text.rfind(c, 0, m.start()) for c in "，,。；;！!？?\n") + 1
+    return not _THIS_TIME.search(text[start : m.start()])
+
+
+def _not_ok_counts(m) -> bool:
+    """「花生不行」算忌口；「我覺得雞肉不行」是評語、「沒有蛋不行」是一定要有蛋。"""
+    return not re.search("覺得|認為|感覺|好像|^沒", m.group(1))
 _CAN = re.compile(r"(?<!不)(?:可以|能|改|想|要)(?:開始|再)?吃([^，,。；;！!？?\s的了]{1,8})")
-_SPLIT = re.compile("[、和跟與或及]|還有|以及")
+_SPLIT = re.compile("[、和跟與或及]|還有|以及|[也又]不?(?:吃|喝|碰)?|但是?|不過|可是")  # 「蛋也不喝牛奶」「海鮮但魚可以」
 _WHO = (
     r"(?:(?:因為|適合|給|我們?|家人|大家|全家|家裡|家中|其中[一二兩三][個位]人?|爸爸?|媽媽?|爸媽|先生|太太|老公|老婆|女友|男友|朋友|同事|客人|小孩|孩子|兒子|女兒|長輩|奶奶|爺爺|阿公|阿嬤|她|他|有人|有個|有位|一位|其中)+"
     r"(?:目前|現在|也|都|不?是|有|沒有?|不|在|得了?|信|會|正在|體質)*|(?:有沒有|沒有?|不是?|是|有))?"
 )
 _TAIL = r"(?:的)?(?:患者|病人|朋友|同事|客人|人|友|族|飲食|餐|食物|食品|不耐症?|體質)?(?:也?可以吃的?|也?能吃的?|適合的?|要?(?:來|一起)(?:我?們?家)?(?:吃飯|作客|聚餐))?"
 
-_NOT_FOOD = re.compile("花粉|塵|灰|毛|貓|狗|藥|金屬|乳膠|陽光|冷空氣|香水|什麼|甚麼|哪|任何|東西|這|那")
+_NOT_FOOD = re.compile("花粉|塵|灰|毛|貓|狗|藥|金屬|乳膠|陽光|冷空氣|香水|什麼|甚麼|哪|任何|東西|這|那|體質|皮膚|症")
 
 
-def _foods(text, loose=False):
-    """「蝦、蟹跟花生醬」→ 認得的食材或過敏原類別。loose（明說「對X過敏」）時不認得的也留下來比對，不能默默忽略；花粉、塵蟎除外。"""
+# 魷魚類：主檔只收了魷魚、透抽、中卷、花枝；柔魚、墨魚不能因為尾字當成「魚」，烏賊、軟絲、鎖管、小管的忌口不能漏掉。
+SQUIDS = ("柔魚", "墨魚", "烏賊", "軟絲", "鎖管", "小管", "魷魚", "透抽", "中卷", "小卷", "花枝")
+_SQUID = r"柔魚|墨魚|烏賊|軟絲|鎖管|小管|魷|透抽|[小中]卷|花枝"
+_QUOTES = re.compile("[\"'“”‘’「」『』()（）\\[\\]【】〈〉《》]")
+
+
+@lru_cache(maxsize=1)
+def _known():
     # fmt: off
-    known = {norm(n) for n in (
+    return frozenset(norm(n) for n in (
         *food_names(), *ALLERGEN_CATEGORIES, *(v for x in ALLERGEN_CATEGORIES.values() for v in x), "蝦", "蟹", "蛋",
         "魚", "奶", "蔥", "蒜", "薑", "牛", "羊", "豬", "雞", "鴨", "鵝", "菇", "芋頭", "堅果", "海鮮", "甲殼",
         "帶殼海鮮", "麩質", "牛奶", "奇異果", "鳳梨", "草莓", "芒果", "水蜜桃", "香蕉", "蜂蜜", "芹菜", "小麥",
-        "貝類", "酒", "酒精", "肉", "肉類", "葷", "葷食", "內臟",
-    )}
+        "貝類", "酒", "酒精", "肉", "肉類", "葷", "葷食", "內臟", *SQUIDS,
+    ))
     # fmt: on
+
+
+# ── 過敏、忌口打錯字（「雞旦」）：和小幫手 routing.restore 同一套（字數相同、只差一個字）。只用在加限制，不用在取消。
+# 兩個字的名稱只差一字的很多（雞旦：雞蛋、雞肉、雞腿…），而且食材表沒收的真食材也會像錯字（酪梨／鳳梨）：
+# 差的那個字要是常見的同音、形近字（typos.SOUND_ALIKE，和對話推薦同一張表；胡椒粉 ≠ 辣椒粉）。還是有幾個就全部加上（過敏寧可多擋），
+# 超過 MAX_GUESSES 個就不猜（全擋會擋掉半個食譜庫，限制的數量也有上限），畫面請使用者再確認。
+MAX_GUESSES = 3
+
+
+@lru_cache(maxsize=256)
+def guesses(typed) -> tuple:
+    """打錯的名稱可能是哪些（已排序）；認得的字、猜不出來或太多個都回空的。"""
+    known = _known()
+    if typed in known or len(typed) < 2:
+        return ()
+    hits = sorted(n for n in known if one_off(typed, n))
+    alike = [n for n in hits if any(SOUND_ALIKE.get(a) == b for a, b in zip(typed, n) if a != b)]
+    hits = alike  # 只認常見的同音、形近錯字（酪梨不是鳳梨打錯、胡椒粉不是辣椒粉打錯；2027-01-01 三個字以上也一樣）
+    return tuple(hits) if len(hits) <= MAX_GUESSES else ()
+
+
+def unsure(typed) -> bool:
+    """不認得、又和好幾個名稱只差一個字（猜不出是哪個）。"""
+    return typed not in _known() and not guesses(typed) and sum(one_off(typed, n) for n in _known()) > MAX_GUESSES
+
+
+def _fixed(text):
+    """限制裡不認得的字：還原的名稱（從長的後段開始找：「我雞旦」→ 雞旦 → 雞蛋）與打的字。"""
+    part = norm(text.strip())
+    for n in range(len(part), 1, -1):
+        typed = part[-n:]
+        if guesses(typed) or unsure(typed):
+            return typed, list(guesses(typed))
+    return None, []
+
+
+def _lead(text):
+    """「過敏X」的 X：整段認不出時取開頭認得的名稱（「蝦以外都可以」→ 蝦）。"""
+    if not text or _foods(text):
+        return text
+    return next((text[:n] for n in range(len(text) - 1, 0, -1) if norm(text[:n]) in _known()), text)
+
+
+def _foods(text, loose=False, tail=False, fix=False):
+    """「蝦、蟹跟花生醬」→ 認得的食材或過敏原類別。loose（明說「對X過敏」）時不認得的也留下來比對，不能默默忽略；花粉、塵蟎除外。
+    fix（加限制時）：打錯的字另外加上還原的名稱，打的字也留著（只會更嚴）。"""
+    known = _known()
     out = []
-    for part in _SPLIT.split(text):
+    for part in _SPLIT.split(_QUOTES.sub("", text)):  # 「花生」、"豬肉"：引號括號不是名稱的一部分
+        if norm(part.strip()) in ("蛋奶", "奶蛋"):  # 「蛋奶都不行」
+            out += ["蛋", "牛奶"]
+            continue
         part = norm(
-            re.sub("^(?:吃|喝|碰|任何|所有|一切)|(?:類|製品|之類|都|等|了|食物|料理|的東西)+$", "", part.strip())
+            re.sub(r"(?<=蝦)子$", "", part.strip())  # 「蝦子」就是蝦
+        )
+        part = norm(
+            re.sub("^(?:吃|喝|碰|任何|所有|一切)|(?:類|製品|之類|都|等|了|食物|料理|的東西|[啦喔耶吧呢啊哦欸])+$", "", part.strip())
         )
         hit = (
             part
             if part in known
-            else next((part[-n:] for n in range(len(part) - 1, 0, -1) if part[-n:] in known and n >= 2), None)
-        )
+            else next((part[-n:] for n in range(len(part) - 1, 0, -1) if part[-n:] in known and (n >= 2 or tail)), None)
+        )  # tail：「女兒蛋過敏」「吃到蝦會過敏」只看最後的食材
+
         if hit:
             out.append(hit)
-        elif loose and part and not _NOT_FOOD.search(part):
+            continue
+        typed, real = _fixed(part) if fix and part and not _NOT_FOOD.search(part) else (None, [])
+        if loose and part and not _NOT_FOOD.search(part):
             out.append(part)
+        elif typed:
+            out.append(typed)
+        elif fix and _PART.fullmatch(part):
+            out.append(part)  # 「不吃鴨血」：字表外的部位名照記
+        out += real
     return out
 
 
@@ -366,6 +467,30 @@ def _reactions(text):
     return _REACTION.sub(lambda m: f"，對{m.group(1)}過敏，" if _foods(m.group(1)) else m.group(0), text)
 
 
+# 「不能吃海鮮但魚可以」：只放寬忌口（no:）裡的魚；過敏照擋（2027-01-01 使用者同意）。
+SEAFOOD_BUT_FISH = "海鮮（魚可以）"
+_FISH_OK = re.compile(
+    r"(?:但是?|不過|可是)?(?:魚|魚類)(?:的話|類)?(?:都|也|就)?"
+    + r"(?<!不)(?:可以|能|ok|沒關係|沒問題)(?!不)(?:吃)?|(?<![不沒別])(?:可以|能)吃魚(?:類)?",
+    re.I,
+)
+
+
+def _asked(text, m) -> bool:
+    """m 後面到這一段結束有嗎、呢、問號：是在問（「魚可以嗎」「可以吃魚嗎？」）。"""
+    end = re.search(r"[，,。；;！!？?\n]|$", text[m.end() :])
+    return bool(re.search(r"[嗎呢?？]", text[m.end() : m.end() + end.end()]))
+
+
+def _fish_ok(state, text):
+    """說了「魚可以」才放寬；問「魚可以嗎」不算同意，照擋海鮮。"""
+    if any(not _asked(text, m) for m in _FISH_OK.finditer(text)) and re.search("|".join(SEAFOOD_WORDS), text):
+        no = ["no:" + w for w in SEAFOOD_WORDS]
+        if any(k in state for k in no):
+            state[:] = [k for k in state if k not in no]
+            _add(state, "no:" + SEAFOOD_BUT_FISH)
+
+
 def _apply(state, off, text):
     """依一句話更新 state；off 記下明確說「不是／沒有」的代號，AI 也不能再加回來。"""
     text = _reactions(text)
@@ -395,7 +520,7 @@ def _apply(state, off, text):
                 (drop if _NO.search(rest[: m.start()]) else add)(key)
             rest = p.sub(" ", rest)
         for m in _ALLERGY.finditer(rest):
-            for f in _foods(m.group(1) or m.group(2), loose=bool(m.group(1))):
+            for f in _foods(m.group(1) or _lead(m.group(2)) or m.group(3), loose=bool(m.group(1)), tail=True, fix=True):
                 add(
                     {
                         "酒": "no_alcohol",
@@ -408,9 +533,13 @@ def _apply(state, off, text):
                 )
         rest = _ALLERGY.sub(" ", rest)
         for m in _CANNOT.finditer(rest):
-            for f in _foods(m.group(1)):
+            for f in _foods(m.group(1), fix=True) if _cannot_counts(rest, m) else ():
                 add(_CANNOT_KEYS.get(f) or "no:" + _SAME.get(f, f))
         rest = _CANNOT.sub(" ", rest)
+        for m in _NOT_OK.finditer(rest):
+            for f in _foods(m.group(1), fix=True) if _not_ok_counts(m) else ():
+                add(_CANNOT_KEYS.get(f) or "no:" + _SAME.get(f, f))
+        rest = _NOT_OK.sub(" ", rest)
         for m in _VEG.finditer(rest):
             if _NO.search(rest[: m.start()]):
                 drop(*MEATLESS)
@@ -423,6 +552,7 @@ def _apply(state, off, text):
                         drop(*MEATLESS)
                     elif not re.search("[想要]吃", m.group(0)):
                         drop("no:" + _SAME.get(f, f), *filter(None, [_CANNOT_KEYS.get(f)]))  # 「想吃X」不取消限制
+    _fish_ok(state, text)
 
 
 def _share(state, text):
@@ -469,13 +599,39 @@ _PHRASES = [
 _VEG_PHRASE = re.compile(_WHO + "吃?(?:" + _VEG.pattern + ")", re.I)
 
 
+# 吃素的例外：「但蛋跟牛奶可以」「不過可以吃蛋」說的是可以吃，不是想吃（2026-12-31）。
+_OK_FOOD = r"(?:雞蛋|蛋|牛奶|鮮奶|奶|乳製品|奶製品|蛋奶|奶蛋)"
+_OK_FOODS = _OK_FOOD + r"(?:(?:跟|和|與|及|、|還有)" + _OK_FOOD + r")*"
+_NOT_AFTER = r"(?!不要|不加|不放|少|換|去掉|拿掉|省|免)"  # 「蛋可以不要嗎」是要拿掉蛋，不是例外
+_NOT_BEFORE = r"(?<!不)(?<!不太)(?<!不大)(?<!很少)(?<!太少)(?<!沒)(?<!別)"  # 「不太能吃蛋」是限制，不是例外
+_EXCEPTION = re.compile(
+    r"(?:但是?|不過|可是)?(?:"
+    + _OK_FOODS
+    + r"(?:都|也)?"
+    + _NOT_BEFORE
+    + r"(?:可以|能|ok|沒關係|沒問題)"
+    + _NOT_AFTER
+    + r"(?:吃|喝)?|"
+    + _NOT_BEFORE
+    + r"(?:可以|能)(?:吃|喝)"
+    + _OK_FOODS
+    + r")",
+    re.I,
+)
+
+
 def without_words(text: str) -> str:
     """拿掉「我是穆斯林」「對花生過敏」「不能吃牛肉」這類說法再解析，免得被當成想吃的東西。"""
+    if _VEG.search(text):
+        text = _EXCEPTION.sub(" ", text)
     # 「其他人要有肉」整句拿掉；「其他人想吃雞腿」留下雞腿
     text = _OTHERS.sub(lambda m: " " if not m.group(1) or m.group(1)[0] in "肉葷" else f" 想吃{m.group(1)} ", text)
     text = _reactions(text)
+    if re.search("|".join(SEAFOOD_WORDS), text):
+        text = _FISH_OK.sub(" ", text)  # 「不吃海鮮，但魚可以」的魚不是想吃的
+    text = _NOT_OK.sub(lambda m: " " if _not_ok_counts(m) and _foods(m.group(1)) else m.group(0), text)  # 「花生不行」；「太辣不行」留著
     for m in _CANNOT.finditer(text):
-        if not _foods(m.group(1)):
+        if not _foods(m.group(1)) or not _cannot_counts(text, m):
             return _VEG_PHRASE.sub(" ", _strip(text, skip=_CANNOT))  # 「不能吃太辣」：交給原本的「不要」處理
     return _VEG_PHRASE.sub(" ", _strip(text))
 
@@ -503,15 +659,39 @@ _HIDDEN = (
     (("蝦", "蟹", "螃蟹", "龍蝦", "甲殼", "甲殼類", "帶殼海鮮", "蝦仁", "蝦米"), _SHRIMP_SAUCE),
     (("魚", "魚類"), f"{_FISH}|{_SHRIMP_SAUCE}"),
     (("牡蠣", "蚵仔", "貝類"), "蠔油"),
-    (("花生",), "沙茶|沙嗲"),
+    (("花生",), "沙茶|沙嗲|(?<![芝胡])麻醬"),  # 台式麻醬有些摻花生（2026-12-31）
     (("大豆", "黃豆", "豆漿", "豆腐"), "醬油|味噌|大醬|豆瓣|豆豉|豆腐乳|甜麵醬|蠔油|照燒"),
     (("蛋", "雞蛋"), _EGG),
+    (SQUIDS, _SQUID),  # 同是魷魚類的互相擋（過敏多半一起）
 )
 
 
 def _hidden(row, state):
+    # 只有過敏才擋藏在醬料裡的（和 HEAD 一樣）；「不吃豆腐」「花生不行」是不喜歡，不擋醬油、沙茶（2027-01-01 pm 決定：不吃豆腐會擋掉 36% 的菜）
     allergy = {k.split(":", 1)[1] for k in state if k.startswith("allergy:")}
     return any(allergy & set(names) and _has(_names(row), p, _NO_EGG if p is _EGG else _FINE) for names, p in _HIDDEN)
+
+
+# 「不想吃海鮮」「不吃海鮮」：主檔 200 樣只收了部分海鮮（沒有吳郭魚、鯽魚、蟹肉、蝦皮…），再用海鮮用字擋一次。只會更嚴。
+# 只擋看得出是海鮮的（含蝦醬、蝦皮、魚露、柴魚）；蠔油、沙茶這類一般配方含海鮮的醬料不算，那是過敏才擋。
+# 魚類、貝類、蝦蟹這幾個大類也一樣（2026-12-31）。
+_MOLLUSK_SEEN = r"蚵|蛤|蜊|蜆|蚌|牡蠣|干貝|扇貝|瑤柱|淡菜|海瓜子|蟶子|九孔|鮑|螺肉|田螺|海螺|鳳螺|貝類"
+_CRUST_SEEN = r"蝦|蟹|蟳|沙公|沙母"
+SEAFOOD_WORDS = ("海鮮", "海產", "水產", "海鮮類")
+_CLASSES = {
+    **dict.fromkeys(SEAFOOD_WORDS, f"{_SHELL_SEEN}|{_FISH_SEEN}|xo醬"),  # XO 醬看名字就知道是干貝、蝦米做的
+    **dict.fromkeys(("魚", "魚類", "海魚"), _FISH_SEEN),
+    **dict.fromkeys(("貝類", "貝殼類", "貝"), _MOLLUSK_SEEN),
+    **dict.fromkeys(("甲殼類", "甲殼", "蝦蟹", "蝦蟹類"), _CRUST_SEEN),
+    SEAFOOD_BUT_FISH: f"{_SHELL_SEEN}|xo醬|墨魚|柔魚",  # 魷魚、章魚、鮑魚不是魚
+    **dict.fromkeys(("帶殼海鮮", "有殼海鮮"), f"{_MOLLUSK_SEEN}|{_CRUST_SEEN}"),
+}
+
+
+def refused(texts, word) -> bool:
+    """不想吃的大類（海鮮、魚類、貝類、蝦蟹）是否出現在這些文字（菜名、食材）裡；不是這類大類時回 False，交給一般的忌口比對。"""
+    p = _CLASSES.get(word)
+    return p is not None and _has([norm(str(t)) for t in texts], p, _FINE)
 
 
 def suits(row: dict, state) -> bool:
@@ -519,6 +699,9 @@ def suits(row: dict, state) -> bool:
     keys = [k for k in state if k in TABLE and not (SHARED in state and k in MEATLESS)]
     if keys and row.get("needs_translation"):
         return False  # 英文食譜，中文比對不出來
+    no = [k.split(":", 1)[1] for k in state if k.startswith("no:")]
+    if any(refused(_names(row), w) for w in no):
+        return False
     return not _hidden(row, state) and all(TABLE[k][1](row) for k in keys)
 
 
@@ -545,18 +728,36 @@ def limits(state) -> tuple[list[dict], list[dict]]:
     allergens = [k.split(":", 1)[1] for k in state if k.startswith("allergy:")] + [
         _AS_ALLERGEN[k] for k in state if k in _AS_ALLERGEN
     ]
-    return [{"kind": "allergen", "name": n} for n in allergens], [
-        {"kind": "avoid", "name": k.split(":", 1)[1]} for k in state if k.startswith("no:")
-    ]
+    avoid = [n for k in state if k.startswith("no:") for n in _avoid_names(k.split(":", 1)[1])]
+    return [{"kind": "allergen", "name": n} for n in allergens], [{"kind": "avoid", "name": n} for n in avoid]
+
+
+_NOT_A_FISH = re.compile("魷魚|章魚|鮑魚|墨魚|柔魚")
+
+
+def _avoid_names(name):
+    """忌口給共用規則擋的名稱；「海鮮（魚可以）」換成主檔裡不是魚的海鮮。"""
+    if name != SEAFOOD_BUT_FISH:
+        return [name]
+    return ["蝦", "蟹", "貝類", *(n for n in FOOD_CLASSES["海鮮"] if _NOT_A_FISH.search(n) or not re.search(_FISH_SEEN, n))]
 
 
 def shown(state) -> list[str]:
-    """畫面用：清真、潔食已經包含不吃豬，不重複說。"""
+    """畫面用：清真、潔食已經包含不吃豬，不重複說；打錯字還原的那幾項併在打的字那一項說。"""
+    restored = {
+        f"{k.split(':', 1)[0]}:{g}" for k in state if k.startswith(("allergy:", "no:")) for g in guesses(k.split(":", 1)[1])
+    }
     return [
         k
         for k in state
-        if not (k == "no_pork" and {"halal", "kosher"} & set(state)) and not (k == "no_alcohol" and "halal" in state)
+        if not (k == "no_pork" and {"halal", "kosher"} & set(state))
+        and not (k == "no_alcohol" and "halal" in state)
+        and k not in restored
     ]
+
+
+# 字表外、但一看就是食材的部位名（牛肚、豬血、雞皮、雞腳）：和好幾個名稱只差一字，卻不是錯字，不提示
+_PART = re.compile("[豬牛羊雞鴨鵝魚][肚血皮心肝腸腳爪翅頭舌胗骨腎尾蹄筋腱油]")
 
 
 def label(key: str) -> str:
@@ -565,7 +766,11 @@ def label(key: str) -> str:
     if key in TABLE:
         return TABLE[key][0]
     kind, name = key.split(":", 1)
-    return f"對{name}過敏" if kind == "allergy" else f"不吃{name}"
+    said = "、".join(guesses(name)) or name
+    text = f"對{said}過敏" if kind == "allergy" else f"不吃{said}"
+    if guesses(name):
+        return f"{text}（你打的是「{name}」）"
+    return f"{text}（可能是錯字，請再確認）" if unsure(name) and not _PART.fullmatch(name) else text
 
 
 def note(state) -> str:
@@ -578,8 +783,9 @@ def note(state) -> str:
         if k in TABLE
     ]
     tips = [TABLE[k][3] for k in state if k in TABLE]
-    allergy = [k.split(":", 1)[1] for k in state if k.startswith("allergy:")]
-    no = [k.split(":", 1)[1] for k in state if k.startswith("no:")]
+    named = lambda n: f"{'、'.join(guesses(n))}（你打的是「{n}」）" if guesses(n) else n
+    allergy = [named(k.split(":", 1)[1]) for k in state if k.startswith("allergy:")]
+    no = [named(k.split(":", 1)[1]) for k in state if k.startswith("no:")]
     if allergy:
         said.append(f"已排除過敏的{'、'.join(allergy)}")
         tips.append("過敏是文字比對，可能有漏網之魚，請再核對成分與交叉接觸")

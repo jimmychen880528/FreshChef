@@ -10,6 +10,7 @@ from .domain.matching import mentions, plain_food, processed_of  # noqa: F401
 from .domain.reference_lists import ALLERGEN_CATEGORIES, KITCHENWARE, OFFICIAL_CATEGORIES  # noqa: F401
 from .domain.storage_rules import storage_rule, food_for as storage_food_for, _STORAGE_LABELS as STORAGE_LABELS  # noqa: F401
 from .domain.synonyms import canonical, group, norm, same_food, substitute  # noqa: F401
+from .domain.typos import EXTRA_FOODS, OTHER_TOOLS, known_names, one_off, restore as restore_typo, restore_sound, sound_alike  # noqa: F401
 
 
 # --- reference-data queries that need a database session (used by inventory and others) ---

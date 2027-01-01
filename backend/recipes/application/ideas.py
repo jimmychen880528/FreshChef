@@ -176,7 +176,8 @@ CLOSE = 0.8  # 指名一道菜而食譜庫沒有時，名字要這麼像才列�
 
 
 def closest(names, rows, count, finder: DishFinder) -> list[Found]:
-    """指名的菜食譜庫沒有時，找名字很像的。"""
+    """指名的菜食譜庫沒有時，找名字很像的。一律比菜名：向量模式的 finder 帶著比對菜名的 by_name。"""
+    finder = getattr(finder, "by_name", finder)
     best = {}
     for name in names:
         for r, score in zip(rows, finder.scores(name, rows)):
