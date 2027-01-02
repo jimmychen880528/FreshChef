@@ -12,18 +12,18 @@
 
 缺少保存方式或有效日期時，六格向 M3 查建議。現有包裝有效日期優先。改變保存方式時，缺少包裝有效日的卡片會重新估算。超出目前 M3 JSON 的規則、所選保存方式未收錄、或板豆腐未提供開封日時，依 M3 回覆留白。購買日仍逐筆帶入，批次儲存時由後端重算估算日，使用既有 `estimated` 來源欄位。新增 M3 建議請求支援未知保存方式，批次入庫接受選填 `estimate_expiry`，原六欄辨識回應與資料表結構維持既有契約。
 
-保存規則從 [M3 JSON](../../../backend/data/storage_rules.json) 載入，由 [backend/inventory/domain/expiry.py](../../../backend/inventory/domain/expiry.py) 計算。豬五花肉片共用豬肉片的冷藏規則，顯示與儲存仍保留豬五花肉片。既有重播共 44 個不同的公開首選名稱，修正後 10 個可查到保存規則。雞胸肉片可供下次覆核；雞肉丁、一般豆腐、番茄等有粒度差異，待確認後再擴充。
+保存規則從 [M3 JSON](../../../../backend/data/storage_rules.json) 載入，由 [backend/inventory/domain/expiry.py](../../../../backend/inventory/domain/expiry.py) 計算。豬五花肉片共用豬肉片的冷藏規則，顯示與儲存仍保留豬五花肉片。既有重播共 44 個不同的公開首選名稱，修正後 10 個可查到保存規則。雞胸肉片可供下次覆核；雞肉丁、一般豆腐、番茄等有粒度差異，待確認後再擴充。
 
 ## 插圖資產與交接
 
 - 圖片放在 `frontend/public/assets/ingredients/`，檔案為 256 × 256、透明背景 WebP。主體完整、保留留白，圖片內不放文字或分類標籤。
-- 共用查詢在 [ingredient-art.ts](../../../frontend/src/ingredient-art.ts)，[正式映射](../../../frontend/src/ingredient-art-map.ts) 的 `names` 將 724 個 API 顯示名稱接到專屬或既定共用圖。未命中名稱、載入失敗時，依序使用 `categoryDefaults`、`fallback`。檔名由 304 個既定資產 ID 加上 `.webp` 組成。手動更名保留既有「胡蘿蔔／紅蘿蔔」顯示共用。
+- 共用查詢在 [ingredient-art.ts](../../../../frontend/src/ingredient-art.ts)，[正式映射](../../../../frontend/src/ingredient-art-map.ts) 的 `names` 將 724 個 API 顯示名稱接到專屬或既定共用圖。未命中名稱、載入失敗時，依序使用 `categoryDefaults`、`fallback`。檔名由 304 個既定資產 ID 加上 `.webp` 組成。手動更名保留既有「胡蘿蔔／紅蘿蔔」顯示共用。
 - 19 批共 304 張透明 WebP 已取代八張暫代圖。編輯食材時會依目前名稱及分類重新查圖。映射只用於畫面，食材名稱、分類 ID、候選與食譜資料皆交由原流程處理。原始拼圖及失敗稿保留於工作區外。
 - 其他模組可使用 `ingredientArtSources(name, category)` 取得依序嘗試的路徑，或呼叫 `setIngredientArt(img, name, category)` 掛接載入替代。原始比例預覽已納入交付。
 
 ## 部署與資料庫
 
-API-021 食材及收據回應沿用原契約，批次使用 [photo-intake API](../../W2_PHOTO_INTAKE_API.yaml)。M2 遷移 `0009` 接續 M5 `0008`，遷移 `0010` 再新增 `review_pending` 及 `shelf_life`，原有資料預設未修改標記為 false。現有資料庫先保存可核對備份，再透過現有 Compose 遷移服務升級。
+API-021 食材及收據回應沿用原契約，批次使用 [photo-intake API](../../../W2_PHOTO_INTAKE_API.yaml)。M2 遷移 `0009` 接續 M5 `0008`，遷移 `0010` 再新增 `review_pending` 及 `shelf_life`，原有資料預設未修改標記為 false。現有資料庫先保存可核對備份，再透過現有 Compose 遷移服務升級。
 
 組員在服務端 .env 填入 GEMINI_API_KEY 及 M2_GEMINI_MODEL，重新建立 API 容器即可切換。未設定時 M2 停用。公開辨識不依賴本機帳本。
 

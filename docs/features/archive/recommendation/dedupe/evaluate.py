@@ -1,4 +1,4 @@
-"""用人工標註（labels.csv）評分去重規則。在專案根目錄執行：uv run python docs/features/m4-recommendation/dedupe/evaluate.py
+"""用人工標註（labels.csv）評分去重規則。在專案根目錄執行：uv run python docs/features/archive/recommendation/dedupe/evaluate.py
 
 依抽樣比例加權，範圍只限 pairs.json 的 954 組疑似重複；「不確定」不計分。
 第 1 輪用來訂第 1 版規則、第 2 輪用來訂第 2 版，所以只有「第 1 版 × 第 2 輪」和「第 2 版 × 第 3 輪」是沒看過題目的成績。

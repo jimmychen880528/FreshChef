@@ -10,7 +10,7 @@
 import re, sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[4])]
+sys.path[:0] = [str(Path(__file__).resolve().parents[5])]
 from scripts import import_official_recipes as o
 
 METHODS = (

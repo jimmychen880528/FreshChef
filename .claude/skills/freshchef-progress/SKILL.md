@@ -5,6 +5,6 @@ description: FreshChef 專案 M4（今日推薦、食譜庫）後端的目前進
 
 # FreshChef M4 接續工作
 
-完整讀取專案根目錄下的 `docs/features/m4-recommendation/README.md`，照裡面的「開始時」「結束時」和合作規則進行。
+完整讀取專案根目錄下的 `docs/features/archive/recommendation/README.md`，照裡面的「開始時」「結束時」和合作規則進行。
 
 進度、決定和工作紀錄只寫在那份文件，不要在這個資料夾另外記錄。

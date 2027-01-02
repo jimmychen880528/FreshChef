@@ -14,14 +14,14 @@
 
 公開候選由 151 增至 164，13 組公開結果有變化，共 124 組仍可公開。其餘 14 個未分類名稱屬水果、香草、調味品、油脂或其他既有排除項，維持原本的範圍。#21 保留 `2026-12-24`、冷藏原文及內部重量。#4 首選為雞肉丁，雞胸肉留作備選，真空包裝留在首選證據。合成的芒果／羊肉片案例仍通過跨候選證據隔離。原始候選及包裝證據逐組比對一致。
 
-- 後續整合須帶入 [詞表 JSON](../../../backend/m2/data/w2_recognition_categories.json)、[匯出工具](../../../scripts/build_w2_category_lexicon.py) 的覆核項目及 [回歸測試](../../../tests/test_w2_category_lexicon.py)。前端沿用現有 API 欄位。
+- 後續整合須帶入 [詞表 JSON](../../../../backend/m2/data/w2_recognition_categories.json)、[匯出工具](../../../../scripts/build_w2_category_lexicon.py) 的覆核項目及 [回歸測試](../../../../tests/test_w2_category_lexicon.py)。前端沿用現有 API 欄位。
 - 以既有 API 映像為底，只更新詞表並重新載入 18239 API，映像標籤為 `category-lexicon-v2`。前端、資料庫、用量磁區與 18248 隔離操作站保持原狀。回退可將本機 `compose.retained.yaml` 的 API 映像標籤改回 `category-lexicon-v1`，執行 `./Start-W2.ps1 -Action ReloadApi`，並從本機快照取回舊詞表。不要把舊版詞表與新版匯出工具混用。
 - 後端 11 項、702 個子測試通過。18239 首頁與健康 API 回 HTTP 200，容器詞表指紋與工作區一致。Gemini 呼叫 0 次。逐組前後對照與舊設定快照留在 `%LOCALAPPDATA%/FreshChef/W2-Category-Coverage-20261222/`。
 
 ## 2026-12-21 初版套用與回退
 
-- W2 服務執行只需一起套用 [公開投影](../../../backend/intake/infrastructure/category_projection.py) 與 [詞表 JSON](../../../backend/m2/data/w2_recognition_categories.json)。Docker 既有後端建置會複製這兩個檔案。
-- [逐項回歸](../../../tests/test_w2_category_lexicon.py) 及 [匯出工具](../../../scripts/build_w2_category_lexicon.py) 可隨補充版本交付。前端暫存原型與 W2 既有交付 ZIP 不在套用範圍。
+- W2 服務執行只需一起套用 [公開投影](../../../../backend/intake/infrastructure/category_projection.py) 與 [詞表 JSON](../../../../backend/m2/data/w2_recognition_categories.json)。Docker 既有後端建置會複製這兩個檔案。
+- [逐項回歸](../../../../tests/test_w2_category_lexicon.py) 及 [匯出工具](../../../../scripts/build_w2_category_lexicon.py) 可隨補充版本交付。前端暫存原型與 W2 既有交付 ZIP 不在套用範圍。
 - 回退時還原套用前的公開投影檔並移除新增 JSON。兩個檔案須一起套用或回退。
 - 常駐站只更新 API 為 `freshchef-w2-delivery-api:category-lexicon-v1`。套用前的 Compose 設定及公開投影檔存於站點目錄 `deployments/category-lexicon-v1`，原 API 映像 `freshchef-w2-delivery-api:verified` 也保留。回退時先還原部署快照內兩個執行檔案的變更和 Compose 設定，再僅重建 API 容器。
 

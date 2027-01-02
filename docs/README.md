@@ -8,7 +8,7 @@
 | [architecture/](architecture/) | 資料流、API 位置、類別圖、資料夾地圖、系統設計 | [README.md](architecture/README.md) |
 | [api/](api/) | 端點清單與契約說明 | [endpoint-catalog.md](api/endpoint-catalog.md) |
 | [database/](database/) | ERD、欄位字典、資料來源 | [erd-and-dictionary.md](database/erd-and-dictionary.md) |
-| [features/](features/) | 各功能模組（M2–M7）的設計與決策 | 依模組 |
+| [features/](features/) | 軟體需求規格書（SRS）：各功能需求、驗收準則、追溯矩陣 | [README.md](features/README.md) |
 | [operations/](operations/) | 安裝、Docker、E2E、備份、監控、發布、雲端 | [setup-local.md](operations/setup-local.md) |
 | [guides/](guides/) | 使用手冊、DEMO、GitHub 協作 | [user-guide.md](guides/user-guide.md) |
 | [archive/](archive/) | 遷移批次紀錄、交接包、測試證據（不再維護） | — |
@@ -27,13 +27,14 @@
 
 | 代號 | 功能 | 文件 |
 |---|---|---|
-| M1 | 帳號、家庭、通知 | [api/endpoint-catalog.md](api/endpoint-catalog.md) |
-| M2 | 拍照辨識入庫 | [features/m2-photo-intake/](features/m2-photo-intake/) |
-| M3 | 庫存與效期 | [features/m3-inventory/](features/m3-inventory/) |
-| M4 | 今日推薦、對話找食譜、飲食限制 | [features/m4-recommendation/](features/m4-recommendation/) |
-| M5 | 評價與偏好記憶 | [features/m5-preference/](features/m5-preference/) |
-| M6 | 一週菜單 | [features/m6-weekly-menu/](features/m6-weekly-menu/) |
-| M7 | 採買與比價 | [features/m7-shopping-pricing/](features/m7-shopping-pricing/) |
+| M1 | 帳號、家庭、通知 | [SRS 4.1](features/04-system-features/01-account-household.md) |
+| M2 | 拍照辨識入庫 | [SRS 4.2](features/04-system-features/02-photo-intake.md) |
+| M3 | 庫存與效期 | [SRS 4.3](features/04-system-features/03-inventory.md) |
+| M4 | 今日推薦、對話找食譜、飲食限制 | [SRS 4.4](features/04-system-features/04-recommendation.md) |
+| M5 | 評價與偏好記憶 | [SRS 4.5](features/04-system-features/05-preference.md) |
+| M6 | 一週菜單 | [SRS 4.6](features/04-system-features/06-weekly-menu.md) |
+| M7 | 採買與比價 | [SRS 4.7](features/04-system-features/07-shopping-pricing.md) |
+| 營養、後台 | 營養查詢；後台與營運 | [SRS 4.8](features/04-system-features/08-nutrition.md)、[4.9](features/04-system-features/09-admin-operations.md) |
 
 W1、W2 是衝刺週次（W1：M3、M4 MVP；W2：M2、M4 食譜庫、M5、M6、M7），Batch 02–16 是 Flask→FastAPI 遷移的交付批次。代號定義見 [PRD 附錄 A](product/PRD.md)。
 

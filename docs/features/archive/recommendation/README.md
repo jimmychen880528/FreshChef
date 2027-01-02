@@ -237,7 +237,7 @@ M4 是 FreshChef 的今日推薦與食譜庫後端。使用者會在兩台電腦
 - [ ] 使用者比較 name 和 vector（同幾句話並排），決定網站預設用哪個。
 - [ ] 推薦品質問題（見「停在這裡」的還沒處理）。
 - [ ] 送 PR 前告知組員：小幫手動到共用的 `frontend/src/member.ts`、`backend/main.py`，也替 `meal_planning`、`nutrition`、`notifications` 新增了唯讀的 `api.py`；`pyproject.toml`、`uv.lock` 多了選裝的 vector。
-- [ ] 合併團隊 main（含 PR #23）。會有一個檔案位置衝突：對方把 `docs/features/m4-recommendation/` 移到 `docs/features/archive/recommendation/`。這份 README 和 `dedupe/` 留在原路徑，再更新本文件裡 M4 說明文件的位置，並重跑測試。
+- [x] 合併團隊 main（含 PR #23，2027-01-02）。對方把 `docs/features/m4-recommendation/` 移到 `docs/features/archive/recommendation/`；照 pm 決定，這份 README 和 `dedupe/` 也跟著搬到新位置，內容不變，路徑都已更新，測試已重跑。
 - [ ] 團隊 PR #24（食材名稱統合，仍未合併）合併後，重跑推薦與食材比對的測試。
 - [ ] 修正方向 1 的 3 個食譜資料問題。
 - [ ] 由使用者決定何時送 PR 到團隊 `main`；送之前通知組員，排版改動的行數多，容易衝突。
@@ -357,7 +357,7 @@ M4 是 FreshChef 的今日推薦與食譜庫後端。使用者會在兩台電腦
 | 飲食限制、過敏原、食材比對 | `backend/food_knowledge/domain/` 的 `diets.py`、`allergens.py`、`matching.py` |
 | 正式食譜檔 | `data/recipes/` |
 | 食譜原始資料（網站執行時不讀） | `database/recipes/`，說明見該資料夾的 README.md |
-| 功能說明與決定 | `docs/features/m4-recommendation/` |
+| 功能說明與決定 | `docs/features/archive/recommendation/`（團隊 SRS 的需求在 `docs/features/04-system-features/04-recommendation.md`） |
 | 專案結構 | `docs/architecture/codebase-map.md` |
 
 - 網站讀的是 PostgreSQL 的 `recipe_catalog` 表，不是 JSON 檔。
